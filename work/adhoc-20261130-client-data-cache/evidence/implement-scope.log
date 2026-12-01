@@ -1,0 +1,25 @@
+Phạm vi giai đoạn 'implement' của adhoc-20261130-client-data-cache:
+  [OK]        frontend/mobile/lib/app/app.dart
+  [OK]        frontend/mobile/lib/app/app_shell.dart
+  [OK]        frontend/mobile/lib/features/adherence_history/presentation/screens/adherence_history_screen.dart
+  [OK]        frontend/mobile/lib/features/adherence_history/presentation/state/adherence_history_controller.dart
+  [OK]        frontend/mobile/lib/features/home/presentation/home_schedule_controller.dart
+  [OK]        frontend/mobile/lib/features/home/presentation/home_screen.dart
+  [OK]        frontend/mobile/lib/features/medication/presentation/screens/my_medications_screen.dart
+  [OK]        frontend/mobile/lib/features/medication/presentation/state/medication_controller.dart
+  [OK]        frontend/mobile/lib/features/profile/data/repositories/cached_health_setup_repository.dart
+  [OK]        frontend/mobile/lib/features/profile/presentation/state/profile_controller.dart
+  [OK]        frontend/mobile/lib/features/reminder/presentation/screens/dose_reminder_screen.dart
+  [OK]        frontend/mobile/lib/main.dart
+  [OK]        frontend/mobile/lib/shared/widgets/stale_data_notice.dart
+  [OK]        frontend/mobile/test/app/client_cache_account_switch_test.dart
+  [OK]        frontend/mobile/test/features/adherence_history/adherence_history_app_lifecycle_test.dart
+  [OK]        frontend/mobile/test/features/adherence_history/adherence_history_controller_test.dart
+  [OK]        frontend/mobile/test/features/adherence_history/adherence_history_screen_test.dart
+  [OK]        frontend/mobile/test/features/home/home_schedule_controller_test.dart
+  [OK]        frontend/mobile/test/features/home/home_screen_test.dart
+  [OK]        frontend/mobile/test/features/medication/medication_controller_test.dart
+  [OK]        frontend/mobile/test/features/medication/medication_stale_refresh_test.dart
+  [OK]        frontend/mobile/test/features/profile/cached_health_setup_repository_test.dart
+  [OK]        frontend/mobile/test/features/profile/profile_controller_test.dart
+OK: mọi thay đổi nằm trong phạm vi.

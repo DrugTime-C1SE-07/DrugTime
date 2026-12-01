@@ -1,0 +1,722 @@
+{
+ "project": "DrugTime",
+ "functions": [
+  {
+   "code": "CACHE",
+   "name": "Giữ dữ liệu khi chuyển tab",
+   "sheet": "Giữ dữ liệu chuyển tab",
+   "description": "App giữ dữ liệu đã tải khi chuyển tab và làm mới ngầm; cache danh mục dị ứng/bệnh nền 24 giờ trong RAM; xóa khi mất quyền, đổi tài khoản",
+   "created_by": "Ngọc Việt",
+   "created_date": "2026-11-30",
+   "reviewed_by": "",
+   "reviewed_date": "",
+   "priority": "High",
+   "remarks": "",
+   "ep": [
+    {
+     "field": "Trạng thái dữ liệu khi vào tab",
+     "valid": [
+      "Đã có dữ liệu trong phiên",
+      "Đã có dữ liệu, bị đánh dấu cũ (Thuốc)"
+     ],
+     "invalid": [
+      "Chưa có dữ liệu (lần đầu)"
+     ]
+    },
+    {
+     "field": "Dữ liệu được cache",
+     "valid": [
+      "Danh mục dị ứng / bệnh nền (dùng chung)"
+     ],
+     "invalid": [
+      "Hồ sơ sức khỏe của người dùng"
+     ]
+    }
+   ],
+   "decision_tables": [
+    {
+     "title": "Kết quả lần làm mới ngầm khi đang hiện dữ liệu cũ",
+     "conditions": [
+      {
+       "name": "Lỗi mất quyền (401/403/consent)?",
+       "values": [
+        "Yes",
+        "-",
+        "No",
+        "No"
+       ]
+      },
+      {
+       "name": "Quyền/patient đổi trong lúc tải?",
+       "values": [
+        "-",
+        "Yes",
+        "No",
+        "No"
+       ]
+      },
+      {
+       "name": "Lỗi mạng / 5xx?",
+       "values": [
+        "-",
+        "-",
+        "Yes",
+        "No"
+       ]
+      },
+      {
+       "name": "Đổi tài khoản?",
+       "values": [
+        "-",
+        "-",
+        "-",
+        "Yes"
+       ]
+      }
+     ],
+     "actions": [
+      {
+       "name": "Xóa dữ liệu ngay",
+       "rules": [
+        1,
+        2,
+        4
+       ]
+      },
+      {
+       "name": "Giữ dữ liệu + thông báo \"Chưa cập nhật được\"",
+       "rules": [
+        3
+       ]
+      }
+     ]
+    },
+    {
+     "title": "Thuốc của tôi gọi lại API khi vào tab",
+     "conditions": [
+      {
+       "name": "Đã đánh dấu cũ (xác nhận liều / mở lại app)?",
+       "values": [
+        "No",
+        "Yes"
+       ]
+      }
+     ],
+     "actions": [
+      {
+       "name": "Không gọi API",
+       "rules": [
+        1
+       ]
+      },
+      {
+       "name": "Gọi API 1 lần",
+       "rules": [
+        2
+       ]
+      }
+     ]
+    }
+   ],
+   "cases": [
+    {
+     "id": "TC-CACHE-01",
+     "description": "Quay lại Trang chủ giữ tên người dùng, không hiện skeleton, gọi lại hồ sơ đúng một lần",
+     "precondition": "Đã đăng nhập, hồ sơ đã tải xong ở Trang chủ",
+     "steps": [
+      "Mở Trang chủ, chờ tải xong",
+      "Chuyển sang tab khác",
+      "Quay lại Trang chủ"
+     ],
+     "data": "Hồ sơ: Nguyễn Mai",
+     "expected": "Tên \"Nguyễn Mai\" hiện ngay, không có skeleton \"Đang tải trang chủ\"; GET /profile gọi thêm đúng 1 lần",
+     "actual": "Đúng như kỳ vọng (test tự động pass)",
+     "status": "Pass",
+     "comments": "AC1 · EP (1) · returning to Home keeps name, no skeleton, refetches once (AC1)",
+     "evidence": "evidence/test-task-tests.jsonl"
+    },
+    {
+     "id": "TC-CACHE-02",
+     "description": "Mở Trang chủ lần đầu trong phiên hiện skeleton",
+     "precondition": "Vừa đăng nhập, chưa có dữ liệu Trang chủ",
+     "steps": [
+      "Mở Trang chủ trong lúc GET /profile chưa trả"
+     ],
+     "data": "GET /profile treo",
+     "expected": "Hiện skeleton \"Đang tải trang chủ\" như trước",
+     "actual": "Đúng như kỳ vọng (test tự động pass)",
+     "status": "Pass",
+     "comments": "AC4 · EP (3) · first visit shows skeleton (AC4)",
+     "evidence": "evidence/test-task-tests.jsonl"
+    },
+    {
+     "id": "TC-CACHE-03",
+     "description": "Làm mới Trang chủ lỗi mạng: giữ tên và hiện thông báo nhẹ",
+     "precondition": "Trang chủ đã có hồ sơ",
+     "steps": [
+      "Rời Trang chủ",
+      "Tắt mạng (GET /profile lỗi mạng)",
+      "Quay lại Trang chủ"
+     ],
+     "data": "Lỗi: network",
+     "expected": "Tên vẫn hiện; có dòng \"Chưa cập nhật được · kéo xuống để thử lại\"; không có thẻ lỗi chặn",
+     "actual": "Đúng như kỳ vọng (test tự động pass)",
+     "status": "Pass",
+     "comments": "AC12 · Decision Table (R3) · failed refresh keeps name and shows stale notice (AC12)",
+     "evidence": "evidence/test-task-tests.jsonl"
+    },
+    {
+     "id": "TC-CACHE-04",
+     "description": "Tải lại lịch hôm nay giữ dòng liều cũ tới khi có kết quả",
+     "precondition": "Trang chủ đã có lịch hôm nay",
+     "steps": [
+      "Gọi tải lại lịch khi API lịch sử chưa trả"
+     ],
+     "data": "API lịch sử treo",
+     "expected": "Lịch hôm nay cũ còn nguyên; khi kết quả về thì được thay",
+     "actual": "Đúng như kỳ vọng (test tự động pass)",
+     "status": "Pass",
+     "comments": "AC3 · EP (1) · reload keeps today until the result arrives (AC3)",
+     "evidence": "evidence/test-task-tests.jsonl"
+    },
+    {
+     "id": "TC-CACHE-05",
+     "description": "Tải lại lịch hôm nay nhận lỗi mất quyền thì xóa lịch ngay",
+     "precondition": "Trang chủ đã có lịch hôm nay",
+     "steps": [
+      "Tải lại lịch, API trả lỗi mất quyền"
+     ],
+     "data": "HistoryFailure forbidden; ApiException 401; ApiException 403",
+     "expected": "Lịch hôm nay bị xóa (day = null), không bật cờ stale",
+     "actual": "Đúng như kỳ vọng (test tự động pass)",
+     "status": "Pass",
+     "comments": "AC5 · Decision Table (R1) · on reload clears today (AC5)",
+     "evidence": "evidence/test-task-tests.jsonl"
+    },
+    {
+     "id": "TC-CACHE-06",
+     "description": "Tải lại lịch hôm nay lỗi mạng thì giữ lịch và đánh dấu cũ",
+     "precondition": "Trang chủ đã có lịch hôm nay",
+     "steps": [
+      "Tải lại lịch, API lỗi mạng"
+     ],
+     "data": "Lỗi: network",
+     "expected": "Lịch vẫn còn; stale = true; failed = false (không hiện thẻ lỗi)",
+     "actual": "Đúng như kỳ vọng (test tự động pass)",
+     "status": "Pass",
+     "comments": "AC12 · Decision Table (R3) · network failure keeps today and marks stale (AC12)",
+     "evidence": "evidence/test-task-tests.jsonl"
+    },
+    {
+     "id": "TC-CACHE-07",
+     "description": "Rút quyền trong lúc đang làm mới: bỏ kết quả về muộn",
+     "precondition": "Trang chủ đã có lịch hôm nay",
+     "steps": [
+      "Bắt đầu tải lại",
+      "Rút quyền (setAccess allowed = false)",
+      "Cho kết quả cũ trả về"
+     ],
+     "data": "patient p1, allowed: true → false",
+     "expected": "Lịch bị xóa ngay và không hiện lại khi kết quả cũ về",
+     "actual": "Đúng như kỳ vọng (test tự động pass)",
+     "status": "Pass",
+     "comments": "AC5 · Decision Table (R2) · revoking access drops cached day and late result (AC5)",
+     "evidence": "evidence/test-task-tests.jsonl"
+    },
+    {
+     "id": "TC-CACHE-08",
+     "description": "Người thân đổi patient: không hiện dữ liệu patient cũ",
+     "precondition": "Đang xem Trang chủ của patient p1",
+     "steps": [
+      "Bắt đầu tải lại",
+      "Chuyển sang patient p2",
+      "Cho kết quả của p1 trả về"
+     ],
+     "data": "p1 → p2",
+     "expected": "Lịch của p1 bị xóa ngay; kết quả trễ của p1 không hiện",
+     "actual": "Đúng như kỳ vọng (test tự động pass)",
+     "status": "Pass",
+     "comments": "AC6 · State Transition · switching patient drops cached day and late result (AC6)",
+     "evidence": "evidence/test-task-tests.jsonl"
+    },
+    {
+     "id": "TC-CACHE-09",
+     "description": "Xác nhận liều được trong lúc Trang chủ đang làm mới ngầm",
+     "precondition": "Trang chủ có liều chờ xác nhận",
+     "steps": [
+      "Bắt đầu tải lại",
+      "Nhấn xác nhận liều"
+     ],
+     "data": "Liều đang chờ",
+     "expected": "Liều được xác nhận (confirmedSeq = 1); lịch vẫn còn",
+     "actual": "Đúng như kỳ vọng (test tự động pass)",
+     "status": "Pass",
+     "comments": "AC3 · Error Guessing · confirm allowed during background refresh",
+     "evidence": "evidence/test-task-tests.jsonl"
+    },
+    {
+     "id": "TC-CACHE-10",
+     "description": "Tải lại hồ sơ giữ hồ sơ đang hiện",
+     "precondition": "Hồ sơ đã tải",
+     "steps": [
+      "Gọi tải lại hồ sơ khi GET /profile chưa trả"
+     ],
+     "data": "GET /profile treo",
+     "expected": "Hồ sơ cũ vẫn còn trong lúc tải",
+     "actual": "Đúng như kỳ vọng (test tự động pass)",
+     "status": "Pass",
+     "comments": "AC1 · EP (1) · reload keeps profile while loading (AC1)",
+     "evidence": "evidence/test-task-tests.jsonl"
+    },
+    {
+     "id": "TC-CACHE-11",
+     "description": "Tải lại hồ sơ lỗi mạng giữ hồ sơ và đánh dấu cũ",
+     "precondition": "Hồ sơ đã tải",
+     "steps": [
+      "Tải lại hồ sơ, API lỗi mạng"
+     ],
+     "data": "Lỗi: network",
+     "expected": "Hồ sơ còn; stale = true",
+     "actual": "Đúng như kỳ vọng (test tự động pass)",
+     "status": "Pass",
+     "comments": "AC12 · Decision Table (R3) · network failure keeps profile and marks stale (AC12)",
+     "evidence": "evidence/test-task-tests.jsonl"
+    },
+    {
+     "id": "TC-CACHE-12",
+     "description": "Tải lại hồ sơ bị từ chối thì xóa hồ sơ",
+     "precondition": "Hồ sơ đã tải",
+     "steps": [
+      "Tải lại hồ sơ, API trả forbidden"
+     ],
+     "data": "ProfileFailure forbidden",
+     "expected": "Hồ sơ bị xóa; stale = false",
+     "actual": "Đúng như kỳ vọng (test tự động pass)",
+     "status": "Pass",
+     "comments": "AC5 · Decision Table (R1) · forbidden reload clears profile and is not stale (AC5)",
+     "evidence": "evidence/test-task-tests.jsonl"
+    },
+    {
+     "id": "TC-CACHE-13",
+     "description": "Mở Lịch nhắc lần đầu hiện trạng thái đang tải",
+     "precondition": "Chưa có dữ liệu Lịch nhắc",
+     "steps": [
+      "Mở tab Lịch nhắc khi API chưa trả"
+     ],
+     "data": "API lịch sử treo",
+     "expected": "Hiện HistoryLoadState; khi kết quả về thì biến mất",
+     "actual": "Đúng như kỳ vọng (test tự động pass)",
+     "status": "Pass",
+     "comments": "AC4 · EP (3) · first visit shows load state (AC4)",
+     "evidence": "evidence/test-task-tests.jsonl"
+    },
+    {
+     "id": "TC-CACHE-14",
+     "description": "Quay lại tab Lịch nhắc vẫn thấy danh sách liều trong lúc tải",
+     "precondition": "Lịch nhắc đang xem ngày 19/10 có liều",
+     "steps": [
+      "Rời tab Lịch nhắc",
+      "Quay lại khi API chưa trả",
+      "Cho kết quả mới về"
+     ],
+     "data": "Ngày 19/10/2026",
+     "expected": "Danh sách liều còn, không có HistoryLoadState; API nhận đúng 1 GET mới; kết quả mới thay danh sách",
+     "actual": "Đúng như kỳ vọng (test tự động pass)",
+     "status": "Pass",
+     "comments": "AC2 · EP (1) · tab return keeps dose list while refetching (AC2)",
+     "evidence": "evidence/test-task-tests.jsonl"
+    },
+    {
+     "id": "TC-CACHE-15",
+     "description": "Kéo xuống để tải lại Lịch nhắc",
+     "precondition": "Lịch nhắc đang xem ngày có liều",
+     "steps": [
+      "Kéo danh sách xuống"
+     ],
+     "data": "Fling 400 px",
+     "expected": "Gọi API đúng 1 lần; dữ liệu được thay; không hiện HistoryLoadState",
+     "actual": "Đúng như kỳ vọng (test tự động pass)",
+     "status": "Pass",
+     "comments": "AC11 · EP (1) · pull to refresh replaces data without load state (AC2)",
+     "evidence": "evidence/test-task-tests.jsonl"
+    },
+    {
+     "id": "TC-CACHE-16",
+     "description": "Làm mới Lịch nhắc lỗi mạng hiện thông báo, giữ danh sách",
+     "precondition": "Lịch nhắc đang xem ngày có liều",
+     "steps": [
+      "Rời tab",
+      "Mất mạng",
+      "Quay lại tab"
+     ],
+     "data": "Lỗi: network",
+     "expected": "Có dòng \"Chưa cập nhật được · kéo xuống để thử lại\"; danh sách liều còn",
+     "actual": "Đúng như kỳ vọng (test tự động pass)",
+     "status": "Pass",
+     "comments": "AC12 · Decision Table (R3) · failed background refresh shows stale notice (AC12); refresh network failure keeps history and marks stale (AC12)",
+     "evidence": "evidence/test-task-tests.jsonl"
+    },
+    {
+     "id": "TC-CACHE-17",
+     "description": "Làm mới Lịch nhắc bị từ chối thì xóa danh sách",
+     "precondition": "Lịch nhắc đã có dữ liệu",
+     "steps": [
+      "Rời tab",
+      "API trả 403",
+      "Quay lại tab"
+     ],
+     "data": "HistoryFailure forbidden; ApiException 403",
+     "expected": "Danh sách bị xóa; không có dòng thông báo cũ",
+     "actual": "Đúng như kỳ vọng (test tự động pass)",
+     "status": "Pass",
+     "comments": "AC5 · Decision Table (R1) · forbidden refresh clears history (AC5); forbidden clears history (AC5)",
+     "evidence": "evidence/test-task-tests.jsonl"
+    },
+    {
+     "id": "TC-CACHE-18",
+     "description": "Kết quả làm mới về sau khi rút consent bị bỏ",
+     "precondition": "Lịch nhắc đã có dữ liệu",
+     "steps": [
+      "Bắt đầu làm mới",
+      "Rút consent dữ liệu sức khỏe",
+      "Cho kết quả cũ về"
+     ],
+     "data": "consent rút",
+     "expected": "history = null; lỗi consent; kết quả cũ không hiện",
+     "actual": "Đúng như kỳ vọng (test tự động pass)",
+     "status": "Pass",
+     "comments": "AC5 · Decision Table (R2) · refresh result after revoke is ignored (AC5)",
+     "evidence": "evidence/test-task-tests.jsonl"
+    },
+    {
+     "id": "TC-CACHE-19",
+     "description": "Kết quả làm mới về sau khi đổi patient bị bỏ",
+     "precondition": "Lịch nhắc của patient one đã có dữ liệu",
+     "steps": [
+      "Bắt đầu làm mới",
+      "Đổi sang patient two",
+      "Cho kết quả của one về"
+     ],
+     "data": "one → two",
+     "expected": "history = null, không hiện dữ liệu của one",
+     "actual": "Đúng như kỳ vọng (test tự động pass)",
+     "status": "Pass",
+     "comments": "AC6 · State Transition · refresh result after patient switch is ignored (AC6)",
+     "evidence": "evidence/test-task-tests.jsonl"
+    },
+    {
+     "id": "TC-CACHE-20",
+     "description": "Rời tab Lịch nhắc giữ dữ liệu; vào nền vẫn xóa",
+     "precondition": "Lịch nhắc đang xem ngày 19/10",
+     "steps": [
+      "Chuyển sang Trang chủ rồi quay lại",
+      "Đưa app vào nền"
+     ],
+     "data": "inactive → hidden → paused",
+     "expected": "Rời tab: dữ liệu còn nguyên; vào nền: dữ liệu bị xóa như trước",
+     "actual": "Đúng như kỳ vọng (test tự động pass)",
+     "status": "Pass",
+     "comments": "AC2, AC7 · State Transition · leaving tab keeps history in memory; background clears the first frame during content motion",
+     "evidence": "evidence/test-task-tests.jsonl"
+    },
+    {
+     "id": "TC-CACHE-21",
+     "description": "Vào Thuốc của tôi khi dữ liệu chưa đổi không gọi API",
+     "precondition": "Đã tải danh sách thuốc",
+     "steps": [
+      "Mở tab Thuốc"
+     ],
+     "data": "—",
+     "expected": "Không có request GET danh sách thuốc mới",
+     "actual": "Đúng như kỳ vọng (test tự động pass)",
+     "status": "Pass",
+     "comments": "AC10 · Decision Table (R1) · entering My Medications without a change makes no request; refreshIfStale does nothing when data is fresh (AC10)",
+     "evidence": "evidence/test-task-tests.jsonl"
+    },
+    {
+     "id": "TC-CACHE-22",
+     "description": "Xác nhận liều ở Trang chủ rồi mở Thuốc của tôi thấy tồn kho mới",
+     "precondition": "Trang chủ có liều 08:00 chờ xác nhận, giờ 07:50 ngày 19/10/2026",
+     "steps": [
+      "Xác nhận liều ở Trang chủ (đồng bộ xong)",
+      "Mở tab Thuốc",
+      "Về Trang chủ rồi mở lại tab Thuốc"
+     ],
+     "data": "Liều 08:00, outbox synced",
+     "expected": "Mở tab Thuốc lần đầu: gọi lại danh sách đúng 1 lần; lần sau không gọi thêm",
+     "actual": "Đúng như kỳ vọng (test tự động pass)",
+     "status": "Pass",
+     "comments": "AC10 · Decision Table (R2) · confirming a Home dose refreshes stock on My Medications (AC10); refreshIfStale reloads once after markStale (AC10)",
+     "evidence": "evidence/test-task-tests.jsonl"
+    },
+    {
+     "id": "TC-CACHE-23",
+     "description": "Tải lại tồn kho lỗi thì lần vào tab sau thử lại",
+     "precondition": "Danh sách thuốc đã bị đánh dấu cũ",
+     "steps": [
+      "Vào tab Thuốc khi mất mạng",
+      "Có mạng lại, vào tab Thuốc lần nữa"
+     ],
+     "data": "Lỗi: network",
+     "expected": "Lần sau gọi lại API và hết lỗi; không gọi thêm khi đã mới",
+     "actual": "Đúng như kỳ vọng (test tự động pass)",
+     "status": "Pass",
+     "comments": "AC10 · Error Guessing · failed stale refresh retries on next visit (AC10)",
+     "evidence": "evidence/test-task-tests.jsonl"
+    },
+    {
+     "id": "TC-CACHE-24",
+     "description": "Không tải danh sách thuốc khi chưa có lần tải đầu hoặc sau đăng xuất",
+     "precondition": "Chưa tải danh sách / vừa đăng xuất",
+     "steps": [
+      "Đánh dấu cũ",
+      "Vào tab Thuốc"
+     ],
+     "data": "—",
+     "expected": "Không gọi API thừa",
+     "actual": "Đúng như kỳ vọng (test tự động pass)",
+     "status": "Pass",
+     "comments": "AC7, AC10 · Error Guessing · refreshIfStale skips before first load and after clear",
+     "evidence": "evidence/test-task-tests.jsonl"
+    },
+    {
+     "id": "TC-CACHE-25",
+     "description": "Mở lại app từ nền rồi vào Thuốc của tôi thì tải lại",
+     "precondition": "Đã tải danh sách thuốc",
+     "steps": [
+      "Đưa app vào nền rồi mở lại",
+      "Mở tab Thuốc"
+     ],
+     "data": "paused → resumed",
+     "expected": "Gọi lại danh sách thuốc đúng 1 lần",
+     "actual": "Đúng như kỳ vọng (test tự động pass)",
+     "status": "Pass",
+     "comments": "AC11 · State Transition · returning to the app refreshes stock on next visit (AC11)",
+     "evidence": "evidence/test-task-tests.jsonl"
+    },
+    {
+     "id": "TC-CACHE-26",
+     "description": "Mở lại danh mục dị ứng trong 24 giờ không gọi server",
+     "precondition": "Danh mục đã tải lúc 08:00",
+     "steps": [
+      "Đọc danh mục dị ứng",
+      "Đọc lại lúc 07:59 hôm sau"
+     ],
+     "data": "Cách 23 giờ 59 phút",
+     "expected": "Server chỉ nhận 1 request; dữ liệu đúng",
+     "actual": "Đúng như kỳ vọng (test tự động pass)",
+     "status": "Pass",
+     "comments": "AC9 · BVA (max-1) · two reads within 24h make one request (AC9)",
+     "evidence": "evidence/test-task-tests.jsonl"
+    },
+    {
+     "id": "TC-CACHE-27",
+     "description": "Đọc danh mục bệnh nền đúng 24 giờ sau thì gọi lại server",
+     "precondition": "Danh mục đã tải",
+     "steps": [
+      "Đọc danh mục bệnh nền",
+      "Đọc lại đúng 24 giờ sau"
+     ],
+     "data": "Cách 24 giờ 00 phút",
+     "expected": "Server nhận 2 request",
+     "actual": "Đúng như kỳ vọng (test tự động pass)",
+     "status": "Pass",
+     "comments": "AC9 · BVA (max) · a read after 24h calls the server again (AC9)",
+     "evidence": "evidence/test-task-tests.jsonl"
+    },
+    {
+     "id": "TC-CACHE-28",
+     "description": "Lần tải danh mục lỗi không được giữ lại",
+     "precondition": "Chưa có danh mục",
+     "steps": [
+      "Đọc danh mục khi server lỗi",
+      "Đọc lại khi server ổn",
+      "Đọc thêm lần nữa"
+     ],
+     "data": "StateError offline",
+     "expected": "Lần 1 báo lỗi; lần 2 gọi server; lần 3 dùng cache (tổng 2 request)",
+     "actual": "Đúng như kỳ vọng (test tự động pass)",
+     "status": "Pass",
+     "comments": "AC9 · Error Guessing · a failed read is not cached (AC9)",
+     "evidence": "evidence/test-task-tests.jsonl"
+    },
+    {
+     "id": "TC-CACHE-29",
+     "description": "Xóa cache danh mục buộc lần sau gọi server",
+     "precondition": "Danh mục đã tải",
+     "steps": [
+      "Gọi clear()",
+      "Đọc lại dị ứng và bệnh nền"
+     ],
+     "data": "—",
+     "expected": "Mỗi danh mục gọi server thêm 1 lần",
+     "actual": "Đúng như kỳ vọng (test tự động pass)",
+     "status": "Pass",
+     "comments": "AC7 · EP (1) · clear forces the next read to hit the server (AC7)",
+     "evidence": "evidence/test-task-tests.jsonl"
+    },
+    {
+     "id": "TC-CACHE-30",
+     "description": "Hồ sơ sức khỏe của người dùng không bị cache",
+     "precondition": "—",
+     "steps": [
+      "Đọc hồ sơ sức khỏe 2 lần"
+     ],
+     "data": "—",
+     "expected": "Server nhận 2 request read()",
+     "actual": "Đúng như kỳ vọng (test tự động pass)",
+     "status": "Pass",
+     "comments": "AC8 · EP (2) · profile reads are never cached",
+     "evidence": "evidence/test-task-tests.jsonl"
+    },
+    {
+     "id": "TC-CACHE-31",
+     "description": "Đổi tài khoản X sang Y không lộ dữ liệu của X ở 4 tab",
+     "precondition": "Tài khoản X đã mở Trang chủ, Thuốc, Lịch nhắc, Hồ sơ",
+     "steps": [
+      "Đăng xuất X",
+      "Đăng nhập Y bằng OTP, các API của Y còn đang chờ"
+     ],
+     "data": "X: user one, hồ sơ Nguyễn Mai; Y: 0912345678, OTP 123456",
+     "expected": "Hồ sơ, lịch nhắc, danh sách thuốc, lịch hôm nay đều trống; không có chữ \"Nguyễn Mai\", tên thuốc của X, \"Metformin 500 mg\"; danh mục gọi lại server",
+     "actual": "Đúng như kỳ vọng (test tự động pass)",
+     "status": "Pass",
+     "comments": "AC7 · Decision Table (R4) · switching account shows none of the previous account data",
+     "evidence": "evidence/test-task-tests.jsonl"
+    },
+    {
+     "id": "TC-CACHE-32",
+     "description": "Rà code: task không ghi dữ liệu sức khỏe xuống đĩa",
+     "precondition": "Diff của nhánh feat/adhoc-20261130-client-data-cache",
+     "steps": [
+      "Grep diff và file mới tìm SharedPreferences, dart:io, File(, sqflite/SQLite, Database, secure storage, path_provider, Hive, writeAsString"
+     ],
+     "data": "git diff origin/main + file mới",
+     "expected": "0 kết quả",
+     "actual": "0 kết quả",
+     "status": "Pass",
+     "comments": "AC8 · manual (review code)",
+     "evidence": "evidence/test-storage-grep.log"
+    },
+    {
+     "id": "TC-CACHE-33",
+     "description": "Chạy toàn bộ flutter test không có test fail thêm so với baseline",
+     "precondition": "Baseline 15 test fail có sẵn trên origin/main",
+     "steps": [
+      "cd frontend/mobile",
+      "flutter test -r expanded",
+      "So tên test fail với baseline"
+     ],
+     "data": "evidence/implement-baseline-failures.txt",
+     "expected": "Danh sách test fail trùng baseline, không có tên mới",
+     "actual": "1993 pass, 2 skip, 15 fail; 15 test fail trùng baseline, không có tên mới",
+     "status": "Pass",
+     "comments": "AC13 · Regression",
+     "evidence": "evidence/test-full-mobile.log"
+    },
+    {
+     "id": "TC-CACHE-34",
+     "description": "Chuyển qua lại 4 tab trên máy thật không thấy nháy màn tải",
+     "precondition": "Máy Android thật, đã đăng nhập, đã mở cả 4 tab một lần",
+     "steps": [
+      "Chuyển Trang chủ → Thuốc → Lịch nhắc → Hồ sơ → Trang chủ nhiều lần"
+     ],
+     "data": "Mạng ổn định",
+     "expected": "Không thấy skeleton hay vòng tải ở Trang chủ/Hồ sơ/Lịch nhắc khi quay lại; dữ liệu cập nhật ngầm",
+     "actual": "",
+     "status": "Pending",
+     "comments": "AC1, AC2, AC3 · manual (cần thiết bị thật)"
+    },
+    {
+     "id": "TC-CACHE-35",
+     "description": "Mất mạng khi quay lại Lịch nhắc thấy thông báo nhẹ",
+     "precondition": "Máy thật, Lịch nhắc đã có dữ liệu",
+     "steps": [
+      "Rời tab Lịch nhắc",
+      "Bật chế độ máy bay",
+      "Quay lại Lịch nhắc",
+      "Tắt chế độ máy bay, kéo xuống"
+     ],
+     "data": "Chế độ máy bay",
+     "expected": "Danh sách cũ còn + dòng \"Chưa cập nhật được · kéo xuống để thử lại\"; kéo xuống khi có mạng thì dòng biến mất",
+     "actual": "",
+     "status": "Pending",
+     "comments": "AC12 · manual (cần thiết bị thật)"
+    },
+    {
+     "id": "TC-CACHE-36",
+     "description": "Xác nhận liều từ màn nhắc toàn màn hình rồi xem tồn kho",
+     "precondition": "Máy thật, có thuốc theo dõi tồn kho, có lượt nhắc tới giờ",
+     "steps": [
+      "Nhấn \"Đã uống\" trên màn nhắc",
+      "Mở tab Thuốc"
+     ],
+     "data": "Tồn kho ban đầu: 10 viên",
+     "expected": "Tồn kho giảm theo liều vừa uống",
+     "actual": "",
+     "status": "Pending",
+     "comments": "AC10 · manual (cần thiết bị thật)"
+    },
+    {
+     "id": "TC-CACHE-37",
+     "description": "Đăng xuất rồi đăng nhập tài khoản khác trên máy thật",
+     "precondition": "Máy thật, tài khoản X có hồ sơ và thuốc",
+     "steps": [
+      "Đăng xuất X",
+      "Đăng nhập Y",
+      "Mở cả 4 tab trong lúc đang tải"
+     ],
+     "data": "Hai tài khoản test",
+     "expected": "Không lúc nào thấy tên, thuốc, lịch của X",
+     "actual": "",
+     "status": "Pending",
+     "comments": "AC7 · manual (cần thiết bị thật)"
+    },
+    {
+     "id": "TC-CACHE-38",
+     "description": "Lưu hồ sơ lỗi mạng: giữ lỗi thật, không hiện thông báo \"chưa cập nhật\"",
+     "precondition": "Hồ sơ đã tải xong",
+     "steps": [
+      "Sửa hồ sơ",
+      "Bấm Lưu khi server trả lỗi mạng"
+     ],
+     "data": "Lỗi: network",
+     "expected": "error giữ lỗi lưu; hồ sơ còn; stale = false (Trang chủ hiện ProfileNotices, không hiện StaleDataNotice)",
+     "actual": "Đúng như kỳ vọng (test tự động pass)",
+     "status": "Pass",
+     "comments": "AC12 · Error Guessing (review M1) · failed save keeps real error and is not stale",
+     "evidence": "evidence/test-task-tests.jsonl"
+    },
+    {
+     "id": "TC-CACHE-39",
+     "description": "Lưu hồ sơ lỗi sau một lần tải lại lỗi thì bỏ trạng thái stale",
+     "precondition": "Hồ sơ đã tải; lần tải lại gần nhất lỗi mạng (stale = true)",
+     "steps": [
+      "Bấm Lưu khi server trả lỗi mạng"
+     ],
+     "data": "Lỗi: network (tải lại), network (lưu)",
+     "expected": "stale = false; error là lỗi lưu",
+     "actual": "Đúng như kỳ vọng (test tự động pass)",
+     "status": "Pass",
+     "comments": "AC12 · State Transition (review M1) · failed save after a stale reload clears stale",
+     "evidence": "evidence/test-task-tests.jsonl"
+    },
+    {
+     "id": "TC-CACHE-40",
+     "description": "Mở lại app khi đang ở tab Thuốc thì tải lại ngay, không cần rời tab",
+     "precondition": "Đang ở tab Thuốc, danh sách đã tải",
+     "steps": [
+      "Đưa app vào nền",
+      "Mở lại app"
+     ],
+     "data": "paused → resumed",
+     "expected": "Gọi lại danh sách thuốc đúng 1 lần",
+     "actual": "Đúng như kỳ vọng (test tự động pass)",
+     "status": "Pass",
+     "comments": "AC11 · State Transition (review M2) · returning to the app while on My Medications refreshes (AC11)",
+     "evidence": "evidence/test-task-tests.jsonl"
+    }
+   ]
+  }
+ ]
+}
