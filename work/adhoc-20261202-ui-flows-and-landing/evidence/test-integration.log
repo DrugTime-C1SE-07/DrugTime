@@ -1,0 +1,17 @@
+============================= test session starts =============================
+platform win32 -- Python 3.14.7, pytest-9.1.1, pluggy-1.6.0
+rootdir: D:\DrugTime\source\DrugTime
+plugins: anyio-4.15.1
+collected 1 item
+
+tests\test_smoke.py .                                                    [100%]
+
+============================== 1 passed in 0.07s ==============================
+.................                                                        [100%]
+============================== warnings summary ===============================
+..\backend\.venv\Lib\site-packages\_pytest\cacheprovider.py:469
+  d:\DrugTime\source\DrugTime\backend\.venv\Lib\site-packages\_pytest\cacheprovider.py:469: PytestCacheWarning: could not create cache path d:\DrugTime\source\DrugTime\tests\.pytest_cache\v\cache\nodeids: [WinError 183] Cannot create a file when that file already exists: 'd:\\DrugTime\\source\\DrugTime\\tests\\.pytest_cache\\v\\cache'
+    config.cache.set("cache/nodeids", sorted(self.cached_nodeids))
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+17 passed, 1 warning in 0.10s
