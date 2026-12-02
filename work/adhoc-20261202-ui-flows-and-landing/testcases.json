@@ -1,0 +1,603 @@
+{
+  "project": "DrugTime",
+  "functions": [
+    {
+      "code": "EMAILOTP",
+      "name": "Đổi email qua OTP (Mobile)",
+      "sheet": "Đổi email OTP",
+      "description": "Đổi email đăng nhập từ Thông tin cá nhân qua quy trình xác thực 3 bước (/me/email-change/otp, /verify-current, /confirm)",
+      "created_by": "phucnguyenngoc",
+      "created_date": "2026-12-02",
+      "reviewed_by": "",
+      "reviewed_date": "",
+      "priority": "High",
+      "remarks": "Toàn bộ unit/widget test tự động pass (test-frontend-mobile-features.log). Còn 2 test case kiểm thử thực tế với tài khoản SĐT chưa có email và Backend/hộp thư thật ở trạng thái Pending.",
+      "ep": [
+        {
+          "field": "new_email",
+          "valid": [
+            "Email hợp lệ khác email hiện tại (vd: fresh@example.com)"
+          ],
+          "invalid": [
+            "(blank)",
+            "Sai định dạng email (vd: abc@)",
+            "Trùng email hiện tại (old@example.com)",
+            "Email đã dùng hoặc không đủ điều kiện (409 email_change_unavailable)"
+          ]
+        },
+        {
+          "field": "current_otp",
+          "valid": [
+            "Chuỗi đúng 6 chữ số hợp lệ gửi tới email hiện tại (vd: 123456)"
+          ],
+          "invalid": [
+            "Không đủ 6 chữ số (vd: 123 / 12345)",
+            "Sai hoặc hết hạn (422 email_change_otp_invalid)"
+          ]
+        },
+        {
+          "field": "new_otp",
+          "valid": [
+            "Chuỗi đúng 6 chữ số hợp lệ gửi tới email mới (vd: 654321)"
+          ],
+          "invalid": [
+            "Không đủ 6 chữ số (vd: 123 / 12345)",
+            "Sai hoặc hết hạn (422 email_change_otp_invalid)"
+          ]
+        }
+      ],
+      "decision_tables": [
+        {
+          "title": "Hiển thị trường Email trên PersonalProfileScreen",
+          "conditions": [
+            {
+              "name": "profile.email đã có?",
+              "values": ["No", "Yes", "Yes"]
+            },
+            {
+              "name": "EmailChangeScope khả dụng?",
+              "values": ["-", "No", "Yes"]
+            }
+          ],
+          "actions": [
+            {
+              "name": "Cho nhập trên form, không hiện nút 'Đổi email'",
+              "rules": [1, 2]
+            },
+            {
+              "name": "Ô Email chỉ đọc + hiện nút 'Đổi email' mở EmailChangeScreen",
+              "rules": [3]
+            }
+          ]
+        }
+      ],
+      "cases": [
+        {
+          "id": "TC-EMAILOTP-01",
+          "description": "Mở luồng đổi email từ PersonalProfileScreen và gửi OTP tới email hiện tại",
+          "precondition": "Người dùng đã đăng nhập, có profile.email = old@example.com và EmailChangeScope khả dụng.",
+          "steps": [
+            "Mở màn Thông tin cá nhân (PersonalProfileScreen).",
+            "Kiểm tra ô Email ở trạng thái chỉ đọc và bấm nút 'Đổi email'.",
+            "Nhập email mới 'fresh@example.com' vào ô 'Email mới' và bấm 'Gửi mã OTP'."
+          ],
+          "data": "current_email = old@example.com, new_email = fresh@example.com",
+          "expected": "Gọi POST /me/email-change/otp với {'new_email': 'fresh@example.com'} (status 201), nhận challenge_id và chuyển sang bước 2/3 'Xác minh email hiện tại'.",
+          "actual": "Widget test PersonalProfileScreen -> EmailChangeScreen và RemoteEmailChangeRepository pass (evidence/test-frontend-mobile-features.log).",
+          "status": "Pass",
+          "comments": "AC1 · EP (1) · Decision Table (R3) · email_change_test.dart"
+        },
+        {
+          "id": "TC-EMAILOTP-02",
+          "description": "Hoàn tất xác minh OTP email cũ và email mới rồi làm mới hồ sơ",
+          "precondition": "Đang ở bước 2/3 'Xác minh email hiện tại' với challenge_id = 'challenge-1'.",
+          "steps": [
+            "Nhập OTP 6 số '123456' của email cũ và bấm 'Xác nhận email hiện tại'.",
+            "Kiểm tra chuyển sang bước 3/3 'Xác minh email mới'.",
+            "Nhập OTP 6 số '654321' của email mới và bấm 'Hoàn tất đổi email'."
+          ],
+          "data": "current_otp = 123456, new_otp = 654321",
+          "expected": "Gọi POST /me/email-change/verify-current (200) rồi POST /me/email-change/confirm (204), đóng EmailChangeScreen, làm mới ProfileController và hiện 'Đã cập nhật email đăng nhập thành fresh@example.com.'.",
+          "actual": "Widget test completes OTP email change and refreshes profile pass (evidence/test-frontend-mobile-features.log).",
+          "status": "Pass",
+          "comments": "AC2 · EP (1,2,3) · email_change_test.dart"
+        },
+        {
+          "id": "TC-EMAILOTP-03",
+          "description": "Cập nhật họ tên khi ô Email chỉ đọc ở chế độ đổi qua OTP",
+          "precondition": "Người dùng đang mở PersonalProfileScreen với email 'old@example.com' và EmailChangeScope khả dụng.",
+          "steps": [
+            "Sửa ô 'Họ và tên' thành 'Mai Mới'.",
+            "Bấm 'Lưu thay đổi'."
+          ],
+          "data": "fullName = Mai Mới, email giữ nguyên old@example.com",
+          "expected": "Gửi PUT /profile với họ tên mới và email cũ 'old@example.com', không bị server trả 409; vẫn hiện nút 'Đổi email'.",
+          "actual": "Widget test 'email shows read-only with OTP change button and non-email fields still save' pass (evidence/test-frontend-mobile-features.log).",
+          "status": "Pass",
+          "comments": "AC1 · Decision Table (R3) · profile_screens_test.dart"
+        },
+        {
+          "id": "TC-EMAILOTP-04",
+          "description": "Từ chối email mới rỗng, sai định dạng hoặc trùng với email hiện tại",
+          "precondition": "Đang ở bước 1/3 của EmailChangeController/EmailChangeScreen với currentEmail = 'old@example.com'.",
+          "steps": [
+            "Gọi start('') với chuỗi rỗng.",
+            "Gọi start('abc@') với email sai định dạng.",
+            "Gọi start('old@example.com') trùng email hiện tại."
+          ],
+          "data": "(blank), 'abc@', 'old@example.com'",
+          "expected": "Trả về false, không gọi API /me/email-change/otp, giữ ở bước 1 và báo thông báo lỗi tiếng Việt ('Email mới phải khác email hiện tại.' khi trùng).",
+          "actual": "Unit test EmailChangeController validates email and transitions through 3 steps pass (evidence/test-frontend-mobile-features.log).",
+          "status": "Pass",
+          "comments": "AC1 · EP (4,5,6) · email_change_test.dart"
+        },
+        {
+          "id": "TC-EMAILOTP-05",
+          "description": "Từ chối mã OTP có độ dài dưới 6 chữ số (BVA min-1)",
+          "precondition": "Đang ở bước 2/3 hoặc 3/3 nhập OTP 6 số.",
+          "steps": [
+            "Nhập '123' (hoặc '12345' - 5 chữ số).",
+            "Bấm xác nhận OTP."
+          ],
+          "data": "otp = '123'",
+          "expected": "Không gọi API, giữ trạng thái busy = false, hiển thị lỗi 'Vui lòng nhập đủ 6 chữ số OTP.'.",
+          "actual": "Unit test EmailChangeController verifyCurrentOtp('123') pass (evidence/test-frontend-mobile-features.log).",
+          "status": "Pass",
+          "comments": "AC2 · EP (8,10) · BVA (min-1) · email_change_test.dart"
+        },
+        {
+          "id": "TC-EMAILOTP-06",
+          "description": "Hiển thị lỗi khi server trả 422 email_change_otp_invalid và cho phép nhập lại",
+          "precondition": "Đang ở bước xác minh OTP email mới, backend giả lập trả 422 {'detail': 'email_change_otp_invalid'}.",
+          "steps": [
+            "Nhập OTP '000000' và bấm 'Hoàn tất đổi email'.",
+            "Kiểm tra banner lỗi và trạng thái busy.",
+            "Nhập lại OTP đúng '654321' và bấm 'Hoàn tất đổi email'."
+          ],
+          "data": "otp sai = '000000', otp đúng = '654321'",
+          "expected": "Lần đầu hiển thị banner lỗi 'Mã OTP không đúng hoặc đã hết hạn. Vui lòng kiểm tra lại.', busy = false; lần hai xác nhận thành công.",
+          "actual": "Unit & Widget test EmailChangeScreen error + retry pass (evidence/test-frontend-mobile-features.log).",
+          "status": "Pass",
+          "comments": "AC3 · EP (9,11) · email_change_test.dart"
+        },
+        {
+          "id": "TC-EMAILOTP-07",
+          "description": "Ánh xạ đúng mã lỗi 409, 429 (kèm Retry-After), 503, 401, 403 từ API",
+          "precondition": "RemoteEmailChangeRepository gọi MockClient trả lần lượt các mã lỗi HTTP theo contract.",
+          "steps": [
+            "Gửi yêu cầu khi server trả 409 email_change_unavailable.",
+            "Gửi yêu cầu khi server trả 429 email_change_rate_limited với header Retry-After: 45.",
+            "Gửi yêu cầu khi server trả 503 service_unavailable, 401 và 403."
+          ],
+          "data": "HTTP 409, 429 (Retry-After: 45), 503, 401, 403",
+          "expected": "Map đúng EmailChangeFailureKind (unavailable, rateLimited với retryAfter=45s, serviceUnavailable, unauthorized, forbidden) cùng thông báo tiếng Việt tương ứng, không log OTP/token.",
+          "actual": "Unit test RemoteEmailChangeRepository maps contract error responses accurately pass (evidence/test-frontend-mobile-features.log).",
+          "status": "Pass",
+          "comments": "AC3 · EP (7) · Error Guessing · email_change_test.dart"
+        },
+        {
+          "id": "TC-EMAILOTP-08",
+          "description": "Kiểm tra tài khoản đăng nhập bằng SĐT chưa có email không mở nhầm luồng OTP",
+          "precondition": "Người dùng đăng nhập bằng SĐT, profile.email == null.",
+          "steps": [
+            "Mở PersonalProfileScreen trên app.",
+            "Quan sát ô Email và nút hành động."
+          ],
+          "data": "profile.email = null",
+          "expected": "Không hiển thị nút 'Đổi email' gọi /me/email-change/* khi chưa có email xác minh.",
+          "actual": "",
+          "status": "Pending",
+          "comments": "AC1 · Decision Table (R1) · manual"
+        },
+        {
+          "id": "TC-EMAILOTP-09",
+          "description": "Kiểm thử luồng đổi email OTP đầu-cuối với Backend API và email thật",
+          "precondition": "Có Backend API local/staging và 2 hộp thư thật có thể nhận mã OTP.",
+          "steps": [
+            "Đăng nhập trên ứng dụng di động bằng email cũ.",
+            "Mở Hồ sơ -> Thông tin cá nhân -> Đổi email.",
+            "Nhập email mới, nhập OTP từ hộp thư cũ, rồi nhập OTP từ hộp thư mới."
+          ],
+          "data": "2 địa chỉ email thật nhận OTP",
+          "expected": "Email đăng nhập trên hồ sơ cập nhật thành email mới và đăng nhập lại bằng email mới thành công.",
+          "actual": "",
+          "status": "Pending",
+          "comments": "AC1, AC2 · manual"
+        }
+      ]
+    },
+    {
+      "code": "DDIHIST",
+      "name": "Lịch sử kiểm tra tương tác (S06e)",
+      "sheet": "Lịch sử tương tác S06e",
+      "description": "Lưu cục bộ lịch sử kiểm tra tương tác theo patientId, hiển thị đủ 3 trạng thái QD-37, S06e-empty và kiểm tra lại thật",
+      "created_by": "phucnguyenngoc",
+      "created_date": "2026-12-02",
+      "reviewed_by": "",
+      "reviewed_date": "",
+      "priority": "High",
+      "remarks": "Toàn bộ unit/widget test tự động cho store và màn S06e pass (test-frontend-mobile-features.log). Còn 1 test case kiểm tra đồng bộ tự động từ màn thêm/sửa thuốc trên app thật là Pending.",
+      "ep": [
+        {
+          "field": "patientId",
+          "valid": [
+            "patientId đang hoạt động (vd: patient-1)"
+          ],
+          "invalid": [
+            "(blank)",
+            "patientId của bệnh nhân khác (vd: patient-2)"
+          ]
+        },
+        {
+          "field": "status",
+          "valid": [
+            "found (Có tương tác)",
+            "noneFound (Không phát hiện tương tác)",
+            "insufficientData (Chưa đủ dữ liệu)"
+          ],
+          "invalid": [
+            "Gộp insufficientData thành An toàn"
+          ]
+        }
+      ],
+      "decision_tables": [
+        {
+          "title": "Lọc chip trên S06e theo trạng thái QD-37",
+          "conditions": [
+            {
+              "name": "Trạng thái lần kiểm tra",
+              "values": ["found", "insufficientData", "noneFound"]
+            }
+          ],
+          "actions": [
+            {
+              "name": "Hiển thị ở chip 'Cần theo dõi' (isSafe = false)",
+              "rules": [1, 2]
+            },
+            {
+              "name": "Hiển thị ở chip 'An toàn' (isSafe = true)",
+              "rules": [3]
+            }
+          ]
+        }
+      ],
+      "cases": [
+        {
+          "id": "TC-DDIHIST-01",
+          "description": "Hiển thị trạng thái rỗng S06e-empty khi chưa có lịch sử kiểm tra",
+          "precondition": "Store cục bộ của patient-1 rỗng.",
+          "steps": [
+            "Mở màn InteractionHistoryScreen (S06e)."
+          ],
+          "data": "items = [] cho patient-1",
+          "expected": "Hiển thị empty state (key 'interaction-history-empty-state') với chữ 'Chưa có lịch sử kiểm tra', nút 'Kiểm tra lại ngay' và không có dữ liệu mẫu cứng 'Paracetamol ⇄ Warfarin'.",
+          "actual": "Widget test InteractionHistoryScreen shows empty state (S06e-empty) instead of sample data pass (evidence/test-frontend-mobile-features.log).",
+          "status": "Pass",
+          "comments": "AC4 · State · interaction_history_screen_test.dart"
+        },
+        {
+          "id": "TC-DDIHIST-02",
+          "description": "Lưu và đọc lại đủ 3 trạng thái QD-37 tách riêng theo từng patientId",
+          "precondition": "Khởi tạo SharedPreferencesInteractionHistoryStore trống.",
+          "steps": [
+            "Ghi danh sách gồm bản ghi found và insufficientData cho 'patient-a'.",
+            "Ghi bản ghi noneFound cho 'patient-b'.",
+            "Đọc lại cho 'patient-a' và 'patient-b', đồng thời chuyển patient trên InteractionHistoryController."
+          ],
+          "data": "patient-a: [found, insufficientData], patient-b: [noneFound]",
+          "expected": "patient-a đọc được đủ 2 bản ghi (giữ nguyên findings, insufficientDataMedications, userActions, isSafe=false); patient-b chỉ có 1 bản ghi noneFound (isSafe=true), không lẫn dữ liệu.",
+          "actual": "Unit test SharedPreferencesInteractionHistoryStore persists all 3 statuses and isolates by patientId và InteractionHistoryController pass (evidence/test-frontend-mobile-features.log).",
+          "status": "Pass",
+          "comments": "AC5 · EP (1,2,3,4,6) · interaction_history_store_test.dart"
+        },
+        {
+          "id": "TC-DDIHIST-03",
+          "description": "Lọc danh sách theo chip Tất cả / Cần theo dõi / An toàn đúng QD-37",
+          "precondition": "patient-1 có 3 bản ghi: 1 found, 1 insufficientData, 1 noneFound.",
+          "steps": [
+            "Mở S06e và kiểm tra nhãn đếm trên 3 chip lọc.",
+            "Chạm chip 'An toàn (1)'.",
+            "Chạm lại chip 'Tất cả (3)'."
+          ],
+          "data": "3 bản ghi đại diện 3 trạng thái",
+          "expected": "Chip hiển thị 'Tất cả (3)', 'Cần theo dõi (2)', 'An toàn (1)'. Khi chọn 'An toàn (1)', chỉ hiện bản ghi noneFound ('Không phát hiện tương tác nguy cơ'), không hiện 'Chưa đủ dữ liệu' hay 'Metformin ⇄ Cimetidine'.",
+          "actual": "Widget test InteractionHistoryScreen filters 3 statuses pass (evidence/test-frontend-mobile-features.log).",
+          "status": "Pass",
+          "comments": "AC5 · Decision Table (R1,R2,R3) · interaction_history_screen_test.dart"
+        },
+        {
+          "id": "TC-DDIHIST-04",
+          "description": "Mở chi tiết S06e-1 và lưu lựa chọn hành động người dùng xuống store",
+          "precondition": "Đang xem bản ghi found trên S06e.",
+          "steps": [
+            "Chạm vào thẻ 'Metformin ⇄ Cimetidine' để mở InteractionDetailSheet.",
+            "Chạm chọn chip hành động 'Đã hỏi ý kiến bác sĩ'.",
+            "Đóng sheet, chuyển sang patient-2 rồi quay lại patient-1."
+          ],
+          "data": "userAction = 'Đã hỏi ý kiến bác sĩ'",
+          "expected": "Sheet hiện 'Chi tiết lần kiểm tra', 'Mức độ 3', cảnh báo và disclaimer; lựa chọn được lưu vào controller/store và khôi phục nguyên vẹn khi mở lại patient-1.",
+          "actual": "Widget & Unit test persists userActions pass (evidence/test-frontend-mobile-features.log).",
+          "status": "Pass",
+          "comments": "AC5 · State · interaction_history_screen_test.dart"
+        },
+        {
+          "id": "TC-DDIHIST-05",
+          "description": "Bấm 'Kiểm tra lại ngay' gọi MedicationController.checkInteractions thật và lưu kết quả",
+          "precondition": "Tủ thuốc có 2 thuốc đang dùng (catalogId 101, 102) và có sẵn 3 bản ghi cũ.",
+          "steps": [
+            "Bấm nút 'Kiểm tra lại ngay' (key 'interaction-recheck-button')."
+          ],
+          "data": "medicationIds = [101, 102], kết quả trả về noneFound",
+          "expected": "Gọi checkPatientInteractions đúng 1 lần, ghi bản ghi mới vào đầu danh sách (tổng thành 4 bản ghi, chip 'Tất cả (4)' và 'An toàn (2)').",
+          "actual": "Widget & Unit test runs real recheck pass (evidence/test-frontend-mobile-features.log).",
+          "status": "Pass",
+          "comments": "AC5 · EP (1,3) · interaction_history_screen_test.dart"
+        },
+        {
+          "id": "TC-DDIHIST-06",
+          "description": "Thêm hoặc sửa thuốc trên app thật tự động ghi bản ghi mới vào S06e",
+          "precondition": "App kết nối Backend API local/staging, đã đăng nhập.",
+          "steps": [
+            "Thêm một thuốc mới có tương tác hoặc thiếu hoạt chất ở S07.",
+            "Mở S06e Lịch sử kiểm tra tương tác."
+          ],
+          "data": "Cặp thuốc kiểm tra tương tác trên tủ thuốc thật",
+          "expected": "Bản ghi kiểm tra vừa thực hiện xuất hiện ở đầu S06e với đúng giờ Việt Nam và tên thuốc.",
+          "actual": "",
+          "status": "Pending",
+          "comments": "AC5 · manual"
+        }
+      ]
+    },
+    {
+      "code": "DOSEDETAIL",
+      "name": "Danh mục S06a & Chi tiết liều S09d",
+      "sheet": "Chi tiết liều & Danh mục",
+      "description": "Mở DrugCatalogSheet -> DrugInfoSheet từ S06a và hiển thị thông tin thật, lịch sử gần đây thật, xác nhận liều thật trên S09d",
+      "created_by": "phucnguyenngoc",
+      "created_date": "2026-12-02",
+      "reviewed_by": "",
+      "reviewed_date": "",
+      "priority": "High",
+      "remarks": "Toàn bộ unit/widget test tự động pass (test-frontend-mobile-features.log). Lưu ý có 1 test pre-existing skip trong adherence_history_live_repository_test.dart do cần API/DB local. Test case kiểm tra E2E trên app thật với DoseOutbox & vai trò người thân là Pending.",
+      "ep": [
+        {
+          "field": "dose_metadata",
+          "valid": [
+            "Đủ Medication + LocalMedicationSchedule + recentDoses + note",
+            "Thiếu Medication/schedule hoặc recentDoses rỗng"
+          ],
+          "invalid": [
+            "Chuỗi hardcode giả ('1 viên · Trước ăn tối', 'Hôm qua · 20:00')"
+          ]
+        },
+        {
+          "field": "confirm_window",
+          "valid": [
+            "Trong cửa sổ [-30 phút, +120 phút] và status = pending"
+          ],
+          "invalid": [
+            "Trước giờ dự kiến > 30 phút (min-1)",
+            "Quá giờ dự kiến > 120 phút (max+1)",
+            "Đã xác nhận hoặc đang xem lịch người thân (QD-27)"
+          ]
+        },
+        {
+          "field": "catalog_search",
+          "valid": [
+            "Từ khóa khớp tên/hoạt chất thuốc (vd: para)"
+          ],
+          "invalid": [
+            "(blank)"
+          ]
+        }
+      ],
+      "decision_tables": [
+        {
+          "title": "Hiển thị nút '✓ Xác nhận đã uống' trên S09d",
+          "conditions": [
+            {
+              "name": "Chính bệnh nhân (onConfirm != null)?",
+              "values": ["No", "Yes", "Yes", "Yes"]
+            },
+            {
+              "name": "Liều đang ở trạng thái pending?",
+              "values": ["-", "No", "Yes", "Yes"]
+            },
+            {
+              "name": "Trong cửa sổ [-30p, +120p]?",
+              "values": ["-", "-", "No", "Yes"]
+            }
+          ],
+          "actions": [
+            {
+              "name": "Ẩn nút xác nhận (chỉ xem)",
+              "rules": [1, 2, 3]
+            },
+            {
+              "name": "Hiện nút '✓ Xác nhận đã uống' gọi xác nhận thật",
+              "rules": [4]
+            }
+          ]
+        }
+      ],
+      "cases": [
+        {
+          "id": "TC-DOSEDETAIL-01",
+          "description": "Mở DrugCatalogSheet từ S06 rồi mở DrugInfoSheet khi chọn thuốc",
+          "precondition": "Màn S06 Thuốc của tôi đang hiển thị danh sách thuốc.",
+          "steps": [
+            "Chạm dòng 'Tra cứu danh mục thuốc'.",
+            "Nhập 'para' vào ô tìm kiếm của DrugCatalogSheet.",
+            "Chọn 'Paracetamol 500mg' và bấm 'Xác nhận thuốc'."
+          ],
+          "data": "query = 'para', item = 'Paracetamol 500mg'",
+          "expected": "Không hiện snackbar 'đang được phát triển'; mở DrugCatalogSheet rồi mở DrugInfoSheet hiển thị Hoạt chất và thông tin thuốc.",
+          "actual": "Widget test AC6: chạm Tra cứu danh mục thuốc mở DrugCatalogSheet rồi DrugInfoSheet pass (evidence/test-frontend-mobile-features.log).",
+          "status": "Pass",
+          "comments": "AC6 · EP (4) · medication_screens_test.dart"
+        },
+        {
+          "id": "TC-DOSEDETAIL-02",
+          "description": "Hiển thị đúng liều lượng, hướng dẫn ăn, hàm lượng, ghi chú và lịch sử gần đây thực tế",
+          "precondition": "Mở DoseDetailScreen với Losartan 50 mg (2 viên, Sau ăn), note 'Uống với nhiều nước', recentDoses gồm hôm qua (taken +5p) và 18/11 (missed).",
+          "steps": [
+            "Mở DoseDetailScreen từ dữ liệu thực tế."
+          ],
+          "data": "dosePerIntake=2, unit='viên', timing=afterMeal, strength='50 mg', note='Uống với nhiều nước'",
+          "expected": "Hiển thị '2 viên · Sau ăn', 'Sau ăn', '50 mg', 'Uống với nhiều nước', 'Hôm qua · 20:00' ('Đã uống lúc 20:05'), '18/11 · 20:00' ('Bỏ lỡ liều'); không có chuỗi cứng '1 viên · Trước ăn tối'.",
+          "actual": "Widget test DoseDetailScreen displays real medication details, recent history pass (evidence/test-frontend-mobile-features.log).",
+          "status": "Pass",
+          "comments": "AC7 · EP (1) · dose_detail_screen_test.dart"
+        },
+        {
+          "id": "TC-DOSEDETAIL-03",
+          "description": "Hiển thị fallback trung thực khi thiếu metadata thuốc và lịch sử gần đây rỗng",
+          "precondition": "Mở DoseDetailScreen chỉ truyền dose pending, không có medication/schedule/note và recentDoses = [].",
+          "steps": [
+            "Mở DoseDetailScreen với metadata tối thiểu."
+          ],
+          "data": "schedule=null, medication=null, recentDoses=[], note=null",
+          "expected": "Hiển thị 'Theo lịch nhắc', 'Theo chỉ định', khối 'Chưa có lịch sử gần đây' (key 'dose-recent-history-empty'), không bịa '1 viên · Trước ăn tối'.",
+          "actual": "Widget test DoseDetailScreen shows honest fallbacks pass (evidence/test-frontend-mobile-features.log).",
+          "status": "Pass",
+          "comments": "AC7 · EP (2) · dose_detail_screen_test.dart"
+        },
+        {
+          "id": "TC-DOSEDETAIL-04",
+          "description": "Xác nhận liều khi canConfirm == true xử lý thất bại và thử lại thành công",
+          "precondition": "Liều pending lúc 20:00 VN, asOf = 20:10 VN (canConfirm = true). Lần gọi onConfirm đầu trả false, lần hai trả true.",
+          "steps": [
+            "Bấm nút '✓ Xác nhận đã uống' (key 'dose-confirm-button') khi onConfirm trả false.",
+            "Kiểm tra thông báo lỗi và trạng thái nút.",
+            "Bấm lại '✓ Xác nhận đã uống' khi onConfirm trả true."
+          ],
+          "data": "scheduledAt=20:00 VN, asOf=20:10 VN",
+          "expected": "Lần 1 hiện SnackBar 'Chưa ghi nhận được liều. Vui lòng thử lại.' và giữ nguyên nút; lần 2 chuyển sang 'Đã xác nhận uống' và hiện SnackBar 'Đã xác nhận uống liều Losartan 50 mg'.",
+          "actual": "Widget test handles real confirm (fail then retry) pass (evidence/test-frontend-mobile-features.log).",
+          "status": "Pass",
+          "comments": "AC8 · EP (3) · Decision Table (R4) · dose_detail_screen_test.dart"
+        },
+        {
+          "id": "TC-DOSEDETAIL-05",
+          "description": "Ẩn nút xác nhận khi canConfirm == false (ngoài cửa sổ, đã uống hoặc người thân)",
+          "precondition": "Mở DoseDetailScreen với asOf = scheduledAt - 3 giờ và canConfirm = false.",
+          "steps": [
+            "Mở DoseDetailScreen và kiểm tra vùng nút xác nhận."
+          ],
+          "data": "asOf = scheduledAt - 3h, canConfirm = false",
+          "expected": "Không hiển thị nút 'dose-confirm-button', không cho xác nhận giả.",
+          "actual": "Widget test hides CTA when canConfirm is false pass (evidence/test-frontend-mobile-features.log).",
+          "status": "Pass",
+          "comments": "AC8 · EP (6,7,8) · Decision Table (R1,R2,R3) · BVA (min-1, max+1) · dose_detail_screen_test.dart"
+        },
+        {
+          "id": "TC-DOSEDETAIL-06",
+          "description": "Kiểm tra xác nhận liều từ S09d đi qua DoseOutbox idempotent và ẩn nút khi xem lịch người thân",
+          "precondition": "App kết nối Backend API thật; có 1 tài khoản bệnh nhân và 1 tài khoản người thân được chia sẻ lịch sử.",
+          "steps": [
+            "Đăng nhập bằng tài khoản bệnh nhân, mở S09 Lịch sử tuân thủ -> chạm liều đang trong cửa sổ -> bấm '✓ Xác nhận đã uống'.",
+            "Kiểm tra trên server chỉ có 1 bản ghi dose_log (idempotent theo client_uuid).",
+            "Đăng nhập bằng tài khoản người thân, mở lịch sử bệnh nhân -> mở S09d."
+          ],
+          "data": "Tài khoản bệnh nhân & tài khoản người thân",
+          "expected": "Bệnh nhân xác nhận được và sync thành công; phía người thân không thấy nút '✓ Xác nhận đã uống' (QD-27).",
+          "actual": "",
+          "status": "Pending",
+          "comments": "AC8 · QD-27 · manual"
+        }
+      ]
+    },
+    {
+      "code": "LANDLEGAL",
+      "name": "Landing tải ứng dụng & Pháp lý",
+      "sheet": "Landing tải & Pháp lý",
+      "description": "Gỡ link/email placeholder trên frontend/landing, chuẩn hóa trạng thái /download 'Sắp ra mắt' và điền đầy đủ /privacy-policy và /terms",
+      "created_by": "phucnguyenngoc",
+      "created_date": "2026-12-02",
+      "reviewed_by": "",
+      "reviewed_date": "",
+      "priority": "Medium",
+      "remarks": "eslint, tsc --noEmit và 5 file / 25 unit test Vitest pass (test-frontend-landing.log). Còn 1 test case duyệt trực quan trên trình duyệt là Pending.",
+      "ep": [
+        {
+          "field": "site_links",
+          "valid": [
+            "Trỏ về /download và email mailto:drugtime@gmail.com"
+          ],
+          "invalid": [
+            "URL Free Fire hoặc email cá nhân phucnguyenngoc2005@gmail.com"
+          ]
+        },
+        {
+          "field": "legal_pages",
+          "valid": [
+            "9 mục Chính sách quyền riêng tư (có #dong-y) và 10 mục Điều khoản dịch vụ khớp legal_texts.dart"
+          ],
+          "invalid": [
+            "Trang trống hoặc chỉ ghi 'Nội dung đang được cập nhật.'"
+          ]
+        }
+      ],
+      "cases": [
+        {
+          "id": "TC-LANDLEGAL-01",
+          "description": "Kiểm tra siteConfig sạch URL Free Fire/email cá nhân và dùng /download + drugtime@gmail.com",
+          "precondition": "Mã nguồn frontend/landing đã được cập nhật metadata.ts.",
+          "steps": [
+            "Chạy unit test kiểm tra JSON.stringify(siteConfig).",
+            "Kiểm tra giá trị siteConfig.links.download, contactEmail, supportEmail."
+          ],
+          "data": "siteConfig trong lib/seo/metadata.ts",
+          "expected": "Không chứa 'freefire' hay 'phucnguyenngoc2005'; links.download === '/download', contactEmail === 'mailto:drugtime@gmail.com', supportEmail === 'drugtime@gmail.com'.",
+          "actual": "Vitest content.test.ts test 1/3 pass (evidence/test-frontend-landing.log).",
+          "status": "Pass",
+          "comments": "AC9 · EP (1,3) · content.test.ts"
+        },
+        {
+          "id": "TC-LANDLEGAL-02",
+          "description": "Kiểm tra nội dung Chính sách quyền riêng tư (có #dong-y) và Điều khoản dịch vụ khớp legal_texts.dart",
+          "precondition": "File frontend/landing/lib/legal/content.ts đồng bộ từ legal_texts.dart.",
+          "steps": [
+            "Chạy unit test kiểm tra privacyPolicy (9 mục, section id='dong-y', effectiveDate='01/10/2026', email drugtime@gmail.com).",
+            "Kiểm tra termsOfService (10 mục, quy tắc 'chưa đủ dữ liệu để kiểm tra', email drugtime@gmail.com)."
+          ],
+          "data": "privacyPolicy, termsOfService trong lib/legal/content.ts",
+          "expected": "Đủ 9 mục Chính sách có anchor #dong-y và đủ 10 mục Điều khoản cùng ngày hiệu lực và email liên hệ chính thức.",
+          "actual": "Vitest content.test.ts tests 2/3 & 3/3 pass (evidence/test-frontend-landing.log).",
+          "status": "Pass",
+          "comments": "AC9 · EP (2,4) · content.test.ts"
+        },
+        {
+          "id": "TC-LANDLEGAL-03",
+          "description": "Chạy eslint, TypeScript typecheck và toàn bộ bộ test Vitest trên frontend/landing",
+          "precondition": "Đã cài dependencies trong frontend/landing.",
+          "steps": [
+            "Chạy npm run lint (eslint .).",
+            "Chạy npm run typecheck (tsc --noEmit).",
+            "Chạy npm test (vitest run)."
+          ],
+          "data": "Toàn bộ project frontend/landing",
+          "expected": "Exit code 0; 0 lỗi lint, 0 lỗi TypeScript, 5/5 file test (25/25 test) pass.",
+          "actual": "eslint ., tsc --noEmit, vitest run: 5 files / 25 tests pass trong 3.77s (evidence/test-frontend-landing.log).",
+          "status": "Pass",
+          "comments": "AC10 · npm run lint && npm run typecheck && npm test"
+        },
+        {
+          "id": "TC-LANDLEGAL-04",
+          "description": "Kiểm tra trực quan các trang /download, /privacy-policy#dong-y và /terms trên trình duyệt",
+          "precondition": "Chạy `npm run dev` hoặc bản build trên frontend/landing.",
+          "steps": [
+            "Từ trang chủ, bấm nút tải App Store / Google Play ở Hero, CTADownload và Footer.",
+            "Mở /privacy-policy#dong-y và /terms để kiểm tra cuộn neo và bố cục chữ."
+          ],
+          "data": "URL: /, /download, /privacy-policy#dong-y, /terms",
+          "expected": "Mọi nút tải đều dẫn tới /download hiển thị trạng thái 'Sắp ra mắt' và email drugtime@gmail.com; /privacy-policy#dong-y cuộn đúng tới mục 3 và hiển thị đầy đủ.",
+          "actual": "",
+          "status": "Pending",
+          "comments": "AC9 · manual"
+        }
+      ]
+    }
+  ]
+}
