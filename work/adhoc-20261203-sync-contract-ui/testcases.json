@@ -1,0 +1,421 @@
+{
+  "project": "DrugTime",
+  "functions": [
+    {
+      "code": "CATSYNC",
+      "name": "Đồng bộ danh mục & Admin Topbar",
+      "sheet": "Đồng bộ danh mục T5",
+      "description": "Khôi phục phân trang DAV (page_size=500), endpoint POST /admin/catalog/sync và hiển thị/kích hoạt đồng bộ thực trên Admin Topbar (T5).",
+      "created_by": "phucnguyenngoc",
+      "created_date": "2026-12-03",
+      "reviewed_by": "",
+      "reviewed_date": "",
+      "priority": "High",
+      "remarks": "Unit test backend (fetchers, trigger_sync) và Admin Web helper đạt Pass; các case chạy với Postgres local / trình duyệt thật đang Pending do Supabase local chưa khởi động.",
+      "ep": [
+        {
+          "field": "page_size (fetch_dav_drugbank_pages)",
+          "valid": ["500 (mặc định)", "1 (biên nhỏ nhất dương)"],
+          "invalid": ["0", "-1"]
+        },
+        {
+          "field": "source (POST /admin/catalog/sync)",
+          "valid": ["(không gửi body)", "{}", "{\"source\": \"dav_drugbank\"}"],
+          "invalid": ["{\"source\": \"duoc_thu_qg\"}", "{\"source\": \"\"}", "{\"source\": \"dav_drugbank\", \"extra\": 1}"]
+        },
+        {
+          "field": "Admin Topbar latestRun",
+          "valid": ["thanh_cong", "dang_chay", "that_bai", "null (chưa có lịch sử)"],
+          "invalid": ["lỗi kết nối API (unavailable)"]
+        }
+      ],
+      "decision_tables": [
+        {
+          "title": "Quyền và trạng thái khi gọi POST /admin/catalog/sync",
+          "conditions": [
+            {
+              "name": "Đã xác thực Bearer?",
+              "values": ["No", "Yes", "Yes", "Yes", "Yes"]
+            },
+            {
+              "name": "Quyền Admin (DB)?",
+              "values": ["-", "No", "Yes", "Yes", "Yes"]
+            },
+            {
+              "name": "Nguồn đang dang_chay?",
+              "values": ["-", "-", "Yes", "No", "No"]
+            },
+            {
+              "name": "Celery/RabbitMQ sẵn sàng?",
+              "values": ["-", "-", "-", "No", "Yes"]
+            }
+          ],
+          "actions": [
+            {
+              "name": "401 Unauthorized",
+              "rules": [1]
+            },
+            {
+              "name": "403 admin_only",
+              "rules": [2]
+            },
+            {
+              "name": "409 sync_already_running",
+              "rules": [3]
+            },
+            {
+              "name": "503 sync_queue_unavailable",
+              "rules": [4]
+            },
+            {
+              "name": "202 queued + enqueue_sync(admin_thu_cong)",
+              "rules": [5]
+            }
+          ]
+        }
+      ],
+      "cases": [
+        {
+          "id": "TC-CATSYNC-01",
+          "description": "Tải đầy đủ các trang danh mục DAV với page_size mặc định 500 khi totalCount = 1200",
+          "precondition": "DAV API trả totalCount = 1200 qua 3 trang (500, 500, 200 bản ghi).",
+          "steps": [
+            "Gọi fetch_dav_drugbank_pages(url) với tham số page_size mặc định.",
+            "Kiểm tra danh sách request POST gửi tới DAV (skipCount, maxResultCount) và số trang trả về."
+          ],
+          "data": "page_size=(default 500); totalCount=1200",
+          "expected": "Mỗi request gửi maxResultCount=500; skipCount lần lượt là 0, 500, 1000; trả đủ 3 trang và dừng khi skip >= totalCount.",
+          "actual": "3/3 trang trả về, skipCount=[0, 500, 1000], maxResultCount=500 (test_fetch_dav_drugbank_pages_uses_500_page_size_and_paginates_by_total_count, evidence/implement-P1.log).",
+          "status": "Pass",
+          "comments": "AC1 · EP (1) · BVA"
+        },
+        {
+          "id": "TC-CATSYNC-02",
+          "description": "Dừng phân trang an toàn khi DAV trả về danh sách items rỗng",
+          "precondition": "DAV API trả trang 1 có 1 phần tử, trang 2 có items = [] và totalCount = null.",
+          "steps": [
+            "Gọi fetch_dav_drugbank_pages(url).",
+            "Quan sát điều kiện thoát vòng lặp."
+          ],
+          "data": "page 1: 1 item; page 2: items=[], totalCount=null",
+          "expected": "Hàm yield 2 response và thoát vòng lặp ở trang 2, không lặp vô hạn.",
+          "actual": "2 response được trả về và dừng sau 2 lần gọi (test_fetch_dav_drugbank_pages_stops_on_empty_items, evidence/implement-P1.log).",
+          "status": "Pass",
+          "comments": "AC1 · Error Guessing"
+        },
+        {
+          "id": "TC-CATSYNC-03",
+          "description": "Từ chối page_size biên không hợp lệ (<= 0) và payload thiếu result.items",
+          "precondition": "Hàm fetch_dav_drugbank_pages sẵn sàng.",
+          "steps": [
+            "Gọi fetch_dav_drugbank_pages(page_size=0).",
+            "Gọi fetch_dav_drugbank_pages với mock DAV trả result.items='not-a-list'."
+          ],
+          "data": "page_size=0; result.items='not-a-list'",
+          "expected": "Ném ValueError('page_size must be positive') và ValueError('DAV response does not contain result.items').",
+          "actual": "Cả 2 nhánh lỗi ném đúng ValueError theo mong đợi (test_fetch_dav_drugbank_pages_rejects_invalid_page_size_or_payload, evidence/implement-P1.log).",
+          "status": "Pass",
+          "comments": "AC1 · BVA (min-1) · EP (3)"
+        },
+        {
+          "id": "TC-CATSYNC-04",
+          "description": "Từ chối POST /admin/catalog/sync khi chưa đăng nhập hoặc không phải Admin",
+          "precondition": "Có user thường và request ẩn danh.",
+          "steps": [
+            "Gửi POST /admin/catalog/sync không kèm Authorization header.",
+            "Gửi POST /admin/catalog/sync kèm Bearer token của user thường."
+          ],
+          "data": "Bearer: (none) và user(is_admin=False)",
+          "expected": "Lần 1 trả 401; lần 2 trả 403 {\"detail\": \"admin_only\"}.",
+          "actual": "401 và 403 {\"detail\": \"admin_only\"} (test_trigger_sync_requires_admin_401_403, evidence/implement-P2.log).",
+          "status": "Pass",
+          "comments": "AC2 · Decision Table (R1, R2)"
+        },
+        {
+          "id": "TC-CATSYNC-05",
+          "description": "Admin kích hoạt đồng bộ thủ công thành công (không body / {} / dav_drugbank)",
+          "precondition": "Admin hợp lệ; chưa có job nào trạng thái dang_chay cho dav_drugbank; Celery broker sẵn sàng.",
+          "steps": [
+            "Gửi POST /admin/catalog/sync lần lượt với body None, {}, {\"source\": \"dav_drugbank\"}.",
+            "Kiểm tra status code, JSON trả về và tham số truyền cho enqueue_sync."
+          ],
+          "data": "body=None | {} | {\"source\": \"dav_drugbank\"}",
+          "expected": "Trả 202 Accepted với {\"job_id\": \"job-123\", \"source\": \"dav_drugbank\", \"status\": \"queued\"}; gọi enqueue_sync('dav_drugbank', triggered_by='admin_thu_cong').",
+          "actual": "Cả 3 dạng payload trả 202 và gọi đúng enqueue_sync (test_trigger_sync_enqueues_with_default_source_202, evidence/implement-P5-parity.log).",
+          "status": "Pass",
+          "comments": "AC2 · EP (1,2,3) · Decision Table (R5)"
+        },
+        {
+          "id": "TC-CATSYNC-06",
+          "description": "Chặn chạy trùng 409 Conflict khi nguồn dav_drugbank đang dang_chay",
+          "precondition": "Admin hợp lệ; bảng catalog_sync_runs đang có bản ghi dav_drugbank ở trạng thái dang_chay.",
+          "steps": [
+            "Gửi POST /admin/catalog/sync với {\"source\": \"dav_drugbank\"}.",
+            "Kiểm tra status code, detail và việc không gọi enqueue_sync."
+          ],
+          "data": "{\"source\": \"dav_drugbank\"}",
+          "expected": "Trả 409 Conflict {\"detail\": \"sync_already_running\"} và không enqueue thêm job.",
+          "actual": "Trả 409 {\"detail\": \"sync_already_running\"}, enqueue không được gọi (test_trigger_sync_returns_409_when_already_running, evidence/implement-P2.log).",
+          "status": "Pass",
+          "comments": "AC3 · Decision Table (R3) · State Transition"
+        },
+        {
+          "id": "TC-CATSYNC-07",
+          "description": "Từ chối 422 khi gửi source chưa hỗ trợ hoặc field thừa",
+          "precondition": "Admin hợp lệ.",
+          "steps": [
+            "Gửi POST /admin/catalog/sync với {\"source\": \"duoc_thu_qg\"}.",
+            "Gửi POST /admin/catalog/sync với {\"source\": \"dav_drugbank\", \"extra\": 1}."
+          ],
+          "data": "{\"source\": \"duoc_thu_qg\"}; {\"source\": \"dav_drugbank\", \"extra\": 1}",
+          "expected": "Trả 422 Unprocessable Entity và không gọi enqueue_sync.",
+          "actual": "Cả 2 payload trả 422 và enqueue không được gọi (test_trigger_sync_rejects_unsupported_source_or_extra_fields_422, evidence/implement-P2.log).",
+          "status": "Pass",
+          "comments": "AC2 · EP (4,6) · Error Guessing"
+        },
+        {
+          "id": "TC-CATSYNC-08",
+          "description": "Trả 503 Service Unavailable khi Celery/RabbitMQ không khả dụng",
+          "precondition": "Admin hợp lệ; chưa có job dang_chay; enqueue_sync ném KombuOperationalError hoặc OSError.",
+          "steps": [
+            "Gửi POST /admin/catalog/sync khi broker lỗi kết nối."
+          ],
+          "data": "KombuOperationalError / OSError",
+          "expected": "Trả 503 Service Unavailable {\"detail\": \"sync_queue_unavailable\"}.",
+          "actual": "Cả 2 exception trả 503 {\"detail\": \"sync_queue_unavailable\"} (test_trigger_sync_returns_503_when_queue_unavailable, evidence/implement-P2.log).",
+          "status": "Pass",
+          "comments": "AC2 · Decision Table (R4)"
+        },
+        {
+          "id": "TC-CATSYNC-09",
+          "description": "Admin Web Topbar định dạng trạng thái sync thực theo múi giờ Asia/Ho_Chi_Minh và bỏ text cứng",
+          "precondition": "Helper formatTopbarSyncStatus nhận SyncRun thực tế hoặc null / unavailable.",
+          "steps": [
+            "Gọi formatTopbarSyncStatus với lần lượt: null, unavailable=true, thanh_cong, dang_chay, that_bai.",
+            "Kiểm tra nhãn hiển thị, tone, notificationCount và nội dung thông báo."
+          ],
+          "data": "thanh_cong (+15 mới, 3 cập nhật); that_bai (4 lỗi); dang_chay; null; unavailable",
+          "expected": "Hiển thị nhãn/thời điểm theo Asia/Ho_Chi_Minh và số bản ghi thực; không chứa '2 phút trước' hay '142 bản ghi mới'.",
+          "actual": "Tất cả 5 trạng thái khớp kỳ vọng trong Node unit test (evidence/implement-final-admin.log).",
+          "status": "Pass",
+          "comments": "AC4 · EP · State Transition"
+        },
+        {
+          "id": "TC-CATSYNC-10",
+          "description": "Admin Web client helper gọi proxy /api/session/catalog-sync và xử lý 202/409/503",
+          "precondition": "Mock global fetch cho POST và GET /api/session/catalog-sync.",
+          "steps": [
+            "Gọi triggerCatalogSync() khi fetch trả 202, 409, 503.",
+            "Gọi fetchLatestSyncRunClient() để lấy bản chạy mới nhất."
+          ],
+          "data": "POST /api/session/catalog-sync {\"source\":\"dav_drugbank\"}; GET ?limit=1&offset=0",
+          "expected": "202 trả object queued; 409 và 503 ném BrowserApiError với status tương ứng không lộ chi tiết backend; GET trả SyncPage.",
+          "actual": "Pass toàn bộ case 202/409/503 và GET (evidence/implement-final-admin.log).",
+          "status": "Pass",
+          "comments": "AC5 · EP"
+        },
+        {
+          "id": "TC-CATSYNC-11",
+          "description": "Integration DB thật: kích hoạt POST /admin/catalog/sync, chặn 409 khi dang_chay và rút quyền Admin có hiệu lực ngay",
+          "precondition": "Supabase Postgres local đang chạy (api_role, bảng catalog_sync_runs và users).",
+          "steps": [
+            "Chạy test_catalog_sync_trigger_api.py với DB Postgres thật.",
+            "Kiểm tra 202 khi rỗi, 409 khi có dòng dang_chay, và hạ system_role='user' rồi gọi lại ngay bằng token cũ -> 403."
+          ],
+          "data": "catalog_sync_runs(source='dav_drugbank', status='dang_chay'); users.system_role='user'",
+          "expected": "202 khi không có job dang_chay, 409 khi có job dang_chay, 403 ngay sau khi rút quyền Admin.",
+          "actual": "",
+          "status": "Pending",
+          "comments": "AC2, AC3 · Kịch bản chất lượng rút quyền · cần chạy với Supabase local (skip ở evidence/test-integration.log)"
+        },
+        {
+          "id": "TC-CATSYNC-12",
+          "description": "Kiểm thử E2E giao diện Admin Web: Topbar hiển thị sync thật và bấm nút Đồng bộ kích hoạt toast + cập nhật nhãn",
+          "precondition": "Backend API + Worker + Admin Web chạy thực tế, đăng nhập tài khoản Admin.",
+          "steps": [
+            "Mở /dashboard, quan sát nhãn sync trên Topbar và bấm chuông thông báo.",
+            "Bấm nút 'Đồng bộ' trên Topbar, quan sát toast 202 và bấm lại ngay khi đang chạy để xác nhận toast cảnh báo 409."
+          ],
+          "data": "Admin session cookie httpOnly",
+          "expected": "Không có 'Sync: 2 phút trước' hay '142 bản ghi mới'; bấm Đồng bộ hiện toast thành công và làm mới trạng thái; bấm trùng hiện cảnh báo đang chạy.",
+          "actual": "",
+          "status": "Pending",
+          "comments": "AC4, AC5 · manual"
+        }
+      ]
+    },
+    {
+      "code": "OPENAPI",
+      "name": "Đồng bộ OpenAPI Contract",
+      "sheet": "Đồng bộ OpenAPI T7",
+      "description": "Đối chiếu 100% operations giữa create_app().openapi() và api_contract/openapi.json (13 endpoint thiếu + POST /admin/catalog/sync).",
+      "created_by": "phucnguyenngoc",
+      "created_date": "2026-12-03",
+      "reviewed_by": "",
+      "reviewed_date": "",
+      "priority": "High",
+      "remarks": "100/100 operations khớp giữa backend và api_contract/openapi.json; 2 test lỗi sẵn trên origin/main trong test_contract_openapi_semantics.py nằm ngoài phạm vi T5/T7.",
+      "cases": [
+        {
+          "id": "TC-OPENAPI-01",
+          "description": "Khớp 100% tập hợp (method, path) giữa create_app().openapi() và api_contract/openapi.json",
+          "precondition": "api_contract/openapi.json đã cập nhật Stage 2; backend đã implement Stage 4.",
+          "steps": [
+            "Chạy test_openapi_operations_match_contract_100_percent trong tests/unit/test_contract_openapi_parity.py."
+          ],
+          "data": "100 operations trong contract và app",
+          "expected": "contract_ops - app_ops == set() và app_ops - contract_ops == set().",
+          "actual": "PASSED: không còn operation thiếu ở cả hai phía (evidence/implement-P5-parity.log).",
+          "status": "Pass",
+          "comments": "AC6 · test_openapi_operations_match_contract_100_percent"
+        },
+        {
+          "id": "TC-OPENAPI-02",
+          "description": "Khớp operationId, responses, security và schema cho 14 endpoint T5+T7",
+          "precondition": "api_contract/openapi.json và create_app().openapi().",
+          "steps": [
+            "Chạy test_t5_and_t7_operations_match_contract_metadata_and_shapes trên tất cả 14 endpoint."
+          ],
+          "data": "POST /admin/catalog/sync, GET /admin/catalog/sync-runs, GET /admin/deletion-requests, 5 ops /admin/medications*, GET /health/live, GET /health/ready, PUT/DELETE /me/device-tokens, GET/PUT /me/notification-preferences",
+          "expected": "14/14 endpoint khớp operationId, responses (200/201/202/401/403/404/409/422/503), bearerAuth và shape JSON.",
+          "actual": "14/14 parameterized cases PASSED (evidence/implement-P5-parity.log).",
+          "status": "Pass",
+          "comments": "AC6 · test_t5_and_t7_operations_match_contract_metadata_and_shapes"
+        },
+        {
+          "id": "TC-OPENAPI-03",
+          "description": "Xác minh kiểm toán contract (_audit_spec) không có $ref hỏng, trùng operationId hay thiếu bearerAuth",
+          "precondition": "api_contract/openapi.json đã thêm 14 endpoint và schema mới.",
+          "steps": [
+            "Chạy test_contract_audit_passes_and_detects_broken_contract_guards và các test_contract_*.py liên quan."
+          ],
+          "data": "api_contract/openapi.json",
+          "expected": "_audit_spec trả tập lỗi rỗng; test_contract_consent, device_tokens, medication, access_logs, notification đều pass.",
+          "actual": "Tất cả pass trong evidence/implement-final-backend.log và evidence/implement-contract-semantics.log.",
+          "status": "Pass",
+          "comments": "AC6 · Error Guessing (spec integrity)"
+        }
+      ]
+    },
+    {
+      "code": "MOBUI8",
+      "name": "Ẩn placeholder Mobile UI",
+      "sheet": "Mobile UI placeholders T8",
+      "description": "Ẩn các nút/mục giả 'Chưa khả dụng' trên 5 màn Mobile (Login, PrivacySettings, ShareInviteLink, NotificationPreferences, ProfileSettings) và giữ nguyên tính năng thật.",
+      "created_by": "phucnguyenngoc",
+      "created_date": "2026-12-03",
+      "reviewed_by": "",
+      "reviewed_date": "",
+      "priority": "Medium",
+      "remarks": "Widget test và flutter analyze trên cả 5 màn hình đạt Pass/0 issues; kiểm tra hiển thị trực quan trên thiết bị thật ở trạng thái Pending.",
+      "ep": [
+        {
+          "field": "Email đăng nhập (LoginMobileScreen)",
+          "valid": ["lan@example.com (đã tick điều khoản)"],
+          "invalid": ["(blank)", "abc (sai định dạng)", "email hợp lệ nhưng chưa tick điều khoản"]
+        }
+      ],
+      "cases": [
+        {
+          "id": "TC-MOBUI8-01",
+          "description": "Mở LoginMobileScreen vào thẳng form Email, ẩn tab Số điện thoại và PhoneInputField",
+          "precondition": "Màn LoginMobileScreen được render.",
+          "steps": [
+            "Mở LoginMobileScreen.",
+            "Kiểm tra sự hiện diện của LoginSegmentedPicker, PhoneInputField và EmailInputField."
+          ],
+          "data": "(mặc định khi mở màn)",
+          "expected": "Không có LoginSegmentedPicker, PhoneInputField hay chữ 'Số điện thoại'; hiển thị ngay EmailInputField.",
+          "actual": "Pass trong login_screen_test.dart (evidence/implement-P10.log, evidence/implement-final-mobile.log).",
+          "status": "Pass",
+          "comments": "AC7 · T8 AC7"
+        },
+        {
+          "id": "TC-MOBUI8-02",
+          "description": "Gửi Email OTP trên LoginMobileScreen kiểm tra email không hợp lệ và ô tick điều khoản",
+          "precondition": "Màn LoginMobileScreen.",
+          "steps": [
+            "Nhập email sai định dạng 'abc', tick điều khoản và bấm 'Nhận mã OTP'.",
+            "Nhập email 'lan@example.com', chưa tick điều khoản và bấm 'Nhận mã OTP'.",
+            "Tick điều khoản và bấm 'Nhận mã OTP'."
+          ],
+          "data": "abc; lan@example.com",
+          "expected": "Email sai báo 'Địa chỉ email không đúng định dạng'; chưa tick báo lỗi điều khoản; đủ điều kiện gọi requestOtp('lan@example.com') và sang màn OTP.",
+          "actual": "Pass toàn bộ 117 test trong test/features/auth/ (evidence/implement-P10.log).",
+          "status": "Pass",
+          "comments": "AC7 · EP (1,2,3) · Error Guessing"
+        },
+        {
+          "id": "TC-MOBUI8-03",
+          "description": "PrivacySettingsScreen ẩn 'Bảo mật đăng nhập' và 2 dòng giả, giữ consent thật và liên kết pháp lý",
+          "precondition": "Người dùng đã đăng nhập, mở PrivacySettingsScreen.",
+          "steps": [
+            "Mở PrivacySettingsScreen.",
+            "Kiểm tra không có mục giả 'Chưa khả dụng'.",
+            "Thử bật/tắt consent family_sharing và health_data (xác nhận dialog rút đồng ý)."
+          ],
+          "data": "ConsentPurpose.healthData, familySharing, aiMeal",
+          "expected": "Ẩn 'Bảo mật đăng nhập', 'Chia sẻ dữ liệu ẩn danh...', 'Tải xuống dữ liệu của tôi'; giữ 'Ai có thể xem hồ sơ của tôi', 3 consent card và 2 link pháp lý hoạt động.",
+          "actual": "7/7 test pass trong privacy_settings_screen_test.dart (evidence/implement-P9.log).",
+          "status": "Pass",
+          "comments": "AC8 · Decision Table"
+        },
+        {
+          "id": "TC-MOBUI8-04",
+          "description": "ShareInviteLinkScreen ẩn 3 nút giả Zalo/SMS/Email, giữ Sao chép link và Chia sẻ",
+          "precondition": "Người dùng mở ShareInviteLinkScreen và đã có mã liên kết.",
+          "steps": [
+            "Mở ShareInviteLinkScreen.",
+            "Kiểm tra nút Zalo/SMS/Email không hiển thị; bấm 'Sao chép link' và 'Chia sẻ'."
+          ],
+          "data": "invite link https://drug-time-frontend.vercel.app/link#code=K7M2Q9XAR4",
+          "expected": "Không hiển thị Zalo, SMS, Email hay 'Chưa khả dụng'; nút 'Sao chép link' ghi clipboard và 'Chia sẻ' gọi sharer.",
+          "actual": "7/7 test pass trong share_invite_link_screen_test.dart (evidence/implement-P11.log).",
+          "status": "Pass",
+          "comments": "AC8 · Error Guessing"
+        },
+        {
+          "id": "TC-MOBUI8-05",
+          "description": "NotificationPreferencesScreen ẩn section 'Thông báo khác' và giữ các cài đặt nhắc/cảnh báo thật",
+          "precondition": "Mở NotificationPreferencesScreen có NotificationPreferencesController.",
+          "steps": [
+            "Mở NotificationPreferencesScreen.",
+            "Kiểm tra không có 'Thông báo khác', 'Nhắc lịch tái khám', 'Cập nhật ứng dụng'; thay đổi 'Sắp hết thuốc' và bấm 'Lưu thay đổi'."
+          ],
+          "data": "low_stock: true -> false",
+          "expected": "Không còn 'Chưa khả dụng' trong màn; lưu tùy chọn thành công.",
+          "actual": "Pass trong notification_preferences_screen_test.dart và 195/195 test trong test/features/profile/ (evidence/implement-P12.log).",
+          "status": "Pass",
+          "comments": "AC9 · TC-606-24"
+        },
+        {
+          "id": "TC-MOBUI8-06",
+          "description": "ProfileSettingsScreen ẩn Chế độ tối/Ngôn ngữ/Đơn vị đo và hiển thị phiên bản 1.0.0",
+          "precondition": "Mở ProfileSettingsScreen với ProfileSettingsArgs(logout: ...).",
+          "steps": [
+            "Mở ProfileSettingsScreen.",
+            "Kiểm tra các mục hiển thị và phiên bản ứng dụng."
+          ],
+          "data": "version=1.0.0",
+          "expected": "Ẩn 'Chế độ tối', section 'Chung', 'Ngôn ngữ', 'Đơn vị đo', không có 'Chưa khả dụng'; hiển thị 'Phiên bản ứng dụng' = '1.0.0'; giữ 'Chế độ đơn giản', pháp lý, Đăng xuất, Xóa tài khoản.",
+          "actual": "Pass trong profile_settings_screen_test.dart và profile_flow_navigation_test.dart (evidence/implement-final-mobile.log).",
+          "status": "Pass",
+          "comments": "AC9 · T8 AC9"
+        },
+        {
+          "id": "TC-MOBUI8-07",
+          "description": "Kiểm tra trực quan 5 màn hình trên thiết bị thật ở chế độ thường và chữ lớn (text scale)",
+          "precondition": "Cài đặt app mobile trên thiết bị Android/emulator.",
+          "steps": [
+            "Mở lần lượt 5 màn hình đã chỉnh trên thiết bị thật ở font 1.0x và 1.3x."
+          ],
+          "data": "Thiết bị thật Android",
+          "expected": "Không cắt chữ, không tràn màn hình, không còn bất kỳ nút/dòng 'Chưa khả dụng' giả nào.",
+          "actual": "",
+          "status": "Pending",
+          "comments": "AC7, AC8, AC9 · manual"
+        }
+      ]
+    }
+  ]
+}
