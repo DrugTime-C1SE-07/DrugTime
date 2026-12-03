@@ -1,0 +1,11 @@
+Formatted lib/app/app.dart
+Formatted lib/core/notification/reminder_notification_scheduler.dart
+Formatted lib/features/reminder/presentation/widgets/lockscreen_privacy_gate.dart
+Formatted test/core/notification/reminder_notification_scheduler_test.dart
+Formatted test/features/reminder/dose_reminder_screen_test.dart
+Formatted test/features/reminder/lockscreen_privacy_gate_test.dart
+Formatted test/features/simple_mode/simple_mode_flow_test.dart
+Formatted test/app/home_consent_retry_test.dart
+Formatted test/app/reminder_launch_test.dart
+Formatted test/core/notification/reminder_action_background_test.dart
+Formatted 26 files (10 changed) in 0.21 seconds.

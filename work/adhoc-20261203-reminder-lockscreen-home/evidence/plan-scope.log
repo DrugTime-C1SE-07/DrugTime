@@ -1,0 +1,5 @@
+Phạm vi giai đoạn 'plan' của adhoc-20261203-reminder-lockscreen-home:
+  [NGOÀI]     .agents/core.md
+  [NGOÀI]     AGENTS.md
+  [NGOÀI]     docs/Team1_DTU/04_Quality_&_Testing/Test_Cases.xlsx
+CHẶN: 3 file ngoài phạm vi. Ghi vào mục 'Phát sinh' và hỏi người dùng.

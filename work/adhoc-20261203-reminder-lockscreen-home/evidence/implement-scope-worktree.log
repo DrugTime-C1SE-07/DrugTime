@@ -1,0 +1,32 @@
+Phạm vi giai đoạn 'implement' của adhoc-20261203-reminder-lockscreen-home:
+  [OK]        frontend/mobile/android/app/src/main/kotlin/vn/drugtime/drugtime_mobile/MainActivity.kt
+  [OK]        frontend/mobile/lib/app/app.dart
+  [OK]        frontend/mobile/lib/app/router.dart
+  [OK]        frontend/mobile/lib/core/notification/notification_service.dart
+  [OK]        frontend/mobile/lib/core/notification/reminder_action_background.dart
+  [OK]        frontend/mobile/lib/core/notification/reminder_notification_scheduler.dart
+  [OK]        frontend/mobile/lib/core/platform/keyguard_service.dart
+  [OK]        frontend/mobile/lib/features/home/presentation/home_schedule_controller.dart
+  [OK]        frontend/mobile/lib/features/home/presentation/home_screen.dart
+  [OK]        frontend/mobile/lib/features/profile/presentation/state/profile_controller.dart
+  [OK]        frontend/mobile/lib/features/reminder/data/pending_reminder_group.dart
+  [OK]        frontend/mobile/lib/features/reminder/domain/entities/dose_reminder.dart
+  [OK]        frontend/mobile/lib/features/reminder/presentation/screens/dose_reminder_screen.dart
+  [OK]        frontend/mobile/lib/features/reminder/presentation/widgets/lockscreen_privacy_gate.dart
+  [OK]        frontend/mobile/lib/features/simple_mode/presentation/screens/simple_mode_reminder_screen.dart
+  [OK]        frontend/mobile/test/app/home_consent_retry_test.dart
+  [OK]        frontend/mobile/test/app/reminder_launch_test.dart
+  [OK]        frontend/mobile/test/core/notification/reminder_action_background_test.dart
+  [OK]        frontend/mobile/test/core/notification/reminder_notification_scheduler_test.dart
+  [OK]        frontend/mobile/test/features/home/home_schedule_controller_test.dart
+  [OK]        frontend/mobile/test/features/home/home_screen_test.dart
+  [OK]        frontend/mobile/test/features/profile/profile_controller_test.dart
+  [OK]        frontend/mobile/test/features/reminder/dose_reminder_screen_test.dart
+  [OK]        frontend/mobile/test/features/reminder/lockscreen_privacy_gate_test.dart
+  [OK]        frontend/mobile/test/features/reminder/notification_navigation_flow_test.dart
+  [OK]        frontend/mobile/test/features/reminder/pending_reminder_group_test.dart
+  [OK]        frontend/mobile/test/features/simple_mode/simple_mode_flow_test.dart
+  [CHƯA SỬA]  frontend/mobile/lib/features/adherence_history/presentation/state/adherence_history_controller.dart  (có trong plan)
+  [CHƯA SỬA]  frontend/mobile/test/features/adherence_history/adherence_history_controller_test.dart  (có trong plan)
+  [CHƯA SỬA]  frontend/mobile/test/core/notification/notification_service_test.dart  (có trong plan)
+OK: mọi thay đổi nằm trong phạm vi.
