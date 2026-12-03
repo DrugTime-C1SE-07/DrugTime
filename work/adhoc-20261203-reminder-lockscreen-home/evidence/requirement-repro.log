@@ -1,0 +1,50 @@
+# Truy vet tinh tren frontend 2730b66a (origin/main), 2026-12-03. Chua chay tren thiet bi.
+## grep 'initialRoute'  _startRoute:lib/app/app.dart
+grep: _startRoute:lib/app/app.dart: No such file or directory
+## grep 'navigatorKey.currentState?.pushNamed(' lib/app/app.dart
+452:      _navigatorKey.currentState?.pushNamed(
+813:        _navigatorKey.currentState?.pushNamed(AppRoutes.mealSuggestion,
+994:    await _navigatorKey.currentState?.pushNamed(
+## grep 'fullscreenDialog'  true:lib/app/router.dart
+grep: true:lib/app/router.dart: No such file or directory
+## grep '_isChecking' lib/features/reminder/presentation/widgets/lockscreen_privacy_gate.dart
+41:  bool _isChecking = true;
+70:        _isChecking = false;
+84:    if (_isChecking) {
+## grep 'requestDismissKeyguard' lib/features/reminder/presentation/widgets/lockscreen_privacy_gate.dart
+76:    final success = await _platform.requestDismissKeyguard();
+## grep 'fullScreenIntent'  true:lib/core/notification/reminder_notification_scheduler.dart
+grep: true:lib/core/notification/reminder_notification_scheduler.dart: No such file or directory
+## grep 'actions' :lib/core/notification/reminder_notification_scheduler.dart
+grep: :lib/core/notification/reminder_notification_scheduler.dart: No such file or directory
+## grep 'actionTakeDose' lib/app/app.dart
+863:    if (actionId == ReminderNotificationScheduler.actionTakeDose) {
+## grep '_consents.hasHealthData,' lib/app/app.dart
+623:      _consents.hasHealthData,
+## grep 'consents.loadError != null' lib/features/consent/presentation/widgets/consent_gate.dart
+53:    if (consents.loadError != null) {
+## grep '_consents.load\|consents.load()' lib
+## grep 'failed = true;' lib/features/home/presentation/home_schedule_controller.dart
+79:      failed = true;
+168:      failed = true;
+## grep 'stale = false;' lib/features/home/presentation/home_schedule_controller.dart
+43:  bool stale = false;
+61:    loading = saving = stale = false;
+88:    stale = false;
+## grep 'StaleDataNotice(onRetry' lib/features/home/presentation/home_screen.dart
+246:                    StaleDataNotice(onRetry: _load),
+## grep 'celebrateDuration =' lib/features/reminder/presentation/widgets/reminder_mascot.dart
+69:  static const celebrateDuration = Duration(milliseconds: 2600);
+## grep 'Navigator.of(context).pop(' lib/features/simple_mode/presentation/screens/simple_mode_reminder_screen.dart
+193:                    : () => Navigator.of(context).pop(
+## grep 'timeout = const' lib/core/api/api_client.dart
+24:    this.timeout = const Duration(seconds: 20),
+## grep 'actions:' reminder_notification_scheduler.dart (rong = thong bao khong co nut Da uong)
+## noi goi ConsentController.load() trong lib (khong co o app.dart / home)
+lib/features/consent/presentation/screens/privacy_settings_screen.dart:94:    final loadError = consents.loadError;
+lib/features/consent/presentation/screens/privacy_settings_screen.dart:132:                  onPressed: consents.load, child: const Text('Thử lại')),
+lib/features/consent/presentation/widgets/consent_gate.dart:51:    await consents.load();
+lib/features/consent/presentation/widgets/consent_gate.dart:53:    if (consents.loadError != null) {
+## noi goi _handleTakeDoseAction
+864:      await _handleTakeDoseAction(payload);
+877:  Future<void> _handleTakeDoseAction(NotificationPayload payload) async {
