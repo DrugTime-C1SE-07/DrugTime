@@ -1,0 +1,14 @@
+﻿Phạm vi giai đoạn 'implement' của adhoc-20261210-interaction-warning-tts:
+  [OK]        frontend/mobile/android/app/src/main/AndroidManifest.xml
+  [OK]        frontend/mobile/lib/core/speech/speech_reader.dart
+  [OK]        frontend/mobile/lib/features/interaction_check/presentation/interaction_speech_text.dart
+  [OK]        frontend/mobile/lib/features/interaction_check/presentation/widgets/interaction_warning_dialog.dart
+  [OK]        frontend/mobile/lib/features/interaction_check/presentation/widgets/read_aloud_button.dart
+  [OK]        frontend/mobile/pubspec.lock
+  [OK]        frontend/mobile/pubspec.yaml
+  [OK]        frontend/mobile/test/features/interaction_check/interaction_check_test.dart
+  [OK]        frontend/mobile/test/features/interaction_check/interaction_speech_text_test.dart
+  [OK]        frontend/mobile/test/features/interaction_check/read_aloud_button_test.dart
+  [NGOÀI]     backend/supabase/migrations/20261210073803_catalog_removal_enums.sql
+  [NGOÀI]     backend/supabase/migrations/20261210073807_catalog_removal_status.sql
+CHẶN: 2 file ngoài phạm vi. Ghi vào mục 'Phát sinh' và hỏi người dùng.

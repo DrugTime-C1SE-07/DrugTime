@@ -1,0 +1,9 @@
+﻿+44: D:/Captone/DrugTime/frontend/mobile/test/features/interaction_check/read_aloud_button_test.dart: shows message when Vietnamese voice is missing
+ReadAloudButton: SpeechException(SpeechFailure.voiceMissing, null)
++45: D:/Captone/DrugTime/frontend/mobile/test/features/interaction_check/read_aloud_button_test.dart: shows retry message on engine error
+ReadAloudButton: SpeechException(SpeechFailure.engineError, null)
++46: D:/Captone/DrugTime/frontend/mobile/test/features/interaction_check/read_aloud_button_test.dart: unexpected error shows retry message
+ReadAloudButton: unexpected Bad state: plugin returned junk
++47: D:/Captone/DrugTime/frontend/mobile/test/features/interaction_check/read_aloud_button_test.dart: error message clears on next tap
+ReadAloudButton: SpeechException(SpeechFailure.engineError, null)
++54: All tests passed!
