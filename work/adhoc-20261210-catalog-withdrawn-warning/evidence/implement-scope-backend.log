@@ -1,0 +1,102 @@
+Phạm vi giai đoạn 'implement' của adhoc-20261210-catalog-withdrawn-warning:
+  [OK]        backend/src/drugtime/modules/adherence/adapters/inbound/http.py
+  [OK]        backend/src/drugtime/modules/adherence/adapters/outbound/other_modules.py
+  [OK]        backend/src/drugtime/modules/adherence/adapters/outbound/sql_adherence.py
+  [OK]        backend/src/drugtime/modules/adherence/api.py
+  [OK]        backend/src/drugtime/modules/adherence/application/manage_notifications.py
+  [OK]        backend/src/drugtime/modules/adherence/application/notify_catalog_removals.py
+  [OK]        backend/src/drugtime/modules/adherence/application/ports.py
+  [OK]        backend/src/drugtime/modules/adherence/domain/alert.py
+  [OK]        backend/src/drugtime/modules/catalog/adapters/inbound/http.py
+  [OK]        backend/src/drugtime/modules/catalog/adapters/inbound/schemas.py
+  [OK]        backend/src/drugtime/modules/catalog/adapters/outbound/sql_catalog.py
+  [OK]        backend/src/drugtime/modules/catalog/adapters/outbound/sql_sync_runs.py
+  [OK]        backend/src/drugtime/modules/catalog/api.py
+  [OK]        backend/src/drugtime/modules/catalog/application/review_sync_run.py
+  [OK]        backend/src/drugtime/modules/catalog/application/service.py
+  [OK]        backend/src/drugtime/modules/catalog/application/trigger_sync.py
+  [OK]        backend/src/drugtime/modules/catalog/domain/medication.py
+  [OK]        backend/src/drugtime/modules/catalog/domain/removal_plan.py
+  [OK]        backend/src/drugtime/modules/catalog/domain/sync_run.py
+  [OK]        backend/src/drugtime/modules/catalog/repository.py
+  [OK]        backend/src/drugtime/modules/catalog/service.py
+  [OK]        backend/src/drugtime/modules/interaction/adapters/inbound/schemas.py
+  [OK]        backend/src/drugtime/modules/interaction/application/check_food_interactions.py
+  [OK]        backend/src/drugtime/modules/interaction/application/lookup_food_interactions.py
+  [OK]        backend/src/drugtime/modules/interaction/domain/food_evaluator.py
+  [OK]        backend/src/drugtime/modules/medication/adapters/inbound/admin_catalog_http.py
+  [OK]        backend/src/drugtime/modules/medication/adapters/inbound/schemas.py
+  [OK]        backend/src/drugtime/modules/medication/adapters/outbound/other_modules.py
+  [OK]        backend/src/drugtime/modules/medication/adapters/outbound/sql_medication.py
+  [OK]        backend/src/drugtime/modules/medication/api.py
+  [OK]        backend/src/drugtime/modules/medication/application/list_removed_catalog_medications.py
+  [OK]        backend/src/drugtime/modules/medication/application/ports.py
+  [OK]        backend/src/drugtime/modules/medication/domain/user_medication.py
+  [OK]        backend/src/drugtime/notification_gateway/fcm.py
+  [OK]        backend/src/drugtime/runtime/job_runner.py
+  [OK]        backend/supabase/migrations/20261210073803_catalog_removal_enums.sql
+  [OK]        backend/supabase/migrations/20261210073807_catalog_removal_status.sql
+  [OK]        backend/tests/unit/test_admin_catalog_sync.py
+  [OK]        backend/tests/unit/test_alert_dispatch.py
+  [OK]        backend/tests/unit/test_catalog_crud.py
+  [OK]        backend/tests/unit/test_catalog_index.py
+  [OK]        backend/tests/unit/test_catalog_keyword_normalization.py
+  [OK]        backend/tests/unit/test_catalog_medication_detail.py
+  [OK]        backend/tests/unit/test_catalog_ocr_match_scoring.py
+  [OK]        backend/tests/unit/test_catalog_removal_plan.py
+  [OK]        backend/tests/unit/test_catalog_removed_medications.py
+  [OK]        backend/tests/unit/test_catalog_scheduling.py
+  [OK]        backend/tests/unit/test_catalog_search.py
+  [OK]        backend/tests/unit/test_catalog_sync_history.py
+  [OK]        backend/tests/unit/test_catalog_sync_logging.py
+  [OK]        backend/tests/unit/test_catalog_sync_review.py
+  [OK]        backend/tests/unit/test_contract_medication.py
+  [OK]        backend/tests/unit/test_food_interaction_check.py
+  [OK]        backend/tests/unit/test_food_interaction_http.py
+  [OK]        backend/tests/unit/test_food_interaction_lookup.py
+  [OK]        backend/tests/unit/test_interaction_checks_api.py
+  [OK]        backend/tests/unit/test_job_runner_catalog_removal.py
+  [OK]        backend/tests/unit/test_manage_notifications.py
+  [OK]        backend/tests/unit/test_notify_catalog_removals.py
+  [OK]        docs/Team1_DTU/04_Quality_&_Testing/Test_Cases.xlsx
+  [NGOÀI]     api_contract/README.md
+  [NGOÀI]     api_contract/openapi.json
+  [NGOÀI]     backend/src/drugtime/modules/catalog/fetchers.py
+  [NGOÀI]     backend/src/drugtime/modules/catalog/normalize.py
+  [NGOÀI]     backend/tests/unit/test_notification_http.py
+  [NGOÀI]     frontend/mobile/android/app/src/main/AndroidManifest.xml
+  [NGOÀI]     frontend/mobile/lib/core/speech/speech_reader.dart
+  [NGOÀI]     frontend/mobile/lib/features/interaction_check/presentation/interaction_speech_text.dart
+  [NGOÀI]     frontend/mobile/lib/features/interaction_check/presentation/widgets/interaction_warning_dialog.dart
+  [NGOÀI]     frontend/mobile/lib/features/interaction_check/presentation/widgets/read_aloud_button.dart
+  [NGOÀI]     frontend/mobile/pubspec.lock
+  [NGOÀI]     frontend/mobile/pubspec.yaml
+  [NGOÀI]     frontend/mobile/test/features/interaction_check/interaction_check_test.dart
+  [NGOÀI]     frontend/mobile/test/features/interaction_check/interaction_speech_text_test.dart
+  [NGOÀI]     frontend/mobile/test/features/interaction_check/read_aloud_button_test.dart
+  [CHƯA SỬA]  backend/src/drugtime/notification_gateway/mock.py  (có trong plan)
+  [CHƯA SỬA]  backend/tests/unit/test_medication_http.py  (có trong plan)
+  [CHƯA SỬA]  backend/tests/unit/test_medication_use_cases.py  (có trong plan)
+  [CHƯA SỬA]  backend/tests/unit/test_interaction_catalog_use_cases.py  (có trong plan)
+  [CHƯA SỬA]  backend/scripts/export_openapi.py  (có trong plan)
+  [CHƯA SỬA]  frontend/mobile/lib/features/medication/domain/entities/medication.dart  (có trong plan)
+  [CHƯA SỬA]  frontend/mobile/lib/features/medication/data/models/medication_api_mapper.dart  (có trong plan)
+  [CHƯA SỬA]  frontend/mobile/lib/features/medication/presentation/widgets/catalog_removal_banner.dart  (có trong plan)
+  [CHƯA SỬA]  frontend/mobile/lib/features/medication/presentation/widgets/medication_card.dart  (có trong plan)
+  [CHƯA SỬA]  frontend/mobile/lib/features/medication/presentation/screens/medication_detail_screen.dart  (có trong plan)
+  [CHƯA SỬA]  frontend/mobile/lib/features/patient_monitor/presentation/widgets/cabinet_view.dart  (có trong plan)
+  [CHƯA SỬA]  frontend/mobile/lib/core/notification/family_push_service.dart  (có trong plan)
+  [CHƯA SỬA]  frontend/mobile/test/core/notification/family_push_service_test.dart  (có trong plan)
+  [CHƯA SỬA]  frontend/admin/lib/api/catalog-sync-client.ts  (có trong plan)
+  [CHƯA SỬA]  frontend/admin/lib/api/catalog-sync.ts  (có trong plan)
+  [CHƯA SỬA]  frontend/admin/lib/api/medications.ts  (có trong plan)
+  [CHƯA SỬA]  frontend/admin/lib/types/medication.ts  (có trong plan)
+  [CHƯA SỬA]  frontend/admin/lib/dashboard/metrics.ts  (có trong plan)
+  [CHƯA SỬA]  frontend/admin/app/dashboard/scraper-logs/page.tsx  (có trong plan)
+  [CHƯA SỬA]  frontend/admin/app/dashboard/scraper-logs/sync-logs.module.css  (có trong plan)
+  [CHƯA SỬA]  frontend/admin/app/styles/components.css  (có trong plan)
+  [CHƯA SỬA]  frontend/admin/app/styles/shell.css  (có trong plan)
+  [CHƯA SỬA]  frontend/admin/components/medications/RemovedMedicationTable.tsx  (có trong plan)
+  [CHƯA SỬA]  frontend/admin/components/layout/Sidebar.tsx  (có trong plan)
+  [CHƯA SỬA]  frontend/admin/scripts/catalog-removal.test.mjs  (có trong plan)
+CHẶN: 15 file ngoài phạm vi. Ghi vào mục 'Phát sinh' và hỏi người dùng.

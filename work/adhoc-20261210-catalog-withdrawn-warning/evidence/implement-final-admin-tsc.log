@@ -1,0 +1,14 @@
+$ npx tsc --noEmit (lỗi motion/react do node_modules liên kết từ checkout chính thiếu gói motion; không thuộc file task)
+app/dashboard/template.tsx(3,24): error TS2307: Cannot find module 'motion/react' or its corresponding type declarations.
+components/dashboard/CountUp.tsx(4,43): error TS2307: Cannot find module 'motion/react' or its corresponding type declarations.
+components/dashboard/CountUp.tsx(53,18): error TS7006: Parameter 'latest' implicitly has an 'any' type.
+components/layout/Sidebar.tsx(5,24): error TS2307: Cannot find module 'motion/react' or its corresponding type declarations.
+components/motion/MotionRoot.tsx(3,30): error TS2307: Cannot find module 'motion/react' or its corresponding type declarations.
+components/motion/Reveal.tsx(3,24): error TS2307: Cannot find module 'motion/react' or its corresponding type declarations.
+components/motion/Stagger.tsx(3,39): error TS2307: Cannot find module 'motion/react' or its corresponding type declarations.
+components/ui/Modal.tsx(4,41): error TS2307: Cannot find module 'motion/react' or its corresponding type declarations.
+components/ui/Modal.tsx(82,25): error TS7006: Parameter 'event' implicitly has an 'any' type.
+components/ui/Select.tsx(3,41): error TS2307: Cannot find module 'motion/react' or its corresponding type declarations.
+components/ui/Select.tsx(164,26): error TS7006: Parameter 'event' implicitly has an 'any' type.
+components/ui/Toast.tsx(4,41): error TS2307: Cannot find module 'motion/react' or its corresponding type declarations.
+lib/motion/tokens.ts(7,33): error TS2307: Cannot find module 'motion/react' or its corresponding type declarations.

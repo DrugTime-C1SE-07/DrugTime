@@ -1,0 +1,9 @@
+$ pytest tests/unit -k "food or interaction"
+FAILED tests/unit/test_contract_openapi_semantics.py::test_interaction_contract_keeps_composition_versions_scale_and_q1
+1 failed, 260 passed, 1 skipped, 2470 deselected, 1 warning in 19.43s
+(test_contract_openapi_semantics: fail có sẵn trên origin/main, nội dung mô tả rule/profile, không liên quan)
+$ pytest tests/interaction_scenarios
+no tests ran in 0.01s
+$ pytest tests/interaction_scenarios -> no tests (chỉ có README.md, chưa có kịch bản)
+$ pytest tests/unit/test_interaction_matrix_cases.py tests/unit/test_interaction_evaluator.py
+32 passed in 0.11s

@@ -1,0 +1,4 @@
+$ pytest tests/unit/test_catalog_sync_logging.py tests/unit/test_catalog_removal_plan.py
+23 passed in 0.72s
+$ PYTHONPATH=src python scratch/smoke_sync_transitions.py  (local Supabase, rolled back)
+sync transitions OK

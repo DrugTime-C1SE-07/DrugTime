@@ -1,0 +1,2 @@
+$ flutter test (worktree .claude/worktrees/frontend-catalog-removal/mobile)
++45: All tests passed!

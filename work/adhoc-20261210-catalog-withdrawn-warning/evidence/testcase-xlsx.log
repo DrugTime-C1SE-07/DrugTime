@@ -1,0 +1,14 @@
+$ python .agents/scripts/testcase_xlsx.py validate adhoc-20261210-catalog-withdrawn-warning
+Spec adhoc-20261210-catalog-withdrawn-warning/testcases.json hợp lệ:
+  CATRM: 25 test case — Pass 16, Fail 6, Pending 3
+exit=0
+$ python .agents/scripts/testcase_xlsx.py build adhoc-20261210-catalog-withdrawn-warning
+Spec adhoc-20261210-catalog-withdrawn-warning/testcases.json hợp lệ:
+  CATRM: 25 test case — Pass 16, Fail 6, Pending 3
+OK: đã ghi D:\Captone\DrugTime\work\adhoc-20261210-catalog-withdrawn-warning\testcases.xlsx
+exit=0
+$ python .agents/scripts/testcase_xlsx.py merge adhoc-20261210-catalog-withdrawn-warning --into <docs worktree nhánh feat/adhoc-20261210-catalog-withdrawn-warning>/Team1_DTU/04_Quality_&_Testing/Test_Cases.xlsx
+Spec adhoc-20261210-catalog-withdrawn-warning/testcases.json hợp lệ:
+  CATRM: 25 test case — Pass 16, Fail 6, Pending 3
+OK: đã ghi D:\Captone\DrugTime\.claude\worktrees\docs-catalog-removal\Team1_DTU\04_Quality_&_Testing\Test_Cases.xlsx
+exit=0

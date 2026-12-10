@@ -1,0 +1,1908 @@
+# Baseline: backend worktree tại 8ff6a0d (merge-base với main, không có thay đổi của task), api_contract tại con trỏ superproject b998b0a; PYTHONPATH=worktree/src; cùng DB local sau supabase db reset của nhánh task.
+# drugtime import: D:\Captone\DrugTime\.claude\worktrees\backend-baseline\src\drugtime\__init__.py
+FFF........................FF..........FFFF............................. [ 25%]
+.....................................................F.................. [ 51%]
+..FFF..........EEEEEE..FFF..................F.FF.F......X............... [ 77%]
+................F...................FFFFFFF..............F....           [100%]
+=================================== ERRORS ====================================
+_ ERROR at setup of test_change_email_with_both_proofs_and_invalidate_deletion_otp__AC2 _
+
+client = <starlette.testclient.TestClient object at 0x000001B72D3EDF20>
+make = Factory(db=<sqlalchemy.engine.base.Connection object at 0x000001B72D1296D0>, _allergens=[])
+auth = <function _auth at 0x000001B722F383B0>
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x000001B72D3EDBF0>
+
+    @pytest.fixture
+    def flow(client, make, auth, monkeypatch):
+        uid = make.user()
+        old = f"{uid}@test.local"
+        new = f"new-{uid}@example.test"
+        provider = AuthProvider(old)
+        clock = SimpleNamespace(at=datetime(2026, 11, 11, 3, tzinfo=UTC))
+        outbox = []
+        settings = SimpleNamespace(
+            email_change_otp_hmac_key="email-" * 8,
+        )
+        monkeypatch.setattr(email_change_http, "SupabaseAuth", lambda: provider)
+        monkeypatch.setattr(deletion_http.identity, "verified_email", provider.verified_email)
+        for module in (email_change_http, deletion_http):
+            monkeypatch.setattr(module, "now", lambda: clock.at)
+>           monkeypatch.setattr(module, "get_settings", lambda: settings)
+E           AttributeError: <module 'drugtime.modules.consent.adapters.inbound.deletion_http' from 'D:\\Captone\\DrugTime\\.claude\\worktrees\\backend-baseline\\src\\drugtime\\modules\\consent\\adapters\\inbound\\deletion_http.py'> has no attribute 'get_settings'
+
+tests\integration\test_email_change_flow.py:58: AttributeError
+_ ERROR at setup of test_email_resend_cooldown_and_replaced_expired_otp__AC2 __
+
+client = <starlette.testclient.TestClient object at 0x000001B72D3EE250>
+make = Factory(db=<sqlalchemy.engine.base.Connection object at 0x000001B72D3CCE60>, _allergens=[])
+auth = <function _auth at 0x000001B722F383B0>
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x000001B72D3EE360>
+
+    @pytest.fixture
+    def flow(client, make, auth, monkeypatch):
+        uid = make.user()
+        old = f"{uid}@test.local"
+        new = f"new-{uid}@example.test"
+        provider = AuthProvider(old)
+        clock = SimpleNamespace(at=datetime(2026, 11, 11, 3, tzinfo=UTC))
+        outbox = []
+        settings = SimpleNamespace(
+            email_change_otp_hmac_key="email-" * 8,
+        )
+        monkeypatch.setattr(email_change_http, "SupabaseAuth", lambda: provider)
+        monkeypatch.setattr(deletion_http.identity, "verified_email", provider.verified_email)
+        for module in (email_change_http, deletion_http):
+            monkeypatch.setattr(module, "now", lambda: clock.at)
+>           monkeypatch.setattr(module, "get_settings", lambda: settings)
+E           AttributeError: <module 'drugtime.modules.consent.adapters.inbound.deletion_http' from 'D:\\Captone\\DrugTime\\.claude\\worktrees\\backend-baseline\\src\\drugtime\\modules\\consent\\adapters\\inbound\\deletion_http.py'> has no attribute 'get_settings'
+
+tests\integration\test_email_change_flow.py:58: AttributeError
+_ ERROR at setup of test_email_change_recovery_blocks_deletion_until_addresses_agree__AC2[before_auth] _
+
+client = <starlette.testclient.TestClient object at 0x000001B72D3EE8B0>
+make = Factory(db=<sqlalchemy.engine.base.Connection object at 0x000001B72D3CC050>, _allergens=[])
+auth = <function _auth at 0x000001B722F383B0>
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x000001B72D420D50>
+
+    @pytest.fixture
+    def flow(client, make, auth, monkeypatch):
+        uid = make.user()
+        old = f"{uid}@test.local"
+        new = f"new-{uid}@example.test"
+        provider = AuthProvider(old)
+        clock = SimpleNamespace(at=datetime(2026, 11, 11, 3, tzinfo=UTC))
+        outbox = []
+        settings = SimpleNamespace(
+            email_change_otp_hmac_key="email-" * 8,
+        )
+        monkeypatch.setattr(email_change_http, "SupabaseAuth", lambda: provider)
+        monkeypatch.setattr(deletion_http.identity, "verified_email", provider.verified_email)
+        for module in (email_change_http, deletion_http):
+            monkeypatch.setattr(module, "now", lambda: clock.at)
+>           monkeypatch.setattr(module, "get_settings", lambda: settings)
+E           AttributeError: <module 'drugtime.modules.consent.adapters.inbound.deletion_http' from 'D:\\Captone\\DrugTime\\.claude\\worktrees\\backend-baseline\\src\\drugtime\\modules\\consent\\adapters\\inbound\\deletion_http.py'> has no attribute 'get_settings'
+
+tests\integration\test_email_change_flow.py:58: AttributeError
+_ ERROR at setup of test_email_change_recovery_blocks_deletion_until_addresses_agree__AC2[after_auth] _
+
+client = <starlette.testclient.TestClient object at 0x000001B72D3EEE00>
+make = Factory(db=<sqlalchemy.engine.base.Connection object at 0x000001B72D3CD310>, _allergens=[])
+auth = <function _auth at 0x000001B722F383B0>
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x000001B72D421D50>
+
+    @pytest.fixture
+    def flow(client, make, auth, monkeypatch):
+        uid = make.user()
+        old = f"{uid}@test.local"
+        new = f"new-{uid}@example.test"
+        provider = AuthProvider(old)
+        clock = SimpleNamespace(at=datetime(2026, 11, 11, 3, tzinfo=UTC))
+        outbox = []
+        settings = SimpleNamespace(
+            email_change_otp_hmac_key="email-" * 8,
+        )
+        monkeypatch.setattr(email_change_http, "SupabaseAuth", lambda: provider)
+        monkeypatch.setattr(deletion_http.identity, "verified_email", provider.verified_email)
+        for module in (email_change_http, deletion_http):
+            monkeypatch.setattr(module, "now", lambda: clock.at)
+>           monkeypatch.setattr(module, "get_settings", lambda: settings)
+E           AttributeError: <module 'drugtime.modules.consent.adapters.inbound.deletion_http' from 'D:\\Captone\\DrugTime\\.claude\\worktrees\\backend-baseline\\src\\drugtime\\modules\\consent\\adapters\\inbound\\deletion_http.py'> has no attribute 'get_settings'
+
+tests\integration\test_email_change_flow.py:58: AttributeError
+_ ERROR at setup of test_email_change_recovery_blocks_deletion_until_addresses_agree__AC2[db_rollback] _
+
+client = <starlette.testclient.TestClient object at 0x000001B72D3EF350>
+make = Factory(db=<sqlalchemy.engine.base.Connection object at 0x000001B72D3CDA90>, _allergens=[])
+auth = <function _auth at 0x000001B722F383B0>
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x000001B72D3CDC70>
+
+    @pytest.fixture
+    def flow(client, make, auth, monkeypatch):
+        uid = make.user()
+        old = f"{uid}@test.local"
+        new = f"new-{uid}@example.test"
+        provider = AuthProvider(old)
+        clock = SimpleNamespace(at=datetime(2026, 11, 11, 3, tzinfo=UTC))
+        outbox = []
+        settings = SimpleNamespace(
+            email_change_otp_hmac_key="email-" * 8,
+        )
+        monkeypatch.setattr(email_change_http, "SupabaseAuth", lambda: provider)
+        monkeypatch.setattr(deletion_http.identity, "verified_email", provider.verified_email)
+        for module in (email_change_http, deletion_http):
+            monkeypatch.setattr(module, "now", lambda: clock.at)
+>           monkeypatch.setattr(module, "get_settings", lambda: settings)
+E           AttributeError: <module 'drugtime.modules.consent.adapters.inbound.deletion_http' from 'D:\\Captone\\DrugTime\\.claude\\worktrees\\backend-baseline\\src\\drugtime\\modules\\consent\\adapters\\inbound\\deletion_http.py'> has no attribute 'get_settings'
+
+tests\integration\test_email_change_flow.py:58: AttributeError
+_ ERROR at setup of test_email_change_holds_deletion_confirmation_until_old_otp_invalidated__AC2 _
+
+client = <starlette.testclient.TestClient object at 0x000001B72D3EF8A0>
+make = Factory(db=<sqlalchemy.engine.base.Connection object at 0x000001B72D3CE300>, _allergens=[])
+auth = <function _auth at 0x000001B722F383B0>
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x000001B72D3CE4E0>
+
+    @pytest.fixture
+    def flow(client, make, auth, monkeypatch):
+        uid = make.user()
+        old = f"{uid}@test.local"
+        new = f"new-{uid}@example.test"
+        provider = AuthProvider(old)
+        clock = SimpleNamespace(at=datetime(2026, 11, 11, 3, tzinfo=UTC))
+        outbox = []
+        settings = SimpleNamespace(
+            email_change_otp_hmac_key="email-" * 8,
+        )
+        monkeypatch.setattr(email_change_http, "SupabaseAuth", lambda: provider)
+        monkeypatch.setattr(deletion_http.identity, "verified_email", provider.verified_email)
+        for module in (email_change_http, deletion_http):
+            monkeypatch.setattr(module, "now", lambda: clock.at)
+>           monkeypatch.setattr(module, "get_settings", lambda: settings)
+E           AttributeError: <module 'drugtime.modules.consent.adapters.inbound.deletion_http' from 'D:\\Captone\\DrugTime\\.claude\\worktrees\\backend-baseline\\src\\drugtime\\modules\\consent\\adapters\\inbound\\deletion_http.py'> has no attribute 'get_settings'
+
+tests\integration\test_email_change_flow.py:58: AttributeError
+================================== FAILURES ===================================
+___________ test_email_otp_new_user_then_complete_profile__AC5_AC3a ___________
+
+client = <starlette.testclient.TestClient object at 0x000001B7296D7B60>
+supabase = {'SUPABASE_URL': 'http://127.0.0.1:54321', 'SUPABASE_ANON_KEY': 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBh...JzdXBhYmFzZS1kZW1vIiwicm9sZSI6InNlcnZpY2Vfcm9sZSIsImV4cCI6MTk4MzgxMjk5Nn0.EGIM96RAZx35lJzdJsyH-qQwv8Hdp7fsn3W0YpN81IU'}
+gotrue = <httpx.Client object at 0x000001B72904D6A0>
+db = <sqlalchemy.engine.base.Connection object at 0x000001B729BD4770>
+
+    def test_email_otp_new_user_then_complete_profile__AC5_AC3a(client, supabase, gotrue, db):
+        email = _new_email("it-mobile")
+    
+        r = client.post("/auth/mobile/otp", json={"email": email})
+>       assert r.status_code == 204, r.text
+E       AssertionError: {"detail":"auth_provider_unavailable"}
+E       assert 503 == 204
+E        +  where 503 = <Response [503 Service Unavailable]>.status_code
+
+tests\integration\test_auth_flow.py:175: AssertionError
+________ test_wrong_email_otp_returns_401_without_provider_detail__AC2 ________
+
+client = <starlette.testclient.TestClient object at 0x000001B729BF5450>
+supabase = {'SUPABASE_URL': 'http://127.0.0.1:54321', 'SUPABASE_ANON_KEY': 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBh...JzdXBhYmFzZS1kZW1vIiwicm9sZSI6InNlcnZpY2Vfcm9sZSIsImV4cCI6MTk4MzgxMjk5Nn0.EGIM96RAZx35lJzdJsyH-qQwv8Hdp7fsn3W0YpN81IU'}
+gotrue = <httpx.Client object at 0x000001B72904D6A0>
+
+    def test_wrong_email_otp_returns_401_without_provider_detail__AC2(client, supabase, gotrue):
+        email = _new_email("it-wrong")
+        r = client.post("/auth/mobile/otp", json={"email": email})
+>       assert r.status_code == 204, r.text
+E       AssertionError: {"detail":"auth_provider_unavailable"}
+E       assert 503 == 204
+E        +  where 503 = <Response [503 Service Unavailable]>.status_code
+
+tests\integration\test_auth_flow.py:212: AssertionError
+_______________ test_profile_rejects_future_date_of_birth__AC5 ________________
+
+    @contextlib.contextmanager
+    def map_httpcore_exceptions() -> typing.Iterator[None]:
+        global HTTPCORE_EXC_MAP
+        if len(HTTPCORE_EXC_MAP) == 0:
+            HTTPCORE_EXC_MAP = _load_httpcore_exceptions()
+        try:
+>           yield
+
+..\..\..\backend\.venv\Lib\site-packages\httpx\_transports\default.py:101: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+..\..\..\backend\.venv\Lib\site-packages\httpx\_transports\default.py:250: in handle_request
+    resp = self._pool.handle_request(req)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+..\..\..\backend\.venv\Lib\site-packages\httpcore\_sync\connection_pool.py:256: in handle_request
+    raise exc from None
+..\..\..\backend\.venv\Lib\site-packages\httpcore\_sync\connection_pool.py:236: in handle_request
+    response = connection.handle_request(
+..\..\..\backend\.venv\Lib\site-packages\httpcore\_sync\connection.py:101: in handle_request
+    raise exc
+..\..\..\backend\.venv\Lib\site-packages\httpcore\_sync\connection.py:78: in handle_request
+    stream = self._connect(request)
+             ^^^^^^^^^^^^^^^^^^^^^^
+..\..\..\backend\.venv\Lib\site-packages\httpcore\_sync\connection.py:124: in _connect
+    stream = self._network_backend.connect_tcp(**kwargs)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+..\..\..\backend\.venv\Lib\site-packages\httpcore\_backends\sync.py:207: in connect_tcp
+    with map_exceptions(exc_map):
+         ^^^^^^^^^^^^^^^^^^^^^^^
+C:\Users\VietD\AppData\Local\Programs\Python\Python314\Lib\contextlib.py:162: in __exit__
+    self.gen.throw(value)
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+map = {<class 'TimeoutError'>: <class 'httpcore.ConnectTimeout'>, <class 'OSError'>: <class 'httpcore.ConnectError'>}
+
+    @contextlib.contextmanager
+    def map_exceptions(map: ExceptionMapping) -> typing.Iterator[None]:
+        try:
+            yield
+        except Exception as exc:  # noqa: PIE786
+            for from_exc, to_exc in map.items():
+                if isinstance(exc, from_exc):
+>                   raise to_exc(exc) from exc
+E                   httpcore.ConnectError: [WinError 10061] No connection could be made because the target machine actively refused it
+
+..\..\..\backend\.venv\Lib\site-packages\httpcore\_exceptions.py:14: ConnectError
+
+The above exception was the direct cause of the following exception:
+
+client = <starlette.testclient.TestClient object at 0x000001B729BF5E50>
+supabase = {'SUPABASE_URL': 'http://127.0.0.1:54321', 'SUPABASE_ANON_KEY': 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBh...JzdXBhYmFzZS1kZW1vIiwicm9sZSI6InNlcnZpY2Vfcm9sZSIsImV4cCI6MTk4MzgxMjk5Nn0.EGIM96RAZx35lJzdJsyH-qQwv8Hdp7fsn3W0YpN81IU'}
+gotrue = <httpx.Client object at 0x000001B72904D6A0>
+
+    def test_profile_rejects_future_date_of_birth__AC5(client, supabase, gotrue):
+        email = _new_email("it-dob")
+        client.post("/auth/mobile/otp", json={"email": email})
+        token = client.post(
+>           "/auth/mobile/verify", json={"email": email, "token": _mail_otp(email)}
+                                                                  ^^^^^^^^^^^^^^^^
+        ).json()["session"]["access_token"]
+
+tests\integration\test_auth_flow.py:229: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+tests\integration\test_auth_flow.py:95: in _mail_otp
+    found = mailpit.get("/api/v1/search", params={"query": f"to:{email}"}).json()
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+..\..\..\backend\.venv\Lib\site-packages\httpx\_client.py:1053: in get
+    return self.request(
+..\..\..\backend\.venv\Lib\site-packages\httpx\_client.py:825: in request
+    return self.send(request, auth=auth, follow_redirects=follow_redirects)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+..\..\..\backend\.venv\Lib\site-packages\httpx\_client.py:914: in send
+    response = self._send_handling_auth(
+..\..\..\backend\.venv\Lib\site-packages\httpx\_client.py:942: in _send_handling_auth
+    response = self._send_handling_redirects(
+..\..\..\backend\.venv\Lib\site-packages\httpx\_client.py:979: in _send_handling_redirects
+    response = self._send_single_request(request)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+..\..\..\backend\.venv\Lib\site-packages\httpx\_client.py:1014: in _send_single_request
+    response = transport.handle_request(request)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+..\..\..\backend\.venv\Lib\site-packages\httpx\_transports\default.py:249: in handle_request
+    with map_httpcore_exceptions():
+         ^^^^^^^^^^^^^^^^^^^^^^^^^
+C:\Users\VietD\AppData\Local\Programs\Python\Python314\Lib\contextlib.py:162: in __exit__
+    self.gen.throw(value)
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+    @contextlib.contextmanager
+    def map_httpcore_exceptions() -> typing.Iterator[None]:
+        global HTTPCORE_EXC_MAP
+        if len(HTTPCORE_EXC_MAP) == 0:
+            HTTPCORE_EXC_MAP = _load_httpcore_exceptions()
+        try:
+            yield
+        except Exception as exc:
+            mapped_exc = None
+    
+            for from_exc, to_exc in HTTPCORE_EXC_MAP.items():
+                if not isinstance(exc, from_exc):
+                    continue
+                # We want to map to the most specific exception we can find.
+                # Eg if `exc` is an `httpcore.ReadTimeout`, we want to map to
+                # `httpx.ReadTimeout`, not just `httpx.TimeoutException`.
+                if mapped_exc is None or issubclass(to_exc, mapped_exc):
+                    mapped_exc = to_exc
+    
+            if mapped_exc is None:  # pragma: no cover
+                raise
+    
+            message = str(exc)
+>           raise mapped_exc(message) from exc
+E           httpx.ConnectError: [WinError 10061] No connection could be made because the target machine actively refused it
+
+..\..\..\backend\.venv\Lib\site-packages\httpx\_transports\default.py:118: ConnectError
+_ test_invalid_phone_rejected_before_provider__AC6[0900000001\n-/auth/mobile/otp] _
+
+api = <starlette.testclient.TestClient object at 0x000001B72B6DA580>
+db = <sqlalchemy.engine.base.Connection object at 0x000001B729D3E120>
+endpoint = '/auth/mobile/otp', phone = '0900000001\n'
+
+    @pytest.mark.parametrize("endpoint", ["/auth/mobile/otp", "/auth/mobile/verify"])
+    @pytest.mark.parametrize("phone", INVALID_PHONES)
+    def test_invalid_phone_rejected_before_provider__AC6(api, db, endpoint, phone):
+        before = _auth_user_count(db)
+        body = {"phone": phone, "token": "123456"} if endpoint.endswith("verify") else {"phone": phone}
+    
+        r = api.post(endpoint, json=body)
+    
+>       assert (r.status_code, r.json()) == (422, {"detail": "invalid_phone"}), (phone, _short(r))
+                               ^^^^^^^^
+
+tests\integration\test_mobile_login.py:381: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+..\..\..\backend\.venv\Lib\site-packages\httpx\_models.py:832: in json
+    return jsonlib.loads(self.content, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+C:\Users\VietD\AppData\Local\Programs\Python\Python314\Lib\json\__init__.py:352: in loads
+    return _default_decoder.decode(s)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^
+C:\Users\VietD\AppData\Local\Programs\Python\Python314\Lib\json\decoder.py:345: in decode
+    obj, end = self.raw_decode(s, idx=_w(s, 0).end())
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+self = <json.decoder.JSONDecoder object at 0x000001B71FAECC20>, s = '', idx = 0
+
+    def raw_decode(self, s, idx=0):
+        """Decode a JSON document from ``s`` (a ``str`` beginning with
+        a JSON document) and return a 2-tuple of the Python
+        representation and the index in ``s`` where the document ended.
+    
+        This can be used to decode a JSON document from a string that may
+        have extraneous data at the end.
+    
+        """
+        try:
+            obj, end = self.scan_once(s, idx)
+        except StopIteration as err:
+>           raise JSONDecodeError("Expecting value", s, err.value) from None
+E           json.decoder.JSONDecodeError: Expecting value: line 1 column 1 (char 0)
+
+C:\Users\VietD\AppData\Local\Programs\Python\Python314\Lib\json\decoder.py:363: JSONDecodeError
+_ test_invalid_phone_rejected_before_provider__AC6[0900000001\n-/auth/mobile/verify] _
+
+api = <starlette.testclient.TestClient object at 0x000001B72B761150>
+db = <sqlalchemy.engine.base.Connection object at 0x000001B72B67D310>
+endpoint = '/auth/mobile/verify', phone = '0900000001\n'
+
+    @pytest.mark.parametrize("endpoint", ["/auth/mobile/otp", "/auth/mobile/verify"])
+    @pytest.mark.parametrize("phone", INVALID_PHONES)
+    def test_invalid_phone_rejected_before_provider__AC6(api, db, endpoint, phone):
+        before = _auth_user_count(db)
+        body = {"phone": phone, "token": "123456"} if endpoint.endswith("verify") else {"phone": phone}
+    
+        r = api.post(endpoint, json=body)
+    
+>       assert (r.status_code, r.json()) == (422, {"detail": "invalid_phone"}), (phone, _short(r))
+E       AssertionError: ('0900000001
+E         ', '{"user_id":"9efe7beb-a7e4-4d90-b232-7126391842cf","session":{"access_token":"***","token_type":"bearer","session_type":"mobile","expires_at":"2026-12-20T10:08:55.817710Z","expires_in":864000},"profile')
+E       assert (200, {'user_...lete': False}) == (422, {'detai...valid_phone'})
+E         
+E         At index 0 diff: 200 != 422
+E         Use -v to get more diff
+
+tests\integration\test_mobile_login.py:381: AssertionError
+_____ test_unicode_digit_phone_rejected__AC7[fullwidth-/auth/mobile/otp] ______
+
+api = <starlette.testclient.TestClient object at 0x000001B72CA7BBD0>
+db = <sqlalchemy.engine.base.Connection object at 0x000001B72C778E60>
+endpoint = '/auth/mobile/otp', phone = '+\uff18\uff14\uff19\uff10\uff10\uff10\uff10\uff10\uff10\uff10\uff11'
+
+    @pytest.mark.parametrize("endpoint", ["/auth/mobile/otp", "/auth/mobile/verify"])
+    @pytest.mark.parametrize(
+        "phone", ["+\uff18\uff14\uff19\uff10\uff10\uff10\uff10\uff10\uff10\uff10\uff11", "+\u0668\u0664\u0669\u0660\u0660\u0660\u0660\u0660\u0660\u0660\u0661"], ids=["fullwidth", "arabic-indic"]
+    )
+    def test_unicode_digit_phone_rejected__AC7(api, db, endpoint, phone):
+        before = _auth_user_count(db)
+        body = {"phone": phone, "token": "123456"} if endpoint.endswith("verify") else {"phone": phone}
+    
+        r = _verify(api, body) if endpoint.endswith("verify") else api.post(endpoint, json=body)
+    
+>       assert (r.status_code, r.json() if r.content else None) == (422, {"detail": "invalid_phone"}), (
+            r.status_code,
+            _short(r),
+        )
+E       AssertionError: (503, '{"detail":"auth_provider_unavailable"}')
+E       assert (503, {'detai...unavailable'}) == (422, {'detai...valid_phone'})
+E         
+E         At index 0 diff: 503 != 422
+E         Use -v to get more diff
+
+tests\integration\test_mobile_login.py:407: AssertionError
+____ test_unicode_digit_phone_rejected__AC7[fullwidth-/auth/mobile/verify] ____
+
+api = <starlette.testclient.TestClient object at 0x000001B72CA34F30>
+db = <sqlalchemy.engine.base.Connection object at 0x000001B72CA5C7D0>
+endpoint = '/auth/mobile/verify', phone = '+\uff18\uff14\uff19\uff10\uff10\uff10\uff10\uff10\uff10\uff10\uff11'
+
+    @pytest.mark.parametrize("endpoint", ["/auth/mobile/otp", "/auth/mobile/verify"])
+    @pytest.mark.parametrize(
+        "phone", ["+\uff18\uff14\uff19\uff10\uff10\uff10\uff10\uff10\uff10\uff10\uff11", "+\u0668\u0664\u0669\u0660\u0660\u0660\u0660\u0660\u0660\u0660\u0661"], ids=["fullwidth", "arabic-indic"]
+    )
+    def test_unicode_digit_phone_rejected__AC7(api, db, endpoint, phone):
+        before = _auth_user_count(db)
+        body = {"phone": phone, "token": "123456"} if endpoint.endswith("verify") else {"phone": phone}
+    
+        r = _verify(api, body) if endpoint.endswith("verify") else api.post(endpoint, json=body)
+    
+>       assert (r.status_code, r.json() if r.content else None) == (422, {"detail": "invalid_phone"}), (
+            r.status_code,
+            _short(r),
+        )
+E       AssertionError: (401, '{"detail":"Invalid credentials"}')
+E       assert (401, {'detai...credentials'}) == (422, {'detai...valid_phone'})
+E         
+E         At index 0 diff: 401 != 422
+E         Use -v to get more diff
+
+tests\integration\test_mobile_login.py:407: AssertionError
+____ test_unicode_digit_phone_rejected__AC7[arabic-indic-/auth/mobile/otp] ____
+
+api = <starlette.testclient.TestClient object at 0x000001B72CA3A250>
+db = <sqlalchemy.engine.base.Connection object at 0x000001B72C994050>
+endpoint = '/auth/mobile/otp', phone = '+\u0668\u0664\u0669\u0660\u0660\u0660\u0660\u0660\u0660\u0660\u0661'
+
+    @pytest.mark.parametrize("endpoint", ["/auth/mobile/otp", "/auth/mobile/verify"])
+    @pytest.mark.parametrize(
+        "phone", ["+\uff18\uff14\uff19\uff10\uff10\uff10\uff10\uff10\uff10\uff10\uff11", "+\u0668\u0664\u0669\u0660\u0660\u0660\u0660\u0660\u0660\u0660\u0661"], ids=["fullwidth", "arabic-indic"]
+    )
+    def test_unicode_digit_phone_rejected__AC7(api, db, endpoint, phone):
+        before = _auth_user_count(db)
+        body = {"phone": phone, "token": "123456"} if endpoint.endswith("verify") else {"phone": phone}
+    
+        r = _verify(api, body) if endpoint.endswith("verify") else api.post(endpoint, json=body)
+    
+>       assert (r.status_code, r.json() if r.content else None) == (422, {"detail": "invalid_phone"}), (
+            r.status_code,
+            _short(r),
+        )
+E       AssertionError: (503, '{"detail":"auth_provider_unavailable"}')
+E       assert (503, {'detai...unavailable'}) == (422, {'detai...valid_phone'})
+E         
+E         At index 0 diff: 503 != 422
+E         Use -v to get more diff
+
+tests\integration\test_mobile_login.py:407: AssertionError
+__ test_unicode_digit_phone_rejected__AC7[arabic-indic-/auth/mobile/verify] ___
+
+api = <starlette.testclient.TestClient object at 0x000001B72C9A7130>
+db = <sqlalchemy.engine.base.Connection object at 0x000001B72C995D60>
+endpoint = '/auth/mobile/verify', phone = '+\u0668\u0664\u0669\u0660\u0660\u0660\u0660\u0660\u0660\u0660\u0661'
+
+    @pytest.mark.parametrize("endpoint", ["/auth/mobile/otp", "/auth/mobile/verify"])
+    @pytest.mark.parametrize(
+        "phone", ["+\uff18\uff14\uff19\uff10\uff10\uff10\uff10\uff10\uff10\uff10\uff11", "+\u0668\u0664\u0669\u0660\u0660\u0660\u0660\u0660\u0660\u0660\u0661"], ids=["fullwidth", "arabic-indic"]
+    )
+    def test_unicode_digit_phone_rejected__AC7(api, db, endpoint, phone):
+        before = _auth_user_count(db)
+        body = {"phone": phone, "token": "123456"} if endpoint.endswith("verify") else {"phone": phone}
+    
+        r = _verify(api, body) if endpoint.endswith("verify") else api.post(endpoint, json=body)
+    
+>       assert (r.status_code, r.json() if r.content else None) == (422, {"detail": "invalid_phone"}), (
+            r.status_code,
+            _short(r),
+        )
+E       AssertionError: (401, '{"detail":"Invalid credentials"}')
+E       assert (401, {'detai...credentials'}) == (422, {'detai...valid_phone'})
+E         
+E         At index 0 diff: 401 != 422
+E         Use -v to get more diff
+
+tests\integration\test_mobile_login.py:407: AssertionError
+___________ test_injection_in_full_name_stored_verbatim__AC11[nul] ____________
+
+api = <starlette.testclient.TestClient object at 0x000001B72A01BBD0>
+db = <sqlalchemy.engine.base.Connection object at 0x000001B728B13A70>
+auth = <function _auth at 0x000001B722F383B0>
+fresh_user = UUID('44fcd4c4-63e2-4039-91b6-d539959061fa')
+payload = 'abc\x00def'
+
+    @pytest.mark.parametrize("payload", INJECTIONS, ids=INJECTION_IDS)
+    def test_injection_in_full_name_stored_verbatim__AC11(api, db, auth, fresh_user, payload):
+        r, elapsed = _timed_post(
+            api, "/auth/profile", headers=auth(fresh_user), json={**_PROFILE, "ho_ten": payload}
+        )
+    
+        _assert_no_5xx_no_leak(r)
+        assert elapsed < 3
+>       assert r.status_code == 204, (r.status_code, _short(r))
+E       AssertionError: (422, '{"detail":"invalid_full_name"}')
+E       assert 422 == 204
+E        +  where 422 = <Response [422 Unprocessable Entity]>.status_code
+
+tests\integration\test_mobile_login.py:623: AssertionError
+_______________ test_profile_limits_255_and_1900__AC12[ten-256] _______________
+
+api = <starlette.testclient.TestClient object at 0x000001B72D077F00>
+db = <sqlalchemy.engine.base.Connection object at 0x000001B729FDA6C0>
+auth = <function _auth at 0x000001B722F383B0>
+fresh_user = UUID('cccf15d7-f4b8-4218-897b-5a2a858e7837')
+override = {'ho_ten': 'AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA...AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA'}
+
+    @pytest.mark.parametrize(
+        "override",
+        [{"ho_ten": "A" * 256}, {"ngay_sinh": "1899-12-31"}, {"ngay_sinh": "0001-01-01"}],
+        ids=["ten-256", "ngay-1899-12-31", "ngay-0001-01-01"],
+    )
+    def test_profile_limits_255_and_1900__AC12(api, db, auth, fresh_user, override):
+        """Q4 c\u1ee7a 01-requirement: h\u1ecd t\xean t\u1ed1i \u0111a 255 k\xfd t\u1ef1, ng\xe0y sinh t\u1eeb 1900-01-01."""
+        r = api.post("/auth/profile", headers=auth(fresh_user), json={**_PROFILE, **override})
+    
+>       assert r.status_code == 422, (r.status_code, _short(r))
+E       AssertionError: (204, '')
+E       assert 204 == 422
+E        +  where 204 = <Response [204 No Content]>.status_code
+
+tests\integration\test_mobile_login.py:712: AssertionError
+___________ test_profile_limits_255_and_1900__AC12[ngay-1899-12-31] ___________
+
+api = <starlette.testclient.TestClient object at 0x000001B72D0C9040>
+db = <sqlalchemy.engine.base.Connection object at 0x000001B72D05E7B0>
+auth = <function _auth at 0x000001B722F383B0>
+fresh_user = UUID('2977bf22-dec9-4950-8593-bf55418f6822')
+override = {'ngay_sinh': '1899-12-31'}
+
+    @pytest.mark.parametrize(
+        "override",
+        [{"ho_ten": "A" * 256}, {"ngay_sinh": "1899-12-31"}, {"ngay_sinh": "0001-01-01"}],
+        ids=["ten-256", "ngay-1899-12-31", "ngay-0001-01-01"],
+    )
+    def test_profile_limits_255_and_1900__AC12(api, db, auth, fresh_user, override):
+        """Q4 c\u1ee7a 01-requirement: h\u1ecd t\xean t\u1ed1i \u0111a 255 k\xfd t\u1ef1, ng\xe0y sinh t\u1eeb 1900-01-01."""
+        r = api.post("/auth/profile", headers=auth(fresh_user), json={**_PROFILE, **override})
+    
+>       assert r.status_code == 422, (r.status_code, _short(r))
+E       AssertionError: (204, '')
+E       assert 204 == 422
+E        +  where 204 = <Response [204 No Content]>.status_code
+
+tests\integration\test_mobile_login.py:712: AssertionError
+___________ test_profile_limits_255_and_1900__AC12[ngay-0001-01-01] ___________
+
+api = <starlette.testclient.TestClient object at 0x000001B72D102140>
+db = <sqlalchemy.engine.base.Connection object at 0x000001B72D128320>
+auth = <function _auth at 0x000001B722F383B0>
+fresh_user = UUID('c434c465-4714-4039-b07e-5fc9217c0f56')
+override = {'ngay_sinh': '0001-01-01'}
+
+    @pytest.mark.parametrize(
+        "override",
+        [{"ho_ten": "A" * 256}, {"ngay_sinh": "1899-12-31"}, {"ngay_sinh": "0001-01-01"}],
+        ids=["ten-256", "ngay-1899-12-31", "ngay-0001-01-01"],
+    )
+    def test_profile_limits_255_and_1900__AC12(api, db, auth, fresh_user, override):
+        """Q4 c\u1ee7a 01-requirement: h\u1ecd t\xean t\u1ed1i \u0111a 255 k\xfd t\u1ef1, ng\xe0y sinh t\u1eeb 1900-01-01."""
+        r = api.post("/auth/profile", headers=auth(fresh_user), json={**_PROFILE, **override})
+    
+>       assert r.status_code == 422, (r.status_code, _short(r))
+E       AssertionError: (204, '')
+E       assert 204 == 422
+E        +  where 204 = <Response [204 No Content]>.status_code
+
+tests\integration\test_mobile_login.py:712: AssertionError
+_____________ test_invalid_otp_cannot_create_request__AC2[short] ______________
+
+variant = 'short'
+deletion_api = namespace(issue=<function deletion_api.<locals>.issue at 0x000001B72D5EE610>, confirm=<function deletion_api.<locals>....6-74d2-4fe6-bab4-44c5bda2bf1b@example.test'}, outbox=[('bedd4906-74d2-4fe6-bab4-44c5bda2bf1b@example.test', '012345')])
+make = Factory(db=<sqlalchemy.engine.base.Connection object at 0x000001B72D3CEB70>, _allergens=[])
+db = <sqlalchemy.engine.base.Connection object at 0x000001B72D3CEB70>
+
+    @pytest.mark.parametrize("variant", ["short", "long", "unicode", "wrong", "expired", "replaced"])
+    def test_invalid_otp_cannot_create_request__AC2(variant, deletion_api, make, db):
+        uid = make.user()
+        payload = deletion_api.issue(uid)
+        if variant in {"short", "long", "unicode"}:
+            payload["otp"] = {"short": "12345", "long": "1234567", "unicode": "\uff11\uff12\uff13\uff14\uff15\uff16"}[variant]
+        if variant == "wrong":
+            payload["otp"] = f"{(int(payload['otp']) + 1) % 1_000_000:06d}"
+        if variant == "expired":
+            deletion_api.clock.at += timedelta(minutes=5)
+        if variant == "replaced":
+            deletion_api.clock.at += timedelta(minutes=1)
+            deletion_api.issue(uid)
+        r = deletion_api.confirm(uid, payload)
+        assert r.status_code == 422 and not rows(db, uid)
+        detail = r.json()["detail"]
+        if variant in {"short", "long", "unicode"}:
+>           assert isinstance(detail, list) and payload["otp"] not in r.text
+E           AssertionError: assert (False)
+E            +  where False = isinstance('deletion_otp_invalid', list)
+
+tests\integration\test_deletion_creation_flow.py:134: AssertionError
+______________ test_invalid_otp_cannot_create_request__AC2[long] ______________
+
+variant = 'long'
+deletion_api = namespace(issue=<function deletion_api.<locals>.issue at 0x000001B72D667740>, confirm=<function deletion_api.<locals>....1-0f68-4348-93dc-4586d2fbde0b@example.test'}, outbox=[('6b33ad51-0f68-4348-93dc-4586d2fbde0b@example.test', '012345')])
+make = Factory(db=<sqlalchemy.engine.base.Connection object at 0x000001B72D5DF980>, _allergens=[])
+db = <sqlalchemy.engine.base.Connection object at 0x000001B72D5DF980>
+
+    @pytest.mark.parametrize("variant", ["short", "long", "unicode", "wrong", "expired", "replaced"])
+    def test_invalid_otp_cannot_create_request__AC2(variant, deletion_api, make, db):
+        uid = make.user()
+        payload = deletion_api.issue(uid)
+        if variant in {"short", "long", "unicode"}:
+            payload["otp"] = {"short": "12345", "long": "1234567", "unicode": "\uff11\uff12\uff13\uff14\uff15\uff16"}[variant]
+        if variant == "wrong":
+            payload["otp"] = f"{(int(payload['otp']) + 1) % 1_000_000:06d}"
+        if variant == "expired":
+            deletion_api.clock.at += timedelta(minutes=5)
+        if variant == "replaced":
+            deletion_api.clock.at += timedelta(minutes=1)
+            deletion_api.issue(uid)
+        r = deletion_api.confirm(uid, payload)
+        assert r.status_code == 422 and not rows(db, uid)
+        detail = r.json()["detail"]
+        if variant in {"short", "long", "unicode"}:
+>           assert isinstance(detail, list) and payload["otp"] not in r.text
+E           AssertionError: assert (False)
+E            +  where False = isinstance('deletion_otp_invalid', list)
+
+tests\integration\test_deletion_creation_flow.py:134: AssertionError
+____________ test_invalid_otp_cannot_create_request__AC2[unicode] _____________
+
+variant = 'unicode'
+deletion_api = namespace(issue=<function deletion_api.<locals>.issue at 0x000001B72D53CBF0>, confirm=<function deletion_api.<locals>....9-9373-45a6-9dd3-eb3b6258e194@example.test'}, outbox=[('9cadb2d9-9373-45a6-9dd3-eb3b6258e194@example.test', '012345')])
+make = Factory(db=<sqlalchemy.engine.base.Connection object at 0x000001B729D3E5D0>, _allergens=[])
+db = <sqlalchemy.engine.base.Connection object at 0x000001B729D3E5D0>
+
+    @pytest.mark.parametrize("variant", ["short", "long", "unicode", "wrong", "expired", "replaced"])
+    def test_invalid_otp_cannot_create_request__AC2(variant, deletion_api, make, db):
+        uid = make.user()
+        payload = deletion_api.issue(uid)
+        if variant in {"short", "long", "unicode"}:
+            payload["otp"] = {"short": "12345", "long": "1234567", "unicode": "\uff11\uff12\uff13\uff14\uff15\uff16"}[variant]
+        if variant == "wrong":
+            payload["otp"] = f"{(int(payload['otp']) + 1) % 1_000_000:06d}"
+        if variant == "expired":
+            deletion_api.clock.at += timedelta(minutes=5)
+        if variant == "replaced":
+            deletion_api.clock.at += timedelta(minutes=1)
+            deletion_api.issue(uid)
+        r = deletion_api.confirm(uid, payload)
+        assert r.status_code == 422 and not rows(db, uid)
+        detail = r.json()["detail"]
+        if variant in {"short", "long", "unicode"}:
+>           assert isinstance(detail, list) and payload["otp"] not in r.text
+E           AssertionError: assert (False)
+E            +  where False = isinstance('deletion_otp_invalid', list)
+
+tests\integration\test_deletion_creation_flow.py:134: AssertionError
+__ test_integration_missed_dose_alert_dispatch_and_inbox_fetch__AC1_AC2_AC6 ___
+
+client_as = <function client_as.<locals>.factory at 0x000001B72D42D170>
+admin_engine = Engine(postgresql+psycopg://postgres:***@127.0.0.1:54322/postgres)
+
+    def test_integration_missed_dose_alert_dispatch_and_inbox_fetch__AC1_AC2_AC6(client_as, admin_engine):
+        """AC1/AC2/AC6: Dispatch c\u1ea3nh b\xe1o b\u1ecf l\u1ee1 v\xe0o notifications v\xe0 ng\u01b0\u1eddi th\xe2n \u0111\u1ecdc qua GET /notifications."""
+        patient_id, caregiver_id = _seed_patient_caregiver_pair(admin_engine, caregiver_platform="android")
+        dose_log_id = 998877
+        scheduled_at = datetime(2026, 10, 19, 8, tzinfo=ZoneInfo("Asia/Ho_Chi_Minh"))
+    
+        notifications = SqlNotifications()
+        with _admin_uow(admin_engine) as uow:
+            nid = notifications.create_missed_alert(
+                uow,
+                recipient_id=caregiver_id,
+                patient_id=patient_id,
+                dedupe_key=dedupe_key(dose_log_id, caregiver_id),
+                content="B\xe1c Nguy\u1ec5n V\u0103n B\u1ec7nh Nh\xe2n ch\u01b0a ghi nh\u1eadn li\u1ec1u thu\u1ed1c \u0111\xfang gi\u1edd",
+                medication_name="Integration medicine",
+                scheduled_at=scheduled_at,
+            )
+            assert nid is not None
+    
+        # Ng\u01b0\u1eddi th\xe2n g\u1ecdi GET /notifications
+        client = client_as(caregiver_id)
+        resp = client.get("/notifications")
+>       assert resp.status_code == 200
+E       assert 401 == 200
+E        +  where 401 = <Response [401 Unauthorized]>.status_code
+
+tests\integration\test_alert_dispatch_api.py:147: AssertionError
+___________ test_integration_patch_notification_marks_as_read__AC7 ____________
+
+client_as = <function client_as.<locals>.factory at 0x000001B72D4B9170>
+admin_engine = Engine(postgresql+psycopg://postgres:***@127.0.0.1:54322/postgres)
+
+    def test_integration_patch_notification_marks_as_read__AC7(client_as, admin_engine):
+        """AC7: PATCH /notifications/{id} c\u1eadp nh\u1eadt is_read=true."""
+        patient_id, caregiver_id = _seed_patient_caregiver_pair(admin_engine)
+        dose_log_id = 998878
+        scheduled_at = datetime(2026, 10, 19, 9, tzinfo=ZoneInfo("Asia/Ho_Chi_Minh"))
+    
+        notifications = SqlNotifications()
+        with _admin_uow(admin_engine) as uow:
+            nid = notifications.create_missed_alert(
+                uow,
+                recipient_id=caregiver_id,
+                patient_id=patient_id,
+                dedupe_key=dedupe_key(dose_log_id, caregiver_id),
+                content="C\u1ea3nh b\xe1o ki\u1ec3m tra",
+                medication_name="Integration medicine",
+                scheduled_at=scheduled_at,
+            )
+            assert nid is not None
+    
+        client = client_as(caregiver_id)
+        patch_resp = client.patch(f"/notifications/{nid}", json={"is_read": True})
+>       assert patch_resp.status_code == 200
+E       assert 401 == 200
+E        +  where 401 = <Response [401 Unauthorized]>.status_code
+
+tests\integration\test_alert_dispatch_api.py:191: AssertionError
+________________ test_integration_alert_timing_and_naming_flow ________________
+
+client_as = <function client_as.<locals>.factory at 0x000001B72CFE00F0>
+admin_engine = Engine(postgresql+psycopg://postgres:***@127.0.0.1:54322/postgres)
+
+    def test_integration_alert_timing_and_naming_flow(client_as, admin_engine):
+        """AC8 / QD-25 / NFR05: \u0110o th\u1eddi gian dispatch v\xe0 truy v\u1ea5n tr\xean Postgres th\u1eadt < 2s, ki\u1ec3m tra t\xean b\u1ec7nh nh\xe2n."""
+        patient_id, caregiver_id = _seed_patient_caregiver_pair(admin_engine, caregiver_platform="android")
+        dose_log_id = 998879
+        scheduled_at = datetime(2026, 10, 19, 10, tzinfo=ZoneInfo("Asia/Ho_Chi_Minh"))
+    
+        start_time = perf_counter()
+    
+        notifications = SqlNotifications()
+        with _admin_uow(admin_engine) as uow:
+            nid = notifications.create_missed_alert(
+                uow,
+                recipient_id=caregiver_id,
+                patient_id=patient_id,
+                dedupe_key=dedupe_key(dose_log_id, caregiver_id),
+                content="B\xe1c Nguy\u1ec5n V\u0103n B\u1ec7nh Nh\xe2n ch\u01b0a ghi nh\u1eadn li\u1ec1u thu\u1ed1c \u0111\xfang gi\u1edd",
+                medication_name="Integration medicine",
+                scheduled_at=scheduled_at,
+            )
+            assert nid is not None
+    
+        client = client_as(caregiver_id)
+        resp = client.get("/notifications")
+>       assert resp.status_code == 200
+E       assert 401 == 200
+E        +  where 401 = <Response [401 Unauthorized]>.status_code
+
+tests\integration\test_alert_dispatch_api.py:223: AssertionError
+_ test_post_doses_batch_creates_dose_log_for_authenticated_patient__AC1_AC10_AC18 _
+
+client_as = <function client_as.<locals>.factory at 0x000001B72CC89640>
+
+    def test_post_doses_batch_creates_dose_log_for_authenticated_patient__AC1_AC10_AC18(
+        client_as,
+    ):
+        patient_id, schedule_id = _seed_patient_schedule()
+        client_uuid = str(uuid4())
+    
+        payload = {
+            "client_uuid": client_uuid,
+            "schedule_id": schedule_id,
+            "scheduled_at": "2026-10-02T01:00:59.999Z",
+            "taken_at": "2026-10-02T01:05:59.999Z",
+        }
+        body = _post_item(client_as(patient_id), payload)
+    
+        assert body["summary"] == {"total": 1, "synced": 1, "failed": 0}
+        item = body["items"][0]
+        assert item["result"] == "synced"
+        assert item["dose_status"] == "da_uong"
+>       assert item["scheduled_at"] == "2026-10-02T01:00:00Z"
+E       AssertionError: assert '2026-10-02T01:00:59.999000Z' == '2026-10-02T01:00:00Z'
+E         
+E         - 2026-10-02T01:00:00Z
+E         + 2026-10-02T01:00:59.999000Z
+E         ?                  +++++++
+
+tests\integration\test_dose_confirmation_api.py:175: AssertionError
+_ test_schedule_versions_stop_soft_delete_as_needed_and_reminder_history__AC10_AC18_AC19 _
+
+self = <sqlalchemy.engine.base.Connection object at 0x000001B728B13890>
+dialect = <sqlalchemy.dialects.postgresql.psycopg.PGDialect_psycopg object at 0x000001B7295D5160>
+context = <sqlalchemy.dialects.postgresql.psycopg.PGExecutionContext_psycopg object at 0x000001B729EB88D0>
+statement = <sqlalchemy.dialects.postgresql.psycopg.PGCompiler_psycopg object at 0x000001B72A15CCD0>
+parameters = [{'d': datetime.datetime(2026, 10, 19, 0, 0, tzinfo=zoneinfo.ZoneInfo(key='Asia/Ho_Chi_Minh')), 'm': 6001}]
+
+    def _exec_single_context(
+        self,
+        dialect: Dialect,
+        context: ExecutionContext,
+        statement: Union[str, Compiled],
+        parameters: Optional[_AnyMultiExecuteParams],
+    ) -> CursorResult[Unpack[TupleAny]]:
+        """continue the _execute_context() method for a single DBAPI
+        cursor.execute() or cursor.executemany() call.
+    
+        """
+        if dialect.bind_typing is BindTyping.SETINPUTSIZES:
+            generic_setinputsizes = context._prepare_set_input_sizes()
+    
+            if generic_setinputsizes:
+                try:
+                    dialect.do_set_input_sizes(
+                        context.cursor, generic_setinputsizes, context
+                    )
+                except BaseException as e:
+                    self._handle_dbapi_exception(
+                        e, str(statement), parameters, None, context
+                    )
+    
+        cursor, str_statement, parameters = (
+            context.cursor,
+            context.statement,
+            context.parameters,
+        )
+    
+        effective_parameters: Optional[_AnyExecuteParams]
+    
+        if not context.executemany:
+            effective_parameters = parameters[0]
+        else:
+            effective_parameters = parameters
+    
+        evt_handled: bool = False
+        try:
+            if self._has_events or self.engine._has_events:
+                for fn in self.dispatch.before_cursor_execute:
+                    str_statement, effective_parameters = fn(
+                        self,
+                        cursor,
+                        str_statement,
+                        effective_parameters,
+                        context,
+                        context.executemany,
+                    )
+    
+            if self._echo:
+                self._log_info(str_statement)
+    
+                stats = context._get_cache_stats()
+    
+                self._log_parameters(
+                    effective_parameters, stats, ismulti=context.executemany
+                )
+    
+            if context.execute_style is ExecuteStyle.EXECUTEMANY:
+                effective_parameters = cast(
+                    "_CoreMultiExecuteParams", effective_parameters
+                )
+                if self.dialect._has_events:
+                    for fn in self.dialect.dispatch.do_executemany:
+                        if fn(
+                            cursor,
+                            str_statement,
+                            effective_parameters,
+                            context,
+                        ):
+                            evt_handled = True
+                            break
+                if not evt_handled:
+                    self.dialect.do_executemany(
+                        cursor,
+                        str_statement,
+                        effective_parameters,
+                        context,
+                    )
+            elif not effective_parameters and context.no_parameters:
+                if self.dialect._has_events:
+                    for fn in self.dialect.dispatch.do_execute_no_params:
+                        if fn(cursor, str_statement, context):
+                            evt_handled = True
+                            break
+                if not evt_handled:
+                    self.dialect.do_execute_no_params(
+                        cursor, str_statement, context
+                    )
+            else:
+                effective_parameters = cast(
+                    "_CoreSingleExecuteParams", effective_parameters
+                )
+                if self.dialect._has_events:
+                    for fn in self.dialect.dispatch.do_execute:
+                        if fn(
+                            cursor,
+                            str_statement,
+                            effective_parameters,
+                            context,
+                        ):
+                            evt_handled = True
+                            break
+                if not evt_handled:
+>                   self.dialect.do_execute(
+                        cursor, str_statement, effective_parameters, context
+                    )
+
+..\..\..\backend\.venv\Lib\site-packages\sqlalchemy\engine\base.py:1977: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+..\..\..\backend\.venv\Lib\site-packages\sqlalchemy\engine\default.py:1192: in do_execute
+    cursor.execute(statement, parameters)
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+self = <psycopg.Cursor [closed] [IDLE] (host=127.0.0.1 port=54322 database=postgres) at 0x1b72cb02c90>
+query = 'UPDATE medications SET deleted_at=%(d)s WHERE id=%(m)s'
+params = {'d': datetime.datetime(2026, 10, 19, 0, 0, tzinfo=zoneinfo.ZoneInfo(key='Asia/Ho_Chi_Minh')), 'm': 6001}
+prepare = None, binary = None
+
+    def execute(
+        self,
+        query: Query,
+        params: Params | None = None,
+        *,
+        prepare: bool | None = None,
+        binary: bool | None = None,
+    ) -> Self:
+        """
+        Execute a query or command to the database.
+        """
+        try:
+            with self._conn.lock:
+                self._conn.wait(
+                    self._execute_gen(query, params, prepare=prepare, binary=binary)
+                )
+        except e._NO_TRACEBACK as ex:
+>           raise ex.with_traceback(None)
+E           psycopg.errors.CheckViolation: new row for relation "medications" violates check constraint "medications_catalog_status_matches_deleted_at"
+E           DETAIL:  Failing row contains (6001, Integration medicine, null, 5 mg, Vi�n n�n, null, null, null, null, null, 2026-10-18 17:00:00+00, active, null).
+
+..\..\..\backend\.venv\Lib\site-packages\psycopg\cursor.py:117: CheckViolation
+
+The above exception was the direct cause of the following exception:
+
+history_data = HistoryData(db=<sqlalchemy.engine.base.Connection object at 0x000001B728B13890>, make=Factory(db=<sqlalchemy.engine.ba...4ccd-b1ae-5e501c0939f6'), now=datetime.datetime(2026, 10, 19, 13, 1, tzinfo=zoneinfo.ZoneInfo(key='Asia/Ho_Chi_Minh')))
+
+    def test_schedule_versions_stop_soft_delete_as_needed_and_reminder_history__AC10_AC18_AC19(
+        history_data,
+    ):
+        data = history_data
+        med = data.medication()
+        data.schedule(
+            DAY + timedelta(hours=8),
+            medication=med,
+            effective=DAY - timedelta(days=59),
+            ended=DAY - timedelta(days=40),
+        )
+        data.schedule(
+            DAY + timedelta(hours=9),
+            medication=med,
+            effective=DAY - timedelta(days=40),
+            ended=DAY - timedelta(days=30),
+        )
+        data.db.execute(
+            text(
+                "UPDATE user_medications SET ended_at=:e,deleted_at=:d,dosing_mode='khi_can' "
+                "WHERE id=:u"
+            ),
+            {"u": med[0], "e": DAY - timedelta(days=30), "d": DAY},
+        )
+>       data.db.execute(
+            text("UPDATE medications SET deleted_at=:d WHERE id=:m"), {"m": med[1], "d": DAY}
+        )
+
+tests\integration\test_adherence_history_api.py:438: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+..\..\..\backend\.venv\Lib\site-packages\sqlalchemy\engine\base.py:1494: in execute
+    return meth(
+..\..\..\backend\.venv\Lib\site-packages\sqlalchemy\sql\elements.py:534: in _execute_on_connection
+    return connection._execute_clauseelement(
+..\..\..\backend\.venv\Lib\site-packages\sqlalchemy\engine\base.py:1714: in _execute_clauseelement
+    ret = self._execute_context(
+..\..\..\backend\.venv\Lib\site-packages\sqlalchemy\engine\base.py:1868: in _execute_context
+    return self._exec_single_context(
+..\..\..\backend\.venv\Lib\site-packages\sqlalchemy\engine\base.py:1996: in _exec_single_context
+    self._handle_dbapi_exception(
+..\..\..\backend\.venv\Lib\site-packages\sqlalchemy\engine\base.py:2351: in _handle_dbapi_exception
+    raise sqlalchemy_exception.with_traceback(exc_info[2]) from e
+..\..\..\backend\.venv\Lib\site-packages\sqlalchemy\engine\base.py:1977: in _exec_single_context
+    self.dialect.do_execute(
+..\..\..\backend\.venv\Lib\site-packages\sqlalchemy\engine\default.py:1192: in do_execute
+    cursor.execute(statement, parameters)
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+self = <psycopg.Cursor [closed] [IDLE] (host=127.0.0.1 port=54322 database=postgres) at 0x1b72cb02c90>
+query = 'UPDATE medications SET deleted_at=%(d)s WHERE id=%(m)s'
+params = {'d': datetime.datetime(2026, 10, 19, 0, 0, tzinfo=zoneinfo.ZoneInfo(key='Asia/Ho_Chi_Minh')), 'm': 6001}
+prepare = None, binary = None
+
+    def execute(
+        self,
+        query: Query,
+        params: Params | None = None,
+        *,
+        prepare: bool | None = None,
+        binary: bool | None = None,
+    ) -> Self:
+        """
+        Execute a query or command to the database.
+        """
+        try:
+            with self._conn.lock:
+                self._conn.wait(
+                    self._execute_gen(query, params, prepare=prepare, binary=binary)
+                )
+        except e._NO_TRACEBACK as ex:
+>           raise ex.with_traceback(None)
+E           sqlalchemy.exc.IntegrityError: (psycopg.errors.CheckViolation) new row for relation "medications" violates check constraint "medications_catalog_status_matches_deleted_at"
+E           DETAIL:  Failing row contains (6001, Integration medicine, null, 5 mg, Vi�n n�n, null, null, null, null, null, 2026-10-18 17:00:00+00, active, null).
+E           [SQL: UPDATE medications SET deleted_at=%(d)s WHERE id=%(m)s]
+E           [parameters: {'d': datetime.datetime(2026, 10, 19, 0, 0, tzinfo=zoneinfo.ZoneInfo(key='Asia/Ho_Chi_Minh')), 'm': 6001}]
+E           (Background on this error at: https://sqlalche.me/e/21/gkpj)
+
+..\..\..\backend\.venv\Lib\site-packages\psycopg\cursor.py:117: IntegrityError
+________ test_row_errors_continue_and_are_reconciled__AC1_AC2_AC3_AC10 ________
+
+admin_engine = Engine(postgresql+psycopg://postgres:***@127.0.0.1:54322/postgres)
+transactional_engine = Engine(postgresql+psycopg://postgres:***@127.0.0.1:54322/postgres)
+
+    def test_row_errors_continue_and_are_reconciled__AC1_AC2_AC3_AC10(
+        admin_engine, transactional_engine
+    ):
+        existing_ref = f"existing-{uuid4().hex}"
+        valid_ref = f"valid-{uuid4().hex}"
+        bad_ref = f"bad-{uuid4().hex}"
+        with admin_engine.begin() as connection:
+            connection.execute(
+                text(
+                    "INSERT INTO medications (name, source, source_ref) "
+                    "VALUES ('Existing', CAST(:source AS catalog_source), :ref)"
+                ),
+                {"source": SOURCE, "ref": existing_ref},
+            )
+    
+        run_sync(
+            lambda: _uow(transactional_engine),
+            source=SOURCE,
+            fetch=lambda: [b"page"],
+            parse=lambda _payload: [
+                {"source_ref": valid_ref, "name": "Valid medicine"},
+                {"source_ref": None, "name": None},
+                {"source_ref": bad_ref, "name": "bad\x00name"},
+            ],
+        )
+    
+        run = _run_row(admin_engine, _latest_run_id(admin_engine))
+>       assert run.status == "thanh_cong"
+E       AssertionError: assert 'cho_duyet' == 'thanh_cong'
+E         
+E         - thanh_cong
+E         + cho_duyet
+
+tests\integration\test_catalog_sync_logging.py:90: AssertionError
+__________ test_fatal_failure_rolls_back_data_and_logs_failure__AC5 ___________
+
+admin_engine = Engine(postgresql+psycopg://postgres:***@127.0.0.1:54322/postgres)
+transactional_engine = Engine(postgresql+psycopg://postgres:***@127.0.0.1:54322/postgres)
+
+    def test_fatal_failure_rolls_back_data_and_logs_failure__AC5(admin_engine, transactional_engine):
+        source_ref = f"rollback-{uuid4().hex}"
+    
+>       with pytest.raises(RuntimeError, match="forced failure"):
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       Failed: DID NOT RAISE RuntimeError
+
+tests\integration\test_catalog_sync_logging.py:121: Failed
+_______________ test_all_invalid_rows_are_logged_as_failed__AC6 _______________
+
+admin_engine = Engine(postgresql+psycopg://postgres:***@127.0.0.1:54322/postgres)
+transactional_engine = Engine(postgresql+psycopg://postgres:***@127.0.0.1:54322/postgres)
+
+    def test_all_invalid_rows_are_logged_as_failed__AC6(admin_engine, transactional_engine):
+>       with pytest.raises(NoValidCatalogRecords):
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       Failed: DID NOT RAISE NoValidCatalogRecords
+
+tests\integration\test_catalog_sync_logging.py:147: Failed
+____________ test_retry_attempts_create_separate_failed_runs__AC4 _____________
+
+admin_engine = Engine(postgresql+psycopg://postgres:***@127.0.0.1:54322/postgres)
+transactional_engine = Engine(postgresql+psycopg://postgres:***@127.0.0.1:54322/postgres)
+
+    def test_retry_attempts_create_separate_failed_runs__AC4(admin_engine, transactional_engine):
+        before = _latest_run_id(admin_engine)
+    
+        def fail_fetch():
+            request = httpx.Request("GET", "https://catalog.invalid")
+            raise httpx.ConnectError("private source detail", request=request)
+    
+        for _ in range(2):
+>           with pytest.raises(httpx.ConnectError):
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E           Failed: DID NOT RAISE ConnectError
+
+tests\integration\test_catalog_sync_logging.py:169: Failed
+______________ test_admin_triggers_catalog_sync_returns_202__AC2 ______________
+
+self = <sqlalchemy.engine.base.Connection object at 0x000001B72D129B80>
+dialect = <sqlalchemy.dialects.postgresql.psycopg.PGDialect_psycopg object at 0x000001B7295D5160>
+context = <sqlalchemy.dialects.postgresql.psycopg.PGExecutionContext_psycopg object at 0x000001B72EC9F9B0>
+statement = <sqlalchemy.dialects.postgresql.psycopg.PGCompiler_psycopg object at 0x000001B72F395A90>
+parameters = [{'source': 'dav_drugbank'}]
+
+    def _exec_single_context(
+        self,
+        dialect: Dialect,
+        context: ExecutionContext,
+        statement: Union[str, Compiled],
+        parameters: Optional[_AnyMultiExecuteParams],
+    ) -> CursorResult[Unpack[TupleAny]]:
+        """continue the _execute_context() method for a single DBAPI
+        cursor.execute() or cursor.executemany() call.
+    
+        """
+        if dialect.bind_typing is BindTyping.SETINPUTSIZES:
+            generic_setinputsizes = context._prepare_set_input_sizes()
+    
+            if generic_setinputsizes:
+                try:
+                    dialect.do_set_input_sizes(
+                        context.cursor, generic_setinputsizes, context
+                    )
+                except BaseException as e:
+                    self._handle_dbapi_exception(
+                        e, str(statement), parameters, None, context
+                    )
+    
+        cursor, str_statement, parameters = (
+            context.cursor,
+            context.statement,
+            context.parameters,
+        )
+    
+        effective_parameters: Optional[_AnyExecuteParams]
+    
+        if not context.executemany:
+            effective_parameters = parameters[0]
+        else:
+            effective_parameters = parameters
+    
+        evt_handled: bool = False
+        try:
+            if self._has_events or self.engine._has_events:
+                for fn in self.dispatch.before_cursor_execute:
+                    str_statement, effective_parameters = fn(
+                        self,
+                        cursor,
+                        str_statement,
+                        effective_parameters,
+                        context,
+                        context.executemany,
+                    )
+    
+            if self._echo:
+                self._log_info(str_statement)
+    
+                stats = context._get_cache_stats()
+    
+                self._log_parameters(
+                    effective_parameters, stats, ismulti=context.executemany
+                )
+    
+            if context.execute_style is ExecuteStyle.EXECUTEMANY:
+                effective_parameters = cast(
+                    "_CoreMultiExecuteParams", effective_parameters
+                )
+                if self.dialect._has_events:
+                    for fn in self.dialect.dispatch.do_executemany:
+                        if fn(
+                            cursor,
+                            str_statement,
+                            effective_parameters,
+                            context,
+                        ):
+                            evt_handled = True
+                            break
+                if not evt_handled:
+                    self.dialect.do_executemany(
+                        cursor,
+                        str_statement,
+                        effective_parameters,
+                        context,
+                    )
+            elif not effective_parameters and context.no_parameters:
+                if self.dialect._has_events:
+                    for fn in self.dialect.dispatch.do_execute_no_params:
+                        if fn(cursor, str_statement, context):
+                            evt_handled = True
+                            break
+                if not evt_handled:
+                    self.dialect.do_execute_no_params(
+                        cursor, str_statement, context
+                    )
+            else:
+                effective_parameters = cast(
+                    "_CoreSingleExecuteParams", effective_parameters
+                )
+                if self.dialect._has_events:
+                    for fn in self.dialect.dispatch.do_execute:
+                        if fn(
+                            cursor,
+                            str_statement,
+                            effective_parameters,
+                            context,
+                        ):
+                            evt_handled = True
+                            break
+                if not evt_handled:
+>                   self.dialect.do_execute(
+                        cursor, str_statement, effective_parameters, context
+                    )
+
+..\..\..\backend\.venv\Lib\site-packages\sqlalchemy\engine\base.py:1977: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+..\..\..\backend\.venv\Lib\site-packages\sqlalchemy\engine\default.py:1192: in do_execute
+    cursor.execute(statement, parameters)
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+self = <psycopg.Cursor [closed] [IDLE] (host=127.0.0.1 port=54322 database=postgres) at 0x1b72f26fe90>
+query = "UPDATE catalog_sync_runs SET status = 'that_bai', finished_at = now() WHERE source = CAST(%(source)s AS catalog_source) AND status = 'dang_chay'"
+params = {'source': 'dav_drugbank'}, prepare = None, binary = None
+
+    def execute(
+        self,
+        query: Query,
+        params: Params | None = None,
+        *,
+        prepare: bool | None = None,
+        binary: bool | None = None,
+    ) -> Self:
+        """
+        Execute a query or command to the database.
+        """
+        try:
+            with self._conn.lock:
+                self._conn.wait(
+                    self._execute_gen(query, params, prepare=prepare, binary=binary)
+                )
+        except e._NO_TRACEBACK as ex:
+>           raise ex.with_traceback(None)
+E           psycopg.errors.CheckViolation: new row for relation "catalog_sync_runs" violates check constraint "catalog_sync_runs_check1"
+E           DETAIL:  Failing row contains (40, dav_drugbank, 2040-01-01 00:00:00+00, 2026-12-10 10:14:31.379769+00, that_bai, 0, 0, 0, null, scheduler, null, null, null, null, null).
+
+..\..\..\backend\.venv\Lib\site-packages\psycopg\cursor.py:117: CheckViolation
+
+The above exception was the direct cause of the following exception:
+
+client = <starlette.testclient.TestClient object at 0x000001B72F25D8C0>
+db = <sqlalchemy.engine.base.Connection object at 0x000001B72D129B80>
+admin_auth = (UUID('080dbfad-ccc5-47d0-8334-294f4d02babb'), {'Authorization': 'Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIi...IsInR5cCI6ImFkbWluX3dlYiIsImlhdCI6MTc5Njg5NzY3MSwiZXhwIjoxNzk2ODk4ODcxfQ.p0oKvo3mUxbYS7a-n5JCR5n696m5iXHcpuBCOty1m_4'})
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x000001B72F24F850>
+
+    def test_admin_triggers_catalog_sync_returns_202__AC2(client, db, admin_auth, monkeypatch):
+        _, headers = admin_auth
+>       db.execute(
+            text(
+                "UPDATE catalog_sync_runs SET status = 'that_bai', finished_at = now() "
+                "WHERE source = CAST(:source AS catalog_source) AND status = 'dang_chay'"
+            ),
+            {"source": SOURCE},
+        )
+
+tests\integration\test_catalog_sync_trigger_api.py:17: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+..\..\..\backend\.venv\Lib\site-packages\sqlalchemy\engine\base.py:1494: in execute
+    return meth(
+..\..\..\backend\.venv\Lib\site-packages\sqlalchemy\sql\elements.py:534: in _execute_on_connection
+    return connection._execute_clauseelement(
+..\..\..\backend\.venv\Lib\site-packages\sqlalchemy\engine\base.py:1714: in _execute_clauseelement
+    ret = self._execute_context(
+..\..\..\backend\.venv\Lib\site-packages\sqlalchemy\engine\base.py:1868: in _execute_context
+    return self._exec_single_context(
+..\..\..\backend\.venv\Lib\site-packages\sqlalchemy\engine\base.py:1996: in _exec_single_context
+    self._handle_dbapi_exception(
+..\..\..\backend\.venv\Lib\site-packages\sqlalchemy\engine\base.py:2351: in _handle_dbapi_exception
+    raise sqlalchemy_exception.with_traceback(exc_info[2]) from e
+..\..\..\backend\.venv\Lib\site-packages\sqlalchemy\engine\base.py:1977: in _exec_single_context
+    self.dialect.do_execute(
+..\..\..\backend\.venv\Lib\site-packages\sqlalchemy\engine\default.py:1192: in do_execute
+    cursor.execute(statement, parameters)
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+self = <psycopg.Cursor [closed] [IDLE] (host=127.0.0.1 port=54322 database=postgres) at 0x1b72f26fe90>
+query = "UPDATE catalog_sync_runs SET status = 'that_bai', finished_at = now() WHERE source = CAST(%(source)s AS catalog_source) AND status = 'dang_chay'"
+params = {'source': 'dav_drugbank'}, prepare = None, binary = None
+
+    def execute(
+        self,
+        query: Query,
+        params: Params | None = None,
+        *,
+        prepare: bool | None = None,
+        binary: bool | None = None,
+    ) -> Self:
+        """
+        Execute a query or command to the database.
+        """
+        try:
+            with self._conn.lock:
+                self._conn.wait(
+                    self._execute_gen(query, params, prepare=prepare, binary=binary)
+                )
+        except e._NO_TRACEBACK as ex:
+>           raise ex.with_traceback(None)
+E           sqlalchemy.exc.IntegrityError: (psycopg.errors.CheckViolation) new row for relation "catalog_sync_runs" violates check constraint "catalog_sync_runs_check1"
+E           DETAIL:  Failing row contains (40, dav_drugbank, 2040-01-01 00:00:00+00, 2026-12-10 10:14:31.379769+00, that_bai, 0, 0, 0, null, scheduler, null, null, null, null, null).
+E           [SQL: UPDATE catalog_sync_runs SET status = 'that_bai', finished_at = now() WHERE source = CAST(%(source)s AS catalog_source) AND status = 'dang_chay']
+E           [parameters: {'source': 'dav_drugbank'}]
+E           (Background on this error at: https://sqlalche.me/e/21/gkpj)
+
+..\..\..\backend\.venv\Lib\site-packages\psycopg\cursor.py:117: IntegrityError
+__________ test_trigger_sync_returns_409_when_run_is_dang_chay__AC3 ___________
+
+self = <sqlalchemy.engine.base.Connection object at 0x000001B72D12B890>
+dialect = <sqlalchemy.dialects.postgresql.psycopg.PGDialect_psycopg object at 0x000001B7295D5160>
+context = <sqlalchemy.dialects.postgresql.psycopg.PGExecutionContext_psycopg object at 0x000001B72E032140>
+statement = <sqlalchemy.dialects.postgresql.psycopg.PGCompiler_psycopg object at 0x000001B72F395A90>
+parameters = [{'source': 'dav_drugbank'}]
+
+    def _exec_single_context(
+        self,
+        dialect: Dialect,
+        context: ExecutionContext,
+        statement: Union[str, Compiled],
+        parameters: Optional[_AnyMultiExecuteParams],
+    ) -> CursorResult[Unpack[TupleAny]]:
+        """continue the _execute_context() method for a single DBAPI
+        cursor.execute() or cursor.executemany() call.
+    
+        """
+        if dialect.bind_typing is BindTyping.SETINPUTSIZES:
+            generic_setinputsizes = context._prepare_set_input_sizes()
+    
+            if generic_setinputsizes:
+                try:
+                    dialect.do_set_input_sizes(
+                        context.cursor, generic_setinputsizes, context
+                    )
+                except BaseException as e:
+                    self._handle_dbapi_exception(
+                        e, str(statement), parameters, None, context
+                    )
+    
+        cursor, str_statement, parameters = (
+            context.cursor,
+            context.statement,
+            context.parameters,
+        )
+    
+        effective_parameters: Optional[_AnyExecuteParams]
+    
+        if not context.executemany:
+            effective_parameters = parameters[0]
+        else:
+            effective_parameters = parameters
+    
+        evt_handled: bool = False
+        try:
+            if self._has_events or self.engine._has_events:
+                for fn in self.dispatch.before_cursor_execute:
+                    str_statement, effective_parameters = fn(
+                        self,
+                        cursor,
+                        str_statement,
+                        effective_parameters,
+                        context,
+                        context.executemany,
+                    )
+    
+            if self._echo:
+                self._log_info(str_statement)
+    
+                stats = context._get_cache_stats()
+    
+                self._log_parameters(
+                    effective_parameters, stats, ismulti=context.executemany
+                )
+    
+            if context.execute_style is ExecuteStyle.EXECUTEMANY:
+                effective_parameters = cast(
+                    "_CoreMultiExecuteParams", effective_parameters
+                )
+                if self.dialect._has_events:
+                    for fn in self.dialect.dispatch.do_executemany:
+                        if fn(
+                            cursor,
+                            str_statement,
+                            effective_parameters,
+                            context,
+                        ):
+                            evt_handled = True
+                            break
+                if not evt_handled:
+                    self.dialect.do_executemany(
+                        cursor,
+                        str_statement,
+                        effective_parameters,
+                        context,
+                    )
+            elif not effective_parameters and context.no_parameters:
+                if self.dialect._has_events:
+                    for fn in self.dialect.dispatch.do_execute_no_params:
+                        if fn(cursor, str_statement, context):
+                            evt_handled = True
+                            break
+                if not evt_handled:
+                    self.dialect.do_execute_no_params(
+                        cursor, str_statement, context
+                    )
+            else:
+                effective_parameters = cast(
+                    "_CoreSingleExecuteParams", effective_parameters
+                )
+                if self.dialect._has_events:
+                    for fn in self.dialect.dispatch.do_execute:
+                        if fn(
+                            cursor,
+                            str_statement,
+                            effective_parameters,
+                            context,
+                        ):
+                            evt_handled = True
+                            break
+                if not evt_handled:
+>                   self.dialect.do_execute(
+                        cursor, str_statement, effective_parameters, context
+                    )
+
+..\..\..\backend\.venv\Lib\site-packages\sqlalchemy\engine\base.py:1977: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+..\..\..\backend\.venv\Lib\site-packages\sqlalchemy\engine\default.py:1192: in do_execute
+    cursor.execute(statement, parameters)
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+self = <psycopg.Cursor [closed] [IDLE] (host=127.0.0.1 port=54322 database=postgres) at 0x1b72e14c410>
+query = "UPDATE catalog_sync_runs SET status = 'that_bai', finished_at = now() WHERE source = CAST(%(source)s AS catalog_source) AND status = 'dang_chay'"
+params = {'source': 'dav_drugbank'}, prepare = None, binary = None
+
+    def execute(
+        self,
+        query: Query,
+        params: Params | None = None,
+        *,
+        prepare: bool | None = None,
+        binary: bool | None = None,
+    ) -> Self:
+        """
+        Execute a query or command to the database.
+        """
+        try:
+            with self._conn.lock:
+                self._conn.wait(
+                    self._execute_gen(query, params, prepare=prepare, binary=binary)
+                )
+        except e._NO_TRACEBACK as ex:
+>           raise ex.with_traceback(None)
+E           psycopg.errors.CheckViolation: new row for relation "catalog_sync_runs" violates check constraint "catalog_sync_runs_check1"
+E           DETAIL:  Failing row contains (40, dav_drugbank, 2040-01-01 00:00:00+00, 2026-12-10 10:14:31.532415+00, that_bai, 0, 0, 0, null, scheduler, null, null, null, null, null).
+
+..\..\..\backend\.venv\Lib\site-packages\psycopg\cursor.py:117: CheckViolation
+
+The above exception was the direct cause of the following exception:
+
+client = <starlette.testclient.TestClient object at 0x000001B72E0327A0>
+db = <sqlalchemy.engine.base.Connection object at 0x000001B72D12B890>
+admin_auth = (UUID('8f883db3-de21-4775-a5a2-f631782d816c'), {'Authorization': 'Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIi...IsInR5cCI6ImFkbWluX3dlYiIsImlhdCI6MTc5Njg5NzY3MSwiZXhwIjoxNzk2ODk4ODcxfQ.V3V09iSevWuYHmqHjDqUCjjend2qGqLWy8KExmjePok'})
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x000001B72F24CC20>
+
+    def test_trigger_sync_returns_409_when_run_is_dang_chay__AC3(
+        client, db, admin_auth, monkeypatch
+    ):
+        _, headers = admin_auth
+>       db.execute(
+            text(
+                "UPDATE catalog_sync_runs SET status = 'that_bai', finished_at = now() "
+                "WHERE source = CAST(:source AS catalog_source) AND status = 'dang_chay'"
+            ),
+            {"source": SOURCE},
+        )
+
+tests\integration\test_catalog_sync_trigger_api.py:46: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+..\..\..\backend\.venv\Lib\site-packages\sqlalchemy\engine\base.py:1494: in execute
+    return meth(
+..\..\..\backend\.venv\Lib\site-packages\sqlalchemy\sql\elements.py:534: in _execute_on_connection
+    return connection._execute_clauseelement(
+..\..\..\backend\.venv\Lib\site-packages\sqlalchemy\engine\base.py:1714: in _execute_clauseelement
+    ret = self._execute_context(
+..\..\..\backend\.venv\Lib\site-packages\sqlalchemy\engine\base.py:1868: in _execute_context
+    return self._exec_single_context(
+..\..\..\backend\.venv\Lib\site-packages\sqlalchemy\engine\base.py:1996: in _exec_single_context
+    self._handle_dbapi_exception(
+..\..\..\backend\.venv\Lib\site-packages\sqlalchemy\engine\base.py:2351: in _handle_dbapi_exception
+    raise sqlalchemy_exception.with_traceback(exc_info[2]) from e
+..\..\..\backend\.venv\Lib\site-packages\sqlalchemy\engine\base.py:1977: in _exec_single_context
+    self.dialect.do_execute(
+..\..\..\backend\.venv\Lib\site-packages\sqlalchemy\engine\default.py:1192: in do_execute
+    cursor.execute(statement, parameters)
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+self = <psycopg.Cursor [closed] [IDLE] (host=127.0.0.1 port=54322 database=postgres) at 0x1b72e14c410>
+query = "UPDATE catalog_sync_runs SET status = 'that_bai', finished_at = now() WHERE source = CAST(%(source)s AS catalog_source) AND status = 'dang_chay'"
+params = {'source': 'dav_drugbank'}, prepare = None, binary = None
+
+    def execute(
+        self,
+        query: Query,
+        params: Params | None = None,
+        *,
+        prepare: bool | None = None,
+        binary: bool | None = None,
+    ) -> Self:
+        """
+        Execute a query or command to the database.
+        """
+        try:
+            with self._conn.lock:
+                self._conn.wait(
+                    self._execute_gen(query, params, prepare=prepare, binary=binary)
+                )
+        except e._NO_TRACEBACK as ex:
+>           raise ex.with_traceback(None)
+E           sqlalchemy.exc.IntegrityError: (psycopg.errors.CheckViolation) new row for relation "catalog_sync_runs" violates check constraint "catalog_sync_runs_check1"
+E           DETAIL:  Failing row contains (40, dav_drugbank, 2040-01-01 00:00:00+00, 2026-12-10 10:14:31.532415+00, that_bai, 0, 0, 0, null, scheduler, null, null, null, null, null).
+E           [SQL: UPDATE catalog_sync_runs SET status = 'that_bai', finished_at = now() WHERE source = CAST(%(source)s AS catalog_source) AND status = 'dang_chay']
+E           [parameters: {'source': 'dav_drugbank'}]
+E           (Background on this error at: https://sqlalche.me/e/21/gkpj)
+
+..\..\..\backend\.venv\Lib\site-packages\psycopg\cursor.py:117: IntegrityError
+______________ test_non_admin_and_revoked_admin_receive_403__AC2 ______________
+
+self = <sqlalchemy.engine.base.Connection object at 0x000001B72D4B19A0>
+dialect = <sqlalchemy.dialects.postgresql.psycopg.PGDialect_psycopg object at 0x000001B7295D5160>
+context = <sqlalchemy.dialects.postgresql.psycopg.PGExecutionContext_psycopg object at 0x000001B72A206140>
+statement = <sqlalchemy.dialects.postgresql.psycopg.PGCompiler_psycopg object at 0x000001B72F395A90>
+parameters = [{'source': 'dav_drugbank'}]
+
+    def _exec_single_context(
+        self,
+        dialect: Dialect,
+        context: ExecutionContext,
+        statement: Union[str, Compiled],
+        parameters: Optional[_AnyMultiExecuteParams],
+    ) -> CursorResult[Unpack[TupleAny]]:
+        """continue the _execute_context() method for a single DBAPI
+        cursor.execute() or cursor.executemany() call.
+    
+        """
+        if dialect.bind_typing is BindTyping.SETINPUTSIZES:
+            generic_setinputsizes = context._prepare_set_input_sizes()
+    
+            if generic_setinputsizes:
+                try:
+                    dialect.do_set_input_sizes(
+                        context.cursor, generic_setinputsizes, context
+                    )
+                except BaseException as e:
+                    self._handle_dbapi_exception(
+                        e, str(statement), parameters, None, context
+                    )
+    
+        cursor, str_statement, parameters = (
+            context.cursor,
+            context.statement,
+            context.parameters,
+        )
+    
+        effective_parameters: Optional[_AnyExecuteParams]
+    
+        if not context.executemany:
+            effective_parameters = parameters[0]
+        else:
+            effective_parameters = parameters
+    
+        evt_handled: bool = False
+        try:
+            if self._has_events or self.engine._has_events:
+                for fn in self.dispatch.before_cursor_execute:
+                    str_statement, effective_parameters = fn(
+                        self,
+                        cursor,
+                        str_statement,
+                        effective_parameters,
+                        context,
+                        context.executemany,
+                    )
+    
+            if self._echo:
+                self._log_info(str_statement)
+    
+                stats = context._get_cache_stats()
+    
+                self._log_parameters(
+                    effective_parameters, stats, ismulti=context.executemany
+                )
+    
+            if context.execute_style is ExecuteStyle.EXECUTEMANY:
+                effective_parameters = cast(
+                    "_CoreMultiExecuteParams", effective_parameters
+                )
+                if self.dialect._has_events:
+                    for fn in self.dialect.dispatch.do_executemany:
+                        if fn(
+                            cursor,
+                            str_statement,
+                            effective_parameters,
+                            context,
+                        ):
+                            evt_handled = True
+                            break
+                if not evt_handled:
+                    self.dialect.do_executemany(
+                        cursor,
+                        str_statement,
+                        effective_parameters,
+                        context,
+                    )
+            elif not effective_parameters and context.no_parameters:
+                if self.dialect._has_events:
+                    for fn in self.dialect.dispatch.do_execute_no_params:
+                        if fn(cursor, str_statement, context):
+                            evt_handled = True
+                            break
+                if not evt_handled:
+                    self.dialect.do_execute_no_params(
+                        cursor, str_statement, context
+                    )
+            else:
+                effective_parameters = cast(
+                    "_CoreSingleExecuteParams", effective_parameters
+                )
+                if self.dialect._has_events:
+                    for fn in self.dialect.dispatch.do_execute:
+                        if fn(
+                            cursor,
+                            str_statement,
+                            effective_parameters,
+                            context,
+                        ):
+                            evt_handled = True
+                            break
+                if not evt_handled:
+>                   self.dialect.do_execute(
+                        cursor, str_statement, effective_parameters, context
+                    )
+
+..\..\..\backend\.venv\Lib\site-packages\sqlalchemy\engine\base.py:1977: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+..\..\..\backend\.venv\Lib\site-packages\sqlalchemy\engine\default.py:1192: in do_execute
+    cursor.execute(statement, parameters)
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+self = <psycopg.Cursor [closed] [IDLE] (host=127.0.0.1 port=54322 database=postgres) at 0x1b72ca82b10>
+query = "UPDATE catalog_sync_runs SET status = 'that_bai', finished_at = now() WHERE source = CAST(%(source)s AS catalog_source) AND status = 'dang_chay'"
+params = {'source': 'dav_drugbank'}, prepare = None, binary = None
+
+    def execute(
+        self,
+        query: Query,
+        params: Params | None = None,
+        *,
+        prepare: bool | None = None,
+        binary: bool | None = None,
+    ) -> Self:
+        """
+        Execute a query or command to the database.
+        """
+        try:
+            with self._conn.lock:
+                self._conn.wait(
+                    self._execute_gen(query, params, prepare=prepare, binary=binary)
+                )
+        except e._NO_TRACEBACK as ex:
+>           raise ex.with_traceback(None)
+E           psycopg.errors.CheckViolation: new row for relation "catalog_sync_runs" violates check constraint "catalog_sync_runs_check1"
+E           DETAIL:  Failing row contains (40, dav_drugbank, 2040-01-01 00:00:00+00, 2026-12-10 10:14:31.777971+00, that_bai, 0, 0, 0, null, scheduler, null, null, null, null, null).
+
+..\..\..\backend\.venv\Lib\site-packages\psycopg\cursor.py:117: CheckViolation
+
+The above exception was the direct cause of the following exception:
+
+client = <starlette.testclient.TestClient object at 0x000001B72A207DF0>
+db = <sqlalchemy.engine.base.Connection object at 0x000001B72D4B19A0>
+make = Factory(db=<sqlalchemy.engine.base.Connection object at 0x000001B72D4B19A0>, _allergens=[])
+auth = <function _auth at 0x000001B722F383B0>
+admin_auth = (UUID('930ed0fd-412d-4290-b80d-5d03720c22d5'), {'Authorization': 'Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIi...IsInR5cCI6ImFkbWluX3dlYiIsImlhdCI6MTc5Njg5NzY3MSwiZXhwIjoxNzk2ODk4ODcxfQ.KA9Elp5FxkKLsuSob65KHPT0wBHkrPnQP0-LHhHbt1w'})
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x000001B72F24DEF0>
+
+    def test_non_admin_and_revoked_admin_receive_403__AC2(
+        client, db, make, auth, admin_auth, monkeypatch
+    ):
+        user = make.user()
+        assert client.post("/admin/catalog/sync").status_code == 401
+        non_admin = client.post("/admin/catalog/sync", headers=auth(user))
+        assert non_admin.status_code == 403
+        assert non_admin.json() == {"detail": "admin_only"}
+    
+        admin_id, headers = admin_auth
+>       db.execute(
+            text(
+                "UPDATE catalog_sync_runs SET status = 'that_bai', finished_at = now() "
+                "WHERE source = CAST(:source AS catalog_source) AND status = 'dang_chay'"
+            ),
+            {"source": SOURCE},
+        )
+
+tests\integration\test_catalog_sync_trigger_api.py:95: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+..\..\..\backend\.venv\Lib\site-packages\sqlalchemy\engine\base.py:1494: in execute
+    return meth(
+..\..\..\backend\.venv\Lib\site-packages\sqlalchemy\sql\elements.py:534: in _execute_on_connection
+    return connection._execute_clauseelement(
+..\..\..\backend\.venv\Lib\site-packages\sqlalchemy\engine\base.py:1714: in _execute_clauseelement
+    ret = self._execute_context(
+..\..\..\backend\.venv\Lib\site-packages\sqlalchemy\engine\base.py:1868: in _execute_context
+    return self._exec_single_context(
+..\..\..\backend\.venv\Lib\site-packages\sqlalchemy\engine\base.py:1996: in _exec_single_context
+    self._handle_dbapi_exception(
+..\..\..\backend\.venv\Lib\site-packages\sqlalchemy\engine\base.py:2351: in _handle_dbapi_exception
+    raise sqlalchemy_exception.with_traceback(exc_info[2]) from e
+..\..\..\backend\.venv\Lib\site-packages\sqlalchemy\engine\base.py:1977: in _exec_single_context
+    self.dialect.do_execute(
+..\..\..\backend\.venv\Lib\site-packages\sqlalchemy\engine\default.py:1192: in do_execute
+    cursor.execute(statement, parameters)
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+self = <psycopg.Cursor [closed] [IDLE] (host=127.0.0.1 port=54322 database=postgres) at 0x1b72ca82b10>
+query = "UPDATE catalog_sync_runs SET status = 'that_bai', finished_at = now() WHERE source = CAST(%(source)s AS catalog_source) AND status = 'dang_chay'"
+params = {'source': 'dav_drugbank'}, prepare = None, binary = None
+
+    def execute(
+        self,
+        query: Query,
+        params: Params | None = None,
+        *,
+        prepare: bool | None = None,
+        binary: bool | None = None,
+    ) -> Self:
+        """
+        Execute a query or command to the database.
+        """
+        try:
+            with self._conn.lock:
+                self._conn.wait(
+                    self._execute_gen(query, params, prepare=prepare, binary=binary)
+                )
+        except e._NO_TRACEBACK as ex:
+>           raise ex.with_traceback(None)
+E           sqlalchemy.exc.IntegrityError: (psycopg.errors.CheckViolation) new row for relation "catalog_sync_runs" violates check constraint "catalog_sync_runs_check1"
+E           DETAIL:  Failing row contains (40, dav_drugbank, 2040-01-01 00:00:00+00, 2026-12-10 10:14:31.777971+00, that_bai, 0, 0, 0, null, scheduler, null, null, null, null, null).
+E           [SQL: UPDATE catalog_sync_runs SET status = 'that_bai', finished_at = now() WHERE source = CAST(%(source)s AS catalog_source) AND status = 'dang_chay']
+E           [parameters: {'source': 'dav_drugbank'}]
+E           (Background on this error at: https://sqlalche.me/e/21/gkpj)
+
+..\..\..\backend\.venv\Lib\site-packages\psycopg\cursor.py:117: IntegrityError
+__ test_unknown_catalog_id_422_still_audits_self_and_blocks_unauthorized_403 __
+
+client = <starlette.testclient.TestClient object at 0x000001B72EE9F8A0>
+make = Factory(db=<sqlalchemy.engine.base.Connection object at 0x000001B72D4B27B0>, _allergens=[])
+auth = <function _auth at 0x000001B722F383B0>
+
+    def test_unknown_catalog_id_422_still_audits_self_and_blocks_unauthorized_403(client, make, auth):
+        """AC4 + AC5: ch\xednh ch\u1ee7 g\u1eedi ID danh m\u1ee5c kh\xf4ng t\u1ed3n t\u1ea1i -> 422 + allowed; ng\u01b0\u1eddi l\u1ea1 -> 403."""
+        p = make.user()
+        stranger = make.user()
+    
+        r_stranger = _check(client, auth, stranger, p, {"candidate_medication_id": 2_000_000_000})
+        assert r_stranger.status_code == 403 and r_stranger.json() == {"detail": "khong_co_quyen"}
+    
+        r_self = _check(client, auth, p, p, {"candidate_medication_id": 2_000_000_000})
+        assert r_self.status_code == 422 and r_self.json() == {"detail": "catalog_medication_not_found"}
+    
+>       assert make.access_logs(p) == [
+            _log(stranger, "khong_co_quyen", "denied", "khong_co_quyen"),
+            _log(p, "patient", "allowed"),
+        ]
+E       AssertionError: assert [{'actor_user...denied', ...}] == [{'actor_user...llowed', ...}]
+E         
+E         Right contains one more item: {'actor_user_id': UUID('00acdf1c-9a56-4e94-9e2b-cefb54ba1368'), 'actor_role': 'patient', 'data_scope': 'canh_bao_tuong_tac', 'result': 'allowed', ...}
+E         Use -v to get more diff
+
+tests\integration\test_food_interaction_checks_api.py:296: AssertionError
+============================== warnings summary ===============================
+..\..\..\backend\.venv\Lib\site-packages\fastapi\testclient.py:1
+  D:\Captone\DrugTime\backend\.venv\Lib\site-packages\fastapi\testclient.py:1: StarletteDeprecationWarning: Using `httpx` with `starlette.testclient` is deprecated; install `httpx2` instead.
+    from starlette.testclient import TestClient as TestClient  # noqa
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+=========================== short test summary info ===========================
+FAILED tests/integration/test_auth_flow.py::test_email_otp_new_user_then_complete_profile__AC5_AC3a
+FAILED tests/integration/test_auth_flow.py::test_wrong_email_otp_returns_401_without_provider_detail__AC2
+FAILED tests/integration/test_auth_flow.py::test_profile_rejects_future_date_of_birth__AC5
+FAILED tests/integration/test_mobile_login.py::test_invalid_phone_rejected_before_provider__AC6[0900000001\n-/auth/mobile/otp]
+FAILED tests/integration/test_mobile_login.py::test_invalid_phone_rejected_before_provider__AC6[0900000001\n-/auth/mobile/verify]
+FAILED tests/integration/test_mobile_login.py::test_unicode_digit_phone_rejected__AC7[fullwidth-/auth/mobile/otp]
+FAILED tests/integration/test_mobile_login.py::test_unicode_digit_phone_rejected__AC7[fullwidth-/auth/mobile/verify]
+FAILED tests/integration/test_mobile_login.py::test_unicode_digit_phone_rejected__AC7[arabic-indic-/auth/mobile/otp]
+FAILED tests/integration/test_mobile_login.py::test_unicode_digit_phone_rejected__AC7[arabic-indic-/auth/mobile/verify]
+FAILED tests/integration/test_mobile_login.py::test_injection_in_full_name_stored_verbatim__AC11[nul]
+FAILED tests/integration/test_mobile_login.py::test_profile_limits_255_and_1900__AC12[ten-256]
+FAILED tests/integration/test_mobile_login.py::test_profile_limits_255_and_1900__AC12[ngay-1899-12-31]
+FAILED tests/integration/test_mobile_login.py::test_profile_limits_255_and_1900__AC12[ngay-0001-01-01]
+FAILED tests/integration/test_deletion_creation_flow.py::test_invalid_otp_cannot_create_request__AC2[short]
+FAILED tests/integration/test_deletion_creation_flow.py::test_invalid_otp_cannot_create_request__AC2[long]
+FAILED tests/integration/test_deletion_creation_flow.py::test_invalid_otp_cannot_create_request__AC2[unicode]
+FAILED tests/integration/test_alert_dispatch_api.py::test_integration_missed_dose_alert_dispatch_and_inbox_fetch__AC1_AC2_AC6
+FAILED tests/integration/test_alert_dispatch_api.py::test_integration_patch_notification_marks_as_read__AC7
+FAILED tests/integration/test_alert_dispatch_api.py::test_integration_alert_timing_and_naming_flow
+FAILED tests/integration/test_dose_confirmation_api.py::test_post_doses_batch_creates_dose_log_for_authenticated_patient__AC1_AC10_AC18
+FAILED tests/integration/test_adherence_history_api.py::test_schedule_versions_stop_soft_delete_as_needed_and_reminder_history__AC10_AC18_AC19
+FAILED tests/integration/test_catalog_sync_logging.py::test_row_errors_continue_and_are_reconciled__AC1_AC2_AC3_AC10
+FAILED tests/integration/test_catalog_sync_logging.py::test_fatal_failure_rolls_back_data_and_logs_failure__AC5
+FAILED tests/integration/test_catalog_sync_logging.py::test_all_invalid_rows_are_logged_as_failed__AC6
+FAILED tests/integration/test_catalog_sync_logging.py::test_retry_attempts_create_separate_failed_runs__AC4
+FAILED tests/integration/test_catalog_sync_trigger_api.py::test_admin_triggers_catalog_sync_returns_202__AC2
+FAILED tests/integration/test_catalog_sync_trigger_api.py::test_trigger_sync_returns_409_when_run_is_dang_chay__AC3
+FAILED tests/integration/test_catalog_sync_trigger_api.py::test_non_admin_and_revoked_admin_receive_403__AC2
+FAILED tests/integration/test_food_interaction_checks_api.py::test_unknown_catalog_id_422_still_audits_self_and_blocks_unauthorized_403
+ERROR tests/integration/test_email_change_flow.py::test_change_email_with_both_proofs_and_invalidate_deletion_otp__AC2
+ERROR tests/integration/test_email_change_flow.py::test_email_resend_cooldown_and_replaced_expired_otp__AC2
+ERROR tests/integration/test_email_change_flow.py::test_email_change_recovery_blocks_deletion_until_addresses_agree__AC2[before_auth]
+ERROR tests/integration/test_email_change_flow.py::test_email_change_recovery_blocks_deletion_until_addresses_agree__AC2[after_auth]
+ERROR tests/integration/test_email_change_flow.py::test_email_change_recovery_blocks_deletion_until_addresses_agree__AC2[db_rollback]
+ERROR tests/integration/test_email_change_flow.py::test_email_change_holds_deletion_confirmation_until_old_otp_invalidated__AC2
+29 failed, 242 passed, 1 xpassed, 1 warning, 6 errors in 394.20s (0:06:34)
+
+# Baseline bổ sung (cùng điều kiện): notification + catalog_sync_trigger_api
+F.................................................F........F...FFF       [100%]
+================================== FAILURES ===================================
+E   AssertionError: assert {'about_patie...is_read', ...} == {'about_patie...is_read', ...}
+      
+      Extra items in the left set:
+      'scheduled_at'
+      'medication_name'
+      Use -v to get more diff
+D:\Captone\DrugTime\.claude\worktrees\backend-baseline\tests\integration\test_notification_access.py:32: AssertionError: assert {'about_patie...is_read', ...} == {'about_patie...is_read', ...}
+E   AssertionError: assert {'about_patie...is_read', ...} == {'about_patie...is_read', ...}
+      
+      Extra items in the left set:
+      'scheduled_at'
+      'medication_name'
+      Use -v to get more diff
+D:\Captone\DrugTime\.claude\worktrees\backend-baseline\tests\integration\test_notification_access.py:32: AssertionError: assert {'about_patie...is_read', ...} == {'about_patie...is_read', ...}
+E   AssertionError: assert {'about_patie...is_read', ...} == {'about_patie...is_read', ...}
+      
+      Extra items in the left set:
+      'scheduled_at'
+      'medication_name'
+      Use -v to get more diff
+D:\Captone\DrugTime\.claude\worktrees\backend-baseline\tests\integration\test_notification_access.py:32: AssertionError: assert {'about_patie...is_read', ...} == {'about_patie...is_read', ...}
+E   psycopg.errors.CheckViolation: new row for relation "catalog_sync_runs" violates check constraint "catalog_sync_runs_check1"
+    DETAIL:  Failing row contains (40, dav_drugbank, 2040-01-01 00:00:00+00, 2026-12-10 10:20:56.451399+00, that_bai, 0, 0, 0, null, scheduler, null, null, null, null, null).
+
+The above exception was the direct cause of the following exception:
+E   sqlalchemy.exc.IntegrityError: (psycopg.errors.CheckViolation) new row for relation "catalog_sync_runs" violates check constraint "catalog_sync_runs_check1"
+    DETAIL:  Failing row contains (40, dav_drugbank, 2040-01-01 00:00:00+00, 2026-12-10 10:20:56.451399+00, that_bai, 0, 0, 0, null, scheduler, null, null, null, null, null).
+    [SQL: UPDATE catalog_sync_runs SET status = 'that_bai', finished_at = now() WHERE source = CAST(%(source)s AS catalog_source) AND status = 'dang_chay']
+    [parameters: {'source': 'dav_drugbank'}]
+    (Background on this error at: https://sqlalche.me/e/21/gkpj)
+D:\Captone\DrugTime\backend\.venv\Lib\site-packages\psycopg\cursor.py:117: sqlalchemy.exc.IntegrityError: (psycopg.errors.CheckViolation) new row for relation "catalog_sync_runs" violates check constraint "catalog_sync_runs_check1"
+E   psycopg.errors.CheckViolation: new row for relation "catalog_sync_runs" violates check constraint "catalog_sync_runs_check1"
+    DETAIL:  Failing row contains (40, dav_drugbank, 2040-01-01 00:00:00+00, 2026-12-10 10:20:56.4626+00, that_bai, 0, 0, 0, null, scheduler, null, null, null, null, null).
+
+The above exception was the direct cause of the following exception:
+E   sqlalchemy.exc.IntegrityError: (psycopg.errors.CheckViolation) new row for relation "catalog_sync_runs" violates check constraint "catalog_sync_runs_check1"
+    DETAIL:  Failing row contains (40, dav_drugbank, 2040-01-01 00:00:00+00, 2026-12-10 10:20:56.4626+00, that_bai, 0, 0, 0, null, scheduler, null, null, null, null, null).
+    [SQL: UPDATE catalog_sync_runs SET status = 'that_bai', finished_at = now() WHERE source = CAST(%(source)s AS catalog_source) AND status = 'dang_chay']
+    [parameters: {'source': 'dav_drugbank'}]
+    (Background on this error at: https://sqlalche.me/e/21/gkpj)
+D:\Captone\DrugTime\backend\.venv\Lib\site-packages\psycopg\cursor.py:117: sqlalchemy.exc.IntegrityError: (psycopg.errors.CheckViolation) new row for relation "catalog_sync_runs" violates check constraint "catalog_sync_runs_check1"
+E   psycopg.errors.CheckViolation: new row for relation "catalog_sync_runs" violates check constraint "catalog_sync_runs_check1"
+    DETAIL:  Failing row contains (40, dav_drugbank, 2040-01-01 00:00:00+00, 2026-12-10 10:20:56.576605+00, that_bai, 0, 0, 0, null, scheduler, null, null, null, null, null).
+
+The above exception was the direct cause of the following exception:
+E   sqlalchemy.exc.IntegrityError: (psycopg.errors.CheckViolation) new row for relation "catalog_sync_runs" violates check constraint "catalog_sync_runs_check1"
+    DETAIL:  Failing row contains (40, dav_drugbank, 2040-01-01 00:00:00+00, 2026-12-10 10:20:56.576605+00, that_bai, 0, 0, 0, null, scheduler, null, null, null, null, null).
+    [SQL: UPDATE catalog_sync_runs SET status = 'that_bai', finished_at = now() WHERE source = CAST(%(source)s AS catalog_source) AND status = 'dang_chay']
+    [parameters: {'source': 'dav_drugbank'}]
+    (Background on this error at: https://sqlalche.me/e/21/gkpj)
+D:\Captone\DrugTime\backend\.venv\Lib\site-packages\psycopg\cursor.py:117: sqlalchemy.exc.IntegrityError: (psycopg.errors.CheckViolation) new row for relation "catalog_sync_runs" violates check constraint "catalog_sync_runs_check1"
+============================== warnings summary ===============================
+tests/integration/test_notification_access.py::test_allowed_list_detail_patch_use_read_audit_and_replay__AC3_AC4
+  D:\Captone\DrugTime\backend\.venv\Lib\site-packages\fastapi\testclient.py:1: StarletteDeprecationWarning: Using `httpx` with `starlette.testclient` is deprecated; install `httpx2` instead.
+    from starlette.testclient import TestClient as TestClient  # noqa
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+=========================== short test summary info ===========================
+FAILED tests/integration/test_notification_access.py::test_allowed_list_detail_patch_use_read_audit_and_replay__AC3_AC4
+FAILED tests/integration/test_migration_notification_snapshot.py::test_legacy_null_snapshot_can_be_read_and_marked__AC3_AC4
+FAILED tests/integration/test_notification_snapshot_flow.py::test_scan_snapshot_survives_catalog_schedule_edit_and_replay__AC2_AC3_AC4
+FAILED tests/integration/test_catalog_sync_trigger_api.py::test_admin_triggers_catalog_sync_returns_202__AC2
+FAILED tests/integration/test_catalog_sync_trigger_api.py::test_trigger_sync_returns_409_when_run_is_dang_chay__AC3
+FAILED tests/integration/test_catalog_sync_trigger_api.py::test_non_admin_and_revoked_admin_receive_403__AC2
+6 failed, 60 passed, 1 warning in 14.86s

@@ -1,0 +1,2 @@
+$ pytest tests/unit/test_catalog_removal_plan.py
+10 passed in 0.05s
