@@ -1,0 +1,902 @@
+............................................FFFF.F....F................. [  2%]
+........................................................................ [  5%]
+........................................................................ [  7%]
+........................................................................ [ 10%]
+...............FF.......FF.............................................. [ 12%]
+........................................................................ [ 15%]
+........................................................................ [ 17%]
+........................................................................ [ 20%]
+........................................................................ [ 22%]
+........................................................................ [ 25%]
+........................................................................ [ 27%]
+........................................................................ [ 30%]
+........................................................................ [ 32%]
+........................................................................ [ 35%]
+........................................................................ [ 37%]
+........................................................................ [ 40%]
+........................................................................ [ 42%]
+........................................................................ [ 45%]
+........................................................................ [ 47%]
+.....................F.F................................................ [ 50%]
+.FFF.................................................................... [ 52%]
+........................................................................ [ 55%]
+........................................................................ [ 58%]
+........................................................................ [ 60%]
+........................................................................ [ 63%]
+........................................................................ [ 65%]
+........................................................................ [ 68%]
+........................................................................ [ 70%]
+........................................................................ [ 73%]
+........................................................................ [ 75%]
+........................................................................ [ 78%]
+.......................F........................F....................... [ 80%]
+.........................................FFFFF.......................... [ 83%]
+........................................................................ [ 85%]
+........................................................................ [ 88%]
+............................................................FFFFFFFF.... [ 90%]
+........................................................................ [ 93%]
+.....FFFFFF............................................................. [ 95%]
+........................................................................ [ 98%]
+.............................................                            [100%]
+================================== FAILURES ===================================
+_____ test_admin_access_logs_requires_auth_returns_401_no_store__TC_AL_07 _____
+
+    def test_admin_access_logs_requires_auth_returns_401_no_store__TC_AL_07():
+        app = create_app()
+        client = TestClient(app, raise_server_exceptions=False)
+        response = client.get("/admin/access-logs")
+>       assert response.status_code == 401
+E       assert 503 == 401
+E        +  where 503 = <Response [503 Service Unavailable]>.status_code
+
+tests\unit\test_access_logs_api.py:39: AssertionError
+___________ test_admin_access_logs_non_admin_403_no_store__TC_AL_08 ___________
+
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x000001EA5180D490>
+
+    def test_admin_access_logs_non_admin_403_no_store__TC_AL_08(monkeypatch):
+        from drugtime.modules.identity.adapters.inbound import dependencies
+        from drugtime.modules.identity.domain.user import UserRecord
+    
+        uid = uuid4()
+        app = create_app()
+        monkeypatch.setattr(dependencies, "_decode", lambda _: {"sub": str(uid), "typ": "mobile"})
+        users = MagicMock()
+        users.get.return_value = UserRecord(
+            id=uid, is_admin=False, erased=False, profile_complete=True
+        )
+        monkeypatch.setattr(dependencies, "SqlUsers", lambda _: users)
+    
+        client = TestClient(app, raise_server_exceptions=False)
+        response = client.get("/admin/access-logs", headers={"Authorization": "Bearer fake"})
+>       assert response.status_code == 403
+E       assert 503 == 403
+E        +  where 503 = <Response [503 Service Unavailable]>.status_code
+
+tests\unit\test_access_logs_api.py:58: AssertionError
+_________ test_admin_access_logs_returns_page_with_no_store__TC_AL_09 _________
+
+    def test_admin_access_logs_returns_page_with_no_store__TC_AL_09():
+        from drugtime.modules.identity import api as identity
+    
+        admin_id = uuid4()
+        app = create_app()
+        app.dependency_overrides[identity.current_user] = lambda: identity.CurrentUser(
+            id=admin_id, is_admin=True
+        )
+        client = TestClient(app, raise_server_exceptions=False)
+        response = client.get("/admin/access-logs")
+>       assert response.status_code == 200
+E       assert 503 == 200
+E        +  where 503 = <Response [503 Service Unavailable]>.status_code
+
+tests\unit\test_access_logs_api.py:73: AssertionError
+_ test_admin_access_logs_rejects_invalid_queries_and_body__TC_AL_11_TC_AL_13 __
+
+    def test_admin_access_logs_rejects_invalid_queries_and_body__TC_AL_11_TC_AL_13():
+        from drugtime.modules.identity import api as identity
+    
+        admin_id = uuid4()
+        app = create_app()
+        app.dependency_overrides[identity.current_user] = lambda: identity.CurrentUser(
+            id=admin_id, is_admin=True
+        )
+        client = TestClient(app, raise_server_exceptions=False)
+        invalid_queries = [
+            "?skip=-1",
+            "?limit=0",
+            "?limit=101",
+            "?patient_id=not-a-uuid",
+            "?actor_id=not-a-uuid",
+            "?result=unknown",
+            "?skip=0&skip=0",
+            "?unexpected=1",
+            "?from=2026-11-30T10:00:00%2B07:00&to=2026-11-30T09:00:00%2B07:00",
+        ]
+        for query in invalid_queries:
+            resp = client.get(f"/admin/access-logs{query}")
+>           assert resp.status_code == 422, f"{query} -> {resp.status_code} {resp.text}"
+E           AssertionError: ?skip=-1 -> 503 {"detail":"service_unavailable"}
+E           assert 503 == 422
+E            +  where 503 = <Response [503 Service Unavailable]>.status_code
+
+tests\unit\test_access_logs_api.py:103: AssertionError
+_ test_patient_schedules_route_has_no_store_bearer_and_health_scope__TC_AL_04 _
+
+    def test_patient_schedules_route_has_no_store_bearer_and_health_scope__TC_AL_04():
+        app = create_app()
+        matches = [
+            r
+            for r in _iter_routes(app)
+            if getattr(r, "path", None) == "/patients/{patient_id}/schedules"
+            and "GET" in getattr(r, "methods", ())
+        ]
+        assert len(matches) == 1
+        route = matches[0]
+        assert route.openapi_extra is not None
+        assert route.openapi_extra.get("x-health-scope") == "danh_sach_thuoc"
+        assert route.openapi_extra.get("x-health-audit-self") is False
+        calls = list(_dep_calls(route.dependant))
+        assert any(isinstance(c, HTTPBearer) and c.scheme_name == "bearerAuth" for c in calls)
+    
+        client = TestClient(app, raise_server_exceptions=False)
+        unauth = client.get(f"/patients/{uuid4()}/schedules")
+>       assert unauth.status_code == 401
+E       assert 503 == 401
+E        +  where 503 = <Response [503 Service Unavailable]>.status_code
+
+tests\unit\test_access_logs_api.py:144: AssertionError
+_ test_admin_access_logs_http_filters_and_erased_names__TC_AL_09_to_TC_AL_12 __
+
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x000001EA522C56A0>
+
+    def test_admin_access_logs_http_filters_and_erased_names__TC_AL_09_to_TC_AL_12(
+        monkeypatch,
+    ):
+        from drugtime.modules.access.adapters.inbound import http
+        from drugtime.modules.access.domain.log_entry import AccessLogEntry
+        from drugtime.modules.access.domain.rules import ActorRole, Scope
+        from drugtime.modules.identity import api as identity
+    
+        admin_id = uuid4()
+        p_id = uuid4()
+        a_id = uuid4()
+        app = create_app()
+        app.dependency_overrides[identity.current_user] = lambda: identity.CurrentUser(
+            id=admin_id, is_admin=True
+        )
+    
+        captured = {}
+    
+        class _FakeReader:
+            def list_logs(self, _uow, flt):
+                captured["flt"] = flt
+                return (
+                    [
+                        AccessLogEntry(
+                            id=9,
+                            actor_user_id=a_id,
+                            actor_role=ActorRole.ADMIN,
+                            patient_user_id=p_id,
+                            data_scope=Scope.HEALTH_PROFILE,
+                            result="denied",
+                            rejection_reason="khong_co_quyen",
+                            accessed_at=datetime(2026, 11, 30, 1, 15, tzinfo=UTC),
+                        )
+                    ],
+                    1,
+                )
+    
+        monkeypatch.setattr(http, "SqlAccessLogReader", lambda: _FakeReader())
+        monkeypatch.setattr(
+            http,
+            "UserNamesReader",
+            lambda: MagicMock(get=MagicMock(return_value={a_id: "Admin", p_id: None})),
+        )
+    
+        client = TestClient(app, raise_server_exceptions=False)
+        resp = client.get(
+            "/admin/access-logs",
+            params={
+                "patient_id": str(p_id),
+                "actor_role": "admin",
+                "data_scope": "ho_so_suc_khoe",
+                "result": "denied",
+                "from": "2026-11-30T08:00:00+07:00",
+                "skip": "10",
+                "limit": "5",
+            },
+        )
+>       assert resp.status_code == 200
+E       assert 503 == 200
+E        +  where 503 = <Response [503 Service Unavailable]>.status_code
+
+tests\unit\test_access_logs_api.py:345: AssertionError
+________________ test_requires_session_401[/meal-images?ids=1] ________________
+
+url = '/meal-images?ids=1'
+
+    @pytest.mark.parametrize("url", ["/meal-images?ids=1", "/meal-images/42"])
+    def test_requires_session_401(url):
+        r = _client(user=False).get(url)
+>       assert r.status_code == 401
+E       assert 500 == 401
+E        +  where 500 = <Response [500 Internal Server Error]>.status_code
+
+tests\unit\test_ai_meal_images_http.py:101: AssertionError
+_________________ test_requires_session_401[/meal-images/42] __________________
+
+url = '/meal-images/42'
+
+    @pytest.mark.parametrize("url", ["/meal-images?ids=1", "/meal-images/42"])
+    def test_requires_session_401(url):
+        r = _client(user=False).get(url)
+>       assert r.status_code == 401
+E       assert 500 == 401
+E        +  where 500 = <Response [500 Internal Server Error]>.status_code
+
+tests\unit\test_ai_meal_images_http.py:101: AssertionError
+________ test_content_endpoint_holds_no_connection_during_storage__AC1 ________
+
+env = (<starlette.testclient.TestClient object at 0x000001EA542C2360>, <tests.unit.test_ai_meal_images_pool.Counter object a...s_pool.Store object at 0x000001EA56CE6A50>, <tests.unit.test_ai_meal_images_pool.Storage object at 0x000001EA56CE6BA0>)
+
+    def test_content_endpoint_holds_no_connection_during_storage__AC1(env):
+        client, counter, _, storage = env
+        r = client.get("/meal-images/42", headers=_auth())
+>       assert r.status_code == 200
+E       assert 401 == 200
+E        +  where 401 = <Response [401 Unauthorized]>.status_code
+
+tests\unit\test_ai_meal_images_pool.py:112: AssertionError
+___________ test_status_endpoint_holds_at_most_one_connection__AC1 ____________
+
+env = (<starlette.testclient.TestClient object at 0x000001EA5701F350>, <tests.unit.test_ai_meal_images_pool.Counter object a...s_pool.Store object at 0x000001EA56CA6990>, <tests.unit.test_ai_meal_images_pool.Storage object at 0x000001EA57836E90>)
+
+    def test_status_endpoint_holds_at_most_one_connection__AC1(env):
+        client, counter, store, _ = env
+        r = client.get("/meal-images?ids=42", headers=_auth())
+>       assert r.status_code == 200
+E       assert 401 == 200
+E        +  where 401 = <Response [401 Unauthorized]>.status_code
+
+tests\unit\test_ai_meal_images_pool.py:122: AssertionError
+______ test_interaction_contract_keeps_composition_versions_scale_and_q1 ______
+
+    def test_interaction_contract_keeps_composition_versions_scale_and_q1():
+        contract = _read_contract()
+        schemas = contract["components"]["schemas"]
+        create = schemas["DrugInteractionCreate"]
+        assert len(create["oneOf"]) == 2
+        assert create["oneOf"][0]["required"] == ["ingredient_b_id"]
+        assert create["oneOf"][1]["required"] == ["ingredient_b_external_name"]
+        assert create["additionalProperties"] is False
+        assert "verification_status" not in create["properties"]
+    
+        update = schemas["DrugInteractionUpdate"]
+        assert update["minProperties"] == 2
+        assert update["properties"]["expected_version"]["minimum"] == 1
+        severity = schemas["InteractionSeverity"]
+        assert (severity["minimum"], severity["maximum"]) == (1, 4)
+        for label in (
+            "c\u1ea7n theo d\xf5i",
+            "c\u1ea7n th\u1eadn tr\u1ecdng",
+            "c\xe2n nh\u1eafc l\u1ee3i \xedch/nguy c\u01a1",
+            "ph\u1ed1i h\u1ee3p nguy hi\u1ec3m",
+        ):
+            assert label in severity["description"]
+    
+        for path in ("/admin/drug-interactions", "/admin/drug-food-interactions"):
+            description = _operation(contract, "post", path)["description"].lower()
+            assert "hi\u1ec7u l\u1ef1c ngay" in description
+>           assert "kh\xf4ng c\xf3 b\u01b0\u1edbc duy\u1ec7t" in description
+E           AssertionError: assert 'kh\xf4ng c\xf3 b\u01b0\u1edbc duy\u1ec7t' in 't\u1ea1o quy t\u1eafc m\u1edbi \u1edf phi\xean b\u1ea3n 1, c\xf3 hi\u1ec7u l\u1ef1c ngay. th\u1ee9 t\u1ef1 ki\u1ec3m: body sai c\u1ea5u tr\xfac (422) \u2192 ho\u1ea1t ch\u1ea5t kh\xf4ng t\u1ed3n t\u1ea1i (422 ... superseded`). n\u1ed9i dung phi\xean b\u1ea3n \u0111\xe3 t\u1ea1o kh\xf4ng bao gi\u1edd \u0111\u1ed5i. c\xe1c request ghi tr\xean c\xf9ng m\u1ed9t quy t\u1eafc \u0111\u01b0\u1ee3c x\u1eed l\xfd l\u1ea7n l\u01b0\u1ee3t.'
+
+tests\unit\test_contract_openapi_semantics.py:200: AssertionError
+_ test_profile_condition_contract_keeps_self_only_no_store_and_error_semantics _
+
+    def test_profile_condition_contract_keeps_self_only_no_store_and_error_semantics():
+        contract = _read_contract()
+        schemas = contract["components"]["schemas"]
+        profile_get = _operation(contract, "get", "/profile")
+        cache_control = profile_get["responses"]["200"]["headers"]["Cache-Control"]["schema"]
+        assert cache_control.get("const", cache_control.get("enum")) in ("no-store", ["no-store"])
+        profile = schemas["HealthProfileResponse"]
+>       assert set(profile["required"]) == {"full_name", "date_of_birth", "gender", "conditions"}
+E       AssertionError: assert {'conditions'...phone_number'} == {'conditions'...me', 'gender'}
+E         
+E         Extra items in the left set:
+E         'email'
+E         'phone_number'
+E         Use -v to get more diff
+
+tests\unit\test_contract_openapi_semantics.py:245: AssertionError
+___________ test_verify_has_no_side_effect_until_final_confirmation ___________
+
+    def test_verify_has_no_side_effect_until_final_confirmation():
+        s = Scenario()
+        challenge, otp = s.issue()
+>       s.service.confirm(s.uid, challenge, otp, verify_only=True)
+E       TypeError: DeletionCreation.confirm() got an unexpected keyword argument 'verify_only'
+
+tests\unit\test_deletion_lifecycle.py:12: TypeError
+__ test_cancel_retries_do_not_recreate_links_consents_or_allow_consumed_otp ___
+
+    def test_cancel_retries_do_not_recreate_links_consents_or_allow_consumed_otp():
+        s = Scenario()
+        proof = s.issue()
+>       saved, _ = s.service.confirm(s.uid, *proof)
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       TypeError: DeletionCreation.confirm() takes 3 positional arguments but 4 were given
+
+tests\unit\test_deletion_lifecycle.py:21: TypeError
+_____________ test_deadline_is_exclusive_and_lookup_never_cancels _____________
+
+    def test_deadline_is_exclusive_and_lookup_never_cancels():
+        s = Scenario()
+>       saved, _ = s.service.confirm(s.uid, *s.issue())
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       TypeError: DeletionCreation.confirm() takes 3 positional arguments but 4 were given
+
+tests\unit\test_deletion_lifecycle.py:34: TypeError
+__________________ test_http_auth_validation_errors_no_store __________________
+
+harness = namespace(app=<fastapi.applications.FastAPI object at 0x000001EA51CFB0E0>, events=[], fail=None, commit_fail=False, ro...7ad9a5da6'), patient_full_name='An')], calls=[], client=<starlette.testclient.TestClient object at 0x000001EA54487570>)
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x000001EA51433230>
+
+    def test_http_auth_validation_errors_no_store(harness, monkeypatch):
+        harness.app.dependency_overrides.pop(identity.current_user)
+        monkeypatch.setenv("SESSION_JWT_SECRET", secrets.token_hex(32))
+        get_settings.cache_clear()
+        user = SimpleNamespace(id=C, is_admin=False, erased=False)
+        monkeypatch.setattr(auth, "SqlUsers", lambda uow: SimpleNamespace(get=lambda uid: user))
+        try:
+            token = issue_app_session(C, SessionType.MOBILE, datetime.now(UTC)).token
+            foreign = jwt.encode({"sub": str(C), "aud": "authenticated"}, secrets.token_hex(32))
+            for header in (None, "Bearer invalid", "Bearer " + foreign):
+                response = harness.client.get(
+                    "/family/patients?patient_id=x",
+                    headers={} if header is None else {"Authorization": header},
+                )
+                assert response.status_code == 401
+                assert response.headers["cache-control"] == "no-store"
+            response = harness.client.get(
+                "/family/patients", headers={"Authorization": "Bearer " + token}
+            )
+>           assert response.status_code == 200
+E           assert 401 == 200
+E            +  where 401 = <Response [401 Unauthorized]>.status_code
+
+tests\unit\test_linked_patients_http.py:169: AssertionError
+_ test_missing_authorization_401[get-/patients/251ccd6d-f356-4a8d-9f3d-8785f8e176c0/schedules-None] _
+
+anonymous = <starlette.testclient.TestClient object at 0x000001EA5825A580>
+method = 'get'
+path = '/patients/251ccd6d-f356-4a8d-9f3d-8785f8e176c0/schedules', body = None
+
+    @pytest.mark.parametrize(
+        "method, path, body",
+        [
+            ("post", "/medications", VALID),
+            ("post", "/medications", {"quantity_per_dose": 0}),  # body sai v\u1eabn 401
+            ("get", "/medications/1", None),
+            ("patch", "/medications/1", {"stopped": True}),
+            ("patch", "/medications/1", {}),
+            ("get", "/medications", None),
+            ("delete", "/medications/1", None),
+            ("get", "/catalog/medications?q=amlo", None),
+            ("get", "/catalog/medications?q=", None),  # q sai v\u1eabn 401
+            ("post", "/doses/batch", []),
+            ("post", "/medications/1/schedules", {"intake_time": "12:00"}),
+            ("patch", "/medications/1/schedules/2", {"reminder_enabled": False}),
+            ("delete", "/medications/1/schedules/2", None),
+            ("get", f"/patients/{uuid4()}/schedules", None),
+        ],
+    )
+    def test_missing_authorization_401(anonymous, method, path, body):
+        r = anonymous.request(method, path, json=body)
+>       assert r.status_code == 401
+E       assert 503 == 401
+E        +  where 503 = <Response [503 Service Unavailable]>.status_code
+
+tests\unit\test_medication_http.py:63: AssertionError
+________________________ test_patient_id_must_be_uuid _________________________
+
+signed_in = <starlette.testclient.TestClient object at 0x000001EA56AEBDF0>
+
+    def test_patient_id_must_be_uuid(signed_in):
+        r = signed_in.get("/patients/abc/schedules")
+>       assert r.status_code == 422 and isinstance(r.json()["detail"], list)
+E       assert (503 == 422)
+E        +  where 503 = <Response [503 Service Unavailable]>.status_code
+
+tests\unit\test_medication_http.py:200: AssertionError
+__________________ test_limit_and_cursor_bounds_422[limit=0] __________________
+
+signed_in = <starlette.testclient.TestClient object at 0x000001EA540E7DF0>
+query = 'limit=0'
+
+    @pytest.mark.parametrize("query", ["limit=0", "limit=201", "limit=x", "cursor="])
+    def test_limit_and_cursor_bounds_422(signed_in, query):
+        r = signed_in.get(f"/patients/{uuid4()}/schedules?{query}")
+>       assert r.status_code == 422 and isinstance(r.json()["detail"], list)
+E       assert (503 == 422)
+E        +  where 503 = <Response [503 Service Unavailable]>.status_code
+
+tests\unit\test_medication_http.py:206: AssertionError
+_________________ test_limit_and_cursor_bounds_422[limit=201] _________________
+
+signed_in = <starlette.testclient.TestClient object at 0x000001EA56033AC0>
+query = 'limit=201'
+
+    @pytest.mark.parametrize("query", ["limit=0", "limit=201", "limit=x", "cursor="])
+    def test_limit_and_cursor_bounds_422(signed_in, query):
+        r = signed_in.get(f"/patients/{uuid4()}/schedules?{query}")
+>       assert r.status_code == 422 and isinstance(r.json()["detail"], list)
+E       assert (503 == 422)
+E        +  where 503 = <Response [503 Service Unavailable]>.status_code
+
+tests\unit\test_medication_http.py:206: AssertionError
+__________________ test_limit_and_cursor_bounds_422[limit=x] __________________
+
+signed_in = <starlette.testclient.TestClient object at 0x000001EA597EF9B0>
+query = 'limit=x'
+
+    @pytest.mark.parametrize("query", ["limit=0", "limit=201", "limit=x", "cursor="])
+    def test_limit_and_cursor_bounds_422(signed_in, query):
+        r = signed_in.get(f"/patients/{uuid4()}/schedules?{query}")
+>       assert r.status_code == 422 and isinstance(r.json()["detail"], list)
+E       assert (503 == 422)
+E        +  where 503 = <Response [503 Service Unavailable]>.status_code
+
+tests\unit\test_medication_http.py:206: AssertionError
+__________________ test_limit_and_cursor_bounds_422[cursor=] __________________
+
+signed_in = <starlette.testclient.TestClient object at 0x000001EA578579B0>
+query = 'cursor='
+
+    @pytest.mark.parametrize("query", ["limit=0", "limit=201", "limit=x", "cursor="])
+    def test_limit_and_cursor_bounds_422(signed_in, query):
+        r = signed_in.get(f"/patients/{uuid4()}/schedules?{query}")
+>       assert r.status_code == 422 and isinstance(r.json()["detail"], list)
+E       assert (503 == 422)
+E        +  where 503 = <Response [503 Service Unavailable]>.status_code
+
+tests\unit\test_medication_http.py:206: AssertionError
+_______________ test_search_query_validation__TC_BE_14[params0] _______________
+
+test_client = <starlette.testclient.TestClient object at 0x000001EA537D8160>
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x000001EA556E1860>
+params = {}
+
+    @pytest.mark.parametrize(
+        "params",
+        [
+            {},
+            {"q": ""},
+            {"q": "   "},
+            {"q": "a" * 101},
+            {"q": "amlo", "limit": 0},
+            {"q": "amlo", "limit": 51},
+        ],
+    )
+    def test_search_query_validation__TC_BE_14(test_client, monkeypatch, params):
+        patient_id = uuid4()
+        test_client.app.dependency_overrides[identity.current_user] = lambda: identity.CurrentUser(
+            id=uuid4(), is_admin=False
+        )
+        search = Mock(side_effect=AssertionError("Invalid query must not reach the catalog"))
+        monkeypatch.setattr(SqlCatalog, "search", search)
+        response = test_client.get(f"/patients/{patient_id}/catalog/medications", params=params)
+>       assert response.status_code == 422
+E       assert 503 == 422
+E        +  where 503 = <Response [503 Service Unavailable]>.status_code
+
+tests\unit\test_patient_medications_lookup.py:59: AssertionError
+_______________ test_search_query_validation__TC_BE_14[params1] _______________
+
+test_client = <starlette.testclient.TestClient object at 0x000001EA537D8270>
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x000001EA556E2040>
+params = {'q': ''}
+
+    @pytest.mark.parametrize(
+        "params",
+        [
+            {},
+            {"q": ""},
+            {"q": "   "},
+            {"q": "a" * 101},
+            {"q": "amlo", "limit": 0},
+            {"q": "amlo", "limit": 51},
+        ],
+    )
+    def test_search_query_validation__TC_BE_14(test_client, monkeypatch, params):
+        patient_id = uuid4()
+        test_client.app.dependency_overrides[identity.current_user] = lambda: identity.CurrentUser(
+            id=uuid4(), is_admin=False
+        )
+        search = Mock(side_effect=AssertionError("Invalid query must not reach the catalog"))
+        monkeypatch.setattr(SqlCatalog, "search", search)
+        response = test_client.get(f"/patients/{patient_id}/catalog/medications", params=params)
+>       assert response.status_code == 422
+E       assert 503 == 422
+E        +  where 503 = <Response [503 Service Unavailable]>.status_code
+
+tests\unit\test_patient_medications_lookup.py:59: AssertionError
+_______________ test_search_query_validation__TC_BE_14[params2] _______________
+
+test_client = <starlette.testclient.TestClient object at 0x000001EA537D8380>
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x000001EA536B5630>
+params = {'q': '   '}
+
+    @pytest.mark.parametrize(
+        "params",
+        [
+            {},
+            {"q": ""},
+            {"q": "   "},
+            {"q": "a" * 101},
+            {"q": "amlo", "limit": 0},
+            {"q": "amlo", "limit": 51},
+        ],
+    )
+    def test_search_query_validation__TC_BE_14(test_client, monkeypatch, params):
+        patient_id = uuid4()
+        test_client.app.dependency_overrides[identity.current_user] = lambda: identity.CurrentUser(
+            id=uuid4(), is_admin=False
+        )
+        search = Mock(side_effect=AssertionError("Invalid query must not reach the catalog"))
+        monkeypatch.setattr(SqlCatalog, "search", search)
+        response = test_client.get(f"/patients/{patient_id}/catalog/medications", params=params)
+>       assert response.status_code == 422
+E       assert 503 == 422
+E        +  where 503 = <Response [503 Service Unavailable]>.status_code
+
+tests\unit\test_patient_medications_lookup.py:59: AssertionError
+_______________ test_search_query_validation__TC_BE_14[params3] _______________
+
+test_client = <starlette.testclient.TestClient object at 0x000001EA56322030>
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x000001EA53DE3460>
+params = {'q': 'aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa'}
+
+    @pytest.mark.parametrize(
+        "params",
+        [
+            {},
+            {"q": ""},
+            {"q": "   "},
+            {"q": "a" * 101},
+            {"q": "amlo", "limit": 0},
+            {"q": "amlo", "limit": 51},
+        ],
+    )
+    def test_search_query_validation__TC_BE_14(test_client, monkeypatch, params):
+        patient_id = uuid4()
+        test_client.app.dependency_overrides[identity.current_user] = lambda: identity.CurrentUser(
+            id=uuid4(), is_admin=False
+        )
+        search = Mock(side_effect=AssertionError("Invalid query must not reach the catalog"))
+        monkeypatch.setattr(SqlCatalog, "search", search)
+        response = test_client.get(f"/patients/{patient_id}/catalog/medications", params=params)
+>       assert response.status_code == 422
+E       assert 503 == 422
+E        +  where 503 = <Response [503 Service Unavailable]>.status_code
+
+tests\unit\test_patient_medications_lookup.py:59: AssertionError
+_______________ test_search_query_validation__TC_BE_14[params4] _______________
+
+test_client = <starlette.testclient.TestClient object at 0x000001EA52CDD480>
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x000001EA50967150>
+params = {'q': 'amlo', 'limit': 0}
+
+    @pytest.mark.parametrize(
+        "params",
+        [
+            {},
+            {"q": ""},
+            {"q": "   "},
+            {"q": "a" * 101},
+            {"q": "amlo", "limit": 0},
+            {"q": "amlo", "limit": 51},
+        ],
+    )
+    def test_search_query_validation__TC_BE_14(test_client, monkeypatch, params):
+        patient_id = uuid4()
+        test_client.app.dependency_overrides[identity.current_user] = lambda: identity.CurrentUser(
+            id=uuid4(), is_admin=False
+        )
+        search = Mock(side_effect=AssertionError("Invalid query must not reach the catalog"))
+        monkeypatch.setattr(SqlCatalog, "search", search)
+        response = test_client.get(f"/patients/{patient_id}/catalog/medications", params=params)
+>       assert response.status_code == 422
+E       assert 503 == 422
+E        +  where 503 = <Response [503 Service Unavailable]>.status_code
+
+tests\unit\test_patient_medications_lookup.py:59: AssertionError
+_______________ test_search_query_validation__TC_BE_14[params5] _______________
+
+test_client = <starlette.testclient.TestClient object at 0x000001EA51F408D0>
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x000001EA509652B0>
+params = {'q': 'amlo', 'limit': 51}
+
+    @pytest.mark.parametrize(
+        "params",
+        [
+            {},
+            {"q": ""},
+            {"q": "   "},
+            {"q": "a" * 101},
+            {"q": "amlo", "limit": 0},
+            {"q": "amlo", "limit": 51},
+        ],
+    )
+    def test_search_query_validation__TC_BE_14(test_client, monkeypatch, params):
+        patient_id = uuid4()
+        test_client.app.dependency_overrides[identity.current_user] = lambda: identity.CurrentUser(
+            id=uuid4(), is_admin=False
+        )
+        search = Mock(side_effect=AssertionError("Invalid query must not reach the catalog"))
+        monkeypatch.setattr(SqlCatalog, "search", search)
+        response = test_client.get(f"/patients/{patient_id}/catalog/medications", params=params)
+>       assert response.status_code == 422
+E       assert 503 == 422
+E        +  where 503 = <Response [503 Service Unavailable]>.status_code
+
+tests\unit\test_patient_medications_lookup.py:59: AssertionError
+_________ test_detail_id_validation__TC_BE_14[/catalog/medications/0] _________
+
+test_client = <starlette.testclient.TestClient object at 0x000001EA56D4A690>
+suffix = '/catalog/medications/0'
+
+    @pytest.mark.parametrize(
+        "suffix",
+        [
+            "/catalog/medications/0",
+            "/medications/0",
+        ],
+    )
+    def test_detail_id_validation__TC_BE_14(test_client, suffix):
+        patient_id = uuid4()
+        test_client.app.dependency_overrides[identity.current_user] = lambda: identity.CurrentUser(
+            id=uuid4(), is_admin=False
+        )
+        response = test_client.get(f"/patients/{patient_id}{suffix}")
+>       assert response.status_code == 422
+E       assert 503 == 422
+E        +  where 503 = <Response [503 Service Unavailable]>.status_code
+
+tests\unit\test_patient_medications_lookup.py:77: AssertionError
+_____________ test_detail_id_validation__TC_BE_14[/medications/0] _____________
+
+test_client = <starlette.testclient.TestClient object at 0x000001EA56D4A8B0>
+suffix = '/medications/0'
+
+    @pytest.mark.parametrize(
+        "suffix",
+        [
+            "/catalog/medications/0",
+            "/medications/0",
+        ],
+    )
+    def test_detail_id_validation__TC_BE_14(test_client, suffix):
+        patient_id = uuid4()
+        test_client.app.dependency_overrides[identity.current_user] = lambda: identity.CurrentUser(
+            id=uuid4(), is_admin=False
+        )
+        response = test_client.get(f"/patients/{patient_id}{suffix}")
+>       assert response.status_code == 422
+E       assert 503 == 422
+E        +  where 503 = <Response [503 Service Unavailable]>.status_code
+
+tests\unit\test_patient_medications_lookup.py:77: AssertionError
+___________ test_invalid_or_erased_auth[invalid-get-/profile-None] ____________
+
+method = 'get', path = '/profile', body = None, kind = 'invalid'
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x000001EA514331C0>
+
+    @pytest.mark.parametrize("method,path,body", OPERATIONS + [("get", "/conditions", None)])
+    @pytest.mark.parametrize("kind", ["invalid", "erased"])
+    def test_invalid_or_erased_auth(method, path, body, kind, monkeypatch):
+        from drugtime.modules.identity.adapters.inbound import dependencies
+    
+        app = create_app()
+        app.dependency_overrides[get_uow] = lambda: object()
+        if kind == "erased":
+            monkeypatch.setattr(dependencies, "_decode", lambda _: {"sub": str(uuid4())})
+            users = Mock()
+            users.get.return_value = Mock(erased=True)
+            monkeypatch.setattr(dependencies, "SqlUsers", lambda _: users)
+        response = TestClient(app).request(
+            method, path, json=body, headers={"Authorization": "Bearer not-a-real-token"}
+        )
+>       assert response.status_code == 401
+E       assert 422 == 401
+E        +  where 422 = <Response [422 Unprocessable Entity]>.status_code
+
+tests\unit\test_profile_http.py:250: AssertionError
+___________ test_invalid_or_erased_auth[invalid-put-/profile-body1] ___________
+
+method = 'put', path = '/profile'
+body = {'full_name': 'Bao', 'date_of_birth': '2000-01-01', 'gender': 'nam'}
+kind = 'invalid'
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x000001EA53ABAAC0>
+
+    @pytest.mark.parametrize("method,path,body", OPERATIONS + [("get", "/conditions", None)])
+    @pytest.mark.parametrize("kind", ["invalid", "erased"])
+    def test_invalid_or_erased_auth(method, path, body, kind, monkeypatch):
+        from drugtime.modules.identity.adapters.inbound import dependencies
+    
+        app = create_app()
+        app.dependency_overrides[get_uow] = lambda: object()
+        if kind == "erased":
+            monkeypatch.setattr(dependencies, "_decode", lambda _: {"sub": str(uuid4())})
+            users = Mock()
+            users.get.return_value = Mock(erased=True)
+            monkeypatch.setattr(dependencies, "SqlUsers", lambda _: users)
+        response = TestClient(app).request(
+            method, path, json=body, headers={"Authorization": "Bearer not-a-real-token"}
+        )
+>       assert response.status_code == 401
+E       assert 422 == 401
+E        +  where 422 = <Response [422 Unprocessable Entity]>.status_code
+
+tests\unit\test_profile_http.py:250: AssertionError
+_____ test_invalid_or_erased_auth[invalid-post-/profile/conditions-body2] _____
+
+method = 'post', path = '/profile/conditions', body = {'condition_id': 1}
+kind = 'invalid'
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x000001EA53ABA740>
+
+    @pytest.mark.parametrize("method,path,body", OPERATIONS + [("get", "/conditions", None)])
+    @pytest.mark.parametrize("kind", ["invalid", "erased"])
+    def test_invalid_or_erased_auth(method, path, body, kind, monkeypatch):
+        from drugtime.modules.identity.adapters.inbound import dependencies
+    
+        app = create_app()
+        app.dependency_overrides[get_uow] = lambda: object()
+        if kind == "erased":
+            monkeypatch.setattr(dependencies, "_decode", lambda _: {"sub": str(uuid4())})
+            users = Mock()
+            users.get.return_value = Mock(erased=True)
+            monkeypatch.setattr(dependencies, "SqlUsers", lambda _: users)
+        response = TestClient(app).request(
+            method, path, json=body, headers={"Authorization": "Bearer not-a-real-token"}
+        )
+>       assert response.status_code == 401
+E       assert 422 == 401
+E        +  where 422 = <Response [422 Unprocessable Entity]>.status_code
+
+tests\unit\test_profile_http.py:250: AssertionError
+___ test_invalid_or_erased_auth[invalid-patch-/profile/conditions/1-body3] ____
+
+method = 'patch', path = '/profile/conditions/1', body = {'stage': None}
+kind = 'invalid'
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x000001EA52883310>
+
+    @pytest.mark.parametrize("method,path,body", OPERATIONS + [("get", "/conditions", None)])
+    @pytest.mark.parametrize("kind", ["invalid", "erased"])
+    def test_invalid_or_erased_auth(method, path, body, kind, monkeypatch):
+        from drugtime.modules.identity.adapters.inbound import dependencies
+    
+        app = create_app()
+        app.dependency_overrides[get_uow] = lambda: object()
+        if kind == "erased":
+            monkeypatch.setattr(dependencies, "_decode", lambda _: {"sub": str(uuid4())})
+            users = Mock()
+            users.get.return_value = Mock(erased=True)
+            monkeypatch.setattr(dependencies, "SqlUsers", lambda _: users)
+        response = TestClient(app).request(
+            method, path, json=body, headers={"Authorization": "Bearer not-a-real-token"}
+        )
+>       assert response.status_code == 401
+E       assert 422 == 401
+E        +  where 422 = <Response [422 Unprocessable Entity]>.status_code
+
+tests\unit\test_profile_http.py:250: AssertionError
+___ test_invalid_or_erased_auth[invalid-delete-/profile/conditions/1-None] ____
+
+method = 'delete', path = '/profile/conditions/1', body = None, kind = 'invalid'
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x000001EA59AA7690>
+
+    @pytest.mark.parametrize("method,path,body", OPERATIONS + [("get", "/conditions", None)])
+    @pytest.mark.parametrize("kind", ["invalid", "erased"])
+    def test_invalid_or_erased_auth(method, path, body, kind, monkeypatch):
+        from drugtime.modules.identity.adapters.inbound import dependencies
+    
+        app = create_app()
+        app.dependency_overrides[get_uow] = lambda: object()
+        if kind == "erased":
+            monkeypatch.setattr(dependencies, "_decode", lambda _: {"sub": str(uuid4())})
+            users = Mock()
+            users.get.return_value = Mock(erased=True)
+            monkeypatch.setattr(dependencies, "SqlUsers", lambda _: users)
+        response = TestClient(app).request(
+            method, path, json=body, headers={"Authorization": "Bearer not-a-real-token"}
+        )
+>       assert response.status_code == 401
+E       assert 422 == 401
+E        +  where 422 = <Response [422 Unprocessable Entity]>.status_code
+
+tests\unit\test_profile_http.py:250: AssertionError
+__________ test_invalid_or_erased_auth[invalid-get-/conditions-None] __________
+
+method = 'get', path = '/conditions', body = None, kind = 'invalid'
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x000001EA5961F150>
+
+    @pytest.mark.parametrize("method,path,body", OPERATIONS + [("get", "/conditions", None)])
+    @pytest.mark.parametrize("kind", ["invalid", "erased"])
+    def test_invalid_or_erased_auth(method, path, body, kind, monkeypatch):
+        from drugtime.modules.identity.adapters.inbound import dependencies
+    
+        app = create_app()
+        app.dependency_overrides[get_uow] = lambda: object()
+        if kind == "erased":
+            monkeypatch.setattr(dependencies, "_decode", lambda _: {"sub": str(uuid4())})
+            users = Mock()
+            users.get.return_value = Mock(erased=True)
+            monkeypatch.setattr(dependencies, "SqlUsers", lambda _: users)
+        response = TestClient(app).request(
+            method, path, json=body, headers={"Authorization": "Bearer not-a-real-token"}
+        )
+>       assert response.status_code == 401
+E       assert 422 == 401
+E        +  where 422 = <Response [422 Unprocessable Entity]>.status_code
+
+tests\unit\test_profile_http.py:250: AssertionError
+============================== warnings summary ===============================
+.venv\Lib\site-packages\fastapi\testclient.py:1
+  D:\Captone\DrugTime\.claude\worktrees\peaceful-gould-4829be\backend\.venv\Lib\site-packages\fastapi\testclient.py:1: StarletteDeprecationWarning: Using `httpx` with `starlette.testclient` is deprecated; install `httpx2` instead.
+    from starlette.testclient import TestClient as TestClient  # noqa
+
+tests/unit/test_identity_auth.py::test_mobile_verify_auto_provisions_new_user_and_flags_incomplete_profile
+tests/unit/test_identity_auth.py::test_admin_session_expires_after_20_minutes
+tests/unit/test_identity_auth.py::test_mobile_access_token_is_15_minutes_with_sid
+tests/unit/test_identity_auth.py::test_mobile_verify_returns_refresh_fields
+tests/unit/test_identity_auth.py::test_mobile_verify_response_has_no_supabase_field
+tests/unit/test_identity_auth.py::test_admin_login_response_has_no_supabase_field
+tests/unit/test_identity_auth.py::test_refresh_rejects_user_whose_admin_role_was_removed
+  D:\Captone\DrugTime\.claude\worktrees\peaceful-gould-4829be\backend\.venv\Lib\site-packages\jwt\api_jwt.py:149: InsecureKeyLengthWarning: The HMAC key is 11 bytes long, which is below the minimum recommended length of 32 bytes for SHA256. See RFC 7518 Section 3.2.
+    return self._jws.encode(
+
+tests/unit/test_identity_auth.py::test_refresh_rejects_user_whose_admin_role_was_removed
+  D:\Captone\DrugTime\.claude\worktrees\peaceful-gould-4829be\backend\.venv\Lib\site-packages\jwt\api_jwt.py:370: InsecureKeyLengthWarning: The HMAC key is 11 bytes long, which is below the minimum recommended length of 32 bytes for SHA256. See RFC 7518 Section 3.2.
+    decoded = self.decode_complete(
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+=========================== short test summary info ===========================
+FAILED tests/unit/test_access_logs_api.py::test_admin_access_logs_requires_auth_returns_401_no_store__TC_AL_07
+FAILED tests/unit/test_access_logs_api.py::test_admin_access_logs_non_admin_403_no_store__TC_AL_08
+FAILED tests/unit/test_access_logs_api.py::test_admin_access_logs_returns_page_with_no_store__TC_AL_09
+FAILED tests/unit/test_access_logs_api.py::test_admin_access_logs_rejects_invalid_queries_and_body__TC_AL_11_TC_AL_13
+FAILED tests/unit/test_access_logs_api.py::test_patient_schedules_route_has_no_store_bearer_and_health_scope__TC_AL_04
+FAILED tests/unit/test_access_logs_api.py::test_admin_access_logs_http_filters_and_erased_names__TC_AL_09_to_TC_AL_12
+FAILED tests/unit/test_ai_meal_images_http.py::test_requires_session_401[/meal-images?ids=1]
+FAILED tests/unit/test_ai_meal_images_http.py::test_requires_session_401[/meal-images/42]
+FAILED tests/unit/test_ai_meal_images_pool.py::test_content_endpoint_holds_no_connection_during_storage__AC1
+FAILED tests/unit/test_ai_meal_images_pool.py::test_status_endpoint_holds_at_most_one_connection__AC1
+FAILED tests/unit/test_contract_openapi_semantics.py::test_interaction_contract_keeps_composition_versions_scale_and_q1
+FAILED tests/unit/test_contract_openapi_semantics.py::test_profile_condition_contract_keeps_self_only_no_store_and_error_semantics
+FAILED tests/unit/test_deletion_lifecycle.py::test_verify_has_no_side_effect_until_final_confirmation
+FAILED tests/unit/test_deletion_lifecycle.py::test_cancel_retries_do_not_recreate_links_consents_or_allow_consumed_otp
+FAILED tests/unit/test_deletion_lifecycle.py::test_deadline_is_exclusive_and_lookup_never_cancels
+FAILED tests/unit/test_linked_patients_http.py::test_http_auth_validation_errors_no_store
+FAILED tests/unit/test_medication_http.py::test_missing_authorization_401[get-/patients/251ccd6d-f356-4a8d-9f3d-8785f8e176c0/schedules-None]
+FAILED tests/unit/test_medication_http.py::test_patient_id_must_be_uuid - ass...
+FAILED tests/unit/test_medication_http.py::test_limit_and_cursor_bounds_422[limit=0]
+FAILED tests/unit/test_medication_http.py::test_limit_and_cursor_bounds_422[limit=201]
+FAILED tests/unit/test_medication_http.py::test_limit_and_cursor_bounds_422[limit=x]
+FAILED tests/unit/test_medication_http.py::test_limit_and_cursor_bounds_422[cursor=]
+FAILED tests/unit/test_patient_medications_lookup.py::test_search_query_validation__TC_BE_14[params0]
+FAILED tests/unit/test_patient_medications_lookup.py::test_search_query_validation__TC_BE_14[params1]
+FAILED tests/unit/test_patient_medications_lookup.py::test_search_query_validation__TC_BE_14[params2]
+FAILED tests/unit/test_patient_medications_lookup.py::test_search_query_validation__TC_BE_14[params3]
+FAILED tests/unit/test_patient_medications_lookup.py::test_search_query_validation__TC_BE_14[params4]
+FAILED tests/unit/test_patient_medications_lookup.py::test_search_query_validation__TC_BE_14[params5]
+FAILED tests/unit/test_patient_medications_lookup.py::test_detail_id_validation__TC_BE_14[/catalog/medications/0]
+FAILED tests/unit/test_patient_medications_lookup.py::test_detail_id_validation__TC_BE_14[/medications/0]
+FAILED tests/unit/test_profile_http.py::test_invalid_or_erased_auth[invalid-get-/profile-None]
+FAILED tests/unit/test_profile_http.py::test_invalid_or_erased_auth[invalid-put-/profile-body1]
+FAILED tests/unit/test_profile_http.py::test_invalid_or_erased_auth[invalid-post-/profile/conditions-body2]
+FAILED tests/unit/test_profile_http.py::test_invalid_or_erased_auth[invalid-patch-/profile/conditions/1-body3]
+FAILED tests/unit/test_profile_http.py::test_invalid_or_erased_auth[invalid-delete-/profile/conditions/1-None]
+FAILED tests/unit/test_profile_http.py::test_invalid_or_erased_auth[invalid-get-/conditions-None]
+36 failed, 2817 passed, 9 warnings in 201.68s (0:03:21)

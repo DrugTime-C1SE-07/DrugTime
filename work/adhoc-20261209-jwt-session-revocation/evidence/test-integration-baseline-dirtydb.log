@@ -1,0 +1,415 @@
+﻿FFFF.........F..F.FF                                                     [100%]
+================================== FAILURES ===================================
+__________ test_pending_queue_filters_orders_and_paginates__AC1_AC6 ___________
+
+client = <starlette.testclient.TestClient object at 0x00000258D2F2AE40>
+make = Factory(db=<sqlalchemy.engine.base.Connection object at 0x00000258D2B5DBA0>, _allergens=[])
+admin_auth = (UUID('2810fa4c-0c86-4644-b007-c9f792a73b5c'), {'Authorization': 'Bearer <redacted-jwt>...IsInR5cCI6ImFkbWluX3dlYiIsImlhdCI6MTc5Njg4MzI3NSwiZXhwIjoxNzk2ODg0NDc1fQ.W7YL_m-1omXJ08uhfX04QLkWyT9cJIH7aHRyxfF8cW8'})
+create_request = <function create_request.<locals>.insert at 0x00000258D300C880>
+
+    def test_pending_queue_filters_orders_and_paginates__AC1_AC6(
+        client, make, admin_auth, create_request
+    ):
+        _, headers = admin_auth
+        later = create_request(requested_at=SENT_AT + timedelta(hours=1))
+        patient = make.user(consents=())
+        first = create_request(user_id=patient)
+        second = create_request()
+        for status in ("da_duyet", "tu_choi", "hoan_tat"):
+            create_request(status)
+    
+        page = _page(client, headers, limit=2)
+>       assert page["total"] == 3
+E       assert 44 == 3
+
+tests\integration\test_admin_deletion_requests_api.py:77: AssertionError
+_______ test_pending_queue_reflects_committed_transition__AC2[da_duyet] _______
+
+client = <starlette.testclient.TestClient object at 0x00000258D3026210>
+db = <sqlalchemy.engine.base.Connection object at 0x00000258D2FF3240>
+admin_auth = (UUID('2a35d4db-c0d9-4425-a67c-b4c51a1d59b9'), {'Authorization': 'Bearer <redacted-jwt>...IsInR5cCI6ImFkbWluX3dlYiIsImlhdCI6MTc5Njg4MzI3NiwiZXhwIjoxNzk2ODg0NDc2fQ.-RECQkShDlLBxcy4kGbaFUuMXAujMlGyzJDeMASF394'})
+create_request = <function create_request.<locals>.insert at 0x00000258D31854E0>
+status = 'da_duyet'
+
+    @pytest.mark.parametrize("status", ["da_duyet", "tu_choi"])
+    def test_pending_queue_reflects_committed_transition__AC2(
+        client, db, admin_auth, create_request, status
+    ):
+        admin_id, headers = admin_auth
+        request_id = create_request()
+>       assert [item["id"] for item in _page(client, headers)["items"]] == [request_id]
+E       assert [116, 37, 82, 13, 14, 15, ...] == [116]
+E         
+E         Left contains 19 more items, first extra item: 37
+E         Use -v to get more diff
+
+tests\integration\test_admin_deletion_requests_api.py:99: AssertionError
+_______ test_pending_queue_reflects_committed_transition__AC2[tu_choi] ________
+
+client = <starlette.testclient.TestClient object at 0x00000258D3026AD0>
+db = <sqlalchemy.engine.base.Connection object at 0x00000258D308DF50>
+admin_auth = (UUID('b978d8d9-54ea-4fb4-a8c5-c84c0f2d039c'), {'Authorization': 'Bearer <redacted-jwt>...IsInR5cCI6ImFkbWluX3dlYiIsImlhdCI6MTc5Njg4MzI3NiwiZXhwIjoxNzk2ODg0NDc2fQ.uw5Bg9Kd_TT6Fc_DTFjNxS7RZ5bx0kAQszFfS7F0rmM'})
+create_request = <function create_request.<locals>.insert at 0x00000258D3208720>
+status = 'tu_choi'
+
+    @pytest.mark.parametrize("status", ["da_duyet", "tu_choi"])
+    def test_pending_queue_reflects_committed_transition__AC2(
+        client, db, admin_auth, create_request, status
+    ):
+        admin_id, headers = admin_auth
+        request_id = create_request()
+>       assert [item["id"] for item in _page(client, headers)["items"]] == [request_id]
+E       assert [117, 37, 82, 13, 14, 15, ...] == [117]
+E         
+E         Left contains 19 more items, first extra item: 37
+E         Use -v to get more diff
+
+tests\integration\test_admin_deletion_requests_api.py:99: AssertionError
+_____ test_pending_queue_shows_recorded_deletion_but_not_withdrawal__AC3 ______
+
+client = <starlette.testclient.TestClient object at 0x00000258D2B5F6F0>
+db = <sqlalchemy.engine.base.Connection object at 0x00000258D2B7A6C0>
+make = Factory(db=<sqlalchemy.engine.base.Connection object at 0x00000258D2B7A6C0>, _allergens=[])
+auth = <function _auth at 0x00000258CC859B10>
+admin_auth = (UUID('f4b80621-8919-4907-872d-489e5e9c6e78'), {'Authorization': 'Bearer <redacted-jwt>...IsInR5cCI6ImFkbWluX3dlYiIsImlhdCI6MTc5Njg4MzI3NiwiZXhwIjoxNzk2ODg0NDc2fQ.olg4inczKmEaTNCDyHg_UFvyRSlHTiIifguyd_ZLERU'})
+create_request = <function create_request.<locals>.insert at 0x00000258D3261170>
+
+    def test_pending_queue_shows_recorded_deletion_but_not_withdrawal__AC3(
+        client, db, make, auth, admin_auth, create_request
+    ):
+        _, headers = admin_auth
+        patient = make.user(consents=("ai_meal",))
+        before = _page(client, headers)
+        withdrawn = client.post("/consents/ai_meal/withdraw", headers=auth(patient))
+        assert withdrawn.status_code == 200, withdrawn.text
+        assert _page(client, headers) == before
+    
+        recorded_at = db.execute(text("SELECT clock_timestamp()")).scalar_one()
+        request_id = create_request(user_id=patient, requested_at=recorded_at)
+        page = _page(client, headers)
+        checked_at = db.execute(text("SELECT clock_timestamp()")).scalar_one()
+        assert page["total"] == before["total"] + 1
+>       assert request_id in {item["id"] for item in page["items"]}
+E       assert 118 in {13, 14, 15, 16, 17, 18, ...}
+
+tests\integration\test_admin_deletion_requests_api.py:136: AssertionError
+------------------------------ Captured log call ------------------------------
+WARNING  drugtime.modules.ai_meal.adapters.outbound.redis_meal_cache:redis_meal_cache.py:144 ai_meal cache_invalidate_failed error=TimeoutError
+_________________ test_pending_queue_accepts_query_boundaries _________________
+
+client = <starlette.testclient.TestClient object at 0x00000258D35BFBD0>
+admin_auth = (UUID('1c1bfab6-ba13-47fc-a559-5b900483a345'), {'Authorization': 'Bearer <redacted-jwt>...IsInR5cCI6ImFkbWluX3dlYiIsImlhdCI6MTc5Njg4MzI3NywiZXhwIjoxNzk2ODg0NDc3fQ.AuglEBIEok5Bga5q_H0z3-mQkdLl2ieQO7KlVeTOTP0'})
+create_request = <function create_request.<locals>.insert at 0x00000258D368ECF0>
+
+    def test_pending_queue_accepts_query_boundaries(client, admin_auth, create_request):
+        _, headers = admin_auth
+        create_request()
+        assert len(_page(client, headers, skip=0, limit=1)["items"]) == 1
+>       assert _page(client, headers, skip=1, limit=100) == {"items": [], "total": 1}
+E       AssertionError: assert {'items': [{'..., 'total': 42} == {'items': [], 'total': 1}
+E         
+E         Differing items:
+E         {'items': [{'id': 37, 'user_id': 'b8cb18af-0664-4fe4-9bed-a35a50ad24ba', 'requested_at': '2026-11-09T11:01:55.531110+0...id': '92685441-93f3-460b-bebf-ee7f028f0dae', 'requested_at': '2026-11-11T10:00:00+07:00', 'status': 'cho_duyet'}, ...]} != {'items': []}
+E         {'total': 42} != {'total': 1}
+E         Use -v to get more diff
+
+tests\integration\test_admin_deletion_requests_api.py:221: AssertionError
+___________ test_admin_role_revocation_applies_on_next_request__AC8 ___________
+
+client = <starlette.testclient.TestClient object at 0x00000258D36319D0>
+db = <sqlalchemy.engine.base.Connection object at 0x00000258D2B7A3F0>
+make = Factory(db=<sqlalchemy.engine.base.Connection object at 0x00000258D2B7A3F0>, _allergens=[])
+auth = <function _auth at 0x00000258CC859B10>
+
+    def test_admin_role_revocation_applies_on_next_request__AC8(client, db, make, auth):
+        admin = make.user(admin=True)
+        headers = auth(admin)
+>       assert client.get("/admin/catalog/sync-runs", headers=headers).status_code == 200
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests\integration\test_catalog_sync_history.py:85: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+D:\Captone\DrugTime\.claude\worktrees\peaceful-gould-4829be\backend\.venv\Lib\site-packages\httpx\_client.py:1053: in get
+    return self.request(
+D:\Captone\DrugTime\.claude\worktrees\peaceful-gould-4829be\backend\.venv\Lib\site-packages\starlette\testclient.py:518: in request
+    return super().request(
+D:\Captone\DrugTime\.claude\worktrees\peaceful-gould-4829be\backend\.venv\Lib\site-packages\httpx\_client.py:825: in request
+    return self.send(request, auth=auth, follow_redirects=follow_redirects)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+D:\Captone\DrugTime\.claude\worktrees\peaceful-gould-4829be\backend\.venv\Lib\site-packages\httpx\_client.py:928: in send
+    raise exc
+D:\Captone\DrugTime\.claude\worktrees\peaceful-gould-4829be\backend\.venv\Lib\site-packages\httpx\_client.py:922: in send
+    response.read()
+D:\Captone\DrugTime\.claude\worktrees\peaceful-gould-4829be\backend\.venv\Lib\site-packages\httpx\_models.py:881: in read
+    self._content = b"".join(self.iter_bytes())
+                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+D:\Captone\DrugTime\.claude\worktrees\peaceful-gould-4829be\backend\.venv\Lib\site-packages\httpx\_models.py:897: in iter_bytes
+    for raw_bytes in self.iter_raw():
+                     ^^^^^^^^^^^^^^^
+D:\Captone\DrugTime\.claude\worktrees\peaceful-gould-4829be\backend\.venv\Lib\site-packages\httpx\_models.py:951: in iter_raw
+    for raw_stream_bytes in self.stream:
+                            ^^^^^^^^^^^
+D:\Captone\DrugTime\.claude\worktrees\peaceful-gould-4829be\backend\.venv\Lib\site-packages\httpx\_client.py:153: in __iter__
+    for chunk in self._stream:
+                 ^^^^^^^^^^^^
+D:\Captone\DrugTime\.claude\worktrees\peaceful-gould-4829be\backend\.venv\Lib\site-packages\starlette\testclient.py:384: in iter_body
+    exit_stack.close()
+..\..\..\..\..\..\..\Programs\Python\Python314\Lib\contextlib.py:627: in close
+    self.__exit__(None, None, None)
+..\..\..\..\..\..\..\Programs\Python\Python314\Lib\contextlib.py:619: in __exit__
+    raise exc
+..\..\..\..\..\..\..\Programs\Python\Python314\Lib\contextlib.py:604: in __exit__
+    if cb(*exc_details):
+       ^^^^^^^^^^^^^^^^
+D:\Captone\DrugTime\.claude\worktrees\peaceful-gould-4829be\backend\.venv\Lib\site-packages\starlette\testclient.py:399: in close_app
+    raise exception
+D:\Captone\DrugTime\.claude\worktrees\peaceful-gould-4829be\backend\.venv\Lib\site-packages\anyio\from_thread.py:272: in _call_func
+    retval = await retval_or_awaitable
+             ^^^^^^^^^^^^^^^^^^^^^^^^^
+D:\Captone\DrugTime\.claude\worktrees\peaceful-gould-4829be\backend\.venv\Lib\site-packages\starlette\testclient.py:366: in run_app
+    await self.app(scope, receive, send)
+D:\Captone\DrugTime\.claude\worktrees\peaceful-gould-4829be\backend\.venv\Lib\site-packages\fastapi\applications.py:1221: in __call__
+    await super().__call__(scope, receive, send)
+D:\Captone\DrugTime\.claude\worktrees\peaceful-gould-4829be\backend\.venv\Lib\site-packages\starlette\applications.py:96: in __call__
+    await self.middleware_stack(scope, receive, send)
+D:\Captone\DrugTime\.claude\worktrees\peaceful-gould-4829be\backend\.venv\Lib\site-packages\starlette\middleware\errors.py:186: in __call__
+    raise exc
+D:\Captone\DrugTime\.claude\worktrees\peaceful-gould-4829be\backend\.venv\Lib\site-packages\starlette\middleware\errors.py:164: in __call__
+    await self.app(scope, receive, _send)
+D:\Captone\DrugTime\.claude\worktrees\peaceful-gould-4829be\backend\.venv\Lib\site-packages\fastapi\telemetry\_asgi.py:164: in __call__
+    await self.app(scope, receive, send)
+D:\Captone\DrugTime\.claude\worktrees\peaceful-gould-4829be\backend\.venv\Lib\site-packages\fastapi\_body_limit.py:80: in __call__
+    await self.app(scope, receive, send)
+D:\Captone\DrugTime\.claude\worktrees\peaceful-gould-4829be\backend\.venv\Lib\site-packages\starlette\middleware\base.py:203: in __call__
+    response = await self.dispatch_func(request, call_next)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+src\drugtime\main.py:129: in sensitive_no_store
+    return await call_next(request)
+           ^^^^^^^^^^^^^^^^^^^^^^^^
+D:\Captone\DrugTime\.claude\worktrees\peaceful-gould-4829be\backend\.venv\Lib\site-packages\starlette\middleware\base.py:179: in call_next
+    raise app_exc from app_exc.__cause__ or app_exc.__context__
+D:\Captone\DrugTime\.claude\worktrees\peaceful-gould-4829be\backend\.venv\Lib\site-packages\starlette\middleware\base.py:149: in coro
+    await self.app(scope, receive_or_disconnect, send_no_error)
+D:\Captone\DrugTime\.claude\worktrees\peaceful-gould-4829be\backend\.venv\Lib\site-packages\starlette\middleware\exceptions.py:63: in __call__
+    await wrap_app_handling_exceptions(self.app, conn)(scope, receive, send)
+D:\Captone\DrugTime\.claude\worktrees\peaceful-gould-4829be\backend\.venv\Lib\site-packages\starlette\_exception_handler.py:53: in wrapped_app
+    raise exc
+D:\Captone\DrugTime\.claude\worktrees\peaceful-gould-4829be\backend\.venv\Lib\site-packages\starlette\_exception_handler.py:42: in wrapped_app
+    await app(scope, receive, sender)
+D:\Captone\DrugTime\.claude\worktrees\peaceful-gould-4829be\backend\.venv\Lib\site-packages\fastapi\middleware\asyncexitstack.py:18: in __call__
+    await self.app(scope, receive, send)
+D:\Captone\DrugTime\.claude\worktrees\peaceful-gould-4829be\backend\.venv\Lib\site-packages\starlette\routing.py:683: in __call__
+    await self.middleware_stack(scope, receive, send)
+D:\Captone\DrugTime\.claude\worktrees\peaceful-gould-4829be\backend\.venv\Lib\site-packages\fastapi\routing.py:2965: in app
+    await route.handle(scope, receive, send)
+D:\Captone\DrugTime\.claude\worktrees\peaceful-gould-4829be\backend\.venv\Lib\site-packages\fastapi\routing.py:1922: in handle
+    await self.original_router.handle(scope, receive, send)
+D:\Captone\DrugTime\.claude\worktrees\peaceful-gould-4829be\backend\.venv\Lib\site-packages\fastapi\routing.py:3051: in handle
+    await included_router._handle_selected(scope, receive, send)
+D:\Captone\DrugTime\.claude\worktrees\peaceful-gould-4829be\backend\.venv\Lib\site-packages\fastapi\routing.py:1936: in _handle_selected
+    await route.handle(scope, receive, send)
+D:\Captone\DrugTime\.claude\worktrees\peaceful-gould-4829be\backend\.venv\Lib\site-packages\fastapi\routing.py:1922: in handle
+    await self.original_router.handle(scope, receive, send)
+D:\Captone\DrugTime\.claude\worktrees\peaceful-gould-4829be\backend\.venv\Lib\site-packages\fastapi\routing.py:3051: in handle
+    await included_router._handle_selected(scope, receive, send)
+D:\Captone\DrugTime\.claude\worktrees\peaceful-gould-4829be\backend\.venv\Lib\site-packages\fastapi\routing.py:1951: in _handle_selected
+    await original_route.handle(scope, receive, send)
+D:\Captone\DrugTime\.claude\worktrees\peaceful-gould-4829be\backend\.venv\Lib\site-packages\fastapi\routing.py:1379: in handle
+    await effective_context.app(scope, receive, send)
+D:\Captone\DrugTime\.claude\worktrees\peaceful-gould-4829be\backend\.venv\Lib\site-packages\fastapi\routing.py:179: in app
+    await wrap_app_handling_exceptions(app, request)(scope, receive, send)
+D:\Captone\DrugTime\.claude\worktrees\peaceful-gould-4829be\backend\.venv\Lib\site-packages\starlette\_exception_handler.py:53: in wrapped_app
+    raise exc
+D:\Captone\DrugTime\.claude\worktrees\peaceful-gould-4829be\backend\.venv\Lib\site-packages\starlette\_exception_handler.py:42: in wrapped_app
+    await app(scope, receive, sender)
+D:\Captone\DrugTime\.claude\worktrees\peaceful-gould-4829be\backend\.venv\Lib\site-packages\fastapi\routing.py:165: in app
+    response = await f(request)
+               ^^^^^^^^^^^^^^^^
+D:\Captone\DrugTime\.claude\worktrees\peaceful-gould-4829be\backend\.venv\Lib\site-packages\fastapi\routing.py:769: in app
+    raw_response = await run_endpoint_function(
+D:\Captone\DrugTime\.claude\worktrees\peaceful-gould-4829be\backend\.venv\Lib\site-packages\fastapi\routing.py:390: in run_endpoint_function
+    return await run_in_threadpool(
+D:\Captone\DrugTime\.claude\worktrees\peaceful-gould-4829be\backend\.venv\Lib\site-packages\starlette\concurrency.py:34: in run_in_threadpool
+    return await anyio.to_thread.run_sync(func)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+D:\Captone\DrugTime\.claude\worktrees\peaceful-gould-4829be\backend\.venv\Lib\site-packages\anyio\to_thread.py:65: in run_sync
+    return await get_async_backend().run_sync_in_worker_thread(
+D:\Captone\DrugTime\.claude\worktrees\peaceful-gould-4829be\backend\.venv\Lib\site-packages\anyio\_backends\_asyncio.py:2779: in run_sync_in_worker_thread
+    return await future
+           ^^^^^^^^^^^^
+D:\Captone\DrugTime\.claude\worktrees\peaceful-gould-4829be\backend\.venv\Lib\site-packages\anyio\_backends\_asyncio.py:1124: in run
+    result = context.run(func, *args)
+             ^^^^^^^^^^^^^^^^^^^^^^^^
+D:\Captone\DrugTime\.claude\worktrees\peaceful-gould-4829be\backend\.venv\Lib\site-packages\fastapi\telemetry\_api.py:251: in _run_sync_endpoint
+    return function(**arguments)
+           ^^^^^^^^^^^^^^^^^^^^^
+src\drugtime\modules\catalog\adapters\inbound\http.py:122: in get_catalog_sync_runs
+    page = list_sync_runs(
+src\drugtime\modules\catalog\application\list_sync_runs.py:34: in list_sync_runs
+    return reader.list_runs(uow, source=source, status=status, limit=limit, offset=offset)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+src\drugtime\modules\catalog\adapters\outbound\sql_sync_runs.py:64: in list_runs
+    source=CatalogSyncSource(row.source),
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+..\..\..\..\..\..\..\Programs\Python\Python314\Lib\enum.py:708: in __call__
+    return cls.__new__(cls, value)
+           ^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+cls = <enum 'CatalogSyncSource'>, value = 'qd_5948'
+
+    def __new__(cls, value):
+        # all enum instances are actually created during class construction
+        # without calling this method; this method is called by the metaclass'
+        # __call__ (i.e. Color(3) ), and by pickle
+        if type(value) is cls:
+            # For lookups like Color(Color.RED)
+            return value
+        # by-value search for a matching enum member
+        # see if it's in the reverse mapping (for hashable values)
+        try:
+            return cls._value2member_map_[value]
+        except KeyError:
+            # Not found, no need to do long O(n) search
+            pass
+        except TypeError:
+            # not there, now do long search -- O(n) behavior
+            for name, unhashable_values in cls._unhashable_values_map_.items():
+                if value in unhashable_values:
+                    return cls[name]
+            for name, member in cls._member_map_.items():
+                if value == member._value_:
+                    return cls[name]
+        # still not found -- verify that members exist, in-case somebody got here mistakenly
+        # (such as via super when trying to override __new__)
+        if not cls._member_map_:
+            if getattr(cls, '_%s__in_progress' % cls.__name__, False):
+                raise TypeError('do not use `super().__new__; call the appropriate __new__ directly') from None
+            raise TypeError("%r has no members defined" % cls)
+        #
+        # still not found -- try _missing_ hook
+        try:
+            exc = None
+            result = cls._missing_(value)
+        except Exception as e:
+            exc = e
+            result = None
+        try:
+            if isinstance(result, cls):
+                return result
+            elif (
+                    Flag is not None and issubclass(cls, Flag)
+                    and cls._boundary_ is EJECT and isinstance(result, int)
+                ):
+                return result
+            else:
+                ve_exc = ValueError("%r is not a valid %s" % (value, cls.__qualname__))
+                if result is None and exc is None:
+>                   raise ve_exc
+E                   ValueError: 'qd_5948' is not a valid CatalogSyncSource
+
+..\..\..\..\..\..\..\Programs\Python\Python314\Lib\enum.py:1193: ValueError
+_____________ test_only_one_running_catalog_sync_per_source__AC4 ______________
+
+admin_engine = Engine(postgresql+psycopg://postgres:***@127.0.0.1:54322/postgres)
+transactional_engine = Engine(postgresql+psycopg://postgres:***@127.0.0.1:54322/postgres)
+
+    def test_only_one_running_catalog_sync_per_source__AC4(admin_engine, transactional_engine):
+        repository = CatalogSyncRepository()
+        first_run_id = None
+    
+        try:
+            with _uow(transactional_engine) as first_uow:
+                first_run_id = repository.start_run(first_uow, SOURCE, "scheduler")
+            with _uow(transactional_engine) as second_uow:
+                second_run_id = repository.start_run(second_uow, SOURCE, "scheduler")
+    
+>           assert first_run_id is not None
+E           assert None is not None
+
+tests\integration\test_catalog_sync_scheduling.py:55: AssertionError
+_________________ test_catalog_redelivery_is_idempotent__AC5 __________________
+
+admin_engine = Engine(postgresql+psycopg://postgres:***@127.0.0.1:54322/postgres)
+transactional_engine = Engine(postgresql+psycopg://postgres:***@127.0.0.1:54322/postgres)
+
+    def test_catalog_redelivery_is_idempotent__AC5(admin_engine, transactional_engine):
+        source_ref = f"test-{uuid4().hex}"
+        payload = json.dumps(
+            {
+                "result": {
+                    "items": [
+                        {
+                            "soDangKy": source_ref,
+                            "tenThuoc": "Thuốc kiểm thử đồng bộ",
+                            "thongTinThuocCoBan": {
+                                "hoatChatChinh": "Hoạt chất thử",
+                                "hamLuong": "5 mg",
+                                "dangBaoChe": "Viên nén",
+                                "dongGoi": "Hộp 10 viên",
+                            },
+                            "congTySanXuat": {
+                                "tenCongTySanXuat": "Nhà sản xuất thử",
+                                "nuocSanXuat": "Việt Nam",
+                            },
+                            "isDaRutSoDangKy": False,
+                        },
+                        # Một dòng không hợp lệ giữ test độc lập với dữ liệu catalog khác:
+                        # service sẽ không soft-delete khi snapshot có bản ghi lỗi.
+                        {"soDangKy": None, "tenThuoc": None},
+                    ]
+                }
+            }
+        ).encode()
+    
+        from drugtime.modules.catalog.parsers.dav_drugbank import parse
+    
+        uow_factory = lambda: _uow(transactional_engine)  # noqa: E731
+        fetch = lambda: [payload]  # noqa: E731
+    
+        run_sync(uow_factory, source=SOURCE, fetch=fetch, parse=parse)
+        run_sync(uow_factory, source=SOURCE, fetch=fetch, parse=parse)
+    
+        with admin_engine.connect() as connection:
+            medication_count = connection.execute(
+                text(
+                    "SELECT count(*) FROM medications "
+                    "WHERE source=:source AND source_ref=:source_ref"
+                ),
+                {"source": SOURCE, "source_ref": source_ref},
+            ).scalar_one()
+            running_count = connection.execute(
+                text(
+                    "SELECT count(*) FROM catalog_sync_runs "
+                    "WHERE source=:source AND status='dang_chay'"
+                ),
+                {"source": SOURCE},
+            ).scalar_one()
+            successful_runs = connection.execute(
+                text(
+                    "SELECT count(*) FROM catalog_sync_runs "
+                    "WHERE source=:source AND status='thanh_cong'"
+                ),
+                {"source": SOURCE},
+            ).scalar_one()
+    
+>       assert medication_count == 1
+E       assert 0 == 1
+
+tests\integration\test_catalog_sync_scheduling.py:131: AssertionError
+============================== warnings summary ===============================
+tests/integration/test_admin_deletion_requests_api.py::test_pending_queue_filters_orders_and_paginates__AC1_AC6
+  D:\Captone\DrugTime\.claude\worktrees\peaceful-gould-4829be\backend\.venv\Lib\site-packages\fastapi\testclient.py:1: StarletteDeprecationWarning: Using `httpx` with `starlette.testclient` is deprecated; install `httpx2` instead.
+    from starlette.testclient import TestClient as TestClient  # noqa
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+=========================== short test summary info ===========================
+FAILED tests/integration/test_admin_deletion_requests_api.py::test_pending_queue_filters_orders_and_paginates__AC1_AC6
+FAILED tests/integration/test_admin_deletion_requests_api.py::test_pending_queue_reflects_committed_transition__AC2[da_duyet]
+FAILED tests/integration/test_admin_deletion_requests_api.py::test_pending_queue_reflects_committed_transition__AC2[tu_choi]
+FAILED tests/integration/test_admin_deletion_requests_api.py::test_pending_queue_shows_recorded_deletion_but_not_withdrawal__AC3
+FAILED tests/integration/test_admin_deletion_requests_api.py::test_pending_queue_accepts_query_boundaries
+FAILED tests/integration/test_catalog_sync_history.py::test_admin_role_revocation_applies_on_next_request__AC8
+FAILED tests/integration/test_catalog_sync_scheduling.py::test_only_one_running_catalog_sync_per_source__AC4
+FAILED tests/integration/test_catalog_sync_scheduling.py::test_catalog_redelivery_is_idempotent__AC5
+8 failed, 12 passed, 1 warning in 9.99s
