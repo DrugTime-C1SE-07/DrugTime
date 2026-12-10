@@ -1,0 +1,31 @@
+== ref + structure check
+unresolved refs: []
+duplicate operationIds: set()
+/auth/mobile/session/refresh ['200', '401', '422', '503']
+/auth/logout ['204', '401', '403', '503']
+/auth/logout-all ['204', '401', '403', '503']
+exit=0
+== backend contract tests (expected to reflect backend not yet implemented)
+tests\unit\test_contract_auth.py:12: in <module>
+    from drugtime.main import create_app
+src\drugtime\main.py:11: in <module>
+    from drugtime.modules.ai_meal import api as ai_meal
+src\drugtime\modules\ai_meal\api.py:8: in <module>
+    from drugtime.modules.ai_meal.adapters.inbound.http import get_meal_cache
+src\drugtime\modules\ai_meal\adapters\inbound\http.py:26: in <module>
+    from drugtime.modules.ai_meal.adapters.outbound.claude_suggester import ClaudeMealSuggester
+src\drugtime\modules\ai_meal\adapters\outbound\claude_suggester.py:14: in <module>
+    import anthropic
+E   ModuleNotFoundError: No module named 'anthropic'
+=========================== short test summary info ===========================
+ERROR tests/unit/test_contract_auth.py
+!!!!!!!!!!!!!!!!!!! Interrupted: 1 error during collection !!!!!!!!!!!!!!!!!!!!
+1 error in 4.38s
+exit=2
+
+== re-check after flattening MobileAppSession (allOf -> object)
+refs: 789 unresolved: []
+allOf in MobileAppSession: False
+MobileAuthResult.session -> {'$ref': '#/components/schemas/MobileAppSession'}
+AdminAuthResult.session -> {'$ref': '#/components/schemas/AppSession'}
+exit=0

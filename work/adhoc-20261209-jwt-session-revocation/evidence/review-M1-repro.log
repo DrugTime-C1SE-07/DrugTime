@@ -1,0 +1,25 @@
+refresh(B) -> 401 | reason: reuse_detected
+F
+================================== FAILURES ===================================
+___________________ test_m1_first_successor_token_survives ____________________
+
+world = (<tests.unit.test_identity_sessions.FakeSessions object at 0x000001B555E481A0>, <tests.unit.test_identity_sessions.FakeUsers object at 0x000001B555E48050>, UUID('35c27272-05a2-45b5-99a0-23309e360b52'))
+
+    def test_m1_first_successor_token_survives(world):
+        sessions, users, user_id = world
+        sid, token_a = _login(sessions, user_id)
+        b = _refresh(sessions, users, token_a, T0 + timedelta(minutes=16))  # CURRENT
+        c = _refresh(sessions, users, token_a, T0 + timedelta(minutes=16, seconds=1))  # GRACE
+        assert b and c
+        token_b = b["session"]["refresh_token"]
+        # Store c\u1ee7a app gi\u1eef B (b\xean ghi sau c\xf9ng); 15 ph\xfat sau refresh b\u1eb1ng B.
+        result = _refresh(sessions, users, token_b, T0 + timedelta(minutes=31))
+        print("refresh(B) ->", "200" if result else "401", "| reason:", sessions.reasons.get(sid))
+>       assert result is not None, f"B b\u1ecb t\u1eeb ch\u1ed1i, phi\xean: {sessions.reasons.get(sid)}"
+E       AssertionError: B b\u1ecb t\u1eeb ch\u1ed1i, phi\xean: reuse_detected
+E       assert None is not None
+
+..\work\adhoc-20261209-jwt-session-revocation\scratch\test_review_m1_repro.py:17: AssertionError
+=========================== short test summary info ===========================
+FAILED ::test_m1_first_successor_token_survives - AssertionError: B b\u1ecb t\u1eeb ch\u1ed1...
+1 failed in 0.90s

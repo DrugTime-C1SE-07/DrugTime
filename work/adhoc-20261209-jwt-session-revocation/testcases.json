@@ -1,0 +1,439 @@
+{
+  "project": "DrugTime",
+  "functions": [
+    {
+      "code": "SESSION",
+      "name": "Phiên đăng nhập mobile",
+      "sheet": "Phiên đăng nhập mobile",
+      "description": "Access token 15 phút + refresh token xoay vòng (trượt 14 ngày, trần 90 ngày, cửa sổ chịu lỗi 30 giây), đăng xuất một/mọi phiên, thu hồi có hiệu lực ngay",
+      "created_by": "Ngọc Việt",
+      "created_date": "2026-12-10",
+      "reviewed_by": "",
+      "reviewed_date": "",
+      "priority": "High",
+      "remarks": "Test tích hợp chạy trên Supabase local (Kiri). Các ca trên thiết bị thật để Pending.",
+      "ep": [
+        {
+          "field": "refresh_token",
+          "valid": [
+            "Token hiện hành của phiên còn hạn",
+            "Token liền trước, gửi lại trong 30 giây sau khi xoay"
+          ],
+          "invalid": [
+            "sid không tồn tại",
+            "Không đúng dạng <sid>.<secret>",
+            "sid không phải UUID",
+            "Đúng sid, sai secret",
+            "Phiên quá hạn refresh",
+            "Phiên đã đăng xuất",
+            "Token liền trước, gửi lại sau 30 giây",
+            "Token cũ hơn token liền trước",
+            "Access token admin_web"
+          ]
+        },
+        {
+          "field": "Authorization (bearer)",
+          "valid": [
+            "Access token mobile có sid của phiên còn hiệu lực",
+            "Access token admin_web"
+          ],
+          "invalid": [
+            "Access token mobile không có sid",
+            "Access token của phiên đã thu hồi",
+            "Access token của tài khoản đã xóa"
+          ]
+        }
+      ],
+      "decision_tables": [
+        {
+          "title": "Kết quả refresh theo trạng thái phiên",
+          "conditions": [
+            {
+              "name": "Phiên còn hạn và chưa thu hồi?",
+              "values": [
+                "No",
+                "Yes",
+                "Yes",
+                "Yes"
+              ]
+            },
+            {
+              "name": "Token gửi lên là",
+              "values": [
+                "-",
+                "hiện hành",
+                "liền trước",
+                "liền trước"
+              ]
+            },
+            {
+              "name": "Trong 30 giây sau khi xoay?",
+              "values": [
+                "-",
+                "-",
+                "Yes",
+                "No"
+              ]
+            }
+          ],
+          "actions": [
+            {
+              "name": "401 Invalid or expired session, không đổi phiên",
+              "rules": [
+                1
+              ]
+            },
+            {
+              "name": "200, cấp cặp token mới, giữ sid",
+              "rules": [
+                2,
+                3
+              ]
+            },
+            {
+              "name": "401 và thu hồi phiên (reuse_detected)",
+              "rules": [
+                4
+              ]
+            }
+          ]
+        }
+      ],
+      "cases": [
+        {
+          "id": "TC-SESSION-01",
+          "description": "Đăng nhập OTP mở phiên và trả refresh token",
+          "precondition": "Tài khoản user đã có hồ sơ; Supabase local đang chạy",
+          "steps": [
+            "POST /auth/mobile/verify với email + OTP + device_id",
+            "Đọc bảng auth_sessions của user",
+            "Giải mã access token"
+          ],
+          "data": "device_id = UUID v4 ngẫu nhiên",
+          "expected": "200; session có access_token (typ=mobile, có sid, exp-iat=900), refresh_token, refresh_expires_at ≈ now+14 ngày; đúng 1 dòng auth_sessions với device_id đã gửi",
+          "actual": "Như kỳ vọng",
+          "status": "Pass",
+          "comments": "AC1 · EP (3) · test_verify_opens_session_and_returns_refresh__AC1"
+        },
+        {
+          "id": "TC-SESSION-02",
+          "description": "Gọi API cần đăng nhập bằng access token của phiên còn hiệu lực",
+          "precondition": "Đã đăng nhập (TC-SESSION-01)",
+          "steps": [
+            "GET /medications với Authorization: Bearer <access_token>"
+          ],
+          "data": "access_token vừa cấp",
+          "expected": "200",
+          "actual": "200",
+          "status": "Pass",
+          "comments": "AC2 · EP (3) · test_access_token_with_active_session_accepted__AC2"
+        },
+        {
+          "id": "TC-SESSION-03",
+          "description": "Refresh bằng token hiện hành xoay token và trượt hạn",
+          "precondition": "Phiên tạo 10 ngày trước, còn 4 ngày hạn refresh",
+          "steps": [
+            "POST /auth/mobile/session/refresh với refresh_token hiện hành",
+            "Đọc dòng auth_sessions",
+            "GET /medications bằng access token mới"
+          ],
+          "data": "refresh_token hiện hành",
+          "expected": "200; refresh_token mới khác cũ, cùng sid; previous_refresh_token_hash = hash cũ; refresh_expires_at ≈ now+14 ngày; access mới gọi API được 200",
+          "actual": "Như kỳ vọng",
+          "status": "Pass",
+          "comments": "AC3 · EP (1) · Decision Table (R2) · test_refresh_rotates_and_slides_expiry__AC3"
+        },
+        {
+          "id": "TC-SESSION-04",
+          "description": "Refresh sau 14 ngày không dùng bị từ chối",
+          "precondition": "Phiên có refresh_expires_at = now − 1 giây",
+          "steps": [
+            "POST /auth/mobile/session/refresh"
+          ],
+          "data": "refresh_token hiện hành của phiên",
+          "expected": "401 {\"detail\":\"Invalid or expired session\"}",
+          "actual": "401 Invalid or expired session",
+          "status": "Pass",
+          "comments": "AC3a · BVA (max+1) · EP (9) · Decision Table (R1) · test_refresh_after_14_idle_days_rejected__AC3a"
+        },
+        {
+          "id": "TC-SESSION-05",
+          "description": "Hạn refresh không vượt trần 90 ngày từ lúc đăng nhập",
+          "precondition": "Phiên tạo 80 ngày trước",
+          "steps": [
+            "POST /auth/mobile/session/refresh",
+            "Đặt created_at = now − 91 ngày, refresh_expires_at = created_at + 90 ngày",
+            "Refresh lại bằng token mới"
+          ],
+          "data": "created_at = now − 80 ngày, rồi now − 91 ngày",
+          "expected": "Lần 1: 200, refresh_expires_at = created_at + 90 ngày (không phải now + 14). Lần 2: 401 Invalid or expired session",
+          "actual": "Như kỳ vọng",
+          "status": "Pass",
+          "comments": "AC3b · BVA (max, max+1) · test_refresh_capped_at_90_days__AC3b"
+        },
+        {
+          "id": "TC-SESSION-06",
+          "description": "Gửi lại token cũ sau cửa sổ 30 giây thu hồi cả phiên",
+          "precondition": "Đã xoay A→B; rotated_at = now − 31 giây",
+          "steps": [
+            "POST refresh với token A",
+            "Đọc dòng auth_sessions",
+            "GET /medications bằng access của B",
+            "POST refresh với token B"
+          ],
+          "data": "Token A (liền trước), 31 giây sau khi xoay",
+          "expected": "401; revoked_reason = reuse_detected đã commit; access B → 401; refresh B → 401",
+          "actual": "Như kỳ vọng",
+          "status": "Pass",
+          "comments": "AC4 · BVA (max+1) · EP (11) · Decision Table (R4) · test_reuse_after_grace_revokes_session_and_access__AC4"
+        },
+        {
+          "id": "TC-SESSION-07",
+          "description": "Gửi token cũ hơn token liền trước thu hồi phiên",
+          "precondition": "Đã xoay A→B→C",
+          "steps": [
+            "POST refresh với token A",
+            "GET /medications bằng access của C"
+          ],
+          "data": "Token A",
+          "expected": "401; phiên reuse_detected; access C → 401",
+          "actual": "Như kỳ vọng",
+          "status": "Pass",
+          "comments": "AC4 · EP (12) · test_reuse_of_older_token_revokes_session__AC4"
+        },
+        {
+          "id": "TC-SESSION-08",
+          "description": "Gửi lại token cũ trong 30 giây (mất phản hồi do mạng) vẫn thành công",
+          "precondition": "Vừa xoay A→B",
+          "steps": [
+            "POST refresh với token A",
+            "Đọc dòng auth_sessions",
+            "GET /medications bằng access mới"
+          ],
+          "data": "Token A, ngay sau khi xoay",
+          "expected": "200; refresh_token trả về đúng bằng token B của lần xoay trước; phiên không bị thu hồi; rotated_at và hash hiện hành không đổi; access mới gọi được 200",
+          "actual": "Như kỳ vọng (sau P28)",
+          "status": "Pass",
+          "comments": "AC5 · BVA (max) · EP (2) · Decision Table (R3) · test_previous_token_within_grace_succeeds__AC5"
+        },
+        {
+          "id": "TC-SESSION-09",
+          "description": "Mọi refresh token không hợp lệ trả cùng một thông báo",
+          "precondition": "Có một phiên đã hết hạn và một phiên đã đăng xuất",
+          "steps": [
+            "POST refresh lần lượt với 6 token trong Test Data"
+          ],
+          "data": "<uuid ngẫu nhiên>.xxx; not-a-token; abc.def; <sid đúng>.yyy; token phiên hết hạn; token phiên đã đăng xuất",
+          "expected": "Cả 6 trả 401 với cùng detail \"Invalid or expired session\"",
+          "actual": "6/6 trả 401 Invalid or expired session",
+          "status": "Pass",
+          "comments": "AC6 · EP (5,6,7,8,9,10) · test_refresh_rejects_unknown_malformed_expired_revoked_with_same_detail__AC6"
+        },
+        {
+          "id": "TC-SESSION-10",
+          "description": "Đăng xuất chỉ thu hồi phiên hiện tại",
+          "precondition": "Cùng tài khoản đăng nhập trên 2 máy (phiên A, B)",
+          "steps": [
+            "POST /auth/logout bằng access A",
+            "GET /medications bằng access A",
+            "Refresh bằng token A",
+            "GET /medications và refresh bằng B"
+          ],
+          "data": "Phiên A, B",
+          "expected": "logout 204; A → 401 ở request kế tiếp (cả access lẫn refresh); B vẫn 200",
+          "actual": "Như kỳ vọng",
+          "status": "Pass",
+          "comments": "AC7 · EP (15) · test_logout_revokes_only_current_session__AC7"
+        },
+        {
+          "id": "TC-SESSION-11",
+          "description": "Đăng xuất mọi thiết bị thu hồi mọi phiên của tài khoản",
+          "precondition": "Tài khoản có 2 phiên; tài khoản khác có 1 phiên",
+          "steps": [
+            "POST /auth/logout-all bằng một phiên",
+            "Gọi API và refresh bằng cả 2 phiên",
+            "Gọi API bằng phiên tài khoản khác"
+          ],
+          "data": "2 phiên cùng user + 1 phiên user khác",
+          "expected": "204; mọi dòng của user có revoked_reason = logout_all; 2 phiên → 401; tài khoản khác vẫn 200",
+          "actual": "Như kỳ vọng",
+          "status": "Pass",
+          "comments": "AC8 · test_logout_all_revokes_every_session__AC8"
+        },
+        {
+          "id": "TC-SESSION-12",
+          "description": "Luồng xóa tài khoản (worker_role) xóa mọi phiên",
+          "precondition": "Tài khoản có 2 phiên, yêu cầu xóa quá hạn hủy",
+          "steps": [
+            "Chạy execute_erasure bằng worker_role",
+            "Đếm auth_sessions của user",
+            "GET /medications bằng access cũ"
+          ],
+          "data": "Yêu cầu xóa requested_at = now − 31 ngày",
+          "expected": "0 dòng auth_sessions; access cũ → 401",
+          "actual": "Như kỳ vọng",
+          "status": "Pass",
+          "comments": "AC9, AC18 · test_erasure_deletes_auth_sessions_as_worker_role"
+        },
+        {
+          "id": "TC-SESSION-13",
+          "description": "Tài khoản đã xóa mà còn phiên sót vẫn bị từ chối",
+          "precondition": "User có phiên, sau đó bị đánh dấu erased",
+          "steps": [
+            "GET /medications bằng access",
+            "POST refresh"
+          ],
+          "data": "users.erased_at = now()",
+          "expected": "Cả hai 401",
+          "actual": "Như kỳ vọng",
+          "status": "Pass",
+          "comments": "AC9 · EP (16) · test_erased_account_sessions_rejected__AC9"
+        },
+        {
+          "id": "TC-SESSION-14",
+          "description": "Phiên admin_web không đổi và không dùng được cho API phiên mobile",
+          "precondition": "Tài khoản admin có access token admin_web",
+          "steps": [
+            "GET /admin/access-logs bằng token admin",
+            "POST refresh mobile với token admin",
+            "POST /auth/logout và /auth/logout-all bằng token admin"
+          ],
+          "data": "Access token admin_web",
+          "expected": "access-logs 200; refresh 401; logout 403; logout-all 403",
+          "actual": "Như kỳ vọng",
+          "status": "Pass",
+          "comments": "AC10 · EP (4,13) · test_admin_flow_unchanged_and_cross_type_rejected__AC10"
+        },
+        {
+          "id": "TC-SESSION-15",
+          "description": "Access token mobile kiểu cũ (không có sid) bị từ chối",
+          "precondition": "User tồn tại",
+          "steps": [
+            "Ký access token mobile không có claim sid",
+            "GET /medications"
+          ],
+          "data": "Token mobile không sid",
+          "expected": "401",
+          "actual": "401",
+          "status": "Pass",
+          "comments": "AC11 · EP (14) · test_token_without_sid_rejected__AC11"
+        },
+        {
+          "id": "TC-SESSION-16",
+          "description": "DB chỉ lưu hash của refresh token",
+          "precondition": "Vừa đăng nhập",
+          "steps": [
+            "Đọc refresh_token_hash",
+            "Tìm secret và access token trong toàn bộ dòng auth_sessions (ép kiểu text)"
+          ],
+          "data": "refresh_token = <sid>.<secret>",
+          "expected": "refresh_token_hash = SHA-256(secret); không dòng nào chứa secret hay access token",
+          "actual": "Như kỳ vọng",
+          "status": "Pass",
+          "comments": "AC16 · test_db_stores_only_refresh_hash__AC16"
+        },
+        {
+          "id": "TC-SESSION-17",
+          "description": "Hai refresh đồng thời cùng một token không gây lỗi 500",
+          "precondition": "Giữ khóa dòng phiên để hai request chắc chắn chồng nhau",
+          "steps": [
+            "Gửi 2 POST refresh song song cùng token",
+            "Chờ 2 request cùng chờ khóa, thả khóa",
+            "Đọc dòng auth_sessions"
+          ],
+          "data": "Cùng một refresh_token",
+          "expected": "Cả hai 200, cùng một refresh_token; phiên không bị thu hồi; hash hiện hành = hash token đó, hash liền trước = hash gốc; refresh tiếp bằng token đó → 200",
+          "actual": "Như kỳ vọng (sau P28)",
+          "status": "Pass",
+          "comments": "AC17, AC12 · đoán lỗi (gửi trùng đồng thời, app + isolate nền) · H1 của review · test_concurrent_refresh_no_500_single_current_token__AC17"
+        },
+        {
+          "id": "TC-SESSION-18",
+          "description": "Quyền trên bảng auth_sessions đúng tối thiểu",
+          "precondition": "supabase db reset từ DB sạch",
+          "steps": [
+            "SELECT bằng anon, authenticated, service_role",
+            "INSERT/SELECT/UPDATE/DELETE bằng api_role (rollback)",
+            "SELECT user_id, DELETE bằng worker_role (rollback)",
+            "SELECT refresh_token_hash, INSERT, UPDATE bằng worker_role"
+          ],
+          "data": "Phiên của một user test",
+          "expected": "anon/authenticated/service_role: 42501; api_role: được cả 4; worker_role: SELECT user_id và DELETE được, còn lại 42501",
+          "actual": "Như kỳ vọng; migration áp thành công từ DB sạch (evidence/test-supabase-start.log)",
+          "status": "Pass",
+          "comments": "AC18 · test_auth_sessions_grants__AC18"
+        },
+        {
+          "id": "TC-SESSION-19",
+          "description": "Toàn bộ bộ test tích hợp hiện có vẫn đúng với phiên thật",
+          "precondition": "Fixture auth mở phiên thật trong auth_sessions",
+          "steps": [
+            "Chạy pytest tests/integration",
+            "So test fail với lần chạy cùng file trên code main (8ff6a0d)"
+          ],
+          "data": "Toàn bộ tests/integration",
+          "expected": "Không test nào fail mới so với main (gồm truy cập chéo 403 + denied, rút consent → 403)",
+          "actual": "Sau P28: 1767 pass; 32 fail + 6 error: 27 fail + 6 error cũng fail trên main (có sẵn); 5 còn lại (đếm tổng access_logs, bị tiến trình song song ghi chen) pass 68/68 khi chạy riêng. Không fail mới do task.",
+          "status": "Pass",
+          "comments": "AC20 · kịch bản chất lượng truy cập chéo, rút consent"
+        },
+        {
+          "id": "TC-SESSION-20",
+          "description": "App giữ đăng nhập khi access token hết hạn sau 15 phút",
+          "precondition": "Cài bản app mới, đăng nhập, để app ở nền hơn 15 phút",
+          "steps": [
+            "Mở lại app",
+            "Vào màn Lịch uống thuốc",
+            "Xác nhận một liều"
+          ],
+          "data": "Thiết bị Android thật",
+          "expected": "Không bị đưa về màn đăng nhập; dữ liệu tải bình thường; liều được ghi",
+          "actual": "",
+          "status": "Pending",
+          "comments": "AC12 · manual (thiết bị thật)"
+        },
+        {
+          "id": "TC-SESSION-21",
+          "description": "Đăng xuất bị chặn khi còn liều chưa đồng bộ",
+          "precondition": "Tắt mạng, xác nhận một liều (outbox pending_upload)",
+          "steps": [
+            "Vào Hồ sơ → Đăng xuất"
+          ],
+          "data": "1 liều pending_upload",
+          "expected": "Không đăng xuất; hiện \"Còn dữ liệu chưa đồng bộ. Vui lòng đồng bộ trước khi đăng xuất\"",
+          "actual": "",
+          "status": "Pending",
+          "comments": "AC15 · QD-05 · manual (thiết bị thật); unit: auth_controller_test, account_deletion_test"
+        },
+        {
+          "id": "TC-SESSION-22",
+          "description": "Đăng nhập tài khoản khác khi còn dữ liệu của tài khoản cũ bị từ chối",
+          "precondition": "Phiên hết hạn trong lúc còn liều pending_upload của tài khoản A",
+          "steps": [
+            "Đăng nhập OTP bằng tài khoản B"
+          ],
+          "data": "Tài khoản A, B",
+          "expected": "Không vào app; hiện \"Vui lòng đăng nhập đúng tài khoản trước đó để đồng bộ dữ liệu\"",
+          "actual": "",
+          "status": "Pending",
+          "comments": "AC13, AC15 · QD-06 · manual (thiết bị thật); unit: remote_auth_repository_test"
+        },
+        {
+          "id": "TC-SESSION-23",
+          "description": "Đồng bộ nền khi app đang mở và access vừa hết hạn không làm mất phiên",
+          "precondition": "App mở, access token vừa hết hạn",
+          "steps": [
+            "Gửi push sync_request tới máy",
+            "Thao tác trong app ngay sau đó",
+            "Mở lại app sau 1 phút"
+          ],
+          "data": "Thiết bị Android thật, FCM",
+          "expected": "Vẫn đăng nhập; không có dòng reuse_detected trong auth_sessions",
+          "actual": "",
+          "status": "Pending",
+          "comments": "AC12, AC17 · đoán lỗi (refresh chạy đua giữa isolate nền và app) · manual; phía server đã phủ bằng TC-SESSION-17"
+        }
+      ]
+    }
+  ]
+}

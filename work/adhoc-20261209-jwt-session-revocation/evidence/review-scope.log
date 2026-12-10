@@ -1,0 +1,63 @@
+Phạm vi giai đoạn 'implement' của adhoc-20261209-jwt-session-revocation:
+  [OK]        api_contract/openapi.json
+  [OK]        backend/src/drugtime/modules/identity/adapters/inbound/dependencies.py
+  [OK]        backend/src/drugtime/modules/identity/adapters/inbound/http.py
+  [OK]        backend/src/drugtime/modules/identity/adapters/outbound/sql_sessions.py
+  [OK]        backend/src/drugtime/modules/identity/adapters/outbound/sql_users.py
+  [OK]        backend/src/drugtime/modules/identity/application/ports.py
+  [OK]        backend/src/drugtime/modules/identity/application/sessions.py
+  [OK]        backend/src/drugtime/modules/identity/application/sign_in.py
+  [OK]        backend/src/drugtime/modules/identity/domain/session.py
+  [OK]        backend/src/drugtime/modules/identity/domain/user.py
+  [OK]        backend/src/drugtime/shared/config.py
+  [OK]        backend/supabase/migrations/20261209223800_auth_sessions.sql
+  [OK]        backend/tests/unit/test_access_logs_api.py
+  [OK]        backend/tests/unit/test_ai_meal_images_pool.py
+  [OK]        backend/tests/unit/test_contract_auth.py
+  [OK]        backend/tests/unit/test_identity_auth.py
+  [OK]        backend/tests/unit/test_identity_bearer.py
+  [OK]        backend/tests/unit/test_identity_sessions.py
+  [OK]        backend/tests/unit/test_linked_patients_http.py
+  [OK]        docs/Team1_DTU/04_Quality_&_Testing/Test_Cases.xlsx
+  [OK]        frontend/mobile/lib/app/app.dart
+  [OK]        frontend/mobile/lib/app/app_preview_session.dart
+  [OK]        frontend/mobile/lib/core/api/api_client.dart
+  [OK]        frontend/mobile/lib/core/auth/device_id_store.dart
+  [OK]        frontend/mobile/lib/core/auth/pending_owner_store.dart
+  [OK]        frontend/mobile/lib/core/auth/session_refresher.dart
+  [OK]        frontend/mobile/lib/core/security/app_lock_screen.dart
+  [OK]        frontend/mobile/lib/core/sync/background_sync.dart
+  [OK]        frontend/mobile/lib/features/auth/data/repositories/in_memory_auth_repository.dart
+  [OK]        frontend/mobile/lib/features/auth/data/repositories/remote_auth_repository.dart
+  [OK]        frontend/mobile/lib/features/auth/data/sources/auth_api_service.dart
+  [OK]        frontend/mobile/lib/features/auth/domain/entities/auth_session.dart
+  [OK]        frontend/mobile/lib/features/auth/domain/repositories/auth_repository.dart
+  [OK]        frontend/mobile/lib/features/auth/presentation/state/auth_controller.dart
+  [OK]        frontend/mobile/lib/features/consent/presentation/screens/account_deletion_screen.dart
+  [OK]        frontend/mobile/lib/features/medication_capture/data/capture_services.dart
+  [OK]        frontend/mobile/lib/features/medication_capture/data/ocr_api_repository.dart
+  [OK]        frontend/mobile/lib/features/medication_capture/domain/ocr_ports.dart
+  [OK]        frontend/mobile/lib/features/medication_capture/presentation/state/ocr_controller.dart
+  [OK]        frontend/mobile/lib/features/profile/presentation/screens/profile_screen.dart
+  [OK]        frontend/mobile/lib/main.dart
+  [OK]        frontend/mobile/test/app/app_shell_test.dart
+  [OK]        frontend/mobile/test/core/api/api_client_test.dart
+  [OK]        frontend/mobile/test/core/auth/device_id_store_test.dart
+  [OK]        frontend/mobile/test/core/auth/session_refresher_test.dart
+  [OK]        frontend/mobile/test/core/notification/device_token_coordinator_test.dart
+  [OK]        frontend/mobile/test/core/sync/background_sync_test.dart
+  [OK]        frontend/mobile/test/features/auth/auth_api_service_test.dart
+  [OK]        frontend/mobile/test/features/auth/auth_controller_test.dart
+  [OK]        frontend/mobile/test/features/auth/remote_auth_repository_test.dart
+  [OK]        frontend/mobile/test/features/consent/account_deletion_test.dart
+  [OK]        frontend/mobile/test/features/medication_capture/capture_services_test.dart
+  [OK]        frontend/mobile/test/features/medication_capture/ocr_api_repository_test.dart
+  [OK]        frontend/mobile/test/features/medication_capture/ocr_controller_test.dart
+  [NGOÀI]     backend/tests/integration/conftest.py
+  [NGOÀI]     backend/tests/integration/test_auth_sessions.py
+  [NGOÀI]     backend/tests/integration/test_deletion_lifecycle.py
+  [NGOÀI]     backend/tests/integration/test_mobile_login.py
+  [CHƯA SỬA]  frontend/mobile/lib/app/reminder_launch_app.dart  (có trong plan)
+  [CHƯA SỬA]  frontend/mobile/lib/core/notification/reminder_action_background.dart  (có trong plan)
+  [CHƯA SỬA]  frontend/mobile/lib/core/notification/device_token_coordinator.dart  (có trong plan)
+CHẶN: 4 file ngoài phạm vi. Ghi vào mục 'Phát sinh' và hỏi người dùng.
