@@ -1,0 +1,552 @@
+{
+  "project": "DrugTime",
+  "functions": [
+    {
+      "code": "CATRM",
+      "name": "Cảnh báo thuốc bị gỡ khỏi danh mục",
+      "sheet": "Thuốc bị gỡ khỏi danh mục",
+      "description": "Giữ lịch khi thuốc bị gỡ khỏi danh mục, cảnh báo push/hộp thư, chờ duyệt đồng bộ gỡ hàng loạt, admin xem và khôi phục (QD-36)",
+      "created_by": "Ngọc Việt",
+      "created_date": "2026-12-10",
+      "reviewed_by": "",
+      "reviewed_date": "",
+      "priority": "High",
+      "remarks": "Toàn bộ bộ test tích hợp: 13 failed, 1637 passed, 162 skipped, 1 xpassed, 5927 warnings, 6 errors in 713.52s (0:11:53). Mọi test của chức năng pass sau migration cấp quyền worker_role (lỗi 5b.1 của vòng test trước, đã sửa ở P22); fail còn lại của bộ tích hợp có sẵn trên main. Pending: kiểm tay trên thiết bị (AC8, AC13, AC14).",
+      "ep": [
+        {
+          "field": "Lý do gỡ (catalog_status)",
+          "valid": [
+            "rut_so_dang_ky",
+            "khong_con_trong_nguon",
+            "admin_go"
+          ],
+          "invalid": [
+            "thuốc đã gỡ khi thêm mới"
+          ]
+        },
+        {
+          "field": "Bộ lọc hộp thư type",
+          "valid": [
+            "(không truyền: mặc định)",
+            "thuoc_bi_go_khoi_danh_muc"
+          ]
+        },
+        {
+          "field": "reason khi từ chối",
+          "valid": [
+            "1..500 ký tự"
+          ],
+          "invalid": [
+            "(blank)"
+          ]
+        },
+        {
+          "field": "run_id duyệt",
+          "valid": [],
+          "invalid": [
+            "không tồn tại"
+          ]
+        },
+        {
+          "field": "catalog_status filter danh sách gỡ",
+          "valid": [
+            "rut_so_dang_ky",
+            "(không truyền)"
+          ],
+          "invalid": [
+            "active"
+          ]
+        },
+        {
+          "field": "Cột cập nhật medications",
+          "valid": [
+            "deleted_at + catalog_status + removal_notified_at cùng lúc"
+          ],
+          "invalid": [
+            "chỉ một cột"
+          ]
+        },
+        {
+          "field": "medication_name của thông báo",
+          "valid": [
+            "\"Thuốc A\""
+          ],
+          "invalid": [
+            "(blank)",
+            "\" \""
+          ]
+        },
+        {
+          "field": "Trạng thái banner",
+          "valid": [
+            "thuốc đã gỡ, đang dùng"
+          ],
+          "invalid": [
+            "active hoặc đã ngừng"
+          ]
+        }
+      ],
+      "decision_tables": [
+        {
+          "title": "Ai nhận cảnh báo thuốc bị gỡ / ai xem được",
+          "conditions": [
+            {
+              "name": "Là người bệnh đang dùng?",
+              "values": [
+                "Yes",
+                "No",
+                "No",
+                "No",
+                "-",
+                "No",
+                "No"
+              ]
+            },
+            {
+              "name": "Liên kết + chia sẻ bật?",
+              "values": [
+                "-",
+                "Yes",
+                "No",
+                "Yes",
+                "-",
+                "Yes",
+                "No"
+              ]
+            },
+            {
+              "name": "Consent family_sharing còn?",
+              "values": [
+                "-",
+                "Yes",
+                "-",
+                "No",
+                "-",
+                "Yes",
+                "-"
+              ]
+            },
+            {
+              "name": "Thao tác",
+              "values": [
+                "push",
+                "push",
+                "push",
+                "push",
+                "duyệt",
+                "xem",
+                "xem"
+              ]
+            }
+          ],
+          "actions": [
+            {
+              "name": "1 push + 1 dòng hộp thư",
+              "rules": [
+                1,
+                2
+              ]
+            },
+            {
+              "name": "Không gửi",
+              "rules": [
+                3,
+                4
+              ]
+            },
+            {
+              "name": "Admin duyệt: gỡ + cảnh báo",
+              "rules": [
+                5
+              ]
+            },
+            {
+              "name": "200 + access_logs allowed",
+              "rules": [
+                6
+              ]
+            },
+            {
+              "name": "403 + access_logs denied",
+              "rules": [
+                7
+              ]
+            }
+          ]
+        }
+      ],
+      "cases": [
+        {
+          "id": "TC-CATRM-01",
+          "description": "Giữ lịch và nhắc khi thuốc bị rút số đăng ký",
+          "precondition": "Người bệnh có thuốc đang dùng (chưa ngừng) với lịch bật nhắc; thuốc active trong nguồn duoc_thu_qg",
+          "steps": [
+            "Chạy run_sync nguồn duoc_thu_qg (Worker) với thuốc đánh dấu isDaRutSoDangKy = true",
+            "Đọc reminder_context của lịch"
+          ],
+          "data": "isDaRutSoDangKy = true",
+          "expected": "Lịch giữ nguyên, unavailable = False, ended_at = null",
+          "comments": "AC1 · EP (1) · test_withdrawn_keeps_schedule_and_reminders__AC1_AC2",
+          "status": "Pass",
+          "actual": "Như kỳ vọng (pytest PASSED sau P22, evidence/test-catalog-removal-verbose.log)"
+        },
+        {
+          "id": "TC-CATRM-02",
+          "description": "Hiển thị trạng thái gỡ theo lý do trên GET /medications/{id}",
+          "precondition": "Người bệnh có thuốc đang dùng (chưa ngừng) với lịch bật nhắc; thuốc active trong nguồn duoc_thu_qg",
+          "steps": [
+            "Chạy run_sync nguồn duoc_thu_qg (Worker) bỏ thuốc A khỏi danh sách",
+            "Admin DELETE /admin/medications/{B}",
+            "GET /medications/{id} cho A và B"
+          ],
+          "data": "A vắng mặt trong nguồn; B admin gỡ",
+          "expected": "A: catalog_status = khong_con_trong_nguon, catalog_removed_at khác null; B: admin_go",
+          "comments": "AC2 · EP (2,3) · test_status_by_reason__AC2",
+          "status": "Pass",
+          "actual": "Như kỳ vọng (pytest PASSED sau P22, evidence/test-catalog-removal-verbose.log)"
+        },
+        {
+          "id": "TC-CATRM-03",
+          "description": "Từ chối thêm thuốc đã bị gỡ, replay client_uuid cũ vẫn trả thuốc cũ",
+          "precondition": "Người bệnh đã thêm thuốc với client_uuid U1; thuốc sau đó bị gỡ",
+          "steps": [
+            "POST /medications với medication_id đã gỡ và client_uuid mới",
+            "POST /medications lại với client_uuid U1"
+          ],
+          "data": "client_uuid mới (UUID v4); client_uuid U1",
+          "expected": "Bước 1: 422 {\"detail\":\"catalog_medication_not_found\"} (theo OpenAPI); bước 2: 200, cùng id",
+          "comments": "AC3 · EP (12) · test_removed_medication_cannot_be_added__AC3 · ghi chú: 01/02 ghi 404, OpenAPI và code trả 422",
+          "status": "Pass",
+          "actual": "Như kỳ vọng (pytest PASSED sau P22, evidence/test-catalog-removal-verbose.log)"
+        },
+        {
+          "id": "TC-CATRM-04",
+          "description": "Đồng bộ lặp lại không đổi thời điểm gỡ và không gửi push mới",
+          "precondition": "Thuốc đã rut_so_dang_ky từ lần đồng bộ trước, người bệnh có device token",
+          "steps": [
+            "Chạy run_sync nguồn duoc_thu_qg (Worker) lần 1",
+            "Chạy job cảnh báo",
+            "Chạy run_sync nguồn duoc_thu_qg (Worker) lần 2 cùng dữ liệu",
+            "Chạy job cảnh báo"
+          ],
+          "data": "Cùng danh sách nguồn hai lần",
+          "expected": "catalog_removed_at giữ nguyên; lần 1 có đúng 1 push, lần 2 không có push mới",
+          "comments": "AC4 · State transition (rut_so_dang_ky -> rut_so_dang_ky) · test_repeat_sync_keeps_removed_at_and_no_new_alert__AC4",
+          "status": "Pass",
+          "actual": "Như kỳ vọng (pytest PASSED sau P22, evidence/test-catalog-removal-verbose.log)"
+        },
+        {
+          "id": "TC-CATRM-05",
+          "description": "Đồng bộ không khôi phục thuốc admin đã gỡ",
+          "precondition": "Admin đã gỡ thuốc (admin_go), nguồn vẫn liệt kê, không rút",
+          "steps": [
+            "Chạy run_sync nguồn duoc_thu_qg (Worker)",
+            "Đọc catalog_status"
+          ],
+          "data": "Thuốc có trong danh sách nguồn",
+          "expected": "catalog_status vẫn admin_go",
+          "comments": "AC5 · State transition (admin_go -> admin_go) · test_admin_removed_not_restored_by_sync__AC5",
+          "status": "Pass",
+          "actual": "Như kỳ vọng (pytest PASSED sau P22, evidence/test-catalog-removal-verbose.log)"
+        },
+        {
+          "id": "TC-CATRM-06",
+          "description": "Gửi đúng một cảnh báo cho người bệnh và người thân hợp lệ",
+          "precondition": "Người bệnh đang dùng thuốc; người thân A bật chia sẻ; người thân B tắt chia sẻ; người bệnh khác đã ngừng thuốc",
+          "steps": [
+            "Chạy run_sync nguồn duoc_thu_qg (Worker) rút thuốc",
+            "Chạy job cảnh báo (worker_role)",
+            "Chạy job lần 2"
+          ],
+          "data": "Device token riêng cho từng người",
+          "expected": "Người bệnh và A: đúng 1 push + 1 dòng hộp thư, data_type = catalog_removed, nội dung không có tên thuốc; B và người đã ngừng: không có; lần 2 không gửi thêm",
+          "comments": "AC6, AC8 · Decision Table (R1,R2,R3) · test_patient_and_eligible_caregivers_get_one_alert__AC6_AC8",
+          "status": "Pass",
+          "actual": "Như kỳ vọng (pytest PASSED sau P22, evidence/test-catalog-removal-verbose.log)"
+        },
+        {
+          "id": "TC-CATRM-07",
+          "description": "Không gửi cho người thân đã rút consent ngay trước lúc gửi",
+          "precondition": "Người thân có liên kết, sau đó rút consent family_sharing trước khi job chạy",
+          "steps": [
+            "Chạy run_sync nguồn duoc_thu_qg (Worker) rút thuốc",
+            "DELETE consent family_sharing của người thân",
+            "Chạy job cảnh báo"
+          ],
+          "data": "consent family_sharing đã rút",
+          "expected": "Người thân không nhận push, không có dòng hộp thư; người bệnh vẫn nhận",
+          "comments": "AC7 · Decision Table (R4) · test_revoked_caregiver_gets_nothing__AC7",
+          "status": "Pass",
+          "actual": "Như kỳ vọng (pytest PASSED sau P22, evidence/test-catalog-removal-verbose.log)"
+        },
+        {
+          "id": "TC-CATRM-08",
+          "description": "Lọc hộp thư theo loại thuoc_bi_go_khoi_danh_muc",
+          "precondition": "Người bệnh đã nhận cảnh báo thuốc bị gỡ",
+          "steps": [
+            "GET /notifications",
+            "GET /notifications?type=thuoc_bi_go_khoi_danh_muc",
+            "GET /notifications/{id}"
+          ],
+          "data": "type = thuoc_bi_go_khoi_danh_muc",
+          "expected": "Mặc định không có loại này; lọc theo type thì có, about_patient_user_id = null; chi tiết theo id trả 200",
+          "comments": "AC6 · EP (4,5) · test_notifications_default_filter_and_type__AC6",
+          "status": "Pass",
+          "actual": "Như kỳ vọng (pytest PASSED sau P22, evidence/test-catalog-removal-verbose.log)"
+        },
+        {
+          "id": "TC-CATRM-09",
+          "description": "Giữ lần đồng bộ gỡ hàng loạt ở trạng thái chờ duyệt",
+          "precondition": "Nguồn có 60+ thuốc active; người bệnh dùng một thuốc trong nhóm sẽ gỡ",
+          "steps": [
+            "Chạy run_sync nguồn duoc_thu_qg (Worker) bỏ 40 thuốc (> 5% thuốc active)",
+            "Đọc lần đồng bộ",
+            "Chạy job cảnh báo"
+          ],
+          "data": "40 thuốc vắng mặt trên tổng ~100 active",
+          "expected": "status = cho_duyet, pending_removal_count = 40, cả 40 thuốc vẫn active, không có push",
+          "comments": "AC9 · BVA (> 5%) · test_sync_over_threshold_goes_pending__AC9",
+          "status": "Pass",
+          "actual": "Như kỳ vọng (pytest PASSED sau P22, evidence/test-catalog-removal-verbose.log)"
+        },
+        {
+          "id": "TC-CATRM-10",
+          "description": "Admin duyệt lần đồng bộ chờ duyệt",
+          "precondition": "Có lần đồng bộ cho_duyet gỡ 40 thuốc",
+          "steps": [
+            "POST /admin/catalog/sync-runs/{id}/approve bằng tài khoản người bệnh",
+            "POST .../approve bằng admin",
+            "Chạy job cảnh báo",
+            "POST .../approve lần 2"
+          ],
+          "data": "Token người bệnh; token admin",
+          "expected": "Người bệnh: 403. Admin: 200, status = thanh_cong, reviewed_by = admin, 40 thuốc khong_con_trong_nguon, người bệnh nhận 1 push; lần 2: 409 {\"detail\":\"sync_run_not_pending_review\"}",
+          "comments": "AC10 · Decision Table (R5) · test_approve_removes_and_alerts__AC10",
+          "status": "Pass",
+          "actual": "Như kỳ vọng (pytest PASSED sau P22, evidence/test-catalog-removal-verbose.log)"
+        },
+        {
+          "id": "TC-CATRM-11",
+          "description": "Admin từ chối lần đồng bộ với lý do",
+          "precondition": "Có lần đồng bộ cho_duyet",
+          "steps": [
+            "POST .../reject với reason rỗng",
+            "POST .../reject với reason 501 ký tự",
+            "POST .../reject bằng người bệnh",
+            "POST .../reject bằng admin, reason hợp lệ",
+            "POST .../approve sau khi từ chối"
+          ],
+          "data": "reason: (blank); a*501; \"Tệp nguồn thiếu dữ liệu\"",
+          "expected": "Rỗng/501 ký tự: 422; người bệnh: 403; hợp lệ: 200, status = bi_tu_choi, review_note lưu đúng, thuốc vẫn active, không push; approve sau đó: 409",
+          "comments": "AC10 · BVA (min-1, max+1) · EP (6,13) · test_reject_keeps_catalog_and_records_reason__AC10",
+          "status": "Pass",
+          "actual": "Như kỳ vọng (pytest PASSED sau P22, evidence/test-catalog-removal-verbose.log)"
+        },
+        {
+          "id": "TC-CATRM-12",
+          "description": "Duyệt lần đồng bộ không tồn tại",
+          "precondition": "Đăng nhập admin",
+          "steps": [
+            "POST /admin/catalog/sync-runs/2000000000/approve"
+          ],
+          "data": "run_id = 2000000000",
+          "expected": "404 {\"detail\":\"sync_run_not_found\"}",
+          "comments": "AC10 · EP (14) · test_unknown_run_is_404__AC10",
+          "status": "Pass",
+          "actual": "Như kỳ vọng (pytest PASSED sau P22, evidence/test-catalog-removal-verbose.log)"
+        },
+        {
+          "id": "TC-CATRM-13",
+          "description": "Chặn đồng bộ mới khi còn lần chờ duyệt",
+          "precondition": "Có lần đồng bộ dav_drugbank đang cho_duyet",
+          "steps": [
+            "POST /admin/catalog/sync {source: dav_drugbank}",
+            "Chạy run_sync theo lịch cho dav_drugbank"
+          ],
+          "data": "source = dav_drugbank",
+          "expected": "409 {\"detail\":\"sync_pending_review\"}; lịch không tạo lần đồng bộ mới, không gọi fetch",
+          "comments": "AC10 · State transition (cho_duyet chặn dang_chay) · test_pending_run_blocks_manual_and_scheduled_sync__AC10",
+          "status": "Pass",
+          "actual": "Như kỳ vọng (pytest PASSED sau P22, evidence/test-catalog-removal-verbose.log)"
+        },
+        {
+          "id": "TC-CATRM-14",
+          "description": "Xem danh sách thuốc bị gỡ và khôi phục",
+          "precondition": "Thuốc A vắng mặt nguồn có 2 người đang dùng và 1 người đã ngừng; thuốc B rút số đăng ký",
+          "steps": [
+            "GET /admin/catalog/removed-medications",
+            "Lọc catalog_status = rut_so_dang_ky / active",
+            "GET bằng người bệnh",
+            "POST /admin/medications/{B}/restore",
+            "POST /admin/medications/{A}/restore hai lần",
+            "POST restore id không tồn tại",
+            "Người bệnh khác thêm thuốc A; GET /medications/{id} của người đang dùng"
+          ],
+          "data": "catalog_status filter: rut_so_dang_ky, active; id = 2000000000",
+          "expected": "A có active_patient_count = 2; lọc đúng; filter active: 422; người bệnh: 403; khôi phục B: 409 {\"detail\":\"catalog_restore_not_allowed\"}; khôi phục A: 200 hai lần, catalog_status = active; id lạ: 404; thêm thuốc A được, banner mất (active, catalog_removed_at null)",
+          "comments": "AC11 · EP (7,8,15) · test_removed_list_counts_patients_and_restores__AC11",
+          "status": "Pass",
+          "actual": "Như kỳ vọng (pytest PASSED sau P22, evidence/test-catalog-removal-verbose.log)"
+        },
+        {
+          "id": "TC-CATRM-15",
+          "description": "Người thân xem thuốc bị gỡ của người bệnh qua PEP",
+          "precondition": "Người thân có liên kết và consent; người lạ không liên kết; thuốc của người bệnh bị rút",
+          "steps": [
+            "GET /patients/{patient}/medications bằng người thân",
+            "GET cùng endpoint bằng người lạ"
+          ],
+          "data": "patient_id của người bệnh",
+          "expected": "Người thân: 200, catalog_status = rut_so_dang_ky, access_logs có dòng allowed; người lạ: 403, access_logs có dòng denied",
+          "comments": "AC12 · Decision Table (R6,R7) · test_caregiver_view_has_status_and_audit__AC12",
+          "status": "Pass",
+          "actual": "Như kỳ vọng (pytest PASSED sau P22, evidence/test-catalog-removal-verbose.log)"
+        },
+        {
+          "id": "TC-CATRM-16",
+          "description": "Cho phép worker_role đánh dấu đã thông báo trên medications",
+          "precondition": "DB local sau supabase db reset",
+          "steps": [
+            "Kiểm has_function_privilege('worker_role','public.catalog_search_key(text)','EXECUTE') và has_schema_privilege('worker_role','extensions','USAGE')"
+          ],
+          "data": "worker_role",
+          "expected": "(True, True)",
+          "comments": "AC6, AC10 · Error guessing (quyền role) · test_worker_role_can_mark_removal_notified",
+          "status": "Pass",
+          "actual": "Như kỳ vọng (pytest PASSED sau P22, evidence/test-catalog-removal-verbose.log)"
+        },
+        {
+          "id": "TC-CATRM-17",
+          "description": "Chạy lại migration trên dữ liệu cũ: backfill trạng thái, không báo hồi tố",
+          "precondition": "Bảng medications có thuốc active, thuốc nguồn đã xóa mềm, thuốc nhập tay đã xóa mềm",
+          "steps": [
+            "Đưa schema về trước migration",
+            "Chạy lại 20261210073807_catalog_removal_status.sql"
+          ],
+          "data": "3 thuốc mẫu",
+          "expected": "active giữ active; thuốc nguồn đã xóa -> khong_con_trong_nguon; nhập tay đã xóa -> admin_go; removal_notified_at = deleted_at (không báo hồi tố)",
+          "comments": "Schema · test_replay_backfills_removed_rows_and_keeps_active",
+          "status": "Pass",
+          "actual": "Như kỳ vọng (pytest PASSED sau P22, evidence/test-catalog-removal-verbose.log)"
+        },
+        {
+          "id": "TC-CATRM-18",
+          "description": "Từ chối dữ liệu lệch giữa deleted_at, catalog_status, removal_notified_at",
+          "precondition": "Thuốc active",
+          "steps": [
+            "UPDATE chỉ deleted_at",
+            "UPDATE chỉ catalog_status",
+            "UPDATE chỉ removal_notified_at",
+            "UPDATE cả ba cùng lúc"
+          ],
+          "data": "deleted_at = now(); catalog_status = admin_go",
+          "expected": "Ba lệnh đầu bị CHECK từ chối; lệnh cuối thành công",
+          "comments": "Schema · EP (9,16) · test_status_and_notified_columns_are_consistent",
+          "status": "Pass",
+          "actual": "Như kỳ vọng (pytest PASSED sau P22, evidence/test-catalog-removal-verbose.log)"
+        },
+        {
+          "id": "TC-CATRM-19",
+          "description": "Chỉ một lần đồng bộ mở mỗi nguồn; chờ duyệt phải có danh sách gỡ",
+          "precondition": "Nguồn qd_5948 không có lần mở",
+          "steps": [
+            "INSERT cho_duyet không pending_removals",
+            "INSERT cho_duyet có pending_removals",
+            "INSERT dang_chay khi đang có cho_duyet",
+            "UPDATE review_note = ''"
+          ],
+          "data": "pending_removals = {}",
+          "expected": "Lệnh 1, 3, 4 bị từ chối; lệnh 2 thành công",
+          "comments": "Schema · test_one_open_run_per_source_and_pending_needs_snapshot",
+          "status": "Pass",
+          "actual": "Như kỳ vọng (pytest PASSED sau P22, evidence/test-catalog-removal-verbose.log)"
+        },
+        {
+          "id": "TC-CATRM-20",
+          "description": "api_role chỉ sửa được cột duyệt của catalog_sync_runs",
+          "precondition": "DB local",
+          "steps": [
+            "Kiểm has_column_privilege('api_role','catalog_sync_runs',<cột>,'UPDATE') cho 7 cột"
+          ],
+          "data": "status, reviewed_by, reviewed_at, review_note, pending_removals, pending_removal_count, records_inserted",
+          "expected": "4 cột duyệt: True; 3 cột còn lại: False",
+          "comments": "Schema · Bí mật/quyền · test_api_role_updates_only_review_columns",
+          "status": "Pass",
+          "actual": "Như kỳ vọng (pytest PASSED sau P22, evidence/test-catalog-removal-verbose.log)"
+        },
+        {
+          "id": "TC-CATRM-21",
+          "description": "Thông báo thuốc bị gỡ bắt buộc có tên thuốc snapshot, không cần giờ uống",
+          "precondition": "DB local",
+          "steps": [
+            "INSERT notifications type thuoc_bi_go_khoi_danh_muc có medication_name, scheduled_at null",
+            "Cùng loại với medication_name null",
+            "Cùng loại với medication_name khoảng trắng",
+            "Loại canh_bao_bo_lo_lieu_nguoi_than không có scheduled_at"
+          ],
+          "data": "medication_name: \"Thuốc A\"; (blank); \" \"",
+          "expected": "Lệnh 1 thành công; 2, 3, 4 bị trigger từ chối",
+          "comments": "Schema · EP (10,17,18) · test_snapshot_trigger_allows_removal_alert_without_schedule",
+          "status": "Pass",
+          "actual": "Như kỳ vọng (pytest PASSED sau P22, evidence/test-catalog-removal-verbose.log)"
+        },
+        {
+          "id": "TC-CATRM-22",
+          "description": "Hiện banner cảnh báo theo lý do trên mobile (widget test)",
+          "precondition": "Thuốc đang dùng có catalog_status khác active",
+          "steps": [
+            "Dựng danh sách thuốc và DrugInfoSheet với thuốc rut_so_dang_ky / khong_con_trong_nguon / admin_go / active"
+          ],
+          "data": "3 lý do gỡ và active",
+          "expected": "Banner hiện đúng nội dung theo lý do, khuyên hỏi bác sĩ/dược sĩ; active hoặc đã ngừng thì không hiện",
+          "comments": "AC13 · EP (11,19) · catalog_removal_banner_test.dart (8 test)",
+          "status": "Pass",
+          "actual": "Như kỳ vọng (flutter test: 29 test pass, evidence/test-mobile-catalog-removal.log)"
+        },
+        {
+          "id": "TC-CATRM-23",
+          "description": "Hiện banner trên thiết bị thật cho người bệnh và người thân",
+          "precondition": "App bản build nhánh task, tài khoản người bệnh và người thân, thuốc đã bị gỡ",
+          "steps": [
+            "Mở tab Thuốc của người bệnh",
+            "Mở chi tiết thuốc",
+            "Đăng nhập người thân, mở thuốc của người bệnh"
+          ],
+          "data": "Thuốc rut_so_dang_ky",
+          "expected": "Banner hiện ở danh sách và chi tiết cho cả hai vai trò",
+          "comments": "AC13 · manual",
+          "status": "Pending"
+        },
+        {
+          "id": "TC-CATRM-24",
+          "description": "Ngừng thuốc làm mất banner và hủy nhắc trên thiết bị",
+          "precondition": "Banner đang hiện, nhắc local đã lên lịch",
+          "steps": [
+            "Bấm Ngừng thuốc",
+            "Xác nhận",
+            "Kiểm danh sách nhắc local"
+          ],
+          "data": "Thuốc rut_so_dang_ky",
+          "expected": "Banner mất; nhắc của thuốc đó bị hủy như luồng ngừng thuốc hiện có",
+          "comments": "AC14 · manual",
+          "status": "Pending"
+        },
+        {
+          "id": "TC-CATRM-25",
+          "description": "Hiện push thuốc bị gỡ khi app đang mở và mở đúng màn",
+          "precondition": "Thiết bị thật, app đang mở, đã đăng nhập",
+          "steps": [
+            "Chạy đồng bộ gỡ thuốc đang dùng",
+            "Chạy job cảnh báo",
+            "Quan sát thông báo foreground",
+            "Bấm thông báo"
+          ],
+          "data": "Thuốc đang dùng",
+          "expected": "Thông báo câu chung, không có tên thuốc trên màn hình khóa; bấm mở app tới thuốc tương ứng",
+          "comments": "AC8 · manual (FCM thật)",
+          "status": "Pending"
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,6 @@
+$ pytest tests/unit/test_notify_catalog_removals.py tests/unit/test_job_runner_catalog_removal.py tests/unit/test_alert_dispatch.py tests/unit/test_fcm_gateway.py tests/architecture
+74 passed in 46.05s
+$ scratch/smoke_removal_alerts.py (local Supabase, rollback)
+active patients (none): []
+insert: True dedupe: True
+marked OK

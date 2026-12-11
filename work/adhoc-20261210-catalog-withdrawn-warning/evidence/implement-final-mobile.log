@@ -1,0 +1,124 @@
+Resolving dependencies...
+Downloading packages...
+  _fe_analyzer_shared 103.0.0 (111.0.0 available)
+  _flutterfire_internals 1.3.79 (1.4.0 available)
+  analyzer 13.3.0 (14.7.0 available)
+  app_links 6.4.1 (7.2.2 available)
+  app_links_linux 1.0.4 (1.0.5 available)
+  archive 4.5.2 (4.7.1 available)
+  camera_android_camerax 0.7.6+1 (0.7.6+4 available)
+  camera_platform_interface 2.15.0 (2.15.1 available)
+  camera_web 0.3.5+7 (0.3.6 available)
+  cli_util 0.6.0 (0.6.2 available)
+  code_assets 1.2.1 (2.2.0 available)
+  coverage 1.16.0 (1.16.2 available)
+  cross_file 0.3.5+5 (0.4.0 available)
+  crypto 3.0.7 (3.0.8 available)
+  cryptography 2.8.1 (2.9.0 available)
+  cupertino_icons 1.0.9 (2.0.0 available)
+  dbus 0.7.15 (0.8.1 available)
+  firebase_core 5.1.0 (5.2.0 available)
+  firebase_core_platform_interface 8.1.1 (8.2.0 available)
+  firebase_core_web 4.1.0 (4.2.0 available)
+  firebase_messaging 17.0.1 (17.1.0 available)
+  firebase_messaging_platform_interface 4.11.1 (4.12.0 available)
+  firebase_messaging_web 4.3.1 (4.4.0 available)
+  flutter_lints 3.0.2 (6.0.0 available)
+  flutter_local_notifications 17.2.4 (23.0.4 available)
+  flutter_local_notifications_linux 4.0.1 (9.0.0 available)
+  flutter_local_notifications_platform_interface 7.2.0 (13.0.0 available)
+  flutter_secure_storage 10.3.4 (11.2.0 available)
+  flutter_secure_storage_darwin 0.3.2 (0.4.3 available)
+  flutter_secure_storage_windows 4.1.0 (4.2.2 available)
+  flutter_svg 2.3.0 (2.5.1 available)
+  google_mlkit_commons 0.13.0 (1.0.3 available)
+  google_mlkit_text_recognition 0.17.1 (1.0.3 available)
+  hooks 2.0.2 (2.2.0 available)
+  image 4.12.0 (4.13.1 available)
+  image_picker_ios 0.8.13+13 (0.8.13+16 available)
+  jni_flutter 1.0.4+1 (1.1.0 available)
+  lints 3.0.0 (6.1.0 available)
+  local_auth_android 2.3.0 (2.3.2 available)
+  lucide_icons_flutter 4.0.3 (4.0.5 available)
+  material_color_utilities 0.13.0 (0.13.1 available)
+  meta 1.18.3 (1.19.0 available)
+  mobile_scanner 7.4.2 (7.5.0 available)
+  native_toolchain_c 0.19.2 (0.19.6 available)
+  objective_c 9.5.0 (9.6.4 available)
+  package_config 2.2.0 (3.0.0 available)
+  permission_handler 12.0.3 (13.1.1 available)
+  permission_handler_android 13.0.1 (14.2.1 available)
+  permission_handler_apple 9.6.4 (9.7.0 available)
+  permission_handler_html 0.1.4+1 (0.1.5 available)
+  permission_handler_platform_interface 4.4.1 (4.5.0 available)
+  permission_handler_windows 0.2.2 (0.2.8 available)
+  petitparser 7.0.2 (7.3.0 available)
+  qr 3.0.2 (4.0.1 available)
+  record_use 0.6.0 (1.1.1 available)
+  share_plus 12.0.2 (13.3.1 available)
+  share_plus_platform_interface 6.1.0 (7.2.0 available)
+  shared_preferences_foundation 2.5.7 (2.6.2 available)
+  shelf_packages_handler 3.0.2 (3.0.3 available)
+  shelf_static 1.2.0 (1.2.1 available)
+  sqflite_common 2.5.14 (2.5.17 available)
+  sqflite_common_ffi 2.4.5 (2.4.7 available)
+  sqlite3 3.5.2 (3.9.3 available)
+  sync_http 0.3.1 (0.3.2 available)
+  synchronized 3.5.0 (3.6.1+2 available)
+  test 1.31.1 (1.34.0 available)
+  test_api 0.7.12 (0.7.16 available)
+  test_core 0.6.18 (0.6.22 available)
+  timezone 0.9.4 (0.11.2 available)
+  unorm_dart 0.3.3 (0.3.4 available)
+  url_launcher_windows 3.1.6 (3.1.7 available)
+  uuid 4.6.0 (4.7.0 available)
+  vector_graphics 1.2.4 (1.3.2 available)
+  vector_graphics_codec 1.1.13 (1.2.0 available)
+  vector_graphics_compiler 1.3.2 (1.3.8 available)
+  vector_math 2.4.0 (2.4.4 available)
+  win32 5.15.0 (6.4.0 available)
+  xml 7.0.1 (7.2.0 available)
+Got dependencies!
+78 packages have newer versions incompatible with dependency constraints.
+Try `flutter pub outdated` for more information.
++71: D:/Captone/DrugTime/.claude/worktrees/frontend-catalog-removal/mobile/test/core/notification/family_push_service_test.dart: optional Firebase configuration missing native configuration disables push without failing startup
+Chưa có cấu hình Firebase Android; tắt thông báo push.
++685 ~1: D:/Captone/DrugTime/.claude/worktrees/frontend-catalog-removal/mobile/test/features/consent/account_deletion_gate_offline_test.dart: lỗi SecureStorage khi read trong catch offline → không kẹt spinner, fail-closed với nút Thử lại
+AccountDeletionGate cache read failed: PlatformException
++687 ~1: D:/Captone/DrugTime/.claude/worktrees/frontend-catalog-removal/mobile/test/features/consent/account_deletion_gate_offline_test.dart: lỗi SecureStorage khi write sau khi server xác nhận bình thường → vẫn mở app không chặn
+AccountDeletionGate cache write failed: PlatformException
++694 ~1: D:/Captone/DrugTime/.claude/worktrees/frontend-catalog-removal/mobile/test/features/consent/account_deletion_status_store_test.dart: bắt PlatformException từ SecureStorage an toàn (fail-closed khi đọc)
+SecureAccountDeletionStatusStore.read failed: PlatformException
+SecureAccountDeletionStatusStore.write failed: PlatformException
+SecureAccountDeletionStatusStore.clear failed: PlatformException
+SecureAccountDeletionStatusStore._readIndex failed: PlatformException
+SecureAccountDeletionStatusStore.clearAll failed: PlatformException
++1192 ~1: D:/Captone/DrugTime/.claude/worktrees/frontend-catalog-removal/mobile/test/features/meal_suggestion/meal_choice_test.dart: kho bảo mật lỗi: đọc trả null, không ném
+MealChoiceStore.read: FormatException: Unexpected character (at character 2)
+{hỏng
+ ^
+
++2003 ~2: D:/Captone/DrugTime/.claude/worktrees/frontend-catalog-removal/mobile/test/features/reminder/lockscreen_privacy_gate_test.dart: LockscreenPrivacyGate (AC6, NT-02) tapping unlock button calls requestDismissKeyguard and reveals child upon success
+
+Warning: A call to tap() with finder "Found 1 widget with key [<'lockscreen_unlock_button'>]: [
+  InkWell-[<'lockscreen_unlock_button'>],
+]" derived an Offset (Offset(400.0, 443.5)) that would not hit test on the specified widget.
+Maybe the widget is actually off-screen, or another widget is obscuring it, or the widget cannot receive pointer events.
+The finder corresponds to this RenderBox: RenderSemanticsAnnotations#7cb39 relayoutBoundary=up11
+The hit test result at that offset is: HitTestResult(RenderParagraph#afb4f@Offset(40.4, 1.5), RenderFlex#c50dc@Offset(66.4, 1.5), RenderPositionedBox#74003@Offset(356.0, 19.5), RenderPadding#79ed2@Offset(372.0, 19.5), RenderPointerListener#f1f21@Offset(372.0, 19.5), RenderSemanticsAnnotations#bcab1@Offset(372.0, 19.5), RenderMouseRegion#1ed9f@Offset(372.0, 19.5), RenderSemanticsAnnotations#8ebb5@Offset(372.0, 19.5), _RenderInkFeatures#ce083@Offset(372.0, 19.5), RenderCustomPaint#11aab@Offset(372.0, 19.5), RenderPhysicalShape#5a456@Offset(372.0, 19.5), RenderConstrainedBox#45458@Offset(372.0, 19.5), _RenderInputPadding#1794b@Offset(372.0, 19.5), RenderSemanticsAnnotations#fe50c@Offset(372.0, 19.5), RenderConstrainedBox#b9435@Offset(372.0, 19.5), RenderFlex#3d661@Offset(372.0, 19.5), RenderPadding#af9b5@Offset(384.0, 31.5), RenderDecoratedBox#c251d@Offset(384.0, 31.5), RenderFlex#c4eaf@Offset(384.0, 431.5), RenderPadding#129d5@Offset(400.0, 443.5), RenderPadding#36938@Offset(400.0, 443.5), RenderStack#52e5d@Offset(400.0, 443.5), RenderCustomMultiChildLayoutBox#0f160@Offset(400.0, 443.5), _RenderInkFeatures#9184d@Offset(400.0, 443.5), RenderPhysicalModel#94dd9@Offset(400.0, 443.5), RenderSemanticsAnnotations#8b0ad@Offset(400.0, 443.5), RenderRepaintBoundary#bcb7c@Offset(400.0, 443.5), RenderIgnorePointer#3d8b4@Offset(400.0, 443.5), RenderAnimatedOpacity#51647@Offset(400.0, 443.5), RenderAnimatedOpacity#a9e87@Offset(400.0, 443.5), _RenderColoredBox#ead78@Offset(400.0, 443.5), RenderAnimatedOpacity#dcae7@Offset(400.0, 443.5), RenderIgnorePointer#e8766@Offset(400.0, 443.5), RenderAnimatedOpacity#14465@Offset(400.0, 443.5), RenderRepaintBoundary#105fb@Offset(400.0, 443.5), RenderSemanticsAnnotations#6a247@Offset(400.0, 443.5), RenderOffstage#9a9c5@Offset(400.0, 443.5), RenderSemanticsAnnotations#20aaa@Offset(400.0, 443.5), _RenderTheater#584dd@Offset(400.0, 443.5), RenderAbsorbPointer#321c9@Offset(400.0, 443.5), RenderPointerListener#c87c9@Offset(400.0, 443.5), RenderSemanticsAnnotations#e6d92@Offset(400.0, 443.5), RenderCustomPaint#3dda5@Offset(400.0, 443.5), RenderSemanticsAnnotations#69b9e@Offset(400.0, 443.5), RenderSemanticsAnnotations#0e099@Offset(400.0, 443.5), RenderSemanticsAnnotations#8b7ba@Offset(400.0, 443.5), RenderTapRegionSurface#9be0d@Offset(400.0, 443.5), RenderSemanticsAnnotations#dbd4a@Offset(400.0, 443.5), RenderSemanticsAnnotations#32f21@Offset(400.0, 443.5), HitTestEntry<HitTestTarget>#8acca(_ReusableRenderView#1f4e2), HitTestEntry<HitTestTarget>#e8287(<AutomatedTestWidgetsFlutterBinding>))
+#0      WidgetController._getElementPoint (package:flutter_test/src/controller.dart:2165:25)
+#1      WidgetController.getCenter (package:flutter_test/src/controller.dart:1947:12)
+#2      WidgetController.tap (package:flutter_test/src/controller.dart:1080:7)
+#3      main.<anonymous closure>.<anonymous closure> (file:///D:/Captone/DrugTime/.claude/worktrees/frontend-catalog-removal/mobile/test/features/reminder/lockscreen_privacy_gate_test.dart:279:20)
+<asynchronous suspension>
+#4      testWidgets.<anonymous closure>.<anonymous closure> (package:flutter_test/src/widget_tester.dart:192:15)
+<asynchronous suspension>
+#5      TestWidgetsFlutterBinding._runTestBody (package:flutter_test/src/binding.dart:1953:5)
+<asynchronous suspension>
+#6      StackZoneSpecification._registerCallback.<anonymous closure> (package:stack_trace/src/stack_zone_specification.dart:114:42)
+<asynchronous suspension>
+To silence this warning, pass "warnIfMissed: false" to "tap()".
+To make this warning fatal, set WidgetController.hitTestWarningShouldBeFatal to true.
+
++2143 ~2: 2 skipped tests.
++2143 ~2: All other tests passed!

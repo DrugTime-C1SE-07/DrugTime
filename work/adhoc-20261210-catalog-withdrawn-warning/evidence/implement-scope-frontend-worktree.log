@@ -1,0 +1,29 @@
+$ git -C .claude/worktrees/frontend-catalog-removal status --porcelain -uall
+ M admin/app/dashboard/scraper-logs/page.tsx
+ M admin/app/dashboard/scraper-logs/sync-logs.module.css
+ M admin/app/styles/components.css
+ M admin/app/styles/shell.css
+ M admin/components/layout/Sidebar.tsx
+ M admin/lib/api/catalog-sync-client.ts
+ M admin/lib/api/catalog-sync.ts
+ M admin/lib/api/medications.ts
+ M admin/lib/types/medication.ts
+ M mobile/lib/core/notification/family_push_service.dart
+ M mobile/lib/core/notification/notification_service.dart
+ M mobile/lib/features/medication/data/models/medication_api_mapper.dart
+ M mobile/lib/features/medication/domain/entities/medication.dart
+ M mobile/lib/features/medication/presentation/screens/medication_detail_screen.dart
+ M mobile/lib/features/medication/presentation/widgets/drug_info_sheet.dart
+ M mobile/lib/features/medication/presentation/widgets/medication_card.dart
+ M mobile/lib/features/patient_monitor/presentation/widgets/cabinet_view.dart
+ M mobile/lib/main.dart
+ M mobile/test/core/notification/family_push_service_test.dart
+ M mobile/test/core/notification/notification_service_test.dart
+ M mobile/test/features/medication/medication_api_mapper_test.dart
+?? admin/app/api/session/medications/[id]/restore/route.ts
+?? admin/app/dashboard/removed-medications/page.tsx
+?? admin/app/dashboard/removed-medications/removed.module.css
+?? admin/components/medications/RemovedMedicationTable.tsx
+?? admin/scripts/catalog-removal.test.mjs
+?? mobile/lib/features/medication/presentation/widgets/catalog_removal_banner.dart
+?? mobile/test/features/medication/catalog_removal_banner_test.dart
