@@ -1,0 +1,22 @@
+F.FF.                                                                    [100%]
+================================== FAILURES ===================================
+E   assert 401 == 200
+     +  where 401 = <Response [401 Unauthorized]>.status_code
+D:\Captone\DrugTime\backend\tests\integration\test_alert_dispatch_api.py:147: assert 401 == 200
+E   assert 401 == 200
+     +  where 401 = <Response [401 Unauthorized]>.status_code
+D:\Captone\DrugTime\backend\tests\integration\test_alert_dispatch_api.py:191: assert 401 == 200
+E   assert 401 == 200
+     +  where 401 = <Response [401 Unauthorized]>.status_code
+D:\Captone\DrugTime\backend\tests\integration\test_alert_dispatch_api.py:223: assert 401 == 200
+============================== warnings summary ===============================
+.venv\Lib\site-packages\fastapi\testclient.py:1
+  D:\Captone\DrugTime\backend\.venv\Lib\site-packages\fastapi\testclient.py:1: StarletteDeprecationWarning: Using `httpx` with `starlette.testclient` is deprecated; install `httpx2` instead.
+    from starlette.testclient import TestClient as TestClient  # noqa
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+=========================== short test summary info ===========================
+FAILED tests/integration/test_alert_dispatch_api.py::test_integration_missed_dose_alert_dispatch_and_inbox_fetch__AC1_AC2_AC6
+FAILED tests/integration/test_alert_dispatch_api.py::test_integration_patch_notification_marks_as_read__AC7
+FAILED tests/integration/test_alert_dispatch_api.py::test_integration_alert_timing_and_naming_flow
+3 failed, 2 passed, 1 warning in 4.45s

@@ -1,0 +1,16 @@
+Phạm vi giai đoạn 'implement' của adhoc-20261211-family-missed-popup:
+  [OK]        backend/src/drugtime/modules/adherence/application/scan_missed_doses.py
+  [OK]        backend/src/drugtime/modules/adherence/domain/alert.py
+  [OK]        backend/src/drugtime/notification_gateway/fcm.py
+  [OK]        backend/tests/unit/test_alert_dispatch.py
+  [OK]        docs/Team1_DTU/04_Quality_&_Testing/Test_Cases.xlsx
+  [OK]        frontend/mobile/lib/core/notification/family_push_service.dart
+  [OK]        frontend/mobile/lib/core/notification/notification_service.dart
+  [OK]        frontend/mobile/lib/main.dart
+  [OK]        frontend/mobile/test/core/notification/family_push_service_test.dart
+  [OK]        frontend/mobile/test/core/notification/notification_service_test.dart
+  [NGOÀI]     .gitignore
+  [NGOÀI]     AGENTS.md
+  [NGOÀI]     docs/Team1_DTU/01_Proposal_&_Planning/drugtime_quyet_dinh_theo_chuc_nang.md
+  [CHƯA SỬA]  backend/tests/unit/test_alert_timing_and_naming.py  (có trong plan)
+CHẶN: 3 file ngoài phạm vi. Ghi vào mục 'Phát sinh' và hỏi người dùng.
