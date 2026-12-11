@@ -1,0 +1,209 @@
+00:00 +0: loading D:/Captone/DrugTime/frontend/mobile/test/app/text_scaling_policy_test.dart
+00:00 +0: DrugTimeApp không phóng chữ khi hệ thống đặt x0.85
+══╡ EXCEPTION CAUGHT BY FLUTTER TEST FRAMEWORK ╞════════════════════════════════════════════════════
+The following TestFailure was thrown running a test:
+Expected: _LinearTextScaler:<no scaling>
+  Actual: _ClampedTextScaler:<SystemTextScaler (0.85x) clamped [0.0, 1.5]>
+
+When the exception was thrown, this was the stack:
+#4      main.<anonymous closure> (file:///D:/Captone/DrugTime/frontend/mobile/test/app/text_scaling_policy_test.dart:47:7)
+<asynchronous suspension>
+#5      testWidgets.<anonymous closure>.<anonymous closure> (package:flutter_test/src/widget_tester.dart:192:15)
+<asynchronous suspension>
+#6      TestWidgetsFlutterBinding._runTestBody (package:flutter_test/src/binding.dart:1953:5)
+<asynchronous suspension>
+<asynchronous suspension>
+(elided one frame from package:stack_trace)
+
+This was caught by the test expectation on the following line:
+  file:///D:/Captone/DrugTime/frontend/mobile/test/app/text_scaling_policy_test.dart line 47
+The test description was:
+  DrugTimeApp không phóng chữ khi hệ thống đặt x0.85
+════════════════════════════════════════════════════════════════════════════════════════════════════
+00:05 +0 -1: DrugTimeApp không phóng chữ khi hệ thống đặt x0.85 [E]
+  Test failed. See exception logs above.
+  The test description was: DrugTimeApp không phóng chữ khi hệ thống đặt x0.85
+  
+00:05 +0 -1: ReminderLaunchApp không phóng chữ khi hệ thống đặt x0.85
+══╡ EXCEPTION CAUGHT BY FLUTTER TEST FRAMEWORK ╞════════════════════════════════════════════════════
+The following TestFailure was thrown running a test:
+Expected: _LinearTextScaler:<no scaling>
+  Actual: _ClampedTextScaler:<SystemTextScaler (0.85x) clamped [0.0, 1.5]>
+
+When the exception was thrown, this was the stack:
+#4      main.<anonymous closure> (file:///D:/Captone/DrugTime/frontend/mobile/test/app/text_scaling_policy_test.dart:75:7)
+<asynchronous suspension>
+#5      testWidgets.<anonymous closure>.<anonymous closure> (package:flutter_test/src/widget_tester.dart:192:15)
+<asynchronous suspension>
+#6      TestWidgetsFlutterBinding._runTestBody (package:flutter_test/src/binding.dart:1953:5)
+<asynchronous suspension>
+<asynchronous suspension>
+(elided one frame from package:stack_trace)
+
+This was caught by the test expectation on the following line:
+  file:///D:/Captone/DrugTime/frontend/mobile/test/app/text_scaling_policy_test.dart line 75
+The test description was:
+  ReminderLaunchApp không phóng chữ khi hệ thống đặt x0.85
+════════════════════════════════════════════════════════════════════════════════════════════════════
+00:05 +0 -2: ReminderLaunchApp không phóng chữ khi hệ thống đặt x0.85 [E]
+  Test failed. See exception logs above.
+  The test description was: ReminderLaunchApp không phóng chữ khi hệ thống đặt x0.85
+  
+00:05 +0 -2: DrugTimeApp không phóng chữ khi hệ thống đặt x1.0
+══╡ EXCEPTION CAUGHT BY FLUTTER TEST FRAMEWORK ╞════════════════════════════════════════════════════
+The following TestFailure was thrown running a test:
+Expected: _LinearTextScaler:<no scaling>
+  Actual: _ClampedTextScaler:<SystemTextScaler (no scaling) clamped [0.0, 1.5]>
+
+When the exception was thrown, this was the stack:
+#4      main.<anonymous closure> (file:///D:/Captone/DrugTime/frontend/mobile/test/app/text_scaling_policy_test.dart:47:7)
+<asynchronous suspension>
+#5      testWidgets.<anonymous closure>.<anonymous closure> (package:flutter_test/src/widget_tester.dart:192:15)
+<asynchronous suspension>
+#6      TestWidgetsFlutterBinding._runTestBody (package:flutter_test/src/binding.dart:1953:5)
+<asynchronous suspension>
+<asynchronous suspension>
+(elided one frame from package:stack_trace)
+
+This was caught by the test expectation on the following line:
+  file:///D:/Captone/DrugTime/frontend/mobile/test/app/text_scaling_policy_test.dart line 47
+The test description was:
+  DrugTimeApp không phóng chữ khi hệ thống đặt x1.0
+════════════════════════════════════════════════════════════════════════════════════════════════════
+00:08 +0 -3: DrugTimeApp không phóng chữ khi hệ thống đặt x1.0 [E]
+  Test failed. See exception logs above.
+  The test description was: DrugTimeApp không phóng chữ khi hệ thống đặt x1.0
+  
+00:08 +0 -3: ReminderLaunchApp không phóng chữ khi hệ thống đặt x1.0
+══╡ EXCEPTION CAUGHT BY FLUTTER TEST FRAMEWORK ╞════════════════════════════════════════════════════
+The following TestFailure was thrown running a test:
+Expected: _LinearTextScaler:<no scaling>
+  Actual: _ClampedTextScaler:<SystemTextScaler (no scaling) clamped [0.0, 1.5]>
+
+When the exception was thrown, this was the stack:
+#4      main.<anonymous closure> (file:///D:/Captone/DrugTime/frontend/mobile/test/app/text_scaling_policy_test.dart:75:7)
+<asynchronous suspension>
+#5      testWidgets.<anonymous closure>.<anonymous closure> (package:flutter_test/src/widget_tester.dart:192:15)
+<asynchronous suspension>
+#6      TestWidgetsFlutterBinding._runTestBody (package:flutter_test/src/binding.dart:1953:5)
+<asynchronous suspension>
+<asynchronous suspension>
+(elided one frame from package:stack_trace)
+
+This was caught by the test expectation on the following line:
+  file:///D:/Captone/DrugTime/frontend/mobile/test/app/text_scaling_policy_test.dart line 75
+The test description was:
+  ReminderLaunchApp không phóng chữ khi hệ thống đặt x1.0
+════════════════════════════════════════════════════════════════════════════════════════════════════
+00:08 +0 -4: ReminderLaunchApp không phóng chữ khi hệ thống đặt x1.0 [E]
+  Test failed. See exception logs above.
+  The test description was: ReminderLaunchApp không phóng chữ khi hệ thống đặt x1.0
+  
+00:08 +0 -4: DrugTimeApp không phóng chữ khi hệ thống đặt x1.5
+══╡ EXCEPTION CAUGHT BY FLUTTER TEST FRAMEWORK ╞════════════════════════════════════════════════════
+The following TestFailure was thrown running a test:
+Expected: _LinearTextScaler:<no scaling>
+  Actual: _ClampedTextScaler:<SystemTextScaler (1.5x) clamped [0.0, 1.5]>
+
+When the exception was thrown, this was the stack:
+#4      main.<anonymous closure> (file:///D:/Captone/DrugTime/frontend/mobile/test/app/text_scaling_policy_test.dart:47:7)
+<asynchronous suspension>
+#5      testWidgets.<anonymous closure>.<anonymous closure> (package:flutter_test/src/widget_tester.dart:192:15)
+<asynchronous suspension>
+#6      TestWidgetsFlutterBinding._runTestBody (package:flutter_test/src/binding.dart:1953:5)
+<asynchronous suspension>
+<asynchronous suspension>
+(elided one frame from package:stack_trace)
+
+This was caught by the test expectation on the following line:
+  file:///D:/Captone/DrugTime/frontend/mobile/test/app/text_scaling_policy_test.dart line 47
+The test description was:
+  DrugTimeApp không phóng chữ khi hệ thống đặt x1.5
+════════════════════════════════════════════════════════════════════════════════════════════════════
+00:10 +0 -5: DrugTimeApp không phóng chữ khi hệ thống đặt x1.5 [E]
+  Test failed. See exception logs above.
+  The test description was: DrugTimeApp không phóng chữ khi hệ thống đặt x1.5
+  
+00:10 +0 -5: ReminderLaunchApp không phóng chữ khi hệ thống đặt x1.5
+══╡ EXCEPTION CAUGHT BY FLUTTER TEST FRAMEWORK ╞════════════════════════════════════════════════════
+The following TestFailure was thrown running a test:
+Expected: _LinearTextScaler:<no scaling>
+  Actual: _ClampedTextScaler:<SystemTextScaler (1.5x) clamped [0.0, 1.5]>
+
+When the exception was thrown, this was the stack:
+#4      main.<anonymous closure> (file:///D:/Captone/DrugTime/frontend/mobile/test/app/text_scaling_policy_test.dart:75:7)
+<asynchronous suspension>
+#5      testWidgets.<anonymous closure>.<anonymous closure> (package:flutter_test/src/widget_tester.dart:192:15)
+<asynchronous suspension>
+#6      TestWidgetsFlutterBinding._runTestBody (package:flutter_test/src/binding.dart:1953:5)
+<asynchronous suspension>
+<asynchronous suspension>
+(elided one frame from package:stack_trace)
+
+This was caught by the test expectation on the following line:
+  file:///D:/Captone/DrugTime/frontend/mobile/test/app/text_scaling_policy_test.dart line 75
+The test description was:
+  ReminderLaunchApp không phóng chữ khi hệ thống đặt x1.5
+════════════════════════════════════════════════════════════════════════════════════════════════════
+00:10 +0 -6: ReminderLaunchApp không phóng chữ khi hệ thống đặt x1.5 [E]
+  Test failed. See exception logs above.
+  The test description was: ReminderLaunchApp không phóng chữ khi hệ thống đặt x1.5
+  
+00:10 +0 -6: DrugTimeApp không phóng chữ khi hệ thống đặt x2.0
+══╡ EXCEPTION CAUGHT BY FLUTTER TEST FRAMEWORK ╞════════════════════════════════════════════════════
+The following TestFailure was thrown running a test:
+Expected: _LinearTextScaler:<no scaling>
+  Actual: _ClampedTextScaler:<SystemTextScaler (2.0x) clamped [0.0, 1.5]>
+
+When the exception was thrown, this was the stack:
+#4      main.<anonymous closure> (file:///D:/Captone/DrugTime/frontend/mobile/test/app/text_scaling_policy_test.dart:47:7)
+<asynchronous suspension>
+#5      testWidgets.<anonymous closure>.<anonymous closure> (package:flutter_test/src/widget_tester.dart:192:15)
+<asynchronous suspension>
+#6      TestWidgetsFlutterBinding._runTestBody (package:flutter_test/src/binding.dart:1953:5)
+<asynchronous suspension>
+<asynchronous suspension>
+(elided one frame from package:stack_trace)
+
+This was caught by the test expectation on the following line:
+  file:///D:/Captone/DrugTime/frontend/mobile/test/app/text_scaling_policy_test.dart line 47
+The test description was:
+  DrugTimeApp không phóng chữ khi hệ thống đặt x2.0
+════════════════════════════════════════════════════════════════════════════════════════════════════
+00:13 +0 -7: DrugTimeApp không phóng chữ khi hệ thống đặt x2.0 [E]
+  Test failed. See exception logs above.
+  The test description was: DrugTimeApp không phóng chữ khi hệ thống đặt x2.0
+  
+00:13 +0 -7: ReminderLaunchApp không phóng chữ khi hệ thống đặt x2.0
+══╡ EXCEPTION CAUGHT BY FLUTTER TEST FRAMEWORK ╞════════════════════════════════════════════════════
+The following TestFailure was thrown running a test:
+Expected: _LinearTextScaler:<no scaling>
+  Actual: _ClampedTextScaler:<SystemTextScaler (2.0x) clamped [0.0, 1.5]>
+
+When the exception was thrown, this was the stack:
+#4      main.<anonymous closure> (file:///D:/Captone/DrugTime/frontend/mobile/test/app/text_scaling_policy_test.dart:75:7)
+<asynchronous suspension>
+#5      testWidgets.<anonymous closure>.<anonymous closure> (package:flutter_test/src/widget_tester.dart:192:15)
+<asynchronous suspension>
+#6      TestWidgetsFlutterBinding._runTestBody (package:flutter_test/src/binding.dart:1953:5)
+<asynchronous suspension>
+<asynchronous suspension>
+(elided one frame from package:stack_trace)
+
+This was caught by the test expectation on the following line:
+  file:///D:/Captone/DrugTime/frontend/mobile/test/app/text_scaling_policy_test.dart line 75
+The test description was:
+  ReminderLaunchApp không phóng chữ khi hệ thống đặt x2.0
+════════════════════════════════════════════════════════════════════════════════════════════════════
+00:13 +0 -8: ReminderLaunchApp không phóng chữ khi hệ thống đặt x2.0 [E]
+  Test failed. See exception logs above.
+  The test description was: ReminderLaunchApp không phóng chữ khi hệ thống đặt x2.0
+  
+00:13 +0 -8: Some tests failed.
+
+Failing tests:
+  D:/Captone/DrugTime/frontend/mobile/test/app/text_scaling_policy_test.dart: DrugTimeApp không phóng chữ khi hệ thống đặt x0.85
+  D:/Captone/DrugTime/frontend/mobile/test/app/text_scaling_policy_test.dart: DrugTimeApp không phóng chữ khi hệ thống đặt x1.0
+  D:/Captone/DrugTime/frontend/mobile/test/app/text_scaling_policy_test.dart: DrugTimeApp không phóng chữ khi hệ thống đặt x1.5
+  D:/Captone/DrugTime/frontend/mobile/test/app/text_scaling_policy_test.dart: DrugTimeApp không phóng chữ khi hệ thống đặt x2.0
+  ... and 4 more

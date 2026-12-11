@@ -1,0 +1,19 @@
+Phạm vi giai đoạn 'test' của adhoc-20261211-mobile-display-font-scale:
+  [NGOÀI]     .codex/hooks.json
+  [NGOÀI]     AGENTS.md
+  [NGOÀI]     frontend/mobile/lib/app/app.dart
+  [NGOÀI]     frontend/mobile/lib/app/reminder_launch_app.dart
+  [NGOÀI]     frontend/mobile/lib/app/theme/app_theme.dart
+  [NGOÀI]     frontend/mobile/lib/app/theme/simple_mode_theme.dart
+  [NGOÀI]     frontend/mobile/lib/features/adherence_history/presentation/widgets/dose_history_tile.dart
+  [NGOÀI]     frontend/mobile/lib/features/home/presentation/home_screen.dart
+  [NGOÀI]     frontend/mobile/lib/features/home/presentation/scene/greeting_name.dart
+  [NGOÀI]     frontend/mobile/lib/features/home/presentation/widgets/home_shortcuts.dart
+  [NGOÀI]     frontend/mobile/lib/features/medication/presentation/screens/my_medications_screen.dart
+  [NGOÀI]     frontend/mobile/test/app/app_font_test.dart
+  [NGOÀI]     frontend/mobile/test/app/narrow_layout_scan_test.dart
+  [NGOÀI]     frontend/mobile/test/app/text_scaling_policy_test.dart
+  [NGOÀI]     frontend/mobile/test/features/medication/medication_screens_test.dart
+  [NGOÀI]     frontend/mobile/test/features/simple_mode/simple_mode_schedule_test.dart
+  [NGOÀI]     frontend/mobile/test/support/inter_font.dart
+CHẶN: 17 file ngoài phạm vi. Ghi vào mục 'Phát sinh' và hỏi người dùng.

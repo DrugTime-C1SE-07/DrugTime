@@ -1,0 +1,17 @@
+00:00 +0: loading D:/Captone/DrugTime/frontend/mobile/test/app/narrow_layout_scan_test.dart
+00:00 +0: (setUpAll)
+00:00 +0: không cắt chữ ở tab Trang chủ, 320.0x568.0
+00:02 +1: không cắt chữ ở tab Thuốc, 320.0x568.0
+00:03 +2: không cắt chữ ở tab Lịch nhắc, 320.0x568.0
+00:04 +3: không cắt chữ ở tab Hồ sơ, 320.0x568.0
+00:05 +4: không cắt chữ ở tab Trang chủ, 320.0x640.0
+00:06 +5: không cắt chữ ở tab Thuốc, 320.0x640.0
+00:06 +6: không cắt chữ ở tab Lịch nhắc, 320.0x640.0
+00:07 +7: không cắt chữ ở tab Hồ sơ, 320.0x640.0
+00:07 +8: không cắt chữ ở tab Trang chủ, 360.0x640.0
+00:08 +9: không cắt chữ ở tab Thuốc, 360.0x640.0
+00:08 +10: không cắt chữ ở tab Lịch nhắc, 360.0x640.0
+00:09 +11: không cắt chữ ở tab Hồ sơ, 360.0x640.0
+00:09 +12: AC2: liều đến giờ ở 320x568, nút xác nhận và giờ vẫn bấm được
+00:10 +13: (tearDownAll)
+00:10 +13: All tests passed!

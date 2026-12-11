@@ -1,0 +1,25 @@
+00:00 +0: loading D:/Captone/DrugTime/frontend/mobile/test/features/medication/medication_screens_test.dart
+00:00 +0: S06 · Thuốc của tôi AC1: hiện tiêu đề, tìm kiếm, link tra cứu, hai nhóm và chip sắp hết trong thẻ
+00:03 +1: S06 · Thuốc của tôi AC3: nút khiên ở header mở lịch sử kiểm tra tương tác
+00:04 +2: S06 · Thuốc của tôi AC11, AC15: chưa có thuốc → chỉ nút giữa, không có tìm kiếm/tra cứu
+00:05 +3: S06 · Thuốc của tôi AC12: có thuốc → có nút "Thêm" ở header, không có empty-state
+00:06 +4: S06 · Thuốc của tôi AC13: tìm không khớp → chỉ nút "Thêm thuốc mới" ở giữa
+00:07 +5: S06 · Thuốc của tôi AC14: rỗng do tải lỗi → thẻ lỗi và nút "Thêm" ở header
+00:07 +6: S06 · Thuốc của tôi tìm theo hoạt chất và báo khi không có kết quả
+00:08 +7: S07 · Thêm thuốc mới 3.05: hủy/chọn lại giữ dữ liệu sử dụng, chưa tự lưu và đúng catalog id
+00:10 +8: S07 · Thêm thuốc mới 3.05: chọn đúng item cùng tên, thiếu thông tin giữ trường trống không tự lưu
+00:12 +9: S07 · Thêm thuốc mới bắt chọn thuốc trước khi lưu
+00:12 +10: S07 · Thêm thuốc mới chọn thuốc, đổi tần suất, lưu và thấy trong danh sách
+00:14 +11: S07 · Thêm thuốc mới cảnh báo khi chọn thuốc đã có trong danh sách
+00:15 +12: S07 · Thêm thuốc mới nhấn Lưu hai lần liên tiếp chỉ thêm một thuốc
+00:16 +13: S07 · Thêm thuốc mới hỏi xác nhận trước khi bỏ thông tin đã nhập
+00:17 +14: Nối API: lỗi, client_uuid, tối đa lần/ngày lưu lỗi mạng: báo lỗi, giữ form; lưu lại dùng cùng client_uuid (AC9, AC10)
+00:18 +15: Nối API: lỗi, client_uuid, tối đa lần/ngày lỗi danh mục 422 hiện câu tiếng Việt tương ứng (AC10)
+00:19 +16: Nối API: lỗi, client_uuid, tối đa lần/ngày "Khi cần" hiện ô tối đa lần/ngày 1–6, mặc định 3; đổi về theo giờ thì ẩn (AC14f)
+00:20 +17: Nối API: lỗi, client_uuid, tối đa lần/ngày chọn lại tần suất theo giờ thì ẩn ô và không gửi số lần tối đa
+00:21 +18: Nối API: lỗi, client_uuid, tối đa lần/ngày S06 không tải được: thẻ lỗi + Thử lại, không báo "Chưa có thuốc nào"
+00:22 +19: Nối API: lỗi, client_uuid, tối đa lần/ngày sheet danh mục: chưa gõ thì gợi ý, không tìm
+00:22 +20: AC7: S06 không tràn trên màn hẹp 320×640, kể cả khi hệ thống đặt chữ 1.5x
+00:23 +21: bố cục không vỡ trên màn hẹp 320×640 khi hệ thống đặt chữ 1.5x
+00:23 +22: AC6: chạm Tra cứu danh mục thuốc mở DrugCatalogSheet rồi DrugInfoSheet
+00:24 +23: All tests passed!
