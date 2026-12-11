@@ -1,0 +1,674 @@
+00:00 +0: loading D:/Captone/DrugTime/frontend/mobile/test/app/adherence_demo_bootstrap_test.dart
+00:00 +0: D:/Captone/DrugTime/frontend/mobile/test/app/adherence_demo_bootstrap_test.dart: bootstrap uses only the explicitly selected source, no external work
+00:01 +1: D:/Captone/DrugTime/frontend/mobile/test/app/adherence_demo_bootstrap_test.dart: bootstrap uses only the explicitly selected source, no external work
+00:01 +2: D:/Captone/DrugTime/frontend/mobile/test/app/adherence_demo_bootstrap_test.dart: bootstrap uses only the explicitly selected source, no external work
+00:03 +3: D:/Captone/DrugTime/frontend/mobile/test/app/adherence_demo_bootstrap_test.dart: bootstrap uses only the explicitly selected source, no external work
+00:03 +4: D:/Captone/DrugTime/frontend/mobile/test/app/adherence_demo_bootstrap_test.dart: bootstrap uses only the explicitly selected source, no external work
+00:04 +5: D:/Captone/DrugTime/frontend/mobile/test/app/adherence_demo_bootstrap_test.dart: bootstrap uses only the explicitly selected source, no external work
+00:04 +6: D:/Captone/DrugTime/frontend/mobile/test/app/adherence_demo_bootstrap_test.dart: bootstrap uses only the explicitly selected source, no external work
+00:04 +7: D:/Captone/DrugTime/frontend/mobile/test/app/adherence_demo_bootstrap_test.dart: bootstrap uses only the explicitly selected source, no external work
+00:05 +8: D:/Captone/DrugTime/frontend/mobile/test/app/adherence_demo_bootstrap_test.dart: bootstrap uses only the explicitly selected source, no external work
+00:05 +9: D:/Captone/DrugTime/frontend/mobile/test/app/adherence_demo_bootstrap_test.dart: bootstrap uses only the explicitly selected source, no external work
+00:05 +10: D:/Captone/DrugTime/frontend/mobile/test/app/adherence_demo_bootstrap_test.dart: bootstrap uses only the explicitly selected source, no external work
+00:06 +11: D:/Captone/DrugTime/frontend/mobile/test/app/adherence_demo_bootstrap_test.dart: bootstrap uses only the explicitly selected source, no external work
+00:08 +12: D:/Captone/DrugTime/frontend/mobile/test/app/app_shell_test.dart: tab Lịch nhắc mở lịch sử tuân thủ, không dùng dữ liệu mẫu
+00:11 +13: D:/Captone/DrugTime/frontend/mobile/test/app/app_shell_test.dart: tab Lịch nhắc mở lịch sử tuân thủ, không dùng dữ liệu mẫu
+00:11 +14: D:/Captone/DrugTime/frontend/mobile/test/app/client_cache_account_switch_test.dart: switching account shows none of the previous account data
+00:14 +15: D:/Captone/DrugTime/frontend/mobile/test/app/client_cache_account_switch_test.dart: switching account shows none of the previous account data
+00:15 +16: D:/Captone/DrugTime/frontend/mobile/test/app/client_cache_account_switch_test.dart: switching account shows none of the previous account data
+00:18 +17: D:/Captone/DrugTime/frontend/mobile/test/app/client_cache_account_switch_test.dart: switching account shows none of the previous account data
+00:18 +18: D:/Captone/DrugTime/frontend/mobile/test/app/client_cache_account_switch_test.dart: switching account shows none of the previous account data
+00:18 +19: D:/Captone/DrugTime/frontend/mobile/test/app/client_cache_account_switch_test.dart: switching account shows none of the previous account data
+00:18 +20: D:/Captone/DrugTime/frontend/mobile/test/app/client_cache_account_switch_test.dart: switching account shows none of the previous account data
+00:20 +21: D:/Captone/DrugTime/frontend/mobile/test/app/narrow_layout_scan_test.dart: không cắt chữ ở tab Trang chủ, 320.0x568.0
+00:21 +22: D:/Captone/DrugTime/frontend/mobile/test/app/reminder_launch_test.dart: cold start from reminder shows reminder as first visible route
+00:21 +23: D:/Captone/DrugTime/frontend/mobile/test/app/reminder_launch_test.dart: cold start from reminder shows reminder as first visible route
+00:22 +24: D:/Captone/DrugTime/frontend/mobile/test/app/reminder_launch_test.dart: cold start from reminder shows reminder as first visible route
+00:22 +25: D:/Captone/DrugTime/frontend/mobile/test/app/reminder_launch_test.dart: cold start from reminder shows reminder as first visible route
+00:23 +26: D:/Captone/DrugTime/frontend/mobile/test/app/narrow_layout_scan_test.dart: không cắt chữ ở tab Thuốc, 320.0x568.0
+00:25 +27: D:/Captone/DrugTime/frontend/mobile/test/app/reminder_wiring_test.dart: an active session asks for notification then full-screen permission and schedules reminders (regression)
+00:25 +28: D:/Captone/DrugTime/frontend/mobile/test/app/reminder_wiring_test.dart: an active session asks for notification then full-screen permission and schedules reminders (regression)
+00:25 +29: D:/Captone/DrugTime/frontend/mobile/test/app/reminder_wiring_test.dart: an active session asks for notification then full-screen permission and schedules reminders (regression)
+00:25 +30: D:/Captone/DrugTime/frontend/mobile/test/app/reminder_wiring_test.dart: an active session asks for notification then full-screen permission and schedules reminders (regression)
+00:25 +31: D:/Captone/DrugTime/frontend/mobile/test/app/reminder_wiring_test.dart: an active session asks for notification then full-screen permission and schedules reminders (regression)
+00:25 +32: D:/Captone/DrugTime/frontend/mobile/test/app/reminder_wiring_test.dart: an active session asks for notification then full-screen permission and schedules reminders (regression)
+00:27 +33: D:/Captone/DrugTime/frontend/mobile/test/app/reminder_wiring_test.dart: an active session asks for notification then full-screen permission and schedules reminders (regression)
+00:28 +34: D:/Captone/DrugTime/frontend/mobile/test/app/reminder_wiring_test.dart: an active session asks for notification then full-screen permission and schedules reminders (regression)
+00:28 +35: D:/Captone/DrugTime/frontend/mobile/test/app/reminder_wiring_test.dart: an active session asks for notification then full-screen permission and schedules reminders (regression)
+00:29 +36: D:/Captone/DrugTime/frontend/mobile/test/app/reminder_wiring_test.dart: an active session asks for notification then full-screen permission and schedules reminders (regression)
+00:30 +37: D:/Captone/DrugTime/frontend/mobile/test/app/reminder_wiring_test.dart: an active session asks for notification then full-screen permission and schedules reminders (regression)
+00:30 +38: D:/Captone/DrugTime/frontend/mobile/test/app/text_scaling_policy_test.dart: DrugTimeApp không phóng chữ khi hệ thống đặt x0.85
+00:31 +39: D:/Captone/DrugTime/frontend/mobile/test/app/app_shell_test.dart: selected pill stays inside bar for all four tabs
+00:31 +40: D:/Captone/DrugTime/frontend/mobile/test/app/app_shell_test.dart: selected pill stays inside bar for all four tabs
+00:32 +41: D:/Captone/DrugTime/frontend/mobile/test/features/home/home_dose_timeline_test.dart: liều bỏ lỡ pulse đúng một lần, dựng lại không pulse nữa (AC18)
+00:32 +42: D:/Captone/DrugTime/frontend/mobile/test/features/home/home_dose_timeline_test.dart: liều bỏ lỡ pulse đúng một lần, dựng lại không pulse nữa (AC18)
+00:32 +43: D:/Captone/DrugTime/frontend/mobile/test/app/reminder_launch_test.dart: warm tap shows reminder without transition or spinner
+00:33 +44: D:/Captone/DrugTime/frontend/mobile/test/app/reminder_launch_test.dart: warm tap shows reminder without transition or spinner
+00:33 +45: D:/Captone/DrugTime/frontend/mobile/test/app/reminder_wiring_test.dart: permissions already asked after install: no prompt, reminders still scheduled
+00:33 +46: D:/Captone/DrugTime/frontend/mobile/test/app/narrow_layout_scan_test.dart: không cắt chữ ở tab Trang chủ, 320.0x640.0
+00:34 +47: D:/Captone/DrugTime/frontend/mobile/test/app/app_shell_test.dart: nhãn của viên chọn hiển thị đủ chữ ở cả 4 tab
+00:34 +48: D:/Captone/DrugTime/frontend/mobile/test/app/app_shell_test.dart: nhãn của viên chọn hiển thị đủ chữ ở cả 4 tab
+00:34 +49: D:/Captone/DrugTime/frontend/mobile/test/app/app_shell_test.dart: nhãn của viên chọn hiển thị đủ chữ ở cả 4 tab
+00:34 +50: D:/Captone/DrugTime/frontend/mobile/test/app/app_shell_test.dart: nhãn của viên chọn hiển thị đủ chữ ở cả 4 tab
+00:34 +51: D:/Captone/DrugTime/frontend/mobile/test/app/app_shell_test.dart: nhãn của viên chọn hiển thị đủ chữ ở cả 4 tab
+00:34 +52: D:/Captone/DrugTime/frontend/mobile/test/app/app_shell_test.dart: nhãn của viên chọn hiển thị đủ chữ ở cả 4 tab
+00:34 +53: D:/Captone/DrugTime/frontend/mobile/test/app/app_shell_test.dart: nhãn của viên chọn hiển thị đủ chữ ở cả 4 tab
+00:35 +54: D:/Captone/DrugTime/frontend/mobile/test/app/reminder_wiring_test.dart: first launch after install asks for both permissions
+00:35 +55: D:/Captone/DrugTime/frontend/mobile/test/app/reminder_wiring_test.dart: first launch after install asks for both permissions
+00:35 +56: D:/Captone/DrugTime/frontend/mobile/test/app/reminder_wiring_test.dart: first launch after install asks for both permissions
+00:35 +57: D:/Captone/DrugTime/frontend/mobile/test/app/narrow_layout_scan_test.dart: không cắt chữ ở tab Thuốc, 320.0x640.0
+00:36 +58: D:/Captone/DrugTime/frontend/mobile/test/app/text_scaling_policy_test.dart: DrugTimeApp không phóng chữ khi hệ thống đặt x1.5
+00:36 +59: D:/Captone/DrugTime/frontend/mobile/test/app/text_scaling_policy_test.dart: DrugTimeApp không phóng chữ khi hệ thống đặt x1.5
+00:36 +60: D:/Captone/DrugTime/frontend/mobile/test/app/text_scaling_policy_test.dart: DrugTimeApp không phóng chữ khi hệ thống đặt x1.5
+00:36 +61: D:/Captone/DrugTime/frontend/mobile/test/app/reminder_wiring_test.dart: a successful medication change refreshes reminders again
+00:37 +62: D:/Captone/DrugTime/frontend/mobile/test/app/reminder_wiring_test.dart: a successful medication change refreshes reminders again
+00:37 +63: D:/Captone/DrugTime/frontend/mobile/test/app/reminder_wiring_test.dart: a successful medication change refreshes reminders again
+00:38 +64: D:/Captone/DrugTime/frontend/mobile/test/features/home/home_dumi_ai_test.dart: bấm "Dumi AI" đẩy route gợi ý bữa ăn (AC1)
+00:38 +65: D:/Captone/DrugTime/frontend/mobile/test/features/home/home_dumi_ai_test.dart: bấm "Dumi AI" đẩy route gợi ý bữa ăn (AC1)
+00:38 +66: D:/Captone/DrugTime/frontend/mobile/test/features/home/home_dumi_ai_test.dart: bấm "Dumi AI" đẩy route gợi ý bữa ăn (AC1)
+00:39 +67: D:/Captone/DrugTime/frontend/mobile/test/features/home/home_dumi_ai_test.dart: bấm "Dumi AI" đẩy route gợi ý bữa ăn (AC1)
+00:39 +68: D:/Captone/DrugTime/frontend/mobile/test/features/home/home_dumi_ai_test.dart: bấm "Dumi AI" đẩy route gợi ý bữa ăn (AC1)
+00:40 +69: D:/Captone/DrugTime/frontend/mobile/test/features/home/home_empty_dumi_ai_test.dart: bấm "Dumi AI" đẩy route gợi ý, không còn "chưa khả dụng"
+00:40 +70: D:/Captone/DrugTime/frontend/mobile/test/features/home/home_empty_dumi_ai_test.dart: bấm "Dumi AI" đẩy route gợi ý, không còn "chưa khả dụng"
+00:40 +71: D:/Captone/DrugTime/frontend/mobile/test/features/home/home_empty_dumi_ai_test.dart: bấm "Dumi AI" đẩy route gợi ý, không còn "chưa khả dụng"
+00:40 +72: D:/Captone/DrugTime/frontend/mobile/test/features/home/home_empty_dumi_ai_test.dart: bấm "Dumi AI" đẩy route gợi ý, không còn "chưa khả dụng"
+00:41 +73: D:/Captone/DrugTime/frontend/mobile/test/features/home/home_empty_dumi_ai_test.dart: bấm "Dumi AI" đẩy route gợi ý, không còn "chưa khả dụng"
+00:41 +74: D:/Captone/DrugTime/frontend/mobile/test/features/home/home_empty_dumi_ai_test.dart: bấm "Dumi AI" đẩy route gợi ý, không còn "chưa khả dụng"
+00:41 +75: D:/Captone/DrugTime/frontend/mobile/test/features/home/home_empty_dumi_ai_test.dart: bấm "Dumi AI" đẩy route gợi ý, không còn "chưa khả dụng"
+00:41 +76: D:/Captone/DrugTime/frontend/mobile/test/features/home/home_empty_dumi_ai_test.dart: bấm "Dumi AI" đẩy route gợi ý, không còn "chưa khả dụng"
+00:41 +77: D:/Captone/DrugTime/frontend/mobile/test/features/home/home_empty_dumi_ai_test.dart: bấm "Dumi AI" đẩy route gợi ý, không còn "chưa khả dụng"
+00:41 +78: D:/Captone/DrugTime/frontend/mobile/test/features/home/home_empty_dumi_ai_test.dart: bấm "Dumi AI" đẩy route gợi ý, không còn "chưa khả dụng"
+00:41 +79: D:/Captone/DrugTime/frontend/mobile/test/features/home/home_empty_dumi_ai_test.dart: bấm "Dumi AI" đẩy route gợi ý, không còn "chưa khả dụng"
+00:41 +80: D:/Captone/DrugTime/frontend/mobile/test/features/home/home_empty_dumi_ai_test.dart: bấm "Dumi AI" đẩy route gợi ý, không còn "chưa khả dụng"
+00:41 +81: D:/Captone/DrugTime/frontend/mobile/test/features/home/home_empty_dumi_ai_test.dart: bấm "Dumi AI" đẩy route gợi ý, không còn "chưa khả dụng"
+00:41 +82: D:/Captone/DrugTime/frontend/mobile/test/features/home/home_empty_dumi_ai_test.dart: bấm "Dumi AI" đẩy route gợi ý, không còn "chưa khả dụng"
+00:41 +83: D:/Captone/DrugTime/frontend/mobile/test/features/home/home_empty_dumi_ai_test.dart: bấm "Dumi AI" đẩy route gợi ý, không còn "chưa khả dụng"
+00:41 +84: D:/Captone/DrugTime/frontend/mobile/test/features/home/home_empty_dumi_ai_test.dart: bấm "Dumi AI" đẩy route gợi ý, không còn "chưa khả dụng"
+00:41 +85: D:/Captone/DrugTime/frontend/mobile/test/features/home/home_empty_dumi_ai_test.dart: bấm "Dumi AI" đẩy route gợi ý, không còn "chưa khả dụng"
+00:41 +86: D:/Captone/DrugTime/frontend/mobile/test/features/home/home_empty_dumi_ai_test.dart: bấm "Dumi AI" đẩy route gợi ý, không còn "chưa khả dụng"
+00:41 +87: D:/Captone/DrugTime/frontend/mobile/test/features/home/home_empty_dumi_ai_test.dart: bấm "Dumi AI" đẩy route gợi ý, không còn "chưa khả dụng"
+00:41 +88: D:/Captone/DrugTime/frontend/mobile/test/features/home/home_empty_dumi_ai_test.dart: bấm "Dumi AI" đẩy route gợi ý, không còn "chưa khả dụng"
+00:41 +89: D:/Captone/DrugTime/frontend/mobile/test/features/home/home_greeting_cta_test.dart: one line, no underline stroke, long name ellipsized at 130% (AC5)
+00:42 +90: D:/Captone/DrugTime/frontend/mobile/test/features/home/home_greeting_cta_test.dart: one line, no underline stroke, long name ellipsized at 130% (AC5)
+00:42 +91: D:/Captone/DrugTime/frontend/mobile/test/features/home/home_screen_bell_test.dart: Tapping home notification bell opens the notification inbox
+00:43 +92: D:/Captone/DrugTime/frontend/mobile/test/features/home/home_screen_bell_test.dart: Tapping home notification bell opens the notification inbox
+00:43 +93: D:/Captone/DrugTime/frontend/mobile/test/features/home/home_screen_bell_test.dart: Tapping home notification bell opens the notification inbox
+00:43 +94: D:/Captone/DrugTime/frontend/mobile/test/features/home/home_screen_bell_test.dart: Tapping home notification bell opens the notification inbox
+00:43 +95: D:/Captone/DrugTime/frontend/mobile/test/features/home/home_screen_bell_test.dart: Tapping home notification bell opens the notification inbox
+00:43 +96: D:/Captone/DrugTime/frontend/mobile/test/features/home/home_screen_bell_test.dart: Tapping home notification bell opens the notification inbox
+00:43 +97: D:/Captone/DrugTime/frontend/mobile/test/features/home/home_screen_bell_test.dart: Tapping home notification bell opens the notification inbox
+00:43 +98: D:/Captone/DrugTime/frontend/mobile/test/features/home/home_screen_bell_test.dart: Tapping home notification bell opens the notification inbox
+00:43 +99: D:/Captone/DrugTime/frontend/mobile/test/features/home/home_screen_bell_test.dart: Tapping home notification bell opens the notification inbox
+00:43 +100: D:/Captone/DrugTime/frontend/mobile/test/features/home/home_screen_bell_test.dart: Tapping home notification bell opens the notification inbox
+00:43 +101: D:/Captone/DrugTime/frontend/mobile/test/features/home/home_screen_bell_test.dart: Tapping home notification bell opens the notification inbox
+00:43 +102: D:/Captone/DrugTime/frontend/mobile/test/features/home/home_screen_bell_test.dart: Tapping home notification bell opens the notification inbox
+00:43 +103: D:/Captone/DrugTime/frontend/mobile/test/features/home/home_screen_bell_test.dart: Tapping home notification bell opens the notification inbox
+00:44 +104: D:/Captone/DrugTime/frontend/mobile/test/features/home/home_screen_bell_test.dart: Tapping home notification bell opens the notification inbox
+00:44 +105: D:/Captone/DrugTime/frontend/mobile/test/features/home/home_screen_bell_test.dart: Tapping home notification bell opens the notification inbox
+00:44 +106: D:/Captone/DrugTime/frontend/mobile/test/features/home/home_screen_bell_test.dart: Tapping home notification bell opens the notification inbox
+00:45 +107: D:/Captone/DrugTime/frontend/mobile/test/features/home/home_screen_bell_test.dart: Tapping home notification bell opens the notification inbox
+00:45 +108: D:/Captone/DrugTime/frontend/mobile/test/features/home/home_screen_bell_test.dart: Tapping home notification bell opens the notification inbox
+00:45 +109: D:/Captone/DrugTime/frontend/mobile/test/features/home/home_screen_bell_test.dart: Tapping home notification bell opens the notification inbox
+00:45 +110: D:/Captone/DrugTime/frontend/mobile/test/features/home/home_screen_bell_test.dart: Tapping home notification bell opens the notification inbox
+00:45 +111: D:/Captone/DrugTime/frontend/mobile/test/features/home/home_screen_bell_test.dart: Tapping home notification bell opens the notification inbox
+00:45 +112: D:/Captone/DrugTime/frontend/mobile/test/features/home/home_screen_bell_test.dart: Tapping home notification bell opens the notification inbox
+00:45 +113: D:/Captone/DrugTime/frontend/mobile/test/features/home/home_screen_bell_test.dart: Tapping home notification bell opens the notification inbox
+00:45 +114: D:/Captone/DrugTime/frontend/mobile/test/features/home/home_screen_test.dart: profile completion opens welcome once over the empty home
+00:45 +115: D:/Captone/DrugTime/frontend/mobile/test/features/home/home_screen_test.dart: profile completion opens welcome once over the empty home
+00:45 +116: D:/Captone/DrugTime/frontend/mobile/test/features/home/home_screen_test.dart: profile completion opens welcome once over the empty home
+00:45 +117: D:/Captone/DrugTime/frontend/mobile/test/features/home/home_screen_test.dart: profile completion opens welcome once over the empty home
+00:46 +118: D:/Captone/DrugTime/frontend/mobile/test/features/home/home_screen_test.dart: profile completion opens welcome once over the empty home
+00:46 +119: D:/Captone/DrugTime/frontend/mobile/test/features/home/home_screen_test.dart: profile completion opens welcome once over the empty home
+00:47 +120: D:/Captone/DrugTime/frontend/mobile/test/features/home/home_screen_test.dart: profile completion opens welcome once over the empty home
+00:47 +121: D:/Captone/DrugTime/frontend/mobile/test/features/home/home_screen_test.dart: profile completion opens welcome once over the empty home
+00:47 +122: D:/Captone/DrugTime/frontend/mobile/test/features/home/home_screen_test.dart: profile completion opens welcome once over the empty home
+00:47 +123: D:/Captone/DrugTime/frontend/mobile/test/features/home/home_screen_test.dart: profile completion opens welcome once over the empty home
+00:47 +124: D:/Captone/DrugTime/frontend/mobile/test/features/home/home_screen_test.dart: profile completion opens welcome once over the empty home
+00:48 +125: D:/Captone/DrugTime/frontend/mobile/test/features/home/home_screen_test.dart: profile completion opens welcome once over the empty home
+00:48 +126: D:/Captone/DrugTime/frontend/mobile/test/features/home/home_screen_test.dart: profile completion opens welcome once over the empty home
+00:48 +127: D:/Captone/DrugTime/frontend/mobile/test/features/home/home_screen_test.dart: profile completion opens welcome once over the empty home
+00:48 +128: D:/Captone/DrugTime/frontend/mobile/test/features/home/home_screen_test.dart: profile completion opens welcome once over the empty home
+00:48 +129: D:/Captone/DrugTime/frontend/mobile/test/features/home/home_screen_test.dart: profile completion opens welcome once over the empty home
+00:48 +130: D:/Captone/DrugTime/frontend/mobile/test/features/home/home_screen_test.dart: profile completion opens welcome once over the empty home
+00:48 +131: D:/Captone/DrugTime/frontend/mobile/test/features/home/home_screen_test.dart: profile completion opens welcome once over the empty home
+00:48 +132: D:/Captone/DrugTime/frontend/mobile/test/features/home/home_screen_test.dart: profile completion opens welcome once over the empty home
+00:48 +133: D:/Captone/DrugTime/frontend/mobile/test/features/home/home_screen_test.dart: profile completion opens welcome once over the empty home
+00:48 +134: D:/Captone/DrugTime/frontend/mobile/test/features/home/home_screen_test.dart: profile completion opens welcome once over the empty home
+00:48 +135: D:/Captone/DrugTime/frontend/mobile/test/features/home/home_screen_test.dart: profile completion opens welcome once over the empty home
+00:48 +136: D:/Captone/DrugTime/frontend/mobile/test/features/home/home_screen_test.dart: profile completion opens welcome once over the empty home
+00:48 +137: D:/Captone/DrugTime/frontend/mobile/test/features/home/home_screen_test.dart: profile completion opens welcome once over the empty home
+00:48 +138: D:/Captone/DrugTime/frontend/mobile/test/features/home/home_screen_test.dart: profile completion opens welcome once over the empty home
+00:49 +139: D:/Captone/DrugTime/frontend/mobile/test/features/home/home_screen_test.dart: profile completion opens welcome once over the empty home
+00:49 +140: D:/Captone/DrugTime/frontend/mobile/test/features/home/home_screen_test.dart: profile completion opens welcome once over the empty home
+00:49 +141: D:/Captone/DrugTime/frontend/mobile/test/features/home/home_screen_test.dart: profile completion opens welcome once over the empty home
+00:49 +142: D:/Captone/DrugTime/frontend/mobile/test/features/home/home_screen_test.dart: profile completion opens welcome once over the empty home
+00:49 +143: D:/Captone/DrugTime/frontend/mobile/test/features/home/home_screen_test.dart: profile completion opens welcome once over the empty home
+00:49 +144: D:/Captone/DrugTime/frontend/mobile/test/features/home/home_screen_test.dart: profile completion opens welcome once over the empty home
+00:49 +145: D:/Captone/DrugTime/frontend/mobile/test/features/home/home_screen_test.dart: profile completion opens welcome once over the empty home
+00:49 +146: D:/Captone/DrugTime/frontend/mobile/test/features/home/home_screen_test.dart: profile completion opens welcome once over the empty home
+00:49 +147: D:/Captone/DrugTime/frontend/mobile/test/features/home/home_screen_test.dart: profile completion opens welcome once over the empty home
+00:49 +148: D:/Captone/DrugTime/frontend/mobile/test/features/home/home_screen_test.dart: profile completion opens welcome once over the empty home
+00:49 +149: D:/Captone/DrugTime/frontend/mobile/test/features/home/home_screen_test.dart: profile completion opens welcome once over the empty home
+00:49 +150: D:/Captone/DrugTime/frontend/mobile/test/features/home/home_screen_test.dart: profile completion opens welcome once over the empty home
+00:49 +151: D:/Captone/DrugTime/frontend/mobile/test/features/home/home_screen_test.dart: profile completion opens welcome once over the empty home
+00:49 +152: D:/Captone/DrugTime/frontend/mobile/test/features/home/home_screen_test.dart: profile completion opens welcome once over the empty home
+00:49 +153: D:/Captone/DrugTime/frontend/mobile/test/features/home/home_screen_test.dart: profile completion opens welcome once over the empty home
+00:49 +154: D:/Captone/DrugTime/frontend/mobile/test/features/home/home_screen_test.dart: profile completion opens welcome once over the empty home
+00:49 +155: D:/Captone/DrugTime/frontend/mobile/test/features/home/home_screen_test.dart: profile completion opens welcome once over the empty home
+00:49 +156: D:/Captone/DrugTime/frontend/mobile/test/features/home/home_screen_test.dart: profile completion opens welcome once over the empty home
+00:49 +157: D:/Captone/DrugTime/frontend/mobile/test/features/home/home_screen_test.dart: profile completion opens welcome once over the empty home
+00:49 +158: D:/Captone/DrugTime/frontend/mobile/test/features/home/home_screen_test.dart: profile completion opens welcome once over the empty home
+00:49 +159: D:/Captone/DrugTime/frontend/mobile/test/features/home/home_screen_test.dart: profile completion opens welcome once over the empty home
+00:49 +160: D:/Captone/DrugTime/frontend/mobile/test/features/home/home_screen_test.dart: profile completion opens welcome once over the empty home
+00:49 +161: D:/Captone/DrugTime/frontend/mobile/test/features/home/home_screen_test.dart: profile completion opens welcome once over the empty home
+00:49 +162: D:/Captone/DrugTime/frontend/mobile/test/features/home/home_screen_test.dart: profile completion opens welcome once over the empty home
+00:49 +163: D:/Captone/DrugTime/frontend/mobile/test/features/home/home_screen_test.dart: profile completion opens welcome once over the empty home
+00:49 +164: D:/Captone/DrugTime/frontend/mobile/test/features/home/home_screen_test.dart: profile completion opens welcome once over the empty home
+00:49 +165: D:/Captone/DrugTime/frontend/mobile/test/features/home/home_screen_test.dart: profile completion opens welcome once over the empty home
+00:49 +166: D:/Captone/DrugTime/frontend/mobile/test/features/home/home_screen_test.dart: profile completion opens welcome once over the empty home
+00:49 +167: D:/Captone/DrugTime/frontend/mobile/test/features/home/home_screen_test.dart: profile completion opens welcome once over the empty home
+00:49 +168: D:/Captone/DrugTime/frontend/mobile/test/features/home/home_screen_test.dart: profile completion opens welcome once over the empty home
+00:49 +169: D:/Captone/DrugTime/frontend/mobile/test/features/home/home_screen_test.dart: profile completion opens welcome once over the empty home
+00:49 +170: D:/Captone/DrugTime/frontend/mobile/test/features/home/home_screen_test.dart: profile completion opens welcome once over the empty home
+00:51 +171: D:/Captone/DrugTime/frontend/mobile/test/features/home/home_screen_test.dart: profile completion opens welcome once over the empty home
+00:51 +172: D:/Captone/DrugTime/frontend/mobile/test/features/home/home_screen_test.dart: profile completion opens welcome once over the empty home
+00:51 +173: D:/Captone/DrugTime/frontend/mobile/test/features/home/home_screen_test.dart: profile completion opens welcome once over the empty home
+00:51 +174: D:/Captone/DrugTime/frontend/mobile/test/features/home/home_screen_test.dart: profile completion opens welcome once over the empty home
+00:51 +175: D:/Captone/DrugTime/frontend/mobile/test/features/home/home_screen_test.dart: profile completion opens welcome once over the empty home
+00:51 +176: D:/Captone/DrugTime/frontend/mobile/test/features/home/home_screen_test.dart: profile completion opens welcome once over the empty home
+00:51 +177: D:/Captone/DrugTime/frontend/mobile/test/features/home/home_screen_test.dart: profile completion opens welcome once over the empty home
+00:51 +178: D:/Captone/DrugTime/frontend/mobile/test/features/home/home_screen_test.dart: profile completion opens welcome once over the empty home
+00:51 +179: D:/Captone/DrugTime/frontend/mobile/test/features/home/home_screen_test.dart: profile completion opens welcome once over the empty home
+00:52 +180: D:/Captone/DrugTime/frontend/mobile/test/features/home/home_screen_test.dart: profile completion opens welcome once over the empty home
+00:52 +181: D:/Captone/DrugTime/frontend/mobile/test/features/home/home_screen_test.dart: profile completion opens welcome once over the empty home
+00:52 +182: D:/Captone/DrugTime/frontend/mobile/test/features/home/home_screen_test.dart: profile completion opens welcome once over the empty home
+00:52 +183: D:/Captone/DrugTime/frontend/mobile/test/features/home/home_screen_test.dart: profile completion opens welcome once over the empty home
+00:52 +184: D:/Captone/DrugTime/frontend/mobile/test/features/home/home_screen_test.dart: profile completion opens welcome once over the empty home
+00:53 +185: D:/Captone/DrugTime/frontend/mobile/test/features/home/home_screen_test.dart: profile completion opens welcome once over the empty home
+00:53 +186: D:/Captone/DrugTime/frontend/mobile/test/features/home/home_screen_test.dart: profile completion opens welcome once over the empty home
+00:53 +187: D:/Captone/DrugTime/frontend/mobile/test/features/home/home_screen_test.dart: profile completion opens welcome once over the empty home
+00:53 +188: D:/Captone/DrugTime/frontend/mobile/test/features/home/home_screen_test.dart: profile completion opens welcome once over the empty home
+00:53 +189: D:/Captone/DrugTime/frontend/mobile/test/features/home/home_screen_test.dart: profile completion opens welcome once over the empty home
+00:53 +190: D:/Captone/DrugTime/frontend/mobile/test/features/home/home_screen_test.dart: profile completion opens welcome once over the empty home
+00:53 +191: D:/Captone/DrugTime/frontend/mobile/test/features/home/home_screen_test.dart: profile completion opens welcome once over the empty home
+00:53 +192: D:/Captone/DrugTime/frontend/mobile/test/features/home/home_screen_test.dart: profile completion opens welcome once over the empty home
+00:54 +193: D:/Captone/DrugTime/frontend/mobile/test/features/home/scene/living_banner_test.dart: cử chỉ (autoplay bật) chạm, nhấn giữ, kéo thả trên pet (AC23)
+00:55 +194: D:/Captone/DrugTime/frontend/mobile/test/features/home/scene/living_banner_test.dart: cử chỉ (autoplay bật) chạm, nhấn giữ, kéo thả trên pet (AC23)
+00:55 +195: D:/Captone/DrugTime/frontend/mobile/test/features/home/scene/living_banner_test.dart: cử chỉ (autoplay bật) chạm, nhấn giữ, kéo thả trên pet (AC23)
+00:55 +196: D:/Captone/DrugTime/frontend/mobile/test/features/simple_mode/simple_mode_flow_test.dart: TC-SM-15: ProfileSettingsScreen toggles Simple Mode locally with zero API calls
+00:56 +197: D:/Captone/DrugTime/frontend/mobile/test/features/simple_mode/simple_mode_flow_test.dart: TC-SM-15: ProfileSettingsScreen toggles Simple Mode locally with zero API calls
+00:56 +198: D:/Captone/DrugTime/frontend/mobile/test/features/simple_mode/simple_mode_flow_test.dart: TC-SM-15: ProfileSettingsScreen toggles Simple Mode locally with zero API calls
+00:56 +199: D:/Captone/DrugTime/frontend/mobile/test/features/simple_mode/simple_mode_flow_test.dart: TC-SM-15: ProfileSettingsScreen toggles Simple Mode locally with zero API calls
+00:56 +200: D:/Captone/DrugTime/frontend/mobile/test/features/simple_mode/simple_mode_flow_test.dart: TC-SM-15: ProfileSettingsScreen toggles Simple Mode locally with zero API calls
+00:57 +201: D:/Captone/DrugTime/frontend/mobile/test/features/simple_mode/simple_mode_home_screen_test.dart: TC-SM-07: opens the next dose, then browses the doses with a swipe or arrow
+00:57 +202: D:/Captone/DrugTime/frontend/mobile/test/features/simple_mode/simple_mode_home_screen_test.dart: TC-SM-07: opens the next dose, then browses the doses with a swipe or arrow
+00:57 +203: D:/Captone/DrugTime/frontend/mobile/test/features/simple_mode/simple_mode_home_screen_test.dart: TC-SM-07: opens the next dose, then browses the doses with a swipe or arrow
+00:57 +204: D:/Captone/DrugTime/frontend/mobile/test/features/simple_mode/simple_mode_home_screen_test.dart: TC-SM-07: opens the next dose, then browses the doses with a swipe or arrow
+00:58 +205: D:/Captone/DrugTime/frontend/mobile/test/features/simple_mode/simple_mode_home_screen_test.dart: TC-SM-07: opens the next dose, then browses the doses with a swipe or arrow
+00:58 +206: D:/Captone/DrugTime/frontend/mobile/test/features/simple_mode/simple_mode_home_screen_test.dart: TC-SM-07: opens the next dose, then browses the doses with a swipe or arrow
+00:58 +207: D:/Captone/DrugTime/frontend/mobile/test/features/simple_mode/simple_mode_home_screen_test.dart: TC-SM-07: opens the next dose, then browses the doses with a swipe or arrow
+00:59 +208: D:/Captone/DrugTime/frontend/mobile/test/features/simple_mode/simple_mode_home_screen_test.dart: TC-SM-07: opens the next dose, then browses the doses with a swipe or arrow
+00:59 +209: D:/Captone/DrugTime/frontend/mobile/test/features/simple_mode/simple_mode_home_screen_test.dart: TC-SM-07: opens the next dose, then browses the doses with a swipe or arrow
+00:59 +210: D:/Captone/DrugTime/frontend/mobile/test/features/simple_mode/simple_mode_flow_test.dart: TC-SM-16: DrugTimeApp switches theme & AppShell to SimpleModeHomeScreen and back
+00:59 +211: D:/Captone/DrugTime/frontend/mobile/test/features/simple_mode/simple_mode_flow_test.dart: TC-SM-16: DrugTimeApp switches theme & AppShell to SimpleModeHomeScreen and back
+00:59 +212: D:/Captone/DrugTime/frontend/mobile/test/features/simple_mode/simple_mode_flow_test.dart: TC-SM-16: DrugTimeApp switches theme & AppShell to SimpleModeHomeScreen and back
+01:00 +213: D:/Captone/DrugTime/frontend/mobile/test/features/simple_mode/simple_mode_flow_test.dart: TC-SM-16: DrugTimeApp switches theme & AppShell to SimpleModeHomeScreen and back
+01:00 +214: D:/Captone/DrugTime/frontend/mobile/test/features/simple_mode/simple_mode_flow_test.dart: TC-SM-16: DrugTimeApp switches theme & AppShell to SimpleModeHomeScreen and back
+01:00 +215: D:/Captone/DrugTime/frontend/mobile/test/features/simple_mode/simple_mode_flow_test.dart: TC-SM-16: DrugTimeApp switches theme & AppShell to SimpleModeHomeScreen and back
+01:01 +216: D:/Captone/DrugTime/frontend/mobile/test/features/simple_mode/simple_mode_flow_test.dart: TC-SM-16: DrugTimeApp switches theme & AppShell to SimpleModeHomeScreen and back
+01:01 +217: D:/Captone/DrugTime/frontend/mobile/test/features/simple_mode/simple_mode_flow_test.dart: TC-SM-16: DrugTimeApp switches theme & AppShell to SimpleModeHomeScreen and back
+01:01 +218: D:/Captone/DrugTime/frontend/mobile/test/features/simple_mode/simple_mode_flow_test.dart: TC-SM-16: DrugTimeApp switches theme & AppShell to SimpleModeHomeScreen and back
+01:01 +219: D:/Captone/DrugTime/frontend/mobile/test/features/simple_mode/simple_mode_flow_test.dart: TC-SM-16: DrugTimeApp switches theme & AppShell to SimpleModeHomeScreen and back
+01:01 +220: D:/Captone/DrugTime/frontend/mobile/test/features/simple_mode/simple_mode_flow_test.dart: TC-SM-16: DrugTimeApp switches theme & AppShell to SimpleModeHomeScreen and back
+01:02 +221: D:/Captone/DrugTime/frontend/mobile/test/features/simple_mode/simple_mode_flow_test.dart: TC-SM-16: DrugTimeApp switches theme & AppShell to SimpleModeHomeScreen and back
+01:02 +222: D:/Captone/DrugTime/frontend/mobile/test/features/simple_mode/simple_mode_flow_test.dart: TC-SM-16: DrugTimeApp switches theme & AppShell to SimpleModeHomeScreen and back
+01:02 +223: D:/Captone/DrugTime/frontend/mobile/test/features/simple_mode/simple_mode_flow_test.dart: TC-SM-16: DrugTimeApp switches theme & AppShell to SimpleModeHomeScreen and back
+01:02 +224: D:/Captone/DrugTime/frontend/mobile/test/features/simple_mode/simple_mode_flow_test.dart: TC-SM-16: DrugTimeApp switches theme & AppShell to SimpleModeHomeScreen and back
+01:03 +225: D:/Captone/DrugTime/frontend/mobile/test/features/simple_mode/simple_mode_flow_test.dart: TC-SM-16: DrugTimeApp switches theme & AppShell to SimpleModeHomeScreen and back
+01:03 +226: D:/Captone/DrugTime/frontend/mobile/test/features/simple_mode/simple_mode_flow_test.dart: TC-SM-16: DrugTimeApp switches theme & AppShell to SimpleModeHomeScreen and back
+01:03 +227: D:/Captone/DrugTime/frontend/mobile/test/features/simple_mode/simple_mode_flow_test.dart: TC-SM-16: DrugTimeApp switches theme & AppShell to SimpleModeHomeScreen and back
+01:04 +228: D:/Captone/DrugTime/frontend/mobile/test/features/simple_mode/simple_mode_flow_test.dart: TC-SM-16: DrugTimeApp switches theme & AppShell to SimpleModeHomeScreen and back
+01:04 +229: D:/Captone/DrugTime/frontend/mobile/test/features/simple_mode/simple_mode_flow_test.dart: TC-SM-16: DrugTimeApp switches theme & AppShell to SimpleModeHomeScreen and back
+01:04 +230: D:/Captone/DrugTime/frontend/mobile/test/features/simple_mode/simple_mode_flow_test.dart: TC-SM-16: DrugTimeApp switches theme & AppShell to SimpleModeHomeScreen and back
+01:04 +231: D:/Captone/DrugTime/frontend/mobile/test/features/simple_mode/simple_mode_flow_test.dart: TC-SM-16: DrugTimeApp switches theme & AppShell to SimpleModeHomeScreen and back
+01:05 +232: D:/Captone/DrugTime/frontend/mobile/test/features/simple_mode/simple_mode_flow_test.dart: TC-SM-16: DrugTimeApp switches theme & AppShell to SimpleModeHomeScreen and back
+01:05 +233: D:/Captone/DrugTime/frontend/mobile/test/features/simple_mode/simple_mode_flow_test.dart: TC-SM-16: DrugTimeApp switches theme & AppShell to SimpleModeHomeScreen and back
+01:05 +234: D:/Captone/DrugTime/frontend/mobile/test/features/simple_mode/simple_mode_flow_test.dart: TC-SM-16: DrugTimeApp switches theme & AppShell to SimpleModeHomeScreen and back
+01:06 +235: D:/Captone/DrugTime/frontend/mobile/test/features/simple_mode/simple_mode_flow_test.dart: TC-SM-16: DrugTimeApp switches theme & AppShell to SimpleModeHomeScreen and back
+01:06 +236: D:/Captone/DrugTime/frontend/mobile/test/features/simple_mode/simple_mode_flow_test.dart: TC-SM-16: DrugTimeApp switches theme & AppShell to SimpleModeHomeScreen and back
+01:06 +237: D:/Captone/DrugTime/frontend/mobile/test/features/simple_mode/simple_mode_flow_test.dart: TC-SM-16: DrugTimeApp switches theme & AppShell to SimpleModeHomeScreen and back
+01:06 +238: D:/Captone/DrugTime/frontend/mobile/test/features/simple_mode/simple_mode_flow_test.dart: TC-SM-16: DrugTimeApp switches theme & AppShell to SimpleModeHomeScreen and back
+01:06 +239: D:/Captone/DrugTime/frontend/mobile/test/features/simple_mode/simple_mode_flow_test.dart: TC-SM-16: DrugTimeApp switches theme & AppShell to SimpleModeHomeScreen and back
+01:06 +240: D:/Captone/DrugTime/frontend/mobile/test/features/simple_mode/simple_mode_flow_test.dart: TC-SM-16: DrugTimeApp switches theme & AppShell to SimpleModeHomeScreen and back
+01:06 +241: D:/Captone/DrugTime/frontend/mobile/test/features/simple_mode/simple_mode_flow_test.dart: TC-SM-16: DrugTimeApp switches theme & AppShell to SimpleModeHomeScreen and back
+01:07 +242: D:/Captone/DrugTime/frontend/mobile/test/features/simple_mode/simple_mode_flow_test.dart: TC-SM-16: DrugTimeApp switches theme & AppShell to SimpleModeHomeScreen and back
+01:07 +243: D:/Captone/DrugTime/frontend/mobile/test/features/simple_mode/simple_mode_flow_test.dart: TC-SM-16: DrugTimeApp switches theme & AppShell to SimpleModeHomeScreen and back
+01:07 +244: D:/Captone/DrugTime/frontend/mobile/test/features/simple_mode/simple_mode_flow_test.dart: TC-SM-16: DrugTimeApp switches theme & AppShell to SimpleModeHomeScreen and back
+01:07 +245: D:/Captone/DrugTime/frontend/mobile/test/features/simple_mode/simple_mode_flow_test.dart: TC-SM-16: DrugTimeApp switches theme & AppShell to SimpleModeHomeScreen and back
+01:07 +246: D:/Captone/DrugTime/frontend/mobile/test/features/simple_mode/simple_mode_flow_test.dart: TC-SM-16: DrugTimeApp switches theme & AppShell to SimpleModeHomeScreen and back
+01:08 +247: D:/Captone/DrugTime/frontend/mobile/test/features/simple_mode/simple_mode_flow_test.dart: TC-SM-16: DrugTimeApp switches theme & AppShell to SimpleModeHomeScreen and back
+01:08 +248: D:/Captone/DrugTime/frontend/mobile/test/features/simple_mode/simple_mode_flow_test.dart: TC-SM-16: DrugTimeApp switches theme & AppShell to SimpleModeHomeScreen and back
+01:08 +249: D:/Captone/DrugTime/frontend/mobile/test/features/simple_mode/simple_mode_flow_test.dart: TC-SM-16: DrugTimeApp switches theme & AppShell to SimpleModeHomeScreen and back
+01:09 +250: D:/Captone/DrugTime/frontend/mobile/test/features/simple_mode/simple_mode_flow_test.dart: TC-SM-16: DrugTimeApp switches theme & AppShell to SimpleModeHomeScreen and back
+01:10 +251: D:/Captone/DrugTime/frontend/mobile/test/features/simple_mode/simple_mode_flow_test.dart: TC-SM-16: DrugTimeApp switches theme & AppShell to SimpleModeHomeScreen and back
+01:10 +252: D:/Captone/DrugTime/frontend/mobile/test/features/simple_mode/simple_mode_flow_test.dart: TC-SM-16: DrugTimeApp switches theme & AppShell to SimpleModeHomeScreen and back
+01:10 +253: D:/Captone/DrugTime/frontend/mobile/test/features/simple_mode/simple_mode_flow_test.dart: TC-SM-16: DrugTimeApp switches theme & AppShell to SimpleModeHomeScreen and back
+01:12 +254: D:/Captone/DrugTime/frontend/mobile/test/features/simple_mode/simple_mode_flow_test.dart: TC-SM-16: DrugTimeApp switches theme & AppShell to SimpleModeHomeScreen and back
+01:13 +255: D:/Captone/DrugTime/frontend/mobile/test/features/simple_mode/simple_mode_flow_test.dart: TC-SM-16: DrugTimeApp switches theme & AppShell to SimpleModeHomeScreen and back
+01:13 +256: D:/Captone/DrugTime/frontend/mobile/test/features/simple_mode/simple_mode_schedule_test.dart: week crosses months and leap day opens the same detail from either view
+01:13 +257: D:/Captone/DrugTime/frontend/mobile/test/features/simple_mode/simple_mode_schedule_test.dart: week crosses months and leap day opens the same detail from either view
+01:13 +258: D:/Captone/DrugTime/frontend/mobile/test/features/simple_mode/simple_mode_schedule_test.dart: week crosses months and leap day opens the same detail from either view
+01:13 +259: D:/Captone/DrugTime/frontend/mobile/test/features/simple_mode/simple_mode_schedule_test.dart: week crosses months and leap day opens the same detail from either view
+01:13 +260: D:/Captone/DrugTime/frontend/mobile/test/features/simple_mode/simple_mode_schedule_test.dart: week crosses months and leap day opens the same detail from either view
+01:14 +261: D:/Captone/DrugTime/frontend/mobile/test/features/simple_mode/simple_mode_schedule_test.dart: week crosses months and leap day opens the same detail from either view
+01:14 +262: D:/Captone/DrugTime/frontend/mobile/test/features/simple_mode/simple_mode_schedule_test.dart: week crosses months and leap day opens the same detail from either view
+01:14 +263: D:/Captone/DrugTime/frontend/mobile/test/features/simple_mode/simple_mode_schedule_test.dart: week crosses months and leap day opens the same detail from either view
+01:15 +264: D:/Captone/DrugTime/frontend/mobile/test/features/simple_mode/simple_mode_schedule_test.dart: week crosses months and leap day opens the same detail from either view
+01:15 +265: D:/Captone/DrugTime/frontend/mobile/test/features/simple_mode/simple_mode_flow_test.dart: TC-SM-17: cold restart and sign-out / sign-in preserve Simple Mode on same device
+01:15 +266: D:/Captone/DrugTime/frontend/mobile/test/features/simple_mode/simple_mode_flow_test.dart: TC-SM-17: cold restart and sign-out / sign-in preserve Simple Mode on same device
+01:15 +267: D:/Captone/DrugTime/frontend/mobile/test/features/simple_mode/simple_mode_flow_test.dart: TC-SM-17: cold restart and sign-out / sign-in preserve Simple Mode on same device
+01:15 +268: D:/Captone/DrugTime/frontend/mobile/test/features/simple_mode/simple_mode_flow_test.dart: TC-SM-17: cold restart and sign-out / sign-in preserve Simple Mode on same device
+01:15 +269: D:/Captone/DrugTime/frontend/mobile/test/features/simple_mode/simple_mode_flow_test.dart: TC-SM-17: cold restart and sign-out / sign-in preserve Simple Mode on same device
+01:15 +270: D:/Captone/DrugTime/frontend/mobile/test/features/simple_mode/simple_mode_flow_test.dart: TC-SM-17: cold restart and sign-out / sign-in preserve Simple Mode on same device
+01:15 +271: D:/Captone/DrugTime/frontend/mobile/test/features/simple_mode/simple_mode_flow_test.dart: TC-SM-17: cold restart and sign-out / sign-in preserve Simple Mode on same device
+01:15 +272: D:/Captone/DrugTime/frontend/mobile/test/features/simple_mode/simple_mode_flow_test.dart: TC-SM-17: cold restart and sign-out / sign-in preserve Simple Mode on same device
+01:16 +273: D:/Captone/DrugTime/frontend/mobile/test/features/simple_mode/simple_mode_flow_test.dart: TC-SM-17: cold restart and sign-out / sign-in preserve Simple Mode on same device
+01:16 +274: D:/Captone/DrugTime/frontend/mobile/test/features/simple_mode/simple_mode_schedule_test.dart: failed load retries, and revoke closes both month and detail routes
+01:16 +275: D:/Captone/DrugTime/frontend/mobile/test/features/simple_mode/simple_mode_schedule_test.dart: failed load retries, and revoke closes both month and detail routes
+01:17 +276: D:/Captone/DrugTime/frontend/mobile/test/features/simple_mode/simple_mode_flow_test.dart: TC-SM-18: notification tap opens SimpleModeReminderScreen & confirms into DoseOutbox in <= 2 taps
+01:18 +277: D:/Captone/DrugTime/frontend/mobile/test/features/simple_mode/simple_mode_flow_test.dart: TC-SM-18: notification tap opens SimpleModeReminderScreen & confirms into DoseOutbox in <= 2 taps
+01:18 +278: D:/Captone/DrugTime/frontend/mobile/test/features/simple_mode/simple_mode_schedule_test.dart: late result from an older month cannot populate the selected month
+01:18 +279: D:/Captone/DrugTime/frontend/mobile/test/features/medication/drug_catalog_sheet_test.dart: initial query searches the catalog and waits for selection
+01:18 +280: D:/Captone/DrugTime/frontend/mobile/test/features/medication/drug_catalog_sheet_test.dart: initial query searches the catalog and waits for selection
+01:19 +281: D:/Captone/DrugTime/frontend/mobile/test/features/medication/drug_catalog_sheet_test.dart: initial query searches the catalog and waits for selection
+01:19 +282: D:/Captone/DrugTime/frontend/mobile/test/features/medication/drug_catalog_sheet_test.dart: initial query searches the catalog and waits for selection
+01:19 +283: D:/Captone/DrugTime/frontend/mobile/test/features/medication/drug_catalog_sheet_test.dart: initial query searches the catalog and waits for selection
+01:20 +284: D:/Captone/DrugTime/frontend/mobile/test/features/medication/drug_catalog_sheet_test.dart: initial query searches the catalog and waits for selection
+01:20 +285: D:/Captone/DrugTime/frontend/mobile/test/features/medication/drug_catalog_sheet_test.dart: initial query searches the catalog and waits for selection
+01:20 +286: D:/Captone/DrugTime/frontend/mobile/test/features/medication/drug_catalog_sheet_test.dart: initial query searches the catalog and waits for selection
+01:21 +287: D:/Captone/DrugTime/frontend/mobile/test/features/medication/drug_selection_panel_test.dart: order, identity, tap only selects; confirm returns latest once
+01:21 +288: D:/Captone/DrugTime/frontend/mobile/test/features/medication/drug_selection_panel_test.dart: order, identity, tap only selects; confirm returns latest once
+01:21 +289: D:/Captone/DrugTime/frontend/mobile/test/features/medication/drug_selection_panel_test.dart: order, identity, tap only selects; confirm returns latest once
+01:21 +290: D:/Captone/DrugTime/frontend/mobile/test/features/medication/drug_selection_panel_test.dart: order, identity, tap only selects; confirm returns latest once
+01:21 +291: D:/Captone/DrugTime/frontend/mobile/test/features/medication/drug_selection_panel_test.dart: order, identity, tap only selects; confirm returns latest once
+01:21 +292: D:/Captone/DrugTime/frontend/mobile/test/features/simple_mode/simple_mode_schedule_test.dart: AppShell keeps Hồ sơ and switches the real Lịch tab by mode
+01:22 +293: D:/Captone/DrugTime/frontend/mobile/test/features/simple_mode/simple_mode_schedule_test.dart: AppShell keeps Hồ sơ and switches the real Lịch tab by mode
+01:22 +294: D:/Captone/DrugTime/frontend/mobile/test/features/simple_mode/simple_mode_schedule_test.dart: AppShell keeps Hồ sơ and switches the real Lịch tab by mode
+01:22 +295: D:/Captone/DrugTime/frontend/mobile/test/features/simple_mode/simple_mode_schedule_test.dart: AppShell keeps Hồ sơ and switches the real Lịch tab by mode
+01:22 +296: D:/Captone/DrugTime/frontend/mobile/test/features/simple_mode/simple_mode_schedule_test.dart: AppShell keeps Hồ sơ and switches the real Lịch tab by mode
+01:22 +297: D:/Captone/DrugTime/frontend/mobile/test/features/simple_mode/simple_mode_schedule_test.dart: AppShell keeps Hồ sơ and switches the real Lịch tab by mode
+01:22 +298: D:/Captone/DrugTime/frontend/mobile/test/features/simple_mode/simple_mode_schedule_test.dart: AppShell keeps Hồ sơ and switches the real Lịch tab by mode
+01:23 +299: D:/Captone/DrugTime/frontend/mobile/test/features/simple_mode/simple_mode_schedule_test.dart: AppShell keeps Hồ sơ and switches the real Lịch tab by mode
+01:23 +300: D:/Captone/DrugTime/frontend/mobile/test/features/simple_mode/simple_mode_schedule_test.dart: AppShell keeps Hồ sơ and switches the real Lịch tab by mode
+01:23 +301: D:/Captone/DrugTime/frontend/mobile/test/features/simple_mode/simple_mode_schedule_test.dart: AppShell keeps Hồ sơ and switches the real Lịch tab by mode
+01:24 +302: D:/Captone/DrugTime/frontend/mobile/test/features/simple_mode/simple_mode_schedule_test.dart: AppShell keeps Hồ sơ and switches the real Lịch tab by mode
+01:24 +303: D:/Captone/DrugTime/frontend/mobile/test/features/simple_mode/simple_mode_schedule_test.dart: AppShell keeps Hồ sơ and switches the real Lịch tab by mode
+01:24 +304: D:/Captone/DrugTime/frontend/mobile/test/features/simple_mode/simple_mode_schedule_test.dart: AppShell keeps Hồ sơ and switches the real Lịch tab by mode
+01:24 +305: D:/Captone/DrugTime/frontend/mobile/test/features/simple_mode/simple_mode_schedule_test.dart: AppShell keeps Hồ sơ and switches the real Lịch tab by mode
+01:24 +306: D:/Captone/DrugTime/frontend/mobile/test/features/simple_mode/simple_mode_schedule_test.dart: AppShell keeps Hồ sơ and switches the real Lịch tab by mode
+01:25 +307: D:/Captone/DrugTime/frontend/mobile/test/features/simple_mode/simple_mode_schedule_test.dart: AppShell keeps Hồ sơ and switches the real Lịch tab by mode
+01:25 +308: D:/Captone/DrugTime/frontend/mobile/test/features/simple_mode/simple_mode_schedule_test.dart: AppShell keeps Hồ sơ and switches the real Lịch tab by mode
+01:25 +309: D:/Captone/DrugTime/frontend/mobile/test/features/simple_mode/simple_mode_schedule_test.dart: AppShell keeps Hồ sơ and switches the real Lịch tab by mode
+01:26 +310: D:/Captone/DrugTime/frontend/mobile/test/features/simple_mode/simple_mode_schedule_test.dart: AppShell keeps Hồ sơ and switches the real Lịch tab by mode
+01:26 +311: D:/Captone/DrugTime/frontend/mobile/test/features/simple_mode/simple_mode_schedule_test.dart: AppShell keeps Hồ sơ and switches the real Lịch tab by mode
+01:26 +312: D:/Captone/DrugTime/frontend/mobile/test/features/simple_mode/simple_mode_schedule_test.dart: AppShell keeps Hồ sơ and switches the real Lịch tab by mode
+01:27 +313: D:/Captone/DrugTime/frontend/mobile/test/features/simple_mode/simple_mode_schedule_test.dart: AppShell keeps Hồ sơ and switches the real Lịch tab by mode
+01:27 +314: D:/Captone/DrugTime/frontend/mobile/test/features/simple_mode/simple_mode_schedule_test.dart: AppShell keeps Hồ sơ and switches the real Lịch tab by mode
+01:27 +315: D:/Captone/DrugTime/frontend/mobile/test/features/simple_mode/simple_mode_schedule_test.dart: AppShell keeps Hồ sơ and switches the real Lịch tab by mode
+01:27 +316: D:/Captone/DrugTime/frontend/mobile/test/features/simple_mode/simple_mode_schedule_test.dart: AppShell keeps Hồ sơ and switches the real Lịch tab by mode
+01:27 +317: D:/Captone/DrugTime/frontend/mobile/test/features/simple_mode/simple_mode_schedule_test.dart: AppShell keeps Hồ sơ and switches the real Lịch tab by mode
+01:27 +318: D:/Captone/DrugTime/frontend/mobile/test/features/simple_mode/simple_mode_schedule_test.dart: AppShell keeps Hồ sơ and switches the real Lịch tab by mode
+01:27 +319: D:/Captone/DrugTime/frontend/mobile/test/features/simple_mode/simple_mode_schedule_test.dart: AppShell keeps Hồ sơ and switches the real Lịch tab by mode
+01:27 +320: D:/Captone/DrugTime/frontend/mobile/test/features/simple_mode/simple_mode_schedule_test.dart: AppShell keeps Hồ sơ and switches the real Lịch tab by mode
+01:27 +321: D:/Captone/DrugTime/frontend/mobile/test/features/simple_mode/simple_mode_schedule_test.dart: AppShell keeps Hồ sơ and switches the real Lịch tab by mode
+01:27 +322: D:/Captone/DrugTime/frontend/mobile/test/features/simple_mode/simple_mode_schedule_test.dart: AppShell keeps Hồ sơ and switches the real Lịch tab by mode
+01:27 +323: D:/Captone/DrugTime/frontend/mobile/test/features/simple_mode/simple_mode_schedule_test.dart: AppShell keeps Hồ sơ and switches the real Lịch tab by mode
+01:27 +324: D:/Captone/DrugTime/frontend/mobile/test/features/simple_mode/simple_mode_schedule_test.dart: AppShell keeps Hồ sơ and switches the real Lịch tab by mode
+01:27 +325: D:/Captone/DrugTime/frontend/mobile/test/features/simple_mode/simple_mode_schedule_test.dart: AppShell keeps Hồ sơ and switches the real Lịch tab by mode
+01:27 +326: D:/Captone/DrugTime/frontend/mobile/test/features/simple_mode/simple_mode_schedule_test.dart: AppShell keeps Hồ sơ and switches the real Lịch tab by mode
+01:27 +327: D:/Captone/DrugTime/frontend/mobile/test/features/simple_mode/simple_mode_schedule_test.dart: AppShell keeps Hồ sơ and switches the real Lịch tab by mode
+01:27 +328: D:/Captone/DrugTime/frontend/mobile/test/features/simple_mode/simple_mode_schedule_test.dart: AppShell keeps Hồ sơ and switches the real Lịch tab by mode
+01:27 +329: D:/Captone/DrugTime/frontend/mobile/test/features/simple_mode/simple_mode_schedule_test.dart: AppShell keeps Hồ sơ and switches the real Lịch tab by mode
+01:27 +330: D:/Captone/DrugTime/frontend/mobile/test/features/simple_mode/simple_mode_schedule_test.dart: AppShell keeps Hồ sơ and switches the real Lịch tab by mode
+01:27 +331: D:/Captone/DrugTime/frontend/mobile/test/features/simple_mode/simple_mode_schedule_test.dart: AppShell keeps Hồ sơ and switches the real Lịch tab by mode
+01:27 +332: D:/Captone/DrugTime/frontend/mobile/test/features/simple_mode/simple_mode_schedule_test.dart: AppShell keeps Hồ sơ and switches the real Lịch tab by mode
+01:27 +333: D:/Captone/DrugTime/frontend/mobile/test/features/simple_mode/simple_mode_schedule_test.dart: AppShell keeps Hồ sơ and switches the real Lịch tab by mode
+01:27 +334: D:/Captone/DrugTime/frontend/mobile/test/features/simple_mode/simple_mode_schedule_test.dart: AppShell keeps Hồ sơ and switches the real Lịch tab by mode
+01:27 +335: D:/Captone/DrugTime/frontend/mobile/test/features/simple_mode/simple_mode_schedule_test.dart: AppShell keeps Hồ sơ and switches the real Lịch tab by mode
+01:27 +336: D:/Captone/DrugTime/frontend/mobile/test/features/simple_mode/simple_mode_schedule_test.dart: AppShell keeps Hồ sơ and switches the real Lịch tab by mode
+01:27 +337: D:/Captone/DrugTime/frontend/mobile/test/features/simple_mode/simple_mode_schedule_test.dart: AppShell keeps Hồ sơ and switches the real Lịch tab by mode
+01:27 +338: D:/Captone/DrugTime/frontend/mobile/test/features/simple_mode/simple_mode_schedule_test.dart: AppShell keeps Hồ sơ and switches the real Lịch tab by mode
+01:27 +339: D:/Captone/DrugTime/frontend/mobile/test/features/simple_mode/simple_mode_schedule_test.dart: AppShell keeps Hồ sơ and switches the real Lịch tab by mode
+01:27 +340: D:/Captone/DrugTime/frontend/mobile/test/features/simple_mode/simple_mode_schedule_test.dart: AppShell keeps Hồ sơ and switches the real Lịch tab by mode
+01:27 +341: D:/Captone/DrugTime/frontend/mobile/test/features/simple_mode/simple_mode_schedule_test.dart: AppShell keeps Hồ sơ and switches the real Lịch tab by mode
+01:27 +342: D:/Captone/DrugTime/frontend/mobile/test/features/simple_mode/simple_mode_schedule_test.dart: AppShell keeps Hồ sơ and switches the real Lịch tab by mode
+01:27 +343: D:/Captone/DrugTime/frontend/mobile/test/features/simple_mode/simple_mode_schedule_test.dart: AppShell keeps Hồ sơ and switches the real Lịch tab by mode
+01:27 +344: D:/Captone/DrugTime/frontend/mobile/test/features/simple_mode/simple_mode_schedule_test.dart: AppShell keeps Hồ sơ and switches the real Lịch tab by mode
+01:27 +345: D:/Captone/DrugTime/frontend/mobile/test/features/medication/drug_selection_panel_test.dart: long list/name Size(320.0, 568.0) scale 1.5 scroll review and confirm
+01:27 +346: D:/Captone/DrugTime/frontend/mobile/test/features/medication/drug_selection_panel_test.dart: long list/name Size(320.0, 568.0) scale 1.5 scroll review and confirm
+01:27 +347: D:/Captone/DrugTime/frontend/mobile/test/features/medication/drug_selection_panel_test.dart: long list/name Size(320.0, 568.0) scale 1.5 scroll review and confirm
+01:28 +348: D:/Captone/DrugTime/frontend/mobile/test/features/medication/drug_selection_panel_test.dart: long list/name Size(320.0, 568.0) scale 1.5 scroll review and confirm
+01:28 +349: D:/Captone/DrugTime/frontend/mobile/test/features/medication/drug_selection_panel_test.dart: long list/name Size(320.0, 568.0) scale 1.5 scroll review and confirm
+01:28 +350: D:/Captone/DrugTime/frontend/mobile/test/features/medication/drug_selection_panel_test.dart: long list/name Size(320.0, 568.0) scale 1.5 scroll review and confirm
+01:28 +351: D:/Captone/DrugTime/frontend/mobile/test/features/medication/drug_catalog_sheet_test.dart: keyboard selection and semantics Size(320.0, 568.0) text 2.0
+01:29 +352: D:/Captone/DrugTime/frontend/mobile/test/features/medication/drug_catalog_sheet_test.dart: keyboard selection and semantics Size(320.0, 568.0) text 2.0
+01:29 +353: D:/Captone/DrugTime/frontend/mobile/test/features/medication/drug_catalog_sheet_test.dart: keyboard selection and semantics Size(320.0, 568.0) text 2.0
+01:29 +354: D:/Captone/DrugTime/frontend/mobile/test/features/medication/drug_catalog_sheet_test.dart: keyboard selection and semantics Size(320.0, 568.0) text 2.0
+01:29 +355: D:/Captone/DrugTime/frontend/mobile/test/features/medication/drug_catalog_sheet_test.dart: keyboard selection and semantics Size(320.0, 568.0) text 2.0
+01:29 +356: D:/Captone/DrugTime/frontend/mobile/test/features/medication/drug_catalog_sheet_test.dart: keyboard selection and semantics Size(320.0, 568.0) text 2.0
+01:29 +357: D:/Captone/DrugTime/frontend/mobile/test/features/medication/drug_catalog_sheet_test.dart: keyboard selection and semantics Size(320.0, 568.0) text 2.0
+01:29 +358: D:/Captone/DrugTime/frontend/mobile/test/features/medication/drug_catalog_sheet_test.dart: keyboard selection and semantics Size(320.0, 568.0) text 2.0
+01:29 +359: D:/Captone/DrugTime/frontend/mobile/test/features/medication/drug_catalog_sheet_test.dart: keyboard selection and semantics Size(320.0, 568.0) text 2.0
+01:29 +360: D:/Captone/DrugTime/frontend/mobile/test/features/medication/drug_catalog_sheet_test.dart: keyboard selection and semantics Size(320.0, 568.0) text 2.0
+01:29 +361: D:/Captone/DrugTime/frontend/mobile/test/features/medication/drug_catalog_sheet_test.dart: keyboard selection and semantics Size(320.0, 568.0) text 2.0
+01:29 +362: D:/Captone/DrugTime/frontend/mobile/test/features/medication/drug_catalog_sheet_test.dart: keyboard selection and semantics Size(320.0, 568.0) text 2.0
+01:29 +363: D:/Captone/DrugTime/frontend/mobile/test/features/medication/drug_selection_panel_test.dart: long list/name Size(320.0, 568.0) scale 2.0 scroll review and confirm
+01:30 +364: D:/Captone/DrugTime/frontend/mobile/test/features/medication/drug_selection_panel_test.dart: long list/name Size(320.0, 568.0) scale 2.0 scroll review and confirm
+01:30 +365: D:/Captone/DrugTime/frontend/mobile/test/features/medication/drug_selection_panel_test.dart: long list/name Size(320.0, 568.0) scale 2.0 scroll review and confirm
+01:30 +366: D:/Captone/DrugTime/frontend/mobile/test/features/medication/drug_selection_panel_test.dart: long list/name Size(320.0, 568.0) scale 2.0 scroll review and confirm
+01:30 +367: D:/Captone/DrugTime/frontend/mobile/test/features/medication/drug_selection_panel_test.dart: long list/name Size(320.0, 568.0) scale 2.0 scroll review and confirm
+01:30 +368: D:/Captone/DrugTime/frontend/mobile/test/features/medication/drug_selection_panel_test.dart: long list/name Size(320.0, 568.0) scale 2.0 scroll review and confirm
+01:30 +369: D:/Captone/DrugTime/frontend/mobile/test/features/medication/drug_selection_panel_test.dart: long list/name Size(320.0, 568.0) scale 2.0 scroll review and confirm
+01:30 +370: D:/Captone/DrugTime/frontend/mobile/test/features/medication/drug_selection_panel_test.dart: long list/name Size(320.0, 568.0) scale 2.0 scroll review and confirm
+01:30 +371: D:/Captone/DrugTime/frontend/mobile/test/features/medication/drug_selection_panel_test.dart: long list/name Size(320.0, 568.0) scale 2.0 scroll review and confirm
+01:30 +372: D:/Captone/DrugTime/frontend/mobile/test/features/medication/drug_selection_panel_test.dart: long list/name Size(320.0, 568.0) scale 2.0 scroll review and confirm
+01:30 +373: D:/Captone/DrugTime/frontend/mobile/test/features/medication/drug_selection_panel_test.dart: long list/name Size(320.0, 568.0) scale 2.0 scroll review and confirm
+01:30 +374: D:/Captone/DrugTime/frontend/mobile/test/features/medication/drug_selection_panel_test.dart: long list/name Size(320.0, 568.0) scale 2.0 scroll review and confirm
+01:30 +375: D:/Captone/DrugTime/frontend/mobile/test/features/medication/drug_selection_panel_test.dart: long list/name Size(320.0, 568.0) scale 2.0 scroll review and confirm
+01:30 +376: D:/Captone/DrugTime/frontend/mobile/test/features/medication/drug_selection_panel_test.dart: long list/name Size(320.0, 568.0) scale 2.0 scroll review and confirm
+01:30 +377: D:/Captone/DrugTime/frontend/mobile/test/features/medication/drug_selection_panel_test.dart: long list/name Size(320.0, 568.0) scale 2.0 scroll review and confirm
+01:30 +378: D:/Captone/DrugTime/frontend/mobile/test/features/medication/drug_selection_panel_test.dart: long list/name Size(320.0, 568.0) scale 2.0 scroll review and confirm
+01:30 +379: D:/Captone/DrugTime/frontend/mobile/test/features/medication/drug_selection_panel_test.dart: long list/name Size(320.0, 568.0) scale 2.0 scroll review and confirm
+01:30 +380: D:/Captone/DrugTime/frontend/mobile/test/features/medication/drug_selection_panel_test.dart: long list/name Size(320.0, 568.0) scale 2.0 scroll review and confirm
+01:30 +381: D:/Captone/DrugTime/frontend/mobile/test/features/medication/drug_selection_panel_test.dart: long list/name Size(320.0, 568.0) scale 2.0 scroll review and confirm
+01:30 +382: D:/Captone/DrugTime/frontend/mobile/test/features/medication/drug_selection_panel_test.dart: long list/name Size(320.0, 568.0) scale 2.0 scroll review and confirm
+01:30 +383: D:/Captone/DrugTime/frontend/mobile/test/features/medication/drug_selection_panel_test.dart: long list/name Size(320.0, 568.0) scale 2.0 scroll review and confirm
+01:30 +384: D:/Captone/DrugTime/frontend/mobile/test/features/medication/drug_selection_panel_test.dart: long list/name Size(320.0, 568.0) scale 2.0 scroll review and confirm
+01:30 +385: D:/Captone/DrugTime/frontend/mobile/test/features/medication/drug_selection_panel_test.dart: long list/name Size(320.0, 568.0) scale 2.0 scroll review and confirm
+01:30 +386: D:/Captone/DrugTime/frontend/mobile/test/features/medication/drug_selection_panel_test.dart: long list/name Size(320.0, 568.0) scale 2.0 scroll review and confirm
+01:30 +387: D:/Captone/DrugTime/frontend/mobile/test/features/medication/drug_selection_panel_test.dart: long list/name Size(320.0, 568.0) scale 2.0 scroll review and confirm
+01:30 +388: D:/Captone/DrugTime/frontend/mobile/test/features/medication/drug_selection_panel_test.dart: long list/name Size(320.0, 568.0) scale 2.0 scroll review and confirm
+01:30 +389: D:/Captone/DrugTime/frontend/mobile/test/features/medication/drug_selection_panel_test.dart: long list/name Size(320.0, 568.0) scale 2.0 scroll review and confirm
+01:30 +390: D:/Captone/DrugTime/frontend/mobile/test/features/medication/drug_selection_panel_test.dart: long list/name Size(320.0, 568.0) scale 2.0 scroll review and confirm
+01:30 +391: D:/Captone/DrugTime/frontend/mobile/test/features/medication/drug_selection_panel_test.dart: long list/name Size(320.0, 568.0) scale 2.0 scroll review and confirm
+01:30 +392: D:/Captone/DrugTime/frontend/mobile/test/features/medication/drug_selection_panel_test.dart: long list/name Size(320.0, 568.0) scale 2.0 scroll review and confirm
+01:30 +393: D:/Captone/DrugTime/frontend/mobile/test/features/medication/drug_selection_panel_test.dart: long list/name Size(320.0, 568.0) scale 2.0 scroll review and confirm
+01:30 +394: D:/Captone/DrugTime/frontend/mobile/test/features/medication/drug_selection_panel_test.dart: long list/name Size(320.0, 568.0) scale 2.0 scroll review and confirm
+01:30 +395: D:/Captone/DrugTime/frontend/mobile/test/features/medication/drug_selection_panel_test.dart: long list/name Size(320.0, 568.0) scale 2.0 scroll review and confirm
+01:31 +396: D:/Captone/DrugTime/frontend/mobile/test/features/medication/drug_selection_panel_test.dart: long list/name Size(320.0, 568.0) scale 2.0 scroll review and confirm
+01:31 +397: D:/Captone/DrugTime/frontend/mobile/test/features/medication/medication_detail_and_edit_test.dart: S06a · Xem chi tiết thuốc chạm vào thẻ thuốc mở màn hình chi tiết
+01:32 +398: D:/Captone/DrugTime/frontend/mobile/test/features/medication/medication_detail_and_edit_test.dart: S06a · Xem chi tiết thuốc chạm vào thẻ thuốc mở màn hình chi tiết
+01:33 +399: D:/Captone/DrugTime/frontend/mobile/test/features/medication/medication_detail_and_edit_test.dart: S06a · Xem chi tiết thuốc chạm vào thẻ thuốc mở màn hình chi tiết
+01:34 +400: D:/Captone/DrugTime/frontend/mobile/test/features/medication/medication_detail_and_edit_test.dart: S06a · Xem chi tiết thuốc chạm vào thẻ thuốc mở màn hình chi tiết
+01:35 +401: D:/Captone/DrugTime/frontend/mobile/test/features/medication/medication_detail_and_edit_test.dart: S06a · Xem chi tiết thuốc chạm vào thẻ thuốc mở màn hình chi tiết
+01:35 +402: D:/Captone/DrugTime/frontend/mobile/test/features/medication/medication_detail_and_edit_test.dart: S06a · Xem chi tiết thuốc chạm vào thẻ thuốc mở màn hình chi tiết
+01:35 +403: D:/Captone/DrugTime/frontend/mobile/test/features/medication/medication_detail_and_edit_test.dart: S06a · Xem chi tiết thuốc chạm vào thẻ thuốc mở màn hình chi tiết
+01:36 +404: D:/Captone/DrugTime/frontend/mobile/test/features/medication/medication_detail_and_edit_test.dart: S06a · Xem chi tiết thuốc chạm vào thẻ thuốc mở màn hình chi tiết
+01:36 +405: D:/Captone/DrugTime/frontend/mobile/test/features/medication/medication_detail_and_edit_test.dart: S06a · Xem chi tiết thuốc chạm vào thẻ thuốc mở màn hình chi tiết
+01:36 +406: D:/Captone/DrugTime/frontend/mobile/test/features/medication/medication_detail_and_edit_test.dart: S06a · Xem chi tiết thuốc chạm vào thẻ thuốc mở màn hình chi tiết
+01:36 +407: D:/Captone/DrugTime/frontend/mobile/test/features/medication/medication_detail_and_edit_test.dart: S06a · Xem chi tiết thuốc chạm vào thẻ thuốc mở màn hình chi tiết
+01:36 +408: D:/Captone/DrugTime/frontend/mobile/test/features/medication/medication_detail_and_edit_test.dart: S06a · Xem chi tiết thuốc chạm vào thẻ thuốc mở màn hình chi tiết
+01:36 +409: D:/Captone/DrugTime/frontend/mobile/test/features/medication/medication_detail_and_edit_test.dart: S06a · Xem chi tiết thuốc chạm vào thẻ thuốc mở màn hình chi tiết
+01:37 +410: D:/Captone/DrugTime/frontend/mobile/test/features/medication/medication_detail_and_edit_test.dart: S06a · Xem chi tiết thuốc chạm vào thẻ thuốc mở màn hình chi tiết
+01:37 +411: D:/Captone/DrugTime/frontend/mobile/test/features/medication/medication_detail_and_edit_test.dart: S06a · Xem chi tiết thuốc chạm vào thẻ thuốc mở màn hình chi tiết
+01:37 +412: D:/Captone/DrugTime/frontend/mobile/test/features/medication/medication_detail_and_edit_test.dart: S06a · Xem chi tiết thuốc chạm vào thẻ thuốc mở màn hình chi tiết
+01:37 +413: D:/Captone/DrugTime/frontend/mobile/test/features/medication/medication_detail_and_edit_test.dart: S06a · Xem chi tiết thuốc chạm vào thẻ thuốc mở màn hình chi tiết
+01:37 +414: D:/Captone/DrugTime/frontend/mobile/test/features/medication/medication_detail_and_edit_test.dart: S06a · Xem chi tiết thuốc chạm vào thẻ thuốc mở màn hình chi tiết
+01:39 +415: D:/Captone/DrugTime/frontend/mobile/test/features/medication/medication_detail_and_edit_test.dart: S06a · Xem chi tiết thuốc chạm vào thẻ thuốc mở màn hình chi tiết
+01:39 +416: D:/Captone/DrugTime/frontend/mobile/test/features/medication/medication_detail_and_edit_test.dart: S06a · Xem chi tiết thuốc chạm vào thẻ thuốc mở màn hình chi tiết
+01:39 +417: D:/Captone/DrugTime/frontend/mobile/test/features/medication/medication_screens_test.dart: S06 · Thuốc của tôi AC1: hiện tiêu đề, tìm kiếm, link tra cứu, hai nhóm và chip sắp hết trong thẻ
+01:40 +418: D:/Captone/DrugTime/frontend/mobile/test/features/medication/medication_stale_refresh_test.dart: entering My Medications without a change makes no request
+01:40 +419: D:/Captone/DrugTime/frontend/mobile/test/features/medication/medication_stale_refresh_test.dart: entering My Medications without a change makes no request
+01:40 +420: D:/Captone/DrugTime/frontend/mobile/test/features/medication/medication_stale_refresh_test.dart: entering My Medications without a change makes no request
+01:40 +421: D:/Captone/DrugTime/frontend/mobile/test/features/medication/medication_stale_refresh_test.dart: entering My Medications without a change makes no request
+01:40 +422: D:/Captone/DrugTime/frontend/mobile/test/features/medication/medication_stale_refresh_test.dart: entering My Medications without a change makes no request
+01:40 +423: D:/Captone/DrugTime/frontend/mobile/test/features/medication/medication_stale_refresh_test.dart: entering My Medications without a change makes no request
+01:40 +424: D:/Captone/DrugTime/frontend/mobile/test/features/medication/medication_stale_refresh_test.dart: entering My Medications without a change makes no request
+01:40 +425: D:/Captone/DrugTime/frontend/mobile/test/features/medication/medication_stale_refresh_test.dart: entering My Medications without a change makes no request
+01:40 +426: D:/Captone/DrugTime/frontend/mobile/test/features/medication/medication_stale_refresh_test.dart: entering My Medications without a change makes no request
+01:40 +427: D:/Captone/DrugTime/frontend/mobile/test/features/medication/medication_stale_refresh_test.dart: entering My Medications without a change makes no request
+01:41 +428: D:/Captone/DrugTime/frontend/mobile/test/features/medication/medication_stale_refresh_test.dart: entering My Medications without a change makes no request
+01:41 +429: D:/Captone/DrugTime/frontend/mobile/test/features/medication/medication_stale_refresh_test.dart: entering My Medications without a change makes no request
+01:42 +430: D:/Captone/DrugTime/frontend/mobile/test/features/medication/medication_stale_refresh_test.dart: entering My Medications without a change makes no request
+01:42 +431: D:/Captone/DrugTime/frontend/mobile/test/features/medication/medication_stale_refresh_test.dart: entering My Medications without a change makes no request
+01:43 +432: D:/Captone/DrugTime/frontend/mobile/test/features/medication/medication_detail_and_edit_test.dart: S06a · Xem chi tiết thuốc tạm ngừng thuốc và chuyển trạng thái
+01:43 +433: D:/Captone/DrugTime/frontend/mobile/test/features/medication/medication_detail_and_edit_test.dart: S06a · Xem chi tiết thuốc tạm ngừng thuốc và chuyển trạng thái
+01:43 +434: D:/Captone/DrugTime/frontend/mobile/test/features/medication/medication_detail_and_edit_test.dart: S06a · Xem chi tiết thuốc tạm ngừng thuốc và chuyển trạng thái
+01:43 +435: D:/Captone/DrugTime/frontend/mobile/test/features/medication/medication_detail_and_edit_test.dart: S06a · Xem chi tiết thuốc tạm ngừng thuốc và chuyển trạng thái
+01:44 +436: D:/Captone/DrugTime/frontend/mobile/test/features/medication/my_medications_perf_test.dart: tìm kiếm theo tên và hoạt chất, không phân biệt hoa thường
+01:44 +437: D:/Captone/DrugTime/frontend/mobile/test/features/medication/my_medications_perf_test.dart: tìm kiếm theo tên và hoạt chất, không phân biệt hoa thường
+01:44 +438: D:/Captone/DrugTime/frontend/mobile/test/features/medication/my_medications_perf_test.dart: tìm kiếm theo tên và hoạt chất, không phân biệt hoa thường
+01:45 +439: D:/Captone/DrugTime/frontend/mobile/test/features/medication/my_medications_perf_test.dart: tìm kiếm theo tên và hoạt chất, không phân biệt hoa thường
+01:45 +440: D:/Captone/DrugTime/frontend/mobile/test/features/medication/my_medications_perf_test.dart: tìm kiếm theo tên và hoạt chất, không phân biệt hoa thường
+01:45 +441: D:/Captone/DrugTime/frontend/mobile/test/features/medication/my_medications_perf_test.dart: tìm kiếm theo tên và hoạt chất, không phân biệt hoa thường
+01:45 +442: D:/Captone/DrugTime/frontend/mobile/test/features/medication/my_medications_perf_test.dart: tìm kiếm theo tên và hoạt chất, không phân biệt hoa thường
+01:45 +443: D:/Captone/DrugTime/frontend/mobile/test/features/medication/my_medications_perf_test.dart: tìm kiếm theo tên và hoạt chất, không phân biệt hoa thường
+01:47 +444: D:/Captone/DrugTime/frontend/mobile/test/features/medication/my_medications_perf_test.dart: tìm kiếm theo tên và hoạt chất, không phân biệt hoa thường
+01:47 +445: D:/Captone/DrugTime/frontend/mobile/test/features/medication/my_medications_perf_test.dart: tìm kiếm theo tên và hoạt chất, không phân biệt hoa thường
+01:47 +446: D:/Captone/DrugTime/frontend/mobile/test/features/medication/my_medications_perf_test.dart: tìm kiếm theo tên và hoạt chất, không phân biệt hoa thường
+01:47 +447: D:/Captone/DrugTime/frontend/mobile/test/features/medication/my_medications_perf_test.dart: tìm kiếm theo tên và hoạt chất, không phân biệt hoa thường
+01:48 +448: D:/Captone/DrugTime/frontend/mobile/test/features/medication/my_medications_perf_test.dart: tìm kiếm theo tên và hoạt chất, không phân biệt hoa thường
+01:48 +449: D:/Captone/DrugTime/frontend/mobile/test/features/medication/my_medications_perf_test.dart: tìm kiếm theo tên và hoạt chất, không phân biệt hoa thường
+01:49 +450: D:/Captone/DrugTime/frontend/mobile/test/features/medication/pill_appearance_screen_test.dart: chọn Viên tròn + Vàng rồi "Dùng hình này" trả lựa chọn (AC11)
+01:49 +451: D:/Captone/DrugTime/frontend/mobile/test/features/medication/pill_appearance_screen_test.dart: chọn Viên tròn + Vàng rồi "Dùng hình này" trả lựa chọn (AC11)
+01:49 +452: D:/Captone/DrugTime/frontend/mobile/test/features/medication/pill_appearance_screen_test.dart: chọn Viên tròn + Vàng rồi "Dùng hình này" trả lựa chọn (AC11)
+01:50 +453: D:/Captone/DrugTime/frontend/mobile/test/features/medication/pill_appearance_screen_test.dart: chọn Viên tròn + Vàng rồi "Dùng hình này" trả lựa chọn (AC11)
+01:50 +454: D:/Captone/DrugTime/frontend/mobile/test/features/medication/pill_appearance_screen_test.dart: chọn Viên tròn + Vàng rồi "Dùng hình này" trả lựa chọn (AC11)
+01:50 +455: D:/Captone/DrugTime/frontend/mobile/test/features/medication/pill_appearance_screen_test.dart: chọn Viên tròn + Vàng rồi "Dùng hình này" trả lựa chọn (AC11)
+01:50 +456: D:/Captone/DrugTime/frontend/mobile/test/features/medication/pill_appearance_screen_test.dart: chọn Viên tròn + Vàng rồi "Dùng hình này" trả lựa chọn (AC11)
+01:50 +457: D:/Captone/DrugTime/frontend/mobile/test/features/medication/pill_appearance_screen_test.dart: chọn Viên tròn + Vàng rồi "Dùng hình này" trả lựa chọn (AC11)
+01:50 +458: D:/Captone/DrugTime/frontend/mobile/test/features/medication/pill_appearance_screen_test.dart: chọn Viên tròn + Vàng rồi "Dùng hình này" trả lựa chọn (AC11)
+01:50 +459: D:/Captone/DrugTime/frontend/mobile/test/features/medication/pill_appearance_screen_test.dart: chọn Viên tròn + Vàng rồi "Dùng hình này" trả lựa chọn (AC11)
+01:50 +460: D:/Captone/DrugTime/frontend/mobile/test/features/medication/pill_appearance_screen_test.dart: chọn Viên tròn + Vàng rồi "Dùng hình này" trả lựa chọn (AC11)
+01:50 +461: D:/Captone/DrugTime/frontend/mobile/test/features/medication/pill_appearance_screen_test.dart: chọn Viên tròn + Vàng rồi "Dùng hình này" trả lựa chọn (AC11)
+01:50 +462: D:/Captone/DrugTime/frontend/mobile/test/features/medication/pill_appearance_screen_test.dart: chọn Viên tròn + Vàng rồi "Dùng hình này" trả lựa chọn (AC11)
+01:50 +463: D:/Captone/DrugTime/frontend/mobile/test/features/medication/pill_appearance_screen_test.dart: chọn Viên tròn + Vàng rồi "Dùng hình này" trả lựa chọn (AC11)
+01:50 +464: D:/Captone/DrugTime/frontend/mobile/test/features/medication/pill_appearance_screen_test.dart: chọn Viên tròn + Vàng rồi "Dùng hình này" trả lựa chọn (AC11)
+01:50 +465: D:/Captone/DrugTime/frontend/mobile/test/features/medication/pill_appearance_screen_test.dart: chọn Viên tròn + Vàng rồi "Dùng hình này" trả lựa chọn (AC11)
+01:50 +466: D:/Captone/DrugTime/frontend/mobile/test/features/medication/pill_appearance_screen_test.dart: chọn Viên tròn + Vàng rồi "Dùng hình này" trả lựa chọn (AC11)
+01:50 +467: D:/Captone/DrugTime/frontend/mobile/test/features/medication/medication_detail_and_edit_test.dart: S06b · Sửa chi tiết thuốc (Figma Prototype) chỉnh sửa cách uống và lưu thành công
+01:51 +468: D:/Captone/DrugTime/frontend/mobile/test/features/medication/medication_detail_and_edit_test.dart: S06b · Sửa chi tiết thuốc (Figma Prototype) chỉnh sửa cách uống và lưu thành công
+01:51 +469: D:/Captone/DrugTime/frontend/mobile/test/features/medication/medication_detail_and_edit_test.dart: S06b · Sửa chi tiết thuốc (Figma Prototype) chỉnh sửa cách uống và lưu thành công
+01:51 +470: D:/Captone/DrugTime/frontend/mobile/test/features/medication/medication_detail_and_edit_test.dart: S06b · Sửa chi tiết thuốc (Figma Prototype) chỉnh sửa cách uống và lưu thành công
+01:51 +471: D:/Captone/DrugTime/frontend/mobile/test/features/medication/medication_detail_and_edit_test.dart: S06b · Sửa chi tiết thuốc (Figma Prototype) chỉnh sửa cách uống và lưu thành công
+01:51 +472: D:/Captone/DrugTime/frontend/mobile/test/features/medication/remote_medication_repository_test.dart: 3.05 search socket failure is network error
+01:52 +473: D:/Captone/DrugTime/frontend/mobile/test/features/medication/remote_medication_repository_test.dart: 3.05 search socket failure is network error
+01:52 +474: D:/Captone/DrugTime/frontend/mobile/test/features/medication/medication_screens_test.dart: S06 · Thuốc của tôi tìm theo hoạt chất và báo khi không có kết quả
+01:52 +475: D:/Captone/DrugTime/frontend/mobile/test/features/medication/medication_screens_test.dart: S06 · Thuốc của tôi tìm theo hoạt chất và báo khi không có kết quả
+01:52 +476: D:/Captone/DrugTime/frontend/mobile/test/features/medication/medication_screens_test.dart: S06 · Thuốc của tôi tìm theo hoạt chất và báo khi không có kết quả
+01:52 +477: D:/Captone/DrugTime/frontend/mobile/test/features/medication/medication_screens_test.dart: S06 · Thuốc của tôi tìm theo hoạt chất và báo khi không có kết quả
+01:52 +478: D:/Captone/DrugTime/frontend/mobile/test/features/medication/medication_screens_test.dart: S06 · Thuốc của tôi tìm theo hoạt chất và báo khi không có kết quả
+01:52 +479: D:/Captone/DrugTime/frontend/mobile/test/features/medication/medication_screens_test.dart: S06 · Thuốc của tôi tìm theo hoạt chất và báo khi không có kết quả
+01:52 +480: D:/Captone/DrugTime/frontend/mobile/test/features/medication/medication_screens_test.dart: S06 · Thuốc của tôi tìm theo hoạt chất và báo khi không có kết quả
+01:53 +481: D:/Captone/DrugTime/frontend/mobile/test/features/medication/medication_detail_and_edit_test.dart: S06b · Sửa chi tiết thuốc (Figma Prototype) xoá thuốc khỏi danh sách có xác nhận
+01:54 +482: D:/Captone/DrugTime/frontend/mobile/test/features/medication/medication_detail_and_edit_test.dart: S06b · Sửa chi tiết thuốc (Figma Prototype) xoá thuốc khỏi danh sách có xác nhận
+01:54 +483: D:/Captone/DrugTime/frontend/mobile/test/features/medication/medication_detail_and_edit_test.dart: S06b · Sửa chi tiết thuốc (Figma Prototype) xoá thuốc khỏi danh sách có xác nhận
+01:54 +484: D:/Captone/DrugTime/frontend/mobile/test/features/medication/medication_detail_and_edit_test.dart: S06b · Sửa chi tiết thuốc (Figma Prototype) xoá thuốc khỏi danh sách có xác nhận
+01:55 +485: D:/Captone/DrugTime/frontend/mobile/test/features/medication/medication_screens_test.dart: S07 · Thêm thuốc mới 3.05: hủy/chọn lại giữ dữ liệu sử dụng, chưa tự lưu và đúng catalog id
+01:56 +486: D:/Captone/DrugTime/frontend/mobile/test/features/medication/medication_screens_test.dart: S07 · Thêm thuốc mới 3.05: hủy/chọn lại giữ dữ liệu sử dụng, chưa tự lưu và đúng catalog id
+01:56 +487: D:/Captone/DrugTime/frontend/mobile/test/features/medication/medication_screens_test.dart: S07 · Thêm thuốc mới 3.05: hủy/chọn lại giữ dữ liệu sử dụng, chưa tự lưu và đúng catalog id
+01:56 +488: D:/Captone/DrugTime/frontend/mobile/test/features/medication/medication_screens_test.dart: S07 · Thêm thuốc mới 3.05: hủy/chọn lại giữ dữ liệu sử dụng, chưa tự lưu và đúng catalog id
+01:58 +489: D:/Captone/DrugTime/frontend/mobile/test/features/medication/medication_screens_test.dart: S07 · Thêm thuốc mới 3.05: hủy/chọn lại giữ dữ liệu sử dụng, chưa tự lưu và đúng catalog id
+01:59 +490: D:/Captone/DrugTime/frontend/mobile/test/features/medication/medication_screens_test.dart: S07 · Thêm thuốc mới 3.05: hủy/chọn lại giữ dữ liệu sử dụng, chưa tự lưu và đúng catalog id
+01:59 +491: D:/Captone/DrugTime/frontend/mobile/test/features/medication/medication_screens_test.dart: S07 · Thêm thuốc mới 3.05: hủy/chọn lại giữ dữ liệu sử dụng, chưa tự lưu và đúng catalog id
+01:59 +492: D:/Captone/DrugTime/frontend/mobile/test/features/medication/medication_screens_test.dart: S07 · Thêm thuốc mới 3.05: hủy/chọn lại giữ dữ liệu sử dụng, chưa tự lưu và đúng catalog id
+01:59 +493: D:/Captone/DrugTime/frontend/mobile/test/features/medication/medication_screens_test.dart: S07 · Thêm thuốc mới 3.05: hủy/chọn lại giữ dữ liệu sử dụng, chưa tự lưu và đúng catalog id
+01:59 +494: D:/Captone/DrugTime/frontend/mobile/test/features/medication/medication_screens_test.dart: S07 · Thêm thuốc mới 3.05: hủy/chọn lại giữ dữ liệu sử dụng, chưa tự lưu và đúng catalog id
+01:59 +495: D:/Captone/DrugTime/frontend/mobile/test/features/medication/medication_screens_test.dart: S07 · Thêm thuốc mới 3.05: hủy/chọn lại giữ dữ liệu sử dụng, chưa tự lưu và đúng catalog id
+01:59 +496: D:/Captone/DrugTime/frontend/mobile/test/features/medication/medication_screens_test.dart: S07 · Thêm thuốc mới 3.05: hủy/chọn lại giữ dữ liệu sử dụng, chưa tự lưu và đúng catalog id
+01:59 +497: D:/Captone/DrugTime/frontend/mobile/test/features/medication/medication_screens_test.dart: S07 · Thêm thuốc mới 3.05: hủy/chọn lại giữ dữ liệu sử dụng, chưa tự lưu và đúng catalog id
+01:59 +498: D:/Captone/DrugTime/frontend/mobile/test/features/medication/medication_screens_test.dart: S07 · Thêm thuốc mới 3.05: hủy/chọn lại giữ dữ liệu sử dụng, chưa tự lưu và đúng catalog id
+01:59 +499: D:/Captone/DrugTime/frontend/mobile/test/features/adherence_history/adherence_demo_app_test.dart: integrated five tabs, compact history, no welcome/picker; children preserve day
+02:02 +500: D:/Captone/DrugTime/frontend/mobile/test/features/adherence_history/adherence_demo_app_test.dart: integrated five tabs, compact history, no welcome/picker; children preserve day
+02:03 +501: D:/Captone/DrugTime/frontend/mobile/test/features/adherence_history/adherence_demo_app_test.dart: integrated five tabs, compact history, no welcome/picker; children preserve day
+02:03 +502: D:/Captone/DrugTime/frontend/mobile/test/features/adherence_history/adherence_demo_app_test.dart: integrated five tabs, compact history, no welcome/picker; children preserve day
+02:03 +503: D:/Captone/DrugTime/frontend/mobile/test/features/adherence_history/adherence_demo_app_test.dart: integrated five tabs, compact history, no welcome/picker; children preserve day
+02:03 +504: D:/Captone/DrugTime/frontend/mobile/test/features/adherence_history/adherence_demo_app_test.dart: integrated five tabs, compact history, no welcome/picker; children preserve day
+02:03 +505: D:/Captone/DrugTime/frontend/mobile/test/features/adherence_history/adherence_demo_app_test.dart: integrated five tabs, compact history, no welcome/picker; children preserve day
+02:03 +506: D:/Captone/DrugTime/frontend/mobile/test/features/adherence_history/adherence_demo_app_test.dart: integrated five tabs, compact history, no welcome/picker; children preserve day
+02:03 +507: D:/Captone/DrugTime/frontend/mobile/test/features/adherence_history/adherence_demo_app_test.dart: integrated five tabs, compact history, no welcome/picker; children preserve day
+02:03 +508: D:/Captone/DrugTime/frontend/mobile/test/features/adherence_history/adherence_demo_app_test.dart: integrated five tabs, compact history, no welcome/picker; children preserve day
+02:03 +509: D:/Captone/DrugTime/frontend/mobile/test/features/adherence_history/adherence_demo_app_test.dart: integrated five tabs, compact history, no welcome/picker; children preserve day
+02:03 +510: D:/Captone/DrugTime/frontend/mobile/test/features/adherence_history/adherence_demo_app_test.dart: integrated five tabs, compact history, no welcome/picker; children preserve day
+02:03 +511: D:/Captone/DrugTime/frontend/mobile/test/features/adherence_history/adherence_demo_app_test.dart: integrated five tabs, compact history, no welcome/picker; children preserve day
+02:03 +512: D:/Captone/DrugTime/frontend/mobile/test/features/adherence_history/adherence_demo_app_test.dart: integrated five tabs, compact history, no welcome/picker; children preserve day
+02:03 +513: D:/Captone/DrugTime/frontend/mobile/test/features/adherence_history/adherence_demo_app_test.dart: integrated five tabs, compact history, no welcome/picker; children preserve day
+02:03 +514: D:/Captone/DrugTime/frontend/mobile/test/features/adherence_history/adherence_demo_app_test.dart: integrated five tabs, compact history, no welcome/picker; children preserve day
+02:03 +515: D:/Captone/DrugTime/frontend/mobile/test/features/adherence_history/adherence_demo_app_test.dart: integrated five tabs, compact history, no welcome/picker; children preserve day
+02:03 +516: D:/Captone/DrugTime/frontend/mobile/test/features/adherence_history/adherence_demo_app_test.dart: integrated five tabs, compact history, no welcome/picker; children preserve day
+02:03 +517: D:/Captone/DrugTime/frontend/mobile/test/features/adherence_history/adherence_demo_app_test.dart: integrated five tabs, compact history, no welcome/picker; children preserve day
+02:03 +518: D:/Captone/DrugTime/frontend/mobile/test/features/adherence_history/adherence_demo_app_test.dart: integrated five tabs, compact history, no welcome/picker; children preserve day
+02:03 +519: D:/Captone/DrugTime/frontend/mobile/test/features/adherence_history/adherence_demo_app_test.dart: integrated five tabs, compact history, no welcome/picker; children preserve day
+02:03 +520: D:/Captone/DrugTime/frontend/mobile/test/features/adherence_history/adherence_demo_app_test.dart: integrated five tabs, compact history, no welcome/picker; children preserve day
+02:03 +521: D:/Captone/DrugTime/frontend/mobile/test/features/adherence_history/adherence_demo_app_test.dart: integrated five tabs, compact history, no welcome/picker; children preserve day
+02:03 +522: D:/Captone/DrugTime/frontend/mobile/test/features/adherence_history/adherence_demo_app_test.dart: integrated five tabs, compact history, no welcome/picker; children preserve day
+02:03 +523: D:/Captone/DrugTime/frontend/mobile/test/features/adherence_history/adherence_demo_app_test.dart: integrated five tabs, compact history, no welcome/picker; children preserve day
+02:03 +524: D:/Captone/DrugTime/frontend/mobile/test/features/adherence_history/adherence_demo_app_test.dart: integrated five tabs, compact history, no welcome/picker; children preserve day
+02:05 +525: D:/Captone/DrugTime/frontend/mobile/test/features/adherence_history/adherence_demo_app_test.dart: integrated five tabs, compact history, no welcome/picker; children preserve day
+02:06 +526: D:/Captone/DrugTime/frontend/mobile/test/features/adherence_history/adherence_demo_app_test.dart: integrated five tabs, compact history, no welcome/picker; children preserve day
+02:06 +527: D:/Captone/DrugTime/frontend/mobile/test/features/adherence_history/adherence_demo_app_test.dart: integrated five tabs, compact history, no welcome/picker; children preserve day
+02:06 +528: D:/Captone/DrugTime/frontend/mobile/test/features/adherence_history/adherence_demo_app_test.dart: integrated five tabs, compact history, no welcome/picker; children preserve day
+02:06 +529: D:/Captone/DrugTime/frontend/mobile/test/features/adherence_history/adherence_demo_app_test.dart: integrated five tabs, compact history, no welcome/picker; children preserve day
+02:07 +530: D:/Captone/DrugTime/frontend/mobile/test/features/adherence_history/adherence_demo_app_test.dart: integrated five tabs, compact history, no welcome/picker; children preserve day
+02:09 +531: D:/Captone/DrugTime/frontend/mobile/test/features/adherence_history/adherence_demo_app_test.dart: integrated five tabs, compact history, no welcome/picker; children preserve day
+02:13 +532: D:/Captone/DrugTime/frontend/mobile/test/features/adherence_history/adherence_demo_app_test.dart: integrated five tabs, compact history, no welcome/picker; children preserve day
+02:15 +533: D:/Captone/DrugTime/frontend/mobile/test/features/adherence_history/adherence_demo_app_test.dart: integrated five tabs, compact history, no welcome/picker; children preserve day
+02:15 +534: D:/Captone/DrugTime/frontend/mobile/test/features/adherence_history/adherence_demo_app_test.dart: integrated five tabs, compact history, no welcome/picker; children preserve day
+02:17 +535: D:/Captone/DrugTime/frontend/mobile/test/features/adherence_history/adherence_demo_app_test.dart: integrated five tabs, compact history, no welcome/picker; children preserve day
+02:18 +536: D:/Captone/DrugTime/frontend/mobile/test/features/adherence_history/adherence_demo_app_test.dart: integrated five tabs, compact history, no welcome/picker; children preserve day
+02:18 +537: D:/Captone/DrugTime/frontend/mobile/test/features/adherence_history/adherence_history_app_lifecycle_test.dart: logout clears the first frame during content motion
+02:21 +538: D:/Captone/DrugTime/frontend/mobile/test/features/adherence_history/adherence_history_layout_test.dart: 320.0 dp, text 1.0, long cards, week/month/menu are accessible
+02:21 +539: D:/Captone/DrugTime/frontend/mobile/test/features/adherence_history/adherence_history_layout_test.dart: 320.0 dp, text 1.0, long cards, week/month/menu are accessible
+02:22 +540: D:/Captone/DrugTime/frontend/mobile/test/features/adherence_history/adherence_history_layout_test.dart: 320.0 dp, text 1.0, long cards, week/month/menu are accessible
+02:23 +541: D:/Captone/DrugTime/frontend/mobile/test/features/adherence_history/adherence_history_layout_test.dart: 320.0 dp, text 1.0, long cards, week/month/menu are accessible
+02:23 +542: D:/Captone/DrugTime/frontend/mobile/test/features/adherence_history/adherence_history_layout_test.dart: 320.0 dp, text 1.0, long cards, week/month/menu are accessible
+02:24 +543: D:/Captone/DrugTime/frontend/mobile/test/features/adherence_history/adherence_history_layout_test.dart: 320.0 dp, text 1.0, long cards, week/month/menu are accessible
+02:25 +544: D:/Captone/DrugTime/frontend/mobile/test/features/adherence_history/adherence_history_layout_test.dart: 320.0 dp, text 1.0, long cards, week/month/menu are accessible
+02:25 +545: D:/Captone/DrugTime/frontend/mobile/test/features/adherence_history/adherence_demo_app_test.dart: preview family routes use memory UI, logout clears history and restart resets
+02:25 +546: D:/Captone/DrugTime/frontend/mobile/test/features/adherence_history/adherence_history_app_lifecycle_test.dart: logout clears the first frame during route motion
+02:28 +546: D:/Captone/DrugTime/frontend/mobile/test/features/adherence_history/adherence_history_live_repository_test.dart: live_repository_reads_both_groupings_and_observes_revoke
+  Skip: Requires local API/DB fixture; run in stage test.
+02:28 +546 ~1: D:/Captone/DrugTime/frontend/mobile/test/features/adherence_history/adherence_history_app_lifecycle_test.dart: logout clears the first frame during route motion
+02:28 +547 ~1: D:/Captone/DrugTime/frontend/mobile/test/features/adherence_history/adherence_history_app_lifecycle_test.dart: logout clears the first frame during route motion
+02:28 +548 ~1: D:/Captone/DrugTime/frontend/mobile/test/features/adherence_history/adherence_history_app_lifecycle_test.dart: logout clears the first frame during route motion
+02:28 +549 ~1: D:/Captone/DrugTime/frontend/mobile/test/features/adherence_history/adherence_history_app_lifecycle_test.dart: logout clears the first frame during route motion
+02:28 +550 ~1: D:/Captone/DrugTime/frontend/mobile/test/features/adherence_history/adherence_history_app_lifecycle_test.dart: logout clears the first frame during route motion
+02:28 +551 ~1: D:/Captone/DrugTime/frontend/mobile/test/features/adherence_history/adherence_history_layout_test.dart: 320.0 dp, text 2.0, long cards, week/month/menu are accessible
+02:30 +552 ~1: D:/Captone/DrugTime/frontend/mobile/test/features/adherence_history/adherence_history_layout_test.dart: 320.0 dp, text 2.0, long cards, week/month/menu are accessible
+02:30 +553 ~1: D:/Captone/DrugTime/frontend/mobile/test/features/adherence_history/adherence_demo_layout_test.dart: demo Size(375.0, 1000.0) text 2.0 keeps toolbar, dates and long content usable
+02:31 +554 ~1: D:/Captone/DrugTime/frontend/mobile/test/features/adherence_history/adherence_demo_layout_test.dart: demo Size(375.0, 1000.0) text 2.0 keeps toolbar, dates and long content usable
+02:32 +555 ~1: D:/Captone/DrugTime/frontend/mobile/test/features/adherence_history/adherence_history_app_lifecycle_test.dart: 401 clears the first frame during content motion
+02:33 +556 ~1: D:/Captone/DrugTime/frontend/mobile/test/features/medication/medication_detail_and_edit_test.dart: 6.06 S06a/S06b Red Tests (AC2, AC3, AC8, AC10, AC18, AC21) TC-606-22: sửa dạng & màu (ẩn Bước 3/3), sửa tồn kho & ngày uống (chặn ngày rỗng/tồn âm) (AC6, AC7)
+02:33 +557 ~1: D:/Captone/DrugTime/frontend/mobile/test/features/medication/medication_detail_and_edit_test.dart: 6.06 S06a/S06b Red Tests (AC2, AC3, AC8, AC10, AC18, AC21) TC-606-22: sửa dạng & màu (ẩn Bước 3/3), sửa tồn kho & ngày uống (chặn ngày rỗng/tồn âm) (AC6, AC7)
+02:33 +558 ~1: D:/Captone/DrugTime/frontend/mobile/test/features/medication/medication_detail_and_edit_test.dart: 6.06 S06a/S06b Red Tests (AC2, AC3, AC8, AC10, AC18, AC21) TC-606-22: sửa dạng & màu (ẩn Bước 3/3), sửa tồn kho & ngày uống (chặn ngày rỗng/tồn âm) (AC6, AC7)
+02:34 +559 ~1: D:/Captone/DrugTime/frontend/mobile/test/features/adherence_history/adherence_history_motion_test.dart: reduced motion displays the destination immediately with stable ratio semantics (AC15)
+02:34 +560 ~1: D:/Captone/DrugTime/frontend/mobile/test/features/adherence_history/adherence_demo_layout_test.dart: demo Size(430.0, 1000.0) text 1.0 keeps toolbar, dates and long content usable
+02:35 +561 ~1: D:/Captone/DrugTime/frontend/mobile/test/features/adherence_history/adherence_demo_layout_test.dart: demo Size(430.0, 1000.0) text 1.0 keeps toolbar, dates and long content usable
+02:36 +562 ~1: D:/Captone/DrugTime/frontend/mobile/test/features/adherence_history/adherence_history_app_lifecycle_test.dart: 401 clears the first frame during route motion
+02:36 +563 ~1: D:/Captone/DrugTime/frontend/mobile/test/features/adherence_history/adherence_history_app_lifecycle_test.dart: 401 clears the first frame during route motion
+02:36 +564 ~1: D:/Captone/DrugTime/frontend/mobile/test/features/adherence_history/adherence_history_app_lifecycle_test.dart: 401 clears the first frame during route motion
+02:36 +565 ~1: D:/Captone/DrugTime/frontend/mobile/test/features/adherence_history/adherence_history_app_lifecycle_test.dart: 401 clears the first frame during route motion
+02:36 +566 ~1: D:/Captone/DrugTime/frontend/mobile/test/features/medication/medication_detail_and_edit_test.dart: 6.06 S06a/S06b Red Tests (AC2, AC3, AC8, AC10, AC18, AC21) TC-606-27: đổi tài khoản xóa NotificationPreferences nhưng khởi động lạnh vẫn giữ
+02:37 +567 ~1: D:/Captone/DrugTime/frontend/mobile/test/features/medication/medication_detail_and_edit_test.dart: 6.06 S06a/S06b Red Tests (AC2, AC3, AC8, AC10, AC18, AC21) TC-606-27: đổi tài khoản xóa NotificationPreferences nhưng khởi động lạnh vẫn giữ
+02:38 +568 ~1: D:/Captone/DrugTime/frontend/mobile/test/features/adherence_history/adherence_demo_layout_test.dart: demo Size(430.0, 1000.0) text 2.0 keeps toolbar, dates and long content usable
+02:38 +569 ~1: D:/Captone/DrugTime/frontend/mobile/test/features/adherence_history/adherence_demo_layout_test.dart: demo Size(430.0, 1000.0) text 2.0 keeps toolbar, dates and long content usable
+02:38 +570 ~1: D:/Captone/DrugTime/frontend/mobile/test/features/adherence_history/adherence_demo_layout_test.dart: demo Size(430.0, 1000.0) text 2.0 keeps toolbar, dates and long content usable
+02:38 +571 ~1: D:/Captone/DrugTime/frontend/mobile/test/features/adherence_history/adherence_demo_layout_test.dart: demo Size(430.0, 1000.0) text 2.0 keeps toolbar, dates and long content usable
+02:38 +572 ~1: D:/Captone/DrugTime/frontend/mobile/test/features/adherence_history/adherence_demo_layout_test.dart: demo Size(430.0, 1000.0) text 2.0 keeps toolbar, dates and long content usable
+02:38 +573 ~1: D:/Captone/DrugTime/frontend/mobile/test/features/adherence_history/adherence_demo_layout_test.dart: demo Size(430.0, 1000.0) text 2.0 keeps toolbar, dates and long content usable
+02:38 +574 ~1: D:/Captone/DrugTime/frontend/mobile/test/features/adherence_history/adherence_demo_layout_test.dart: demo Size(430.0, 1000.0) text 2.0 keeps toolbar, dates and long content usable
+02:39 +575 ~1: D:/Captone/DrugTime/frontend/mobile/test/features/adherence_history/adherence_demo_layout_test.dart: demo Size(430.0, 1000.0) text 2.0 keeps toolbar, dates and long content usable
+02:39 +576 ~1: D:/Captone/DrugTime/frontend/mobile/test/features/adherence_history/adherence_demo_layout_test.dart: demo Size(430.0, 1000.0) text 2.0 keeps toolbar, dates and long content usable
+02:39 +577 ~1: D:/Captone/DrugTime/frontend/mobile/test/features/adherence_history/adherence_demo_layout_test.dart: demo Size(430.0, 1000.0) text 2.0 keeps toolbar, dates and long content usable
+02:39 +578 ~1: D:/Captone/DrugTime/frontend/mobile/test/features/adherence_history/adherence_demo_layout_test.dart: demo Size(430.0, 1000.0) text 2.0 keeps toolbar, dates and long content usable
+02:39 +579 ~1: D:/Captone/DrugTime/frontend/mobile/test/features/adherence_history/adherence_demo_layout_test.dart: demo Size(430.0, 1000.0) text 2.0 keeps toolbar, dates and long content usable
+02:39 +580 ~1: D:/Captone/DrugTime/frontend/mobile/test/features/adherence_history/adherence_history_motion_test.dart: route clear during navigation does not retain the outgoing day or child
+02:40 +581 ~1: D:/Captone/DrugTime/frontend/mobile/test/features/adherence_history/adherence_history_motion_test.dart: route clear during navigation does not retain the outgoing day or child
+02:41 +582 ~1: D:/Captone/DrugTime/frontend/mobile/test/features/adherence_history/adherence_history_motion_test.dart: route clear during navigation does not retain the outgoing day or child
+02:41 +583 ~1: D:/Captone/DrugTime/frontend/mobile/test/features/adherence_history/adherence_history_app_lifecycle_test.dart: consent clears the first frame during route motion
+02:41 +584 ~1: D:/Captone/DrugTime/frontend/mobile/test/features/adherence_history/adherence_history_app_lifecycle_test.dart: consent clears the first frame during route motion
+02:41 +585 ~1: D:/Captone/DrugTime/frontend/mobile/test/features/adherence_history/adherence_demo_layout_test.dart: demo Size(812.0, 375.0) text 1.0 keeps toolbar, dates and long content usable
+02:42 +586 ~1: D:/Captone/DrugTime/frontend/mobile/test/features/adherence_history/adherence_history_layout_test.dart: landscape day and month remain scrollable without overflow
+02:42 +587 ~1: D:/Captone/DrugTime/frontend/mobile/test/features/adherence_history/adherence_history_screen_test.dart: synced Home confirmation updates matching Reminder occurrence
+02:44 +588 ~1: D:/Captone/DrugTime/frontend/mobile/test/features/adherence_history/adherence_history_screen_test.dart: synced Home confirmation updates matching Reminder occurrence
+02:45 +589 ~1: D:/Captone/DrugTime/frontend/mobile/test/features/adherence_history/adherence_history_screen_test.dart: synced Home confirmation updates matching Reminder occurrence
+02:45 +590 ~1: D:/Captone/DrugTime/frontend/mobile/test/features/adherence_history/adherence_history_screen_test.dart: synced Home confirmation updates matching Reminder occurrence
+02:45 +591 ~1: D:/Captone/DrugTime/frontend/mobile/test/features/adherence_history/adherence_history_screen_test.dart: synced Home confirmation updates matching Reminder occurrence
+02:46 +592 ~1: D:/Captone/DrugTime/frontend/mobile/test/features/adherence_history/adherence_month_screen_test.dart: month screen follows compact prototype summary and calendar
+02:46 +593 ~1: D:/Captone/DrugTime/frontend/mobile/test/features/adherence_history/adherence_month_screen_test.dart: month screen follows compact prototype summary and calendar
+02:47 +594 ~1: D:/Captone/DrugTime/frontend/mobile/test/features/adherence_history/adherence_month_screen_test.dart: month screen follows compact prototype summary and calendar
+02:48 +595 ~1: D:/Captone/DrugTime/frontend/mobile/test/features/adherence_history/adherence_month_screen_test.dart: month screen follows compact prototype summary and calendar
+02:48 +596 ~1: D:/Captone/DrugTime/frontend/mobile/test/features/adherence_history/adherence_month_screen_test.dart: month screen follows compact prototype summary and calendar
+02:48 +597 ~1: D:/Captone/DrugTime/frontend/mobile/test/features/adherence_history/adherence_month_screen_test.dart: month screen follows compact prototype summary and calendar
+02:48 +598 ~1: D:/Captone/DrugTime/frontend/mobile/test/features/adherence_history/adherence_month_screen_test.dart: month screen follows compact prototype summary and calendar
+02:49 +599 ~1: D:/Captone/DrugTime/frontend/mobile/test/features/adherence_history/adherence_month_screen_test.dart: month screen follows compact prototype summary and calendar
+02:49 +600 ~1: D:/Captone/DrugTime/frontend/mobile/test/features/adherence_history/adherence_month_screen_test.dart: month screen follows compact prototype summary and calendar
+02:49 +601 ~1: D:/Captone/DrugTime/frontend/mobile/test/features/adherence_history/adherence_month_screen_test.dart: month screen follows compact prototype summary and calendar
+02:49 +602 ~1: D:/Captone/DrugTime/frontend/mobile/test/features/adherence_history/adherence_month_screen_test.dart: month screen follows compact prototype summary and calendar
+02:49 +603 ~1: D:/Captone/DrugTime/frontend/mobile/test/features/adherence_history/adherence_month_screen_test.dart: month screen follows compact prototype summary and calendar
+02:49 +604 ~1: D:/Captone/DrugTime/frontend/mobile/test/features/adherence_history/adherence_history_app_lifecycle_test.dart: background clears the first frame during route motion
+02:50 +605 ~1: D:/Captone/DrugTime/frontend/mobile/test/features/adherence_history/adherence_history_app_lifecycle_test.dart: background clears the first frame during route motion
+02:50 +606 ~1: D:/Captone/DrugTime/frontend/mobile/test/features/adherence_history/adherence_history_app_lifecycle_test.dart: background clears the first frame during route motion
+02:50 +607 ~1: D:/Captone/DrugTime/frontend/mobile/test/features/adherence_history/adherence_history_app_lifecycle_test.dart: background clears the first frame during route motion
+02:51 +608 ~1: D:/Captone/DrugTime/frontend/mobile/test/features/adherence_history/adherence_history_app_lifecycle_test.dart: background clears the first frame during route motion
+02:51 +609 ~1: D:/Captone/DrugTime/frontend/mobile/test/features/adherence_history/adherence_history_app_lifecycle_test.dart: background clears the first frame during route motion
+02:51 +610 ~1: D:/Captone/DrugTime/frontend/mobile/test/features/adherence_history/adherence_history_app_lifecycle_test.dart: background clears the first frame during route motion
+02:51 +611 ~1: D:/Captone/DrugTime/frontend/mobile/test/features/adherence_history/dose_detail_screen_test.dart: tile flies into the detail card with a shared Hero tag (AC12)
+02:51 +612 ~1: D:/Captone/DrugTime/frontend/mobile/test/features/adherence_history/dose_detail_screen_test.dart: tile flies into the detail card with a shared Hero tag (AC12)
+02:52 +613 ~1: D:/Captone/DrugTime/frontend/mobile/test/features/adherence_history/dose_detail_screen_test.dart: tile flies into the detail card with a shared Hero tag (AC12)
+02:53 +614 ~1: D:/Captone/DrugTime/frontend/mobile/test/features/adherence_history/adherence_history_screen_test.dart: calendar selection updates card, CTA and Back preserve day
+02:53 +615 ~1: D:/Captone/DrugTime/frontend/mobile/test/features/adherence_history/adherence_history_screen_test.dart: calendar selection updates card, CTA and Back preserve day
+02:55 +616 ~1: D:/Captone/DrugTime/frontend/mobile/test/features/adherence_history/adherence_history_screen_test.dart: calendar selection updates card, CTA and Back preserve day
+02:56 +617 ~1: D:/Captone/DrugTime/frontend/mobile/test/features/adherence_history/adherence_history_screen_test.dart: calendar selection updates card, CTA and Back preserve day
+02:56 +618 ~1: D:/Captone/DrugTime/frontend/mobile/test/features/adherence_history/adherence_history_screen_test.dart: calendar selection updates card, CTA and Back preserve day
+02:56 +619 ~1: D:/Captone/DrugTime/frontend/mobile/test/features/adherence_history/adherence_history_screen_test.dart: calendar selection updates card, CTA and Back preserve day
+02:57 +620 ~1: D:/Captone/DrugTime/frontend/mobile/test/features/adherence_history/adherence_history_screen_test.dart: calendar selection updates card, CTA and Back preserve day
+02:57 +621 ~1: D:/Captone/DrugTime/frontend/mobile/test/features/adherence_history/adherence_history_screen_test.dart: calendar selection updates card, CTA and Back preserve day
+02:57 +622 ~1: D:/Captone/DrugTime/frontend/mobile/test/features/adherence_history/adherence_history_screen_test.dart: calendar selection updates card, CTA and Back preserve day
+02:57 +623 ~1: D:/Captone/DrugTime/frontend/mobile/test/features/adherence_history/adherence_history_screen_test.dart: calendar selection updates card, CTA and Back preserve day
+02:57 +624 ~1: D:/Captone/DrugTime/frontend/mobile/test/features/adherence_history/adherence_history_screen_test.dart: calendar selection updates card, CTA and Back preserve day
+02:58 +625 ~1: D:/Captone/DrugTime/frontend/mobile/test/features/adherence_history/adherence_history_app_lifecycle_test.dart: withdraw consent removes month and delayed payload
+02:59 +626 ~1: D:/Captone/DrugTime/frontend/mobile/test/features/adherence_history/adherence_history_motion_test.dart: reduced motion: swipe, week change and detail settle in one pump (AC15)
+02:59 +627 ~1: D:/Captone/DrugTime/frontend/mobile/test/features/adherence_history/adherence_history_screen_test.dart: double calendar tap opens once; month reload keeps its page
+03:01 +628 ~1: D:/Captone/DrugTime/frontend/mobile/test/features/adherence_history/adherence_history_screen_test.dart: double calendar tap opens once; month reload keeps its page
+03:01 +629 ~1: D:/Captone/DrugTime/frontend/mobile/test/features/adherence_history/adherence_history_screen_test.dart: double calendar tap opens once; month reload keeps its page
+03:01 +630 ~1: D:/Captone/DrugTime/frontend/mobile/test/features/adherence_history/adherence_history_screen_test.dart: double calendar tap opens once; month reload keeps its page
+03:01 +631 ~1: D:/Captone/DrugTime/frontend/mobile/test/features/adherence_history/adherence_history_screen_test.dart: double calendar tap opens once; month reload keeps its page
+03:01 +632 ~1: D:/Captone/DrugTime/frontend/mobile/test/features/adherence_history/adherence_history_screen_test.dart: double calendar tap opens once; month reload keeps its page
+03:01 +633 ~1: D:/Captone/DrugTime/frontend/mobile/test/features/adherence_history/adherence_history_screen_test.dart: double calendar tap opens once; month reload keeps its page
+03:01 +634 ~1: D:/Captone/DrugTime/frontend/mobile/test/features/adherence_history/adherence_history_screen_test.dart: double calendar tap opens once; month reload keeps its page
+03:01 +635 ~1: D:/Captone/DrugTime/frontend/mobile/test/features/adherence_history/adherence_history_screen_test.dart: double calendar tap opens once; month reload keeps its page
+03:01 +636 ~1: D:/Captone/DrugTime/frontend/mobile/test/features/adherence_history/adherence_history_screen_test.dart: double calendar tap opens once; month reload keeps its page
+03:02 +637 ~1: D:/Captone/DrugTime/frontend/mobile/test/features/adherence_history/adherence_history_screen_test.dart: double calendar tap opens once; month reload keeps its page
+03:02 +638 ~1: D:/Captone/DrugTime/frontend/mobile/test/features/adherence_history/adherence_history_screen_test.dart: double calendar tap opens once; month reload keeps its page
+03:02 +639 ~1: D:/Captone/DrugTime/frontend/mobile/test/features/adherence_history/adherence_history_screen_test.dart: double calendar tap opens once; month reload keeps its page
+03:02 +640 ~1: D:/Captone/DrugTime/frontend/mobile/test/features/adherence_history/adherence_history_screen_test.dart: double calendar tap opens once; month reload keeps its page
+03:03 +641 ~1: D:/Captone/DrugTime/frontend/mobile/test/features/adherence_history/adherence_history_screen_test.dart: double calendar tap opens once; month reload keeps its page
+03:03 +642 ~1: D:/Captone/DrugTime/frontend/mobile/test/features/adherence_history/reminder_scene_header_test.dart: day header follows compact Figma hierarchy and time tint
+03:03 +643 ~1: D:/Captone/DrugTime/frontend/mobile/test/features/adherence_history/adherence_history_app_lifecycle_test.dart: 401 removes month without stale response
+03:03 +644 ~1: D:/Captone/DrugTime/frontend/mobile/test/features/adherence_history/adherence_history_app_lifecycle_test.dart: 401 removes month without stale response
+03:04 +645 ~1: D:/Captone/DrugTime/frontend/mobile/test/features/adherence_history/adherence_history_app_lifecycle_test.dart: 401 removes month without stale response
+03:04 +646 ~1: D:/Captone/DrugTime/frontend/mobile/test/features/adherence_history/adherence_history_app_lifecycle_test.dart: 401 removes month without stale response
+03:05 +647 ~1: D:/Captone/DrugTime/frontend/mobile/test/features/adherence_history/adherence_history_app_lifecycle_test.dart: 401 removes month without stale response
+03:05 +648 ~1: D:/Captone/DrugTime/frontend/mobile/test/features/adherence_history/adherence_history_app_lifecycle_test.dart: 401 removes month without stale response
+03:05 +649 ~1: D:/Captone/DrugTime/frontend/mobile/test/features/adherence_history/adherence_history_app_lifecycle_test.dart: 401 removes month without stale response
+03:05 +650 ~1: D:/Captone/DrugTime/frontend/mobile/test/features/adherence_history/adherence_history_screen_test.dart: medication menu opens collapsed groups and Back reloads date
+03:07 +651 ~1: D:/Captone/DrugTime/frontend/mobile/test/features/adherence_history/adherence_history_app_lifecycle_test.dart: hidden tab no GET; resume with medication refetches safely
+03:07 +652 ~1: D:/Captone/DrugTime/frontend/mobile/test/features/adherence_history/adherence_history_app_lifecycle_test.dart: hidden tab no GET; resume with medication refetches safely
+03:08 +653 ~1: D:/Captone/DrugTime/frontend/mobile/test/features/adherence_history/adherence_history_app_lifecycle_test.dart: hidden tab no GET; resume with medication refetches safely
+03:08 +654 ~1: D:/Captone/DrugTime/frontend/mobile/test/features/adherence_history/adherence_history_screen_test.dart: late and pending at 100 percent do not claim completion
+03:08 +655 ~1: D:/Captone/DrugTime/frontend/mobile/test/features/adherence_history/adherence_history_app_lifecycle_test.dart: withdraw consent removes medication and delayed payload
+03:09 +656 ~1: D:/Captone/DrugTime/frontend/mobile/test/features/adherence_history/adherence_history_app_lifecycle_test.dart: withdraw consent removes medication and delayed payload
+03:10 +657 ~1: D:/Captone/DrugTime/frontend/mobile/test/features/adherence_history/adherence_history_app_lifecycle_test.dart: withdraw consent removes medication and delayed payload
+03:10 +658 ~1: D:/Captone/DrugTime/frontend/mobile/test/features/adherence_history/adherence_history_screen_test.dart: day timeline (AC10, AC11, AC14, AC16) covered by the detail page the minute timer stops; back shows the time at once (AC16)
+03:11 +659 ~1: D:/Captone/DrugTime/frontend/mobile/test/features/adherence_history/adherence_history_app_lifecycle_test.dart: logout removes medication without stale response
+03:11 +660 ~1: D:/Captone/DrugTime/frontend/mobile/test/features/adherence_history/adherence_history_app_lifecycle_test.dart: logout removes medication without stale response
+03:12 +661 ~1: D:/Captone/DrugTime/frontend/mobile/test/features/adherence_history/adherence_history_app_lifecycle_test.dart: logout removes medication without stale response
+03:13 +662 ~1: D:/Captone/DrugTime/frontend/mobile/test/features/adherence_history/adherence_history_screen_test.dart: adhoc-20261130-client-data-cache pull to refresh replaces data without load state (AC2)
+03:13 +663 ~1: D:/Captone/DrugTime/frontend/mobile/test/features/adherence_history/adherence_history_app_lifecycle_test.dart: 401 removes medication without stale response
+03:14 +664 ~1: D:/Captone/DrugTime/frontend/mobile/test/features/adherence_history/adherence_history_app_lifecycle_test.dart: 401 removes medication without stale response
+03:15 +665 ~1: D:/Captone/DrugTime/frontend/mobile/test/features/adherence_history/adherence_history_app_lifecycle_test.dart: 401 removes medication without stale response
+03:15 +666 ~1: D:/Captone/DrugTime/frontend/mobile/test/features/adherence_history/adherence_history_app_lifecycle_test.dart: forbidden read clears and closes medication page
+03:17 +667 ~1: D:/Captone/DrugTime/frontend/mobile/test/features/adherence_history/adherence_history_app_lifecycle_test.dart: revocation removes only history route under another route
+03:17 +668 ~1: D:/Captone/DrugTime/frontend/mobile/test/features/adherence_history/adherence_history_app_lifecycle_test.dart: leaving tab keeps history in memory
+03:19 +669 ~1: All tests passed!

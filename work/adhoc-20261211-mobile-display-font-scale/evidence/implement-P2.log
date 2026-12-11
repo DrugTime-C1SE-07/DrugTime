@@ -1,0 +1,306 @@
+00:00 +0: loading D:/Captone/DrugTime/frontend/mobile/test/app/adherence_demo_bootstrap_test.dart
+00:00 +0: D:/Captone/DrugTime/frontend/mobile/test/app/adherence_demo_bootstrap_test.dart: bootstrap uses only the explicitly selected source, no external work
+00:00 +1: D:/Captone/DrugTime/frontend/mobile/test/app/adherence_demo_bootstrap_test.dart: bootstrap uses only the explicitly selected source, no external work
+00:00 +2: D:/Captone/DrugTime/frontend/mobile/test/app/adherence_demo_bootstrap_test.dart: bootstrap uses only the explicitly selected source, no external work
+00:03 +3: D:/Captone/DrugTime/frontend/mobile/test/app/adherence_demo_bootstrap_test.dart: bootstrap uses only the explicitly selected source, no external work
+00:04 +4: D:/Captone/DrugTime/frontend/mobile/test/app/adherence_demo_bootstrap_test.dart: bootstrap uses only the explicitly selected source, no external work
+00:04 +5: D:/Captone/DrugTime/frontend/mobile/test/app/adherence_demo_bootstrap_test.dart: bootstrap uses only the explicitly selected source, no external work
+00:04 +6: D:/Captone/DrugTime/frontend/mobile/test/app/adherence_demo_bootstrap_test.dart: bootstrap uses only the explicitly selected source, no external work
+00:04 +7: D:/Captone/DrugTime/frontend/mobile/test/app/adherence_demo_bootstrap_test.dart: bootstrap uses only the explicitly selected source, no external work
+00:04 +8: D:/Captone/DrugTime/frontend/mobile/test/app/adherence_demo_bootstrap_test.dart: bootstrap uses only the explicitly selected source, no external work
+00:05 +9: D:/Captone/DrugTime/frontend/mobile/test/app/adherence_demo_bootstrap_test.dart: bootstrap uses only the explicitly selected source, no external work
+00:07 +10: D:/Captone/DrugTime/frontend/mobile/test/app/app_shell_test.dart: tab Lịch nhắc mở lịch sử tuân thủ, không dùng dữ liệu mẫu
+00:10 +11: D:/Captone/DrugTime/frontend/mobile/test/app/app_shell_test.dart: tab Lịch nhắc mở lịch sử tuân thủ, không dùng dữ liệu mẫu
+00:10 +12: D:/Captone/DrugTime/frontend/mobile/test/app/app_shell_test.dart: tab Lịch nhắc mở lịch sử tuân thủ, không dùng dữ liệu mẫu
+00:10 +13: D:/Captone/DrugTime/frontend/mobile/test/app/client_cache_account_switch_test.dart: switching account shows none of the previous account data
+00:12 +14: D:/Captone/DrugTime/frontend/mobile/test/app/client_cache_account_switch_test.dart: switching account shows none of the previous account data
+00:12 +15: D:/Captone/DrugTime/frontend/mobile/test/app/client_cache_account_switch_test.dart: switching account shows none of the previous account data
+00:13 +16: D:/Captone/DrugTime/frontend/mobile/test/app/client_cache_account_switch_test.dart: switching account shows none of the previous account data
+00:16 +17: D:/Captone/DrugTime/frontend/mobile/test/app/client_cache_account_switch_test.dart: switching account shows none of the previous account data
+00:16 +18: D:/Captone/DrugTime/frontend/mobile/test/app/client_cache_account_switch_test.dart: switching account shows none of the previous account data
+00:17 +19: D:/Captone/DrugTime/frontend/mobile/test/app/client_cache_account_switch_test.dart: switching account shows none of the previous account data
+00:17 +20: D:/Captone/DrugTime/frontend/mobile/test/app/reminder_wiring_test.dart: an active session asks for notification then full-screen permission and schedules reminders (regression)
+00:18 +21: D:/Captone/DrugTime/frontend/mobile/test/app/reminder_wiring_test.dart: an active session asks for notification then full-screen permission and schedules reminders (regression)
+00:19 +22: D:/Captone/DrugTime/frontend/mobile/test/app/reminder_wiring_test.dart: an active session asks for notification then full-screen permission and schedules reminders (regression)
+00:19 +23: D:/Captone/DrugTime/frontend/mobile/test/app/reminder_wiring_test.dart: an active session asks for notification then full-screen permission and schedules reminders (regression)
+00:20 +24: D:/Captone/DrugTime/frontend/mobile/test/app/reminder_wiring_test.dart: an active session asks for notification then full-screen permission and schedules reminders (regression)
+00:20 +25: D:/Captone/DrugTime/frontend/mobile/test/app/reminder_wiring_test.dart: an active session asks for notification then full-screen permission and schedules reminders (regression)
+00:20 +26: D:/Captone/DrugTime/frontend/mobile/test/app/reminder_wiring_test.dart: an active session asks for notification then full-screen permission and schedules reminders (regression)
+00:20 +27: D:/Captone/DrugTime/frontend/mobile/test/app/reminder_wiring_test.dart: an active session asks for notification then full-screen permission and schedules reminders (regression)
+00:21 +28: D:/Captone/DrugTime/frontend/mobile/test/app/reminder_wiring_test.dart: an active session asks for notification then full-screen permission and schedules reminders (regression)
+00:21 +29: D:/Captone/DrugTime/frontend/mobile/test/app/text_scaling_policy_test.dart: DrugTimeApp không phóng chữ khi hệ thống đặt x0.85
+00:22 +30: D:/Captone/DrugTime/frontend/mobile/test/app/text_scaling_policy_test.dart: DrugTimeApp không phóng chữ khi hệ thống đặt x0.85
+00:22 +31: D:/Captone/DrugTime/frontend/mobile/test/app/text_scaling_policy_test.dart: DrugTimeApp không phóng chữ khi hệ thống đặt x0.85
+00:23 +32: D:/Captone/DrugTime/frontend/mobile/test/app/app_shell_test.dart: AC20: Người giám sát trống → Mở tab Người thân về đúng tab
+00:23 +33: D:/Captone/DrugTime/frontend/mobile/test/app/app_shell_test.dart: AC20: Người giám sát trống → Mở tab Người thân về đúng tab
+00:24 +34: D:/Captone/DrugTime/frontend/mobile/test/app/app_shell_test.dart: AC20: Người giám sát trống → Mở tab Người thân về đúng tab
+00:24 +35: D:/Captone/DrugTime/frontend/mobile/test/app/app_shell_test.dart: AC20: Người giám sát trống → Mở tab Người thân về đúng tab
+00:24 +36: D:/Captone/DrugTime/frontend/mobile/test/features/medication/add_medication_confirm_test.dart: bước 2 "Tiếp tục" sang M3, chưa lưu (AC9)
+00:25 +37: D:/Captone/DrugTime/frontend/mobile/test/features/medication/add_medication_confirm_test.dart: bước 2 "Tiếp tục" sang M3, chưa lưu (AC9)
+00:26 +38: D:/Captone/DrugTime/frontend/mobile/test/features/medication/add_medication_confirm_test.dart: bước 2 "Tiếp tục" sang M3, chưa lưu (AC9)
+00:26 +39: D:/Captone/DrugTime/frontend/mobile/test/features/medication/add_medication_confirm_test.dart: bước 2 "Tiếp tục" sang M3, chưa lưu (AC9)
+00:26 +40: D:/Captone/DrugTime/frontend/mobile/test/app/reminder_launch_test.dart: warm tap shows reminder without transition or spinner
+00:26 +41: D:/Captone/DrugTime/frontend/mobile/test/app/app_shell_test.dart: selected pill stays inside bar for all four tabs
+00:27 +42: D:/Captone/DrugTime/frontend/mobile/test/features/medication/add_medication_screen_test.dart: add form has no camera entry; the drug comes from the catalog (AC16)
+00:28 +43: D:/Captone/DrugTime/frontend/mobile/test/features/medication/add_medication_screen_test.dart: add form has no camera entry; the drug comes from the catalog (AC16)
+00:28 +44: D:/Captone/DrugTime/frontend/mobile/test/features/medication/add_medication_screen_test.dart: add form has no camera entry; the drug comes from the catalog (AC16)
+00:28 +45: D:/Captone/DrugTime/frontend/mobile/test/features/medication/add_medication_screen_test.dart: add form has no camera entry; the drug comes from the catalog (AC16)
+00:28 +46: D:/Captone/DrugTime/frontend/mobile/test/app/reminder_wiring_test.dart: a successful medication change refreshes reminders again
+00:29 +47: D:/Captone/DrugTime/frontend/mobile/test/app/reminder_wiring_test.dart: a successful medication change refreshes reminders again
+00:29 +48: D:/Captone/DrugTime/frontend/mobile/test/app/app_shell_test.dart: nhãn của viên chọn hiển thị đủ chữ ở cả 4 tab
+00:30 +49: D:/Captone/DrugTime/frontend/mobile/test/app/app_shell_test.dart: nhãn của viên chọn hiển thị đủ chữ ở cả 4 tab
+00:30 +50: D:/Captone/DrugTime/frontend/mobile/test/app/app_shell_test.dart: nhãn của viên chọn hiển thị đủ chữ ở cả 4 tab
+00:30 +51: D:/Captone/DrugTime/frontend/mobile/test/app/app_shell_test.dart: nhãn của viên chọn hiển thị đủ chữ ở cả 4 tab
+00:30 +52: D:/Captone/DrugTime/frontend/mobile/test/app/app_shell_test.dart: nhãn của viên chọn hiển thị đủ chữ ở cả 4 tab
+00:30 +53: D:/Captone/DrugTime/frontend/mobile/test/features/medication/catalog_removal_banner_test.dart: rút số đăng ký: lý do riêng trên thẻ
+00:32 +54: D:/Captone/DrugTime/frontend/mobile/test/features/medication/add_medication_screen_test.dart: changed scan schedule stays on cancel and exits on confirm
+00:32 +55: D:/Captone/DrugTime/frontend/mobile/test/features/medication/add_medication_screen_test.dart: changed scan schedule stays on cancel and exits on confirm
+00:32 +56: D:/Captone/DrugTime/frontend/mobile/test/features/medication/add_medication_screen_test.dart: changed scan schedule stays on cancel and exits on confirm
+00:32 +57: D:/Captone/DrugTime/frontend/mobile/test/app/app_shell_test.dart: thanh điều hướng không cộng đệm đáy hai lần (không hở dưới icon)
+00:32 +58: D:/Captone/DrugTime/frontend/mobile/test/app/app_shell_test.dart: thanh điều hướng không cộng đệm đáy hai lần (không hở dưới icon)
+00:32 +59: D:/Captone/DrugTime/frontend/mobile/test/features/medication/catalog_result_tile_test.dart: mọi dòng cùng một khuôn: tên + hàm lượng / hoạt chất / dạng (AC24)
+00:32 +60: D:/Captone/DrugTime/frontend/mobile/test/features/medication/catalog_result_tile_test.dart: mọi dòng cùng một khuôn: tên + hàm lượng / hoạt chất / dạng (AC24)
+00:32 +61: D:/Captone/DrugTime/frontend/mobile/test/features/medication/catalog_result_tile_test.dart: mọi dòng cùng một khuôn: tên + hàm lượng / hoạt chất / dạng (AC24)
+00:32 +62: D:/Captone/DrugTime/frontend/mobile/test/features/medication/catalog_result_tile_test.dart: mọi dòng cùng một khuôn: tên + hàm lượng / hoạt chất / dạng (AC24)
+00:33 +63: D:/Captone/DrugTime/frontend/mobile/test/features/medication/catalog_result_tile_test.dart: mọi dòng cùng một khuôn: tên + hàm lượng / hoạt chất / dạng (AC24)
+00:33 +64: D:/Captone/DrugTime/frontend/mobile/test/features/medication/catalog_result_tile_test.dart: mọi dòng cùng một khuôn: tên + hàm lượng / hoạt chất / dạng (AC24)
+00:33 +65: D:/Captone/DrugTime/frontend/mobile/test/features/medication/catalog_result_tile_test.dart: mọi dòng cùng một khuôn: tên + hàm lượng / hoạt chất / dạng (AC24)
+00:33 +66: D:/Captone/DrugTime/frontend/mobile/test/features/medication/catalog_result_tile_test.dart: mọi dòng cùng một khuôn: tên + hàm lượng / hoạt chất / dạng (AC24)
+00:34 +67: D:/Captone/DrugTime/frontend/mobile/test/features/medication/add_medication_confirm_test.dart: M4 hiện đúng kết quả kiểm tra tương tác (AC13, QD-37) có tương tác, người dùng vẫn thêm
+00:34 +68: D:/Captone/DrugTime/frontend/mobile/test/features/medication/add_medication_confirm_test.dart: M4 hiện đúng kết quả kiểm tra tương tác (AC13, QD-37) có tương tác, người dùng vẫn thêm
+00:34 +69: D:/Captone/DrugTime/frontend/mobile/test/features/medication/drug_catalog_sheet_test.dart: initial query searches the catalog and waits for selection
+00:34 +70: D:/Captone/DrugTime/frontend/mobile/test/features/medication/drug_catalog_sheet_test.dart: initial query searches the catalog and waits for selection
+00:34 +71: D:/Captone/DrugTime/frontend/mobile/test/features/medication/drug_catalog_sheet_test.dart: initial query searches the catalog and waits for selection
+00:34 +72: D:/Captone/DrugTime/frontend/mobile/test/features/medication/drug_catalog_sheet_test.dart: initial query searches the catalog and waits for selection
+00:35 +73: D:/Captone/DrugTime/frontend/mobile/test/features/medication/drug_catalog_sheet_test.dart: initial query searches the catalog and waits for selection
+00:35 +74: D:/Captone/DrugTime/frontend/mobile/test/features/medication/drug_catalog_sheet_test.dart: initial query searches the catalog and waits for selection
+00:36 +75: D:/Captone/DrugTime/frontend/mobile/test/features/medication/drug_info_sheet_test.dart: hiện đủ trường dạng nhãn: giá trị, hàm lượng dễ đọc (AC7)
+00:36 +76: D:/Captone/DrugTime/frontend/mobile/test/features/medication/drug_info_sheet_test.dart: hiện đủ trường dạng nhãn: giá trị, hàm lượng dễ đọc (AC7)
+00:36 +77: D:/Captone/DrugTime/frontend/mobile/test/features/medication/drug_selection_panel_test.dart: order, identity, tap only selects; confirm returns latest once
+00:37 +78: D:/Captone/DrugTime/frontend/mobile/test/features/medication/drug_selection_panel_test.dart: order, identity, tap only selects; confirm returns latest once
+00:37 +79: D:/Captone/DrugTime/frontend/mobile/test/features/medication/drug_selection_panel_test.dart: order, identity, tap only selects; confirm returns latest once
+00:37 +80: D:/Captone/DrugTime/frontend/mobile/test/features/medication/drug_selection_panel_test.dart: order, identity, tap only selects; confirm returns latest once
+00:37 +81: D:/Captone/DrugTime/frontend/mobile/test/features/medication/drug_selection_panel_test.dart: order, identity, tap only selects; confirm returns latest once
+00:37 +82: D:/Captone/DrugTime/frontend/mobile/test/features/medication/drug_selection_panel_test.dart: order, identity, tap only selects; confirm returns latest once
+00:37 +83: D:/Captone/DrugTime/frontend/mobile/test/features/medication/drug_selection_panel_test.dart: order, identity, tap only selects; confirm returns latest once
+00:37 +84: D:/Captone/DrugTime/frontend/mobile/test/features/medication/drug_selection_panel_test.dart: order, identity, tap only selects; confirm returns latest once
+00:37 +85: D:/Captone/DrugTime/frontend/mobile/test/features/medication/drug_selection_panel_test.dart: order, identity, tap only selects; confirm returns latest once
+00:37 +86: D:/Captone/DrugTime/frontend/mobile/test/features/medication/drug_selection_panel_test.dart: order, identity, tap only selects; confirm returns latest once
+00:37 +87: D:/Captone/DrugTime/frontend/mobile/test/features/medication/drug_selection_panel_test.dart: order, identity, tap only selects; confirm returns latest once
+00:37 +88: D:/Captone/DrugTime/frontend/mobile/test/features/medication/drug_selection_panel_test.dart: order, identity, tap only selects; confirm returns latest once
+00:37 +89: D:/Captone/DrugTime/frontend/mobile/test/features/medication/drug_selection_panel_test.dart: order, identity, tap only selects; confirm returns latest once
+00:37 +90: D:/Captone/DrugTime/frontend/mobile/test/features/medication/drug_selection_panel_test.dart: order, identity, tap only selects; confirm returns latest once
+00:37 +91: D:/Captone/DrugTime/frontend/mobile/test/features/medication/drug_selection_panel_test.dart: order, identity, tap only selects; confirm returns latest once
+00:37 +92: D:/Captone/DrugTime/frontend/mobile/test/features/medication/drug_selection_panel_test.dart: order, identity, tap only selects; confirm returns latest once
+00:37 +93: D:/Captone/DrugTime/frontend/mobile/test/features/medication/drug_selection_panel_test.dart: order, identity, tap only selects; confirm returns latest once
+00:37 +94: D:/Captone/DrugTime/frontend/mobile/test/features/medication/drug_selection_panel_test.dart: order, identity, tap only selects; confirm returns latest once
+00:37 +95: D:/Captone/DrugTime/frontend/mobile/test/features/medication/drug_selection_panel_test.dart: order, identity, tap only selects; confirm returns latest once
+00:37 +96: D:/Captone/DrugTime/frontend/mobile/test/features/medication/drug_selection_panel_test.dart: order, identity, tap only selects; confirm returns latest once
+00:37 +97: D:/Captone/DrugTime/frontend/mobile/test/features/medication/drug_selection_panel_test.dart: order, identity, tap only selects; confirm returns latest once
+00:37 +98: D:/Captone/DrugTime/frontend/mobile/test/features/medication/drug_selection_panel_test.dart: order, identity, tap only selects; confirm returns latest once
+00:37 +99: D:/Captone/DrugTime/frontend/mobile/test/features/medication/drug_selection_panel_test.dart: order, identity, tap only selects; confirm returns latest once
+00:37 +100: D:/Captone/DrugTime/frontend/mobile/test/features/medication/drug_selection_panel_test.dart: order, identity, tap only selects; confirm returns latest once
+00:37 +101: D:/Captone/DrugTime/frontend/mobile/test/features/medication/drug_selection_panel_test.dart: order, identity, tap only selects; confirm returns latest once
+00:37 +102: D:/Captone/DrugTime/frontend/mobile/test/features/medication/drug_selection_panel_test.dart: order, identity, tap only selects; confirm returns latest once
+00:37 +103: D:/Captone/DrugTime/frontend/mobile/test/features/medication/drug_selection_panel_test.dart: order, identity, tap only selects; confirm returns latest once
+00:37 +104: D:/Captone/DrugTime/frontend/mobile/test/features/medication/drug_selection_panel_test.dart: order, identity, tap only selects; confirm returns latest once
+00:37 +105: D:/Captone/DrugTime/frontend/mobile/test/features/medication/drug_selection_panel_test.dart: order, identity, tap only selects; confirm returns latest once
+00:37 +106: D:/Captone/DrugTime/frontend/mobile/test/features/medication/drug_selection_panel_test.dart: order, identity, tap only selects; confirm returns latest once
+00:37 +107: D:/Captone/DrugTime/frontend/mobile/test/features/medication/drug_selection_panel_test.dart: order, identity, tap only selects; confirm returns latest once
+00:37 +108: D:/Captone/DrugTime/frontend/mobile/test/features/medication/drug_selection_panel_test.dart: order, identity, tap only selects; confirm returns latest once
+00:38 +109: D:/Captone/DrugTime/frontend/mobile/test/features/medication/drug_selection_panel_test.dart: order, identity, tap only selects; confirm returns latest once
+00:38 +110: D:/Captone/DrugTime/frontend/mobile/test/features/medication/drug_selection_panel_test.dart: order, identity, tap only selects; confirm returns latest once
+00:38 +111: D:/Captone/DrugTime/frontend/mobile/test/features/medication/drug_selection_panel_test.dart: order, identity, tap only selects; confirm returns latest once
+00:38 +112: D:/Captone/DrugTime/frontend/mobile/test/features/medication/drug_selection_panel_test.dart: order, identity, tap only selects; confirm returns latest once
+00:39 +113: D:/Captone/DrugTime/frontend/mobile/test/features/medication/drug_selection_panel_test.dart: order, identity, tap only selects; confirm returns latest once
+00:39 +114: D:/Captone/DrugTime/frontend/mobile/test/features/medication/drug_selection_panel_test.dart: order, identity, tap only selects; confirm returns latest once
+00:39 +115: D:/Captone/DrugTime/frontend/mobile/test/features/medication/drug_selection_panel_test.dart: order, identity, tap only selects; confirm returns latest once
+00:39 +116: D:/Captone/DrugTime/frontend/mobile/test/features/medication/add_medication_confirm_test.dart: M4 "Về trang chủ" bỏ cả luồng thêm thuốc khỏi stack (AC14)
+00:39 +117: D:/Captone/DrugTime/frontend/mobile/test/features/medication/add_medication_confirm_test.dart: M4 "Về trang chủ" bỏ cả luồng thêm thuốc khỏi stack (AC14)
+00:39 +118: D:/Captone/DrugTime/frontend/mobile/test/features/medication/add_medication_confirm_test.dart: M4 "Về trang chủ" bỏ cả luồng thêm thuốc khỏi stack (AC14)
+00:39 +119: D:/Captone/DrugTime/frontend/mobile/test/features/medication/add_medication_confirm_test.dart: M4 "Về trang chủ" bỏ cả luồng thêm thuốc khỏi stack (AC14)
+00:39 +120: D:/Captone/DrugTime/frontend/mobile/test/features/medication/add_medication_confirm_test.dart: M4 "Về trang chủ" bỏ cả luồng thêm thuốc khỏi stack (AC14)
+00:39 +121: D:/Captone/DrugTime/frontend/mobile/test/features/medication/add_medication_confirm_test.dart: M4 "Về trang chủ" bỏ cả luồng thêm thuốc khỏi stack (AC14)
+00:39 +122: D:/Captone/DrugTime/frontend/mobile/test/features/medication/add_medication_confirm_test.dart: M4 "Về trang chủ" bỏ cả luồng thêm thuốc khỏi stack (AC14)
+00:40 +123: D:/Captone/DrugTime/frontend/mobile/test/features/medication/add_medication_confirm_test.dart: M4 "Về trang chủ" bỏ cả luồng thêm thuốc khỏi stack (AC14)
+00:40 +124: D:/Captone/DrugTime/frontend/mobile/test/features/medication/add_medication_confirm_test.dart: M4 "Về trang chủ" bỏ cả luồng thêm thuốc khỏi stack (AC14)
+00:40 +125: D:/Captone/DrugTime/frontend/mobile/test/features/medication/add_medication_confirm_test.dart: M4 "Về trang chủ" bỏ cả luồng thêm thuốc khỏi stack (AC14)
+00:40 +126: D:/Captone/DrugTime/frontend/mobile/test/features/medication/add_medication_confirm_test.dart: M4 "Về trang chủ" bỏ cả luồng thêm thuốc khỏi stack (AC14)
+00:40 +127: D:/Captone/DrugTime/frontend/mobile/test/features/medication/add_medication_confirm_test.dart: M4 "Về trang chủ" bỏ cả luồng thêm thuốc khỏi stack (AC14)
+00:40 +128: D:/Captone/DrugTime/frontend/mobile/test/features/medication/add_medication_confirm_test.dart: M4 "Về trang chủ" bỏ cả luồng thêm thuốc khỏi stack (AC14)
+00:40 +129: D:/Captone/DrugTime/frontend/mobile/test/features/medication/add_medication_confirm_test.dart: M4 "Về trang chủ" bỏ cả luồng thêm thuốc khỏi stack (AC14)
+00:40 +130: D:/Captone/DrugTime/frontend/mobile/test/features/medication/drug_catalog_sheet_test.dart: network retry uses current query once and clears old error
+00:40 +131: D:/Captone/DrugTime/frontend/mobile/test/features/medication/drug_selection_panel_test.dart: replacement, empty and same id changed metadata clear selection
+00:40 +132: D:/Captone/DrugTime/frontend/mobile/test/features/medication/drug_selection_panel_test.dart: replacement, empty and same id changed metadata clear selection
+00:40 +133: D:/Captone/DrugTime/frontend/mobile/test/features/medication/drug_selection_panel_test.dart: replacement, empty and same id changed metadata clear selection
+00:40 +134: D:/Captone/DrugTime/frontend/mobile/test/features/medication/drug_catalog_sheet_test.dart: failure MedicationFailureKind.validation is not empty success
+00:40 +135: D:/Captone/DrugTime/frontend/mobile/test/features/medication/drug_catalog_sheet_test.dart: failure MedicationFailureKind.validation is not empty success
+00:40 +136: D:/Captone/DrugTime/frontend/mobile/test/features/medication/drug_selection_panel_test.dart: missing fields are unknown without fabricated unit or strength
+00:40 +137: D:/Captone/DrugTime/frontend/mobile/test/features/medication/drug_catalog_sheet_test.dart: failure MedicationFailureKind.unauthorized is not empty success
+00:40 +138: D:/Captone/DrugTime/frontend/mobile/test/features/medication/drug_selection_panel_test.dart: empty offers manual search and never confirms
+00:40 +139: D:/Captone/DrugTime/frontend/mobile/test/features/medication/medication_detail_and_edit_test.dart: S06a · Xem chi tiết thuốc chạm vào thẻ thuốc mở màn hình chi tiết
+00:41 +140: D:/Captone/DrugTime/frontend/mobile/test/features/medication/medication_detail_and_edit_test.dart: S06a · Xem chi tiết thuốc chạm vào thẻ thuốc mở màn hình chi tiết
+00:42 +141: D:/Captone/DrugTime/frontend/mobile/test/features/medication/medication_detail_and_edit_test.dart: S06a · Xem chi tiết thuốc chạm vào thẻ thuốc mở màn hình chi tiết
+00:42 +142: D:/Captone/DrugTime/frontend/mobile/test/features/medication/medication_detail_and_edit_test.dart: S06a · Xem chi tiết thuốc chạm vào thẻ thuốc mở màn hình chi tiết
+00:42 +143: D:/Captone/DrugTime/frontend/mobile/test/features/medication/medication_detail_and_edit_test.dart: S06a · Xem chi tiết thuốc chạm vào thẻ thuốc mở màn hình chi tiết
+00:42 +144: D:/Captone/DrugTime/frontend/mobile/test/features/medication/medication_detail_and_edit_test.dart: S06a · Xem chi tiết thuốc chạm vào thẻ thuốc mở màn hình chi tiết
+00:42 +145: D:/Captone/DrugTime/frontend/mobile/test/features/medication/medication_detail_and_edit_test.dart: S06a · Xem chi tiết thuốc chạm vào thẻ thuốc mở màn hình chi tiết
+00:42 +146: D:/Captone/DrugTime/frontend/mobile/test/features/medication/medication_detail_and_edit_test.dart: S06a · Xem chi tiết thuốc chạm vào thẻ thuốc mở màn hình chi tiết
+00:42 +147: D:/Captone/DrugTime/frontend/mobile/test/features/medication/medication_detail_and_edit_test.dart: S06a · Xem chi tiết thuốc chạm vào thẻ thuốc mở màn hình chi tiết
+00:42 +148: D:/Captone/DrugTime/frontend/mobile/test/features/medication/medication_detail_and_edit_test.dart: S06a · Xem chi tiết thuốc chạm vào thẻ thuốc mở màn hình chi tiết
+00:42 +149: D:/Captone/DrugTime/frontend/mobile/test/features/medication/medication_detail_and_edit_test.dart: S06a · Xem chi tiết thuốc chạm vào thẻ thuốc mở màn hình chi tiết
+00:42 +150: D:/Captone/DrugTime/frontend/mobile/test/features/medication/medication_detail_and_edit_test.dart: S06a · Xem chi tiết thuốc chạm vào thẻ thuốc mở màn hình chi tiết
+00:42 +151: D:/Captone/DrugTime/frontend/mobile/test/features/medication/medication_detail_and_edit_test.dart: S06a · Xem chi tiết thuốc chạm vào thẻ thuốc mở màn hình chi tiết
+00:42 +152: D:/Captone/DrugTime/frontend/mobile/test/features/medication/medication_detail_and_edit_test.dart: S06a · Xem chi tiết thuốc chạm vào thẻ thuốc mở màn hình chi tiết
+00:42 +153: D:/Captone/DrugTime/frontend/mobile/test/features/medication/medication_detail_and_edit_test.dart: S06a · Xem chi tiết thuốc chạm vào thẻ thuốc mở màn hình chi tiết
+00:42 +154: D:/Captone/DrugTime/frontend/mobile/test/features/medication/medication_detail_and_edit_test.dart: S06a · Xem chi tiết thuốc chạm vào thẻ thuốc mở màn hình chi tiết
+00:42 +155: D:/Captone/DrugTime/frontend/mobile/test/features/medication/medication_detail_and_edit_test.dart: S06a · Xem chi tiết thuốc chạm vào thẻ thuốc mở màn hình chi tiết
+00:42 +156: D:/Captone/DrugTime/frontend/mobile/test/features/medication/medication_detail_and_edit_test.dart: S06a · Xem chi tiết thuốc chạm vào thẻ thuốc mở màn hình chi tiết
+00:42 +157: D:/Captone/DrugTime/frontend/mobile/test/features/medication/medication_detail_and_edit_test.dart: S06a · Xem chi tiết thuốc chạm vào thẻ thuốc mở màn hình chi tiết
+00:42 +158: D:/Captone/DrugTime/frontend/mobile/test/features/medication/medication_detail_and_edit_test.dart: S06a · Xem chi tiết thuốc chạm vào thẻ thuốc mở màn hình chi tiết
+00:42 +159: D:/Captone/DrugTime/frontend/mobile/test/features/medication/medication_detail_and_edit_test.dart: S06a · Xem chi tiết thuốc chạm vào thẻ thuốc mở màn hình chi tiết
+00:42 +160: D:/Captone/DrugTime/frontend/mobile/test/features/medication/medication_detail_and_edit_test.dart: S06a · Xem chi tiết thuốc chạm vào thẻ thuốc mở màn hình chi tiết
+00:42 +161: D:/Captone/DrugTime/frontend/mobile/test/features/medication/medication_detail_and_edit_test.dart: S06a · Xem chi tiết thuốc chạm vào thẻ thuốc mở màn hình chi tiết
+00:42 +162: D:/Captone/DrugTime/frontend/mobile/test/features/medication/medication_detail_and_edit_test.dart: S06a · Xem chi tiết thuốc chạm vào thẻ thuốc mở màn hình chi tiết
+00:42 +163: D:/Captone/DrugTime/frontend/mobile/test/features/medication/medication_detail_and_edit_test.dart: S06a · Xem chi tiết thuốc chạm vào thẻ thuốc mở màn hình chi tiết
+00:42 +164: D:/Captone/DrugTime/frontend/mobile/test/features/medication/medication_detail_and_edit_test.dart: S06a · Xem chi tiết thuốc chạm vào thẻ thuốc mở màn hình chi tiết
+00:42 +165: D:/Captone/DrugTime/frontend/mobile/test/features/medication/medication_detail_and_edit_test.dart: S06a · Xem chi tiết thuốc chạm vào thẻ thuốc mở màn hình chi tiết
+00:42 +166: D:/Captone/DrugTime/frontend/mobile/test/features/medication/medication_detail_and_edit_test.dart: S06a · Xem chi tiết thuốc chạm vào thẻ thuốc mở màn hình chi tiết
+00:42 +167: D:/Captone/DrugTime/frontend/mobile/test/features/medication/medication_detail_and_edit_test.dart: S06a · Xem chi tiết thuốc chạm vào thẻ thuốc mở màn hình chi tiết
+00:42 +168: D:/Captone/DrugTime/frontend/mobile/test/features/medication/medication_detail_and_edit_test.dart: S06a · Xem chi tiết thuốc chạm vào thẻ thuốc mở màn hình chi tiết
+00:42 +169: D:/Captone/DrugTime/frontend/mobile/test/features/medication/medication_detail_and_edit_test.dart: S06a · Xem chi tiết thuốc chạm vào thẻ thuốc mở màn hình chi tiết
+00:42 +170: D:/Captone/DrugTime/frontend/mobile/test/features/medication/medication_detail_and_edit_test.dart: S06a · Xem chi tiết thuốc chạm vào thẻ thuốc mở màn hình chi tiết
+00:42 +171: D:/Captone/DrugTime/frontend/mobile/test/features/medication/medication_detail_and_edit_test.dart: S06a · Xem chi tiết thuốc chạm vào thẻ thuốc mở màn hình chi tiết
+00:42 +172: D:/Captone/DrugTime/frontend/mobile/test/features/medication/medication_detail_and_edit_test.dart: S06a · Xem chi tiết thuốc chạm vào thẻ thuốc mở màn hình chi tiết
+00:43 +173: D:/Captone/DrugTime/frontend/mobile/test/features/medication/medication_detail_and_edit_test.dart: S06a · Xem chi tiết thuốc chạm vào thẻ thuốc mở màn hình chi tiết
+00:43 +174: D:/Captone/DrugTime/frontend/mobile/test/features/medication/medication_detail_and_edit_test.dart: S06a · Xem chi tiết thuốc chạm vào thẻ thuốc mở màn hình chi tiết
+00:43 +175: D:/Captone/DrugTime/frontend/mobile/test/features/medication/medication_detail_and_edit_test.dart: S06a · Xem chi tiết thuốc chạm vào thẻ thuốc mở màn hình chi tiết
+00:44 +176: D:/Captone/DrugTime/frontend/mobile/test/features/medication/medication_detail_and_edit_test.dart: S06a · Xem chi tiết thuốc chạm vào thẻ thuốc mở màn hình chi tiết
+00:44 +177: D:/Captone/DrugTime/frontend/mobile/test/features/medication/medication_detail_and_edit_test.dart: S06a · Xem chi tiết thuốc chạm vào thẻ thuốc mở màn hình chi tiết
+00:44 +178: D:/Captone/DrugTime/frontend/mobile/test/features/medication/medication_detail_and_edit_test.dart: S06a · Xem chi tiết thuốc chạm vào thẻ thuốc mở màn hình chi tiết
+00:44 +179: D:/Captone/DrugTime/frontend/mobile/test/features/medication/medication_detail_and_edit_test.dart: S06a · Xem chi tiết thuốc chạm vào thẻ thuốc mở màn hình chi tiết
+00:45 +180: D:/Captone/DrugTime/frontend/mobile/test/features/medication/medication_detail_and_edit_test.dart: S06a · Xem chi tiết thuốc chạm vào thẻ thuốc mở màn hình chi tiết
+00:46 +181: D:/Captone/DrugTime/frontend/mobile/test/features/medication/medication_detail_and_edit_test.dart: S06a · Xem chi tiết thuốc chạm vào thẻ thuốc mở màn hình chi tiết
+00:46 +182: D:/Captone/DrugTime/frontend/mobile/test/features/medication/medication_detail_and_edit_test.dart: S06a · Xem chi tiết thuốc chạm vào thẻ thuốc mở màn hình chi tiết
+00:47 +183: D:/Captone/DrugTime/frontend/mobile/test/features/medication/medication_detail_and_edit_test.dart: S06a · Xem chi tiết thuốc chạm vào thẻ thuốc mở màn hình chi tiết
+00:47 +184: D:/Captone/DrugTime/frontend/mobile/test/features/medication/medication_detail_and_edit_test.dart: S06a · Xem chi tiết thuốc chạm vào thẻ thuốc mở màn hình chi tiết
+00:47 +185: D:/Captone/DrugTime/frontend/mobile/test/features/medication/medication_detail_and_edit_test.dart: S06a · Xem chi tiết thuốc chạm vào thẻ thuốc mở màn hình chi tiết
+00:48 +186: D:/Captone/DrugTime/frontend/mobile/test/features/medication/medication_detail_and_edit_test.dart: S06a · Xem chi tiết thuốc chạm vào thẻ thuốc mở màn hình chi tiết
+00:48 +187: D:/Captone/DrugTime/frontend/mobile/test/features/medication/medication_detail_and_edit_test.dart: S06a · Xem chi tiết thuốc chạm vào thẻ thuốc mở màn hình chi tiết
+00:48 +188: D:/Captone/DrugTime/frontend/mobile/test/features/medication/medication_screens_test.dart: S06 · Thuốc của tôi AC1: hiện tiêu đề, tìm kiếm, link tra cứu, hai nhóm và chip sắp hết trong thẻ
+00:48 +189: D:/Captone/DrugTime/frontend/mobile/test/features/medication/medication_screens_test.dart: S06 · Thuốc của tôi AC1: hiện tiêu đề, tìm kiếm, link tra cứu, hai nhóm và chip sắp hết trong thẻ
+00:48 +190: D:/Captone/DrugTime/frontend/mobile/test/features/medication/medication_screens_test.dart: S06 · Thuốc của tôi AC1: hiện tiêu đề, tìm kiếm, link tra cứu, hai nhóm và chip sắp hết trong thẻ
+00:49 +191: D:/Captone/DrugTime/frontend/mobile/test/features/medication/medication_screens_test.dart: S06 · Thuốc của tôi AC1: hiện tiêu đề, tìm kiếm, link tra cứu, hai nhóm và chip sắp hết trong thẻ
+00:49 +192: D:/Captone/DrugTime/frontend/mobile/test/features/medication/medication_screens_test.dart: S06 · Thuốc của tôi AC1: hiện tiêu đề, tìm kiếm, link tra cứu, hai nhóm và chip sắp hết trong thẻ
+00:49 +193: D:/Captone/DrugTime/frontend/mobile/test/features/medication/medication_screens_test.dart: S06 · Thuốc của tôi AC1: hiện tiêu đề, tìm kiếm, link tra cứu, hai nhóm và chip sắp hết trong thẻ
+00:50 +194: D:/Captone/DrugTime/frontend/mobile/test/features/medication/medication_screens_test.dart: S06 · Thuốc của tôi AC1: hiện tiêu đề, tìm kiếm, link tra cứu, hai nhóm và chip sắp hết trong thẻ
+00:50 +195: D:/Captone/DrugTime/frontend/mobile/test/features/medication/medication_screens_test.dart: S06 · Thuốc của tôi AC1: hiện tiêu đề, tìm kiếm, link tra cứu, hai nhóm và chip sắp hết trong thẻ
+00:50 +196: D:/Captone/DrugTime/frontend/mobile/test/features/medication/medication_screens_test.dart: S06 · Thuốc của tôi AC1: hiện tiêu đề, tìm kiếm, link tra cứu, hai nhóm và chip sắp hết trong thẻ
+00:50 +197: D:/Captone/DrugTime/frontend/mobile/test/features/medication/medication_screens_test.dart: S06 · Thuốc của tôi AC1: hiện tiêu đề, tìm kiếm, link tra cứu, hai nhóm và chip sắp hết trong thẻ
+00:50 +198: D:/Captone/DrugTime/frontend/mobile/test/features/medication/medication_screens_test.dart: S06 · Thuốc của tôi AC1: hiện tiêu đề, tìm kiếm, link tra cứu, hai nhóm và chip sắp hết trong thẻ
+00:50 +199: D:/Captone/DrugTime/frontend/mobile/test/features/medication/medication_screens_test.dart: S06 · Thuốc của tôi AC1: hiện tiêu đề, tìm kiếm, link tra cứu, hai nhóm và chip sắp hết trong thẻ
+00:51 +200: D:/Captone/DrugTime/frontend/mobile/test/features/medication/medication_screens_test.dart: S06 · Thuốc của tôi AC1: hiện tiêu đề, tìm kiếm, link tra cứu, hai nhóm và chip sắp hết trong thẻ
+00:51 +201: D:/Captone/DrugTime/frontend/mobile/test/features/medication/medication_stale_refresh_test.dart: entering My Medications without a change makes no request
+00:51 +202: D:/Captone/DrugTime/frontend/mobile/test/features/medication/medication_stale_refresh_test.dart: entering My Medications without a change makes no request
+00:52 +203: D:/Captone/DrugTime/frontend/mobile/test/features/medication/medication_stale_refresh_test.dart: entering My Medications without a change makes no request
+00:52 +204: D:/Captone/DrugTime/frontend/mobile/test/features/medication/medication_stale_refresh_test.dart: entering My Medications without a change makes no request
+00:52 +205: D:/Captone/DrugTime/frontend/mobile/test/features/medication/medication_stale_refresh_test.dart: entering My Medications without a change makes no request
+00:52 +206: D:/Captone/DrugTime/frontend/mobile/test/features/medication/medication_stale_refresh_test.dart: entering My Medications without a change makes no request
+00:52 +207: D:/Captone/DrugTime/frontend/mobile/test/features/medication/medication_stale_refresh_test.dart: entering My Medications without a change makes no request
+00:52 +208: D:/Captone/DrugTime/frontend/mobile/test/features/medication/medication_stale_refresh_test.dart: entering My Medications without a change makes no request
+00:53 +209: D:/Captone/DrugTime/frontend/mobile/test/features/medication/medication_stale_refresh_test.dart: entering My Medications without a change makes no request
+00:53 +210: D:/Captone/DrugTime/frontend/mobile/test/features/medication/medication_screens_test.dart: S06 · Thuốc của tôi AC3: nút khiên ở header mở lịch sử kiểm tra tương tác
+00:53 +211: D:/Captone/DrugTime/frontend/mobile/test/features/medication/medication_screens_test.dart: S06 · Thuốc của tôi AC3: nút khiên ở header mở lịch sử kiểm tra tương tác
+00:53 +212: D:/Captone/DrugTime/frontend/mobile/test/features/medication/medication_detail_and_edit_test.dart: S06b · Sửa chi tiết thuốc (Figma Prototype) hiển thị đầy đủ giao diện prototype
+00:54 +213: D:/Captone/DrugTime/frontend/mobile/test/features/medication/medication_detail_and_edit_test.dart: S06b · Sửa chi tiết thuốc (Figma Prototype) hiển thị đầy đủ giao diện prototype
+00:54 +214: D:/Captone/DrugTime/frontend/mobile/test/features/medication/medication_detail_and_edit_test.dart: S06b · Sửa chi tiết thuốc (Figma Prototype) hiển thị đầy đủ giao diện prototype
+00:54 +215: D:/Captone/DrugTime/frontend/mobile/test/features/medication/medication_detail_and_edit_test.dart: S06b · Sửa chi tiết thuốc (Figma Prototype) hiển thị đầy đủ giao diện prototype
+00:54 +216: D:/Captone/DrugTime/frontend/mobile/test/features/medication/medication_detail_and_edit_test.dart: S06b · Sửa chi tiết thuốc (Figma Prototype) hiển thị đầy đủ giao diện prototype
+00:54 +217: D:/Captone/DrugTime/frontend/mobile/test/features/medication/medication_detail_and_edit_test.dart: S06b · Sửa chi tiết thuốc (Figma Prototype) hiển thị đầy đủ giao diện prototype
+00:54 +218: D:/Captone/DrugTime/frontend/mobile/test/features/medication/medication_detail_and_edit_test.dart: S06b · Sửa chi tiết thuốc (Figma Prototype) hiển thị đầy đủ giao diện prototype
+00:54 +219: D:/Captone/DrugTime/frontend/mobile/test/features/medication/medication_detail_and_edit_test.dart: S06b · Sửa chi tiết thuốc (Figma Prototype) hiển thị đầy đủ giao diện prototype
+00:54 +220: D:/Captone/DrugTime/frontend/mobile/test/features/medication/medication_detail_and_edit_test.dart: S06b · Sửa chi tiết thuốc (Figma Prototype) hiển thị đầy đủ giao diện prototype
+00:54 +221: D:/Captone/DrugTime/frontend/mobile/test/features/medication/medication_detail_and_edit_test.dart: S06b · Sửa chi tiết thuốc (Figma Prototype) hiển thị đầy đủ giao diện prototype
+00:55 +222: D:/Captone/DrugTime/frontend/mobile/test/features/medication/my_medications_perf_test.dart: tìm kiếm theo tên và hoạt chất, không phân biệt hoa thường
+00:55 +223: D:/Captone/DrugTime/frontend/mobile/test/features/medication/my_medications_perf_test.dart: tìm kiếm theo tên và hoạt chất, không phân biệt hoa thường
+00:57 +224: D:/Captone/DrugTime/frontend/mobile/test/features/medication/my_medications_perf_test.dart: tìm kiếm theo tên và hoạt chất, không phân biệt hoa thường
+00:58 +225: D:/Captone/DrugTime/frontend/mobile/test/features/medication/my_medications_perf_test.dart: tìm kiếm theo tên và hoạt chất, không phân biệt hoa thường
+00:58 +226: D:/Captone/DrugTime/frontend/mobile/test/features/medication/my_medications_perf_test.dart: tìm kiếm theo tên và hoạt chất, không phân biệt hoa thường
+00:58 +227: D:/Captone/DrugTime/frontend/mobile/test/features/medication/my_medications_perf_test.dart: tìm kiếm theo tên và hoạt chất, không phân biệt hoa thường
+00:58 +228: D:/Captone/DrugTime/frontend/mobile/test/features/medication/my_medications_perf_test.dart: tìm kiếm theo tên và hoạt chất, không phân biệt hoa thường
+00:59 +229: D:/Captone/DrugTime/frontend/mobile/test/features/medication/my_medications_perf_test.dart: tìm kiếm theo tên và hoạt chất, không phân biệt hoa thường
+00:59 +230: D:/Captone/DrugTime/frontend/mobile/test/features/medication/my_medications_perf_test.dart: tìm kiếm theo tên và hoạt chất, không phân biệt hoa thường
+00:59 +231: D:/Captone/DrugTime/frontend/mobile/test/features/medication/my_medications_perf_test.dart: tìm kiếm theo tên và hoạt chất, không phân biệt hoa thường
+00:59 +232: D:/Captone/DrugTime/frontend/mobile/test/features/medication/my_medications_perf_test.dart: tìm kiếm theo tên và hoạt chất, không phân biệt hoa thường
+01:00 +233: D:/Captone/DrugTime/frontend/mobile/test/features/medication/my_medications_perf_test.dart: tìm kiếm theo tên và hoạt chất, không phân biệt hoa thường
+01:00 +234: D:/Captone/DrugTime/frontend/mobile/test/features/medication/my_medications_perf_test.dart: tìm kiếm theo tên và hoạt chất, không phân biệt hoa thường
+01:00 +235: D:/Captone/DrugTime/frontend/mobile/test/features/medication/pill_appearance_screen_test.dart: chọn Viên tròn + Vàng rồi "Dùng hình này" trả lựa chọn (AC11)
+01:00 +236: D:/Captone/DrugTime/frontend/mobile/test/features/medication/medication_detail_and_edit_test.dart: S06b · Sửa chi tiết thuốc (Figma Prototype) xoá thuốc khỏi danh sách có xác nhận
+01:01 +237: D:/Captone/DrugTime/frontend/mobile/test/features/medication/medication_detail_and_edit_test.dart: S06b · Sửa chi tiết thuốc (Figma Prototype) xoá thuốc khỏi danh sách có xác nhận
+01:01 +238: D:/Captone/DrugTime/frontend/mobile/test/features/medication/medication_detail_and_edit_test.dart: S06b · Sửa chi tiết thuốc (Figma Prototype) xoá thuốc khỏi danh sách có xác nhận
+01:01 +239: D:/Captone/DrugTime/frontend/mobile/test/features/medication/medication_detail_and_edit_test.dart: S06b · Sửa chi tiết thuốc (Figma Prototype) xoá thuốc khỏi danh sách có xác nhận
+01:01 +240: D:/Captone/DrugTime/frontend/mobile/test/features/medication/medication_detail_and_edit_test.dart: S06b · Sửa chi tiết thuốc (Figma Prototype) xoá thuốc khỏi danh sách có xác nhận
+01:02 +241: D:/Captone/DrugTime/frontend/mobile/test/features/medication/medication_detail_and_edit_test.dart: S06b · Sửa chi tiết thuốc (Figma Prototype) xoá thuốc khỏi danh sách có xác nhận
+01:02 +242: D:/Captone/DrugTime/frontend/mobile/test/features/medication/medication_detail_and_edit_test.dart: S06b · Sửa chi tiết thuốc (Figma Prototype) xoá thuốc khỏi danh sách có xác nhận
+01:03 +243: D:/Captone/DrugTime/frontend/mobile/test/features/medication/medication_detail_and_edit_test.dart: S06b · Sửa chi tiết thuốc (Figma Prototype) xoá thuốc khỏi danh sách có xác nhận
+01:03 +244: D:/Captone/DrugTime/frontend/mobile/test/features/medication/my_medications_perf_test.dart: thẻ thu nhỏ ngay lúc chạm, nhả khi ngón tay kéo đi (cuộn)
+01:03 +245: D:/Captone/DrugTime/frontend/mobile/test/features/medication/medication_screens_test.dart: S07 · Thêm thuốc mới 3.05: hủy/chọn lại giữ dữ liệu sử dụng, chưa tự lưu và đúng catalog id
+01:03 +246: D:/Captone/DrugTime/frontend/mobile/test/features/medication/medication_screens_test.dart: S07 · Thêm thuốc mới 3.05: hủy/chọn lại giữ dữ liệu sử dụng, chưa tự lưu và đúng catalog id
+01:03 +247: D:/Captone/DrugTime/frontend/mobile/test/features/medication/medication_screens_test.dart: S07 · Thêm thuốc mới 3.05: hủy/chọn lại giữ dữ liệu sử dụng, chưa tự lưu và đúng catalog id
+01:03 +248: D:/Captone/DrugTime/frontend/mobile/test/features/medication/medication_screens_test.dart: S07 · Thêm thuốc mới 3.05: hủy/chọn lại giữ dữ liệu sử dụng, chưa tự lưu và đúng catalog id
+01:03 +249: D:/Captone/DrugTime/frontend/mobile/test/features/medication/medication_screens_test.dart: S07 · Thêm thuốc mới 3.05: hủy/chọn lại giữ dữ liệu sử dụng, chưa tự lưu và đúng catalog id
+01:03 +250: D:/Captone/DrugTime/frontend/mobile/test/features/medication/medication_screens_test.dart: S07 · Thêm thuốc mới 3.05: hủy/chọn lại giữ dữ liệu sử dụng, chưa tự lưu và đúng catalog id
+01:03 +251: D:/Captone/DrugTime/frontend/mobile/test/features/medication/medication_screens_test.dart: S07 · Thêm thuốc mới 3.05: hủy/chọn lại giữ dữ liệu sử dụng, chưa tự lưu và đúng catalog id
+01:03 +252: D:/Captone/DrugTime/frontend/mobile/test/features/medication/medication_screens_test.dart: S07 · Thêm thuốc mới 3.05: hủy/chọn lại giữ dữ liệu sử dụng, chưa tự lưu và đúng catalog id
+01:03 +253: D:/Captone/DrugTime/frontend/mobile/test/features/medication/medication_screens_test.dart: S07 · Thêm thuốc mới 3.05: hủy/chọn lại giữ dữ liệu sử dụng, chưa tự lưu và đúng catalog id
+01:03 +254: D:/Captone/DrugTime/frontend/mobile/test/features/medication/medication_screens_test.dart: S07 · Thêm thuốc mới 3.05: hủy/chọn lại giữ dữ liệu sử dụng, chưa tự lưu và đúng catalog id
+01:03 +255: D:/Captone/DrugTime/frontend/mobile/test/features/medication/medication_screens_test.dart: S07 · Thêm thuốc mới 3.05: hủy/chọn lại giữ dữ liệu sử dụng, chưa tự lưu và đúng catalog id
+01:03 +256: D:/Captone/DrugTime/frontend/mobile/test/features/medication/medication_screens_test.dart: S07 · Thêm thuốc mới 3.05: hủy/chọn lại giữ dữ liệu sử dụng, chưa tự lưu và đúng catalog id
+01:04 +257: D:/Captone/DrugTime/frontend/mobile/test/features/medication/medication_screens_test.dart: S07 · Thêm thuốc mới 3.05: hủy/chọn lại giữ dữ liệu sử dụng, chưa tự lưu và đúng catalog id
+01:04 +258: D:/Captone/DrugTime/frontend/mobile/test/features/medication/medication_screens_test.dart: S07 · Thêm thuốc mới 3.05: hủy/chọn lại giữ dữ liệu sử dụng, chưa tự lưu và đúng catalog id
+01:04 +259: D:/Captone/DrugTime/frontend/mobile/test/features/medication/medication_screens_test.dart: S07 · Thêm thuốc mới 3.05: hủy/chọn lại giữ dữ liệu sử dụng, chưa tự lưu và đúng catalog id
+01:04 +260: D:/Captone/DrugTime/frontend/mobile/test/features/medication/medication_screens_test.dart: S07 · Thêm thuốc mới 3.05: hủy/chọn lại giữ dữ liệu sử dụng, chưa tự lưu và đúng catalog id
+01:06 +261: D:/Captone/DrugTime/frontend/mobile/test/features/medication/medication_screens_test.dart: S07 · Thêm thuốc mới 3.05: hủy/chọn lại giữ dữ liệu sử dụng, chưa tự lưu và đúng catalog id
+01:06 +262: D:/Captone/DrugTime/frontend/mobile/test/features/medication/medication_screens_test.dart: S07 · Thêm thuốc mới 3.05: hủy/chọn lại giữ dữ liệu sử dụng, chưa tự lưu và đúng catalog id
+01:06 +263: D:/Captone/DrugTime/frontend/mobile/test/features/medication/medication_screens_test.dart: S07 · Thêm thuốc mới 3.05: hủy/chọn lại giữ dữ liệu sử dụng, chưa tự lưu và đúng catalog id
+01:06 +264: D:/Captone/DrugTime/frontend/mobile/test/features/medication/medication_screens_test.dart: S07 · Thêm thuốc mới 3.05: hủy/chọn lại giữ dữ liệu sử dụng, chưa tự lưu và đúng catalog id
+01:06 +265: D:/Captone/DrugTime/frontend/mobile/test/features/medication/medication_screens_test.dart: S07 · Thêm thuốc mới 3.05: hủy/chọn lại giữ dữ liệu sử dụng, chưa tự lưu và đúng catalog id
+01:06 +266: D:/Captone/DrugTime/frontend/mobile/test/features/medication/medication_screens_test.dart: S07 · Thêm thuốc mới 3.05: hủy/chọn lại giữ dữ liệu sử dụng, chưa tự lưu và đúng catalog id
+01:06 +267: D:/Captone/DrugTime/frontend/mobile/test/features/medication/medication_screens_test.dart: S07 · Thêm thuốc mới 3.05: hủy/chọn lại giữ dữ liệu sử dụng, chưa tự lưu và đúng catalog id
+01:06 +268: D:/Captone/DrugTime/frontend/mobile/test/features/medication/medication_screens_test.dart: S07 · Thêm thuốc mới 3.05: hủy/chọn lại giữ dữ liệu sử dụng, chưa tự lưu và đúng catalog id
+01:06 +269: D:/Captone/DrugTime/frontend/mobile/test/features/medication/scanned_schedule_test.dart: schedule fits a small phone and dose controls work
+01:07 +270: D:/Captone/DrugTime/frontend/mobile/test/features/medication/medication_detail_and_edit_test.dart: Nối API: ngừng, dùng lại, xoá, sửa Sửa liều chỉ gửi quantity_per_dose (AC13)
+01:08 +271: D:/Captone/DrugTime/frontend/mobile/test/features/medication/medication_detail_and_edit_test.dart: Nối API: ngừng, dùng lại, xoá, sửa Sửa liều chỉ gửi quantity_per_dose (AC13)
+01:08 +272: D:/Captone/DrugTime/frontend/mobile/test/features/medication/medication_screens_test.dart: S07 · Thêm thuốc mới 3.05: chọn đúng item cùng tên, thiếu thông tin giữ trường trống không tự lưu
+01:08 +273: D:/Captone/DrugTime/frontend/mobile/test/features/medication/medication_detail_and_edit_test.dart: Nối API: ngừng, dùng lại, xoá, sửa Thuốc "Khi cần" hiện ô tối đa lần/ngày ở màn sửa (AC14f)
+01:09 +274: D:/Captone/DrugTime/frontend/mobile/test/features/medication/medication_detail_and_edit_test.dart: Nối API: ngừng, dùng lại, xoá, sửa Thuốc "Khi cần" hiện ô tối đa lần/ngày ở màn sửa (AC14f)
+01:09 +275: D:/Captone/DrugTime/frontend/mobile/test/features/medication/medication_screens_test.dart: S07 · Thêm thuốc mới chọn thuốc, đổi tần suất, lưu và thấy trong danh sách
+01:10 +276: D:/Captone/DrugTime/frontend/mobile/test/features/medication/medication_screens_test.dart: S07 · Thêm thuốc mới chọn thuốc, đổi tần suất, lưu và thấy trong danh sách
+01:11 +277: D:/Captone/DrugTime/frontend/mobile/test/features/medication/medication_detail_and_edit_test.dart: 6.06 S06a/S06b Red Tests (AC2, AC3, AC8, AC10, AC18, AC21) TC-606-17: Thuốc đã ngừng ẩn nút Sửa, hiện hướng dẫn dùng lại và cho Xoá thuốc (AC3)
+01:11 +278: D:/Captone/DrugTime/frontend/mobile/test/features/medication/medication_screens_test.dart: S07 · Thêm thuốc mới cảnh báo khi chọn thuốc đã có trong danh sách
+01:12 +279: D:/Captone/DrugTime/frontend/mobile/test/features/medication/medication_detail_and_edit_test.dart: 6.06 S06a/S06b Red Tests (AC2, AC3, AC8, AC10, AC18, AC21) TC-606-19: tắt Sắp hết thuốc ẩn cảnh báo trên MedicationCard và MedicationDetailScreen (AC18)
+01:12 +280: D:/Captone/DrugTime/frontend/mobile/test/features/medication/medication_screens_test.dart: S07 · Thêm thuốc mới nhấn Lưu hai lần liên tiếp chỉ thêm một thuốc
+01:12 +281: D:/Captone/DrugTime/frontend/mobile/test/features/medication/medication_screens_test.dart: S07 · Thêm thuốc mới nhấn Lưu hai lần liên tiếp chỉ thêm một thuốc
+01:13 +282: D:/Captone/DrugTime/frontend/mobile/test/features/medication/medication_detail_and_edit_test.dart: 6.06 S06a/S06b Red Tests (AC2, AC3, AC8, AC10, AC18, AC21) TC-606-21: Sửa thuốc hỗ trợ liều 0,5 / 9 / 10, đồng bộ giờ theo tần suất, và ẩn nhắc khi Khi cần (AC8)
+01:14 +283: D:/Captone/DrugTime/frontend/mobile/test/features/medication/medication_screens_test.dart: S07 · Thêm thuốc mới hỏi xác nhận trước khi bỏ thông tin đã nhập
+01:14 +284: D:/Captone/DrugTime/frontend/mobile/test/features/medication/medication_screens_test.dart: S07 · Thêm thuốc mới hỏi xác nhận trước khi bỏ thông tin đã nhập
+01:14 +285: D:/Captone/DrugTime/frontend/mobile/test/features/medication/medication_detail_and_edit_test.dart: 6.06 S06a/S06b Red Tests (AC2, AC3, AC8, AC10, AC18, AC21) TC-606-18: thuốc Khi cần trên Chi tiết thuốc ẩn giờ nhắc và dòng Nhắc nhở (AC4)
+01:14 +286: D:/Captone/DrugTime/frontend/mobile/test/features/medication/medication_screens_test.dart: Nối API: lỗi, client_uuid, tối đa lần/ngày lưu lỗi mạng: báo lỗi, giữ form; lưu lại dùng cùng client_uuid (AC9, AC10)
+01:15 +287: D:/Captone/DrugTime/frontend/mobile/test/features/medication/medication_detail_and_edit_test.dart: 6.06 S06a/S06b Red Tests (AC2, AC3, AC8, AC10, AC18, AC21) TC-606-22: sửa dạng & màu (ẩn Bước 3/3), sửa tồn kho & ngày uống (chặn ngày rỗng/tồn âm) (AC6, AC7)
+01:16 +288: D:/Captone/DrugTime/frontend/mobile/test/features/medication/medication_detail_and_edit_test.dart: 6.06 S06a/S06b Red Tests (AC2, AC3, AC8, AC10, AC18, AC21) TC-606-22: sửa dạng & màu (ẩn Bước 3/3), sửa tồn kho & ngày uống (chặn ngày rỗng/tồn âm) (AC6, AC7)
+01:17 +289: D:/Captone/DrugTime/frontend/mobile/test/features/medication/medication_screens_test.dart: Nối API: lỗi, client_uuid, tối đa lần/ngày "Khi cần" hiện ô tối đa lần/ngày 1–6, mặc định 3; đổi về theo giờ thì ẩn (AC14f)
+01:17 +290: D:/Captone/DrugTime/frontend/mobile/test/features/medication/medication_screens_test.dart: Nối API: lỗi, client_uuid, tối đa lần/ngày "Khi cần" hiện ô tối đa lần/ngày 1–6, mặc định 3; đổi về theo giờ thì ẩn (AC14f)
+01:18 +291: D:/Captone/DrugTime/frontend/mobile/test/features/medication/medication_detail_and_edit_test.dart: 6.06 S06a/S06b Red Tests (AC2, AC3, AC8, AC10, AC18, AC21) TC-606-27: đổi tài khoản xóa NotificationPreferences nhưng khởi động lạnh vẫn giữ
+01:19 +292: D:/Captone/DrugTime/frontend/mobile/test/features/medication/medication_screens_test.dart: Nối API: lỗi, client_uuid, tối đa lần/ngày chọn lại tần suất theo giờ thì ẩn ô và không gửi số lần tối đa
+01:19 +293: D:/Captone/DrugTime/frontend/mobile/test/features/medication/medication_screens_test.dart: Nối API: lỗi, client_uuid, tối đa lần/ngày chọn lại tần suất theo giờ thì ẩn ô và không gửi số lần tối đa
+01:19 +294: D:/Captone/DrugTime/frontend/mobile/test/features/medication/medication_detail_and_edit_test.dart: 6.06 S06a/S06b Red Tests (AC2, AC3, AC8, AC10, AC18, AC21) TC-606-28 S06a/S06b no overflow at 320x640 scale 1.3
+01:19 +295: D:/Captone/DrugTime/frontend/mobile/test/features/medication/medication_screens_test.dart: Nối API: lỗi, client_uuid, tối đa lần/ngày S06 không tải được: thẻ lỗi + Thử lại, không báo "Chưa có thuốc nào"
+01:19 +296: D:/Captone/DrugTime/frontend/mobile/test/features/medication/medication_screens_test.dart: Nối API: lỗi, client_uuid, tối đa lần/ngày S06 không tải được: thẻ lỗi + Thử lại, không báo "Chưa có thuốc nào"
+01:19 +297: D:/Captone/DrugTime/frontend/mobile/test/features/medication/medication_screens_test.dart: Nối API: lỗi, client_uuid, tối đa lần/ngày S06 không tải được: thẻ lỗi + Thử lại, không báo "Chưa có thuốc nào"
+01:19 +298: D:/Captone/DrugTime/frontend/mobile/test/features/medication/medication_screens_test.dart: Nối API: lỗi, client_uuid, tối đa lần/ngày S06 không tải được: thẻ lỗi + Thử lại, không báo "Chưa có thuốc nào"
+01:19 +299: D:/Captone/DrugTime/frontend/mobile/test/features/medication/medication_screens_test.dart: Nối API: lỗi, client_uuid, tối đa lần/ngày S06 không tải được: thẻ lỗi + Thử lại, không báo "Chưa có thuốc nào"
+01:19 +300: D:/Captone/DrugTime/frontend/mobile/test/features/medication/medication_screens_test.dart: Nối API: lỗi, client_uuid, tối đa lần/ngày sheet danh mục: chưa gõ thì gợi ý, không tìm
+01:20 +301: D:/Captone/DrugTime/frontend/mobile/test/features/medication/medication_screens_test.dart: AC7: S06 không tràn khi phóng chữ 1.5x trên màn 375×812
+01:21 +302: D:/Captone/DrugTime/frontend/mobile/test/features/medication/medication_screens_test.dart: bố cục không vỡ khi phóng to chữ 1.5x
+01:21 +303: D:/Captone/DrugTime/frontend/mobile/test/features/medication/medication_screens_test.dart: AC6: chạm Tra cứu danh mục thuốc mở DrugCatalogSheet rồi DrugInfoSheet
+01:22 +304: All tests passed!
