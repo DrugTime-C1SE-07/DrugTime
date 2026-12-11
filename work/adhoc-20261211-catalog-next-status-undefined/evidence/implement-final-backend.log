@@ -1,0 +1,883 @@
+........................................................................ [  2%]
+........................................................................ [  5%]
+........................................................................ [  7%]
+........................................................................ [ 10%]
+........................................................................ [ 12%]
+........................................................................ [ 15%]
+........................................................................ [ 17%]
+........................................................................ [ 20%]
+........................................................................ [ 22%]
+........................................................................ [ 25%]
+........................................................................ [ 27%]
+........................................................................ [ 30%]
+........................................................................ [ 32%]
+........................................................................ [ 35%]
+........................................................................ [ 37%]
+........................................................................ [ 40%]
+.................................................F...FFF................ [ 43%]
+.....................................................FF................. [ 45%]
+.....FFFF.FFFFFFFFFF................................F.F.FFFF.........F.F [ 48%]
+F................................................FFF.................... [ 50%]
+........................................................................ [ 53%]
+........................................................................ [ 55%]
+........................................................................ [ 58%]
+........................................................................ [ 60%]
+........................................................................ [ 63%]
+........................................................................ [ 65%]
+........................................................................ [ 68%]
+........................................................................ [ 70%]
+........................................................................ [ 73%]
+........................................................................ [ 75%]
+........................................................................ [ 78%]
+........................................................................ [ 81%]
+........................................................................ [ 83%]
+........................................................................ [ 86%]
+........................................................................ [ 88%]
+........................................................................ [ 91%]
+........................................................................ [ 93%]
+........................................................................ [ 96%]
+........................................................................ [ 98%]
+....................................                                     [100%]
+================================== FAILURES ===================================
+________ test_auth_operations_match_contract[post-/auth/mobile/verify] ________
+
+specs = ({'openapi': '3.1.0', 'info': {'title': 'DrugTime API', 'version': '0.1.0', 'description': 'H\u1ee3p \u0111\u1ed3ng API gi\u1eefa Backend ...d_name'], ...}, ...}, 'securitySchemes': {'bearerAuth': {'type': 'http', 'scheme': 'bearer', 'bearerFormat': 'JWT'}}}})
+method = 'post', path = '/auth/mobile/verify'
+
+    @pytest.mark.parametrize("method, path", OPERATIONS)
+    def test_auth_operations_match_contract(specs, method, path):
+        contract, app = specs
+        c_op, a_op = contract["paths"][path][method], app["paths"][path][method]
+    
+        app_codes = set(a_op["responses"])
+        if "requestBody" not in c_op:
+            # FastAPI t\u1ef1 khai b\xe1o 422 cho header Authorization; contract kh\xf4ng li\u1ec7t k\xea (nh\u01b0 c\xe1c
+            # endpoint ch\u1ec9 c\xf3 bearer kh\xe1c).
+            app_codes.discard("422")
+        assert set(c_op["responses"]) == app_codes, path
+        assert ("requestBody" in c_op) == ("requestBody" in a_op), path
+        if "requestBody" in c_op:
+>           assert _shape(contract, _json_schema(c_op)) == _shape(app, _json_schema(a_op)), path
+E           AssertionError: /auth/mobile/verify
+E           assert (['email', 'p...token': None}) == (['device_id'...token': None})
+E             
+E             At index 0 diff: ['email', 'phone', 'token'] != ['device_id', 'email', 'phone', 'token']
+E             Use -v to get more diff
+
+tests\unit\test_contract_auth.py:86: AssertionError
+___ test_auth_operations_match_contract[post-/auth/mobile/session/refresh] ____
+
+specs = ({'openapi': '3.1.0', 'info': {'title': 'DrugTime API', 'version': '0.1.0', 'description': 'H\u1ee3p \u0111\u1ed3ng API gi\u1eefa Backend ...d_name'], ...}, ...}, 'securitySchemes': {'bearerAuth': {'type': 'http', 'scheme': 'bearer', 'bearerFormat': 'JWT'}}}})
+method = 'post', path = '/auth/mobile/session/refresh'
+
+    @pytest.mark.parametrize("method, path", OPERATIONS)
+    def test_auth_operations_match_contract(specs, method, path):
+        contract, app = specs
+>       c_op, a_op = contract["paths"][path][method], app["paths"][path][method]
+                     ^^^^^^^^^^^^^^^^^^^^^^^
+E       KeyError: '/auth/mobile/session/refresh'
+
+tests\unit\test_contract_auth.py:76: KeyError
+___________ test_auth_operations_match_contract[post-/auth/logout] ____________
+
+specs = ({'openapi': '3.1.0', 'info': {'title': 'DrugTime API', 'version': '0.1.0', 'description': 'H\u1ee3p \u0111\u1ed3ng API gi\u1eefa Backend ...d_name'], ...}, ...}, 'securitySchemes': {'bearerAuth': {'type': 'http', 'scheme': 'bearer', 'bearerFormat': 'JWT'}}}})
+method = 'post', path = '/auth/logout'
+
+    @pytest.mark.parametrize("method, path", OPERATIONS)
+    def test_auth_operations_match_contract(specs, method, path):
+        contract, app = specs
+>       c_op, a_op = contract["paths"][path][method], app["paths"][path][method]
+                     ^^^^^^^^^^^^^^^^^^^^^^^
+E       KeyError: '/auth/logout'
+
+tests\unit\test_contract_auth.py:76: KeyError
+_________ test_auth_operations_match_contract[post-/auth/logout-all] __________
+
+specs = ({'openapi': '3.1.0', 'info': {'title': 'DrugTime API', 'version': '0.1.0', 'description': 'H\u1ee3p \u0111\u1ed3ng API gi\u1eefa Backend ...d_name'], ...}, ...}, 'securitySchemes': {'bearerAuth': {'type': 'http', 'scheme': 'bearer', 'bearerFormat': 'JWT'}}}})
+method = 'post', path = '/auth/logout-all'
+
+    @pytest.mark.parametrize("method, path", OPERATIONS)
+    def test_auth_operations_match_contract(specs, method, path):
+        contract, app = specs
+>       c_op, a_op = contract["paths"][path][method], app["paths"][path][method]
+                     ^^^^^^^^^^^^^^^^^^^^^^^
+E       KeyError: '/auth/logout-all'
+
+tests\unit\test_contract_auth.py:76: KeyError
+_ test_operation_matches_contract[get-/patients/{patient_id}/food-interactions] _
+
+specs = ({'openapi': '3.1.0', 'info': {'title': 'DrugTime API', 'version': '0.1.0', 'description': 'H\u1ee3p \u0111\u1ed3ng API gi\u1eefa Backend ...d_name'], ...}, ...}, 'securitySchemes': {'bearerAuth': {'type': 'http', 'scheme': 'bearer', 'bearerFormat': 'JWT'}}}})
+method = 'get', path = '/patients/{patient_id}/food-interactions'
+
+    @pytest.mark.parametrize("method, path", OPERATIONS)
+    def test_operation_matches_contract(specs, method, path):
+        contract, app = specs
+        c_op, a_op = contract["paths"][path][method], app["paths"][path][method]
+    
+        assert c_op["operationId"] == a_op["operationId"]
+        assert set(c_op["responses"]) <= set(a_op["responses"]), (method, path)
+        if "requestBody" in c_op:
+            assert _shape(contract, _body(c_op)) == _shape(app, _body(a_op)), (method, path)
+        for code in ("200", "201"):
+            if code in c_op["responses"]:
+>               assert _shape(contract, _body(c_op, code)) == _shape(app, _body(a_op, code)), (
+                    method,
+                    path,
+                    code,
+                )
+E               AssertionError: ('get', '/patients/{patient_id}/food-interactions', '200')
+E               assert (['as_of', 'd...': None, ...}) == (['as_of', 'd...': None, ...})
+E                 
+E                 At index 2 diff: {'as_of': None, 'disclaimer': None, 'medications': (['ingredients', 'is_active', 'medication', 'status', 'user_medication_id', 'warnings'], ['ingredients', 'is_active', 'medication', 'status', 'user_medication_id', 'warnings'], {'ingredients': (['id', 'standard_name'], ['id', 'standard_name'], {'id': None, 'standard_name': None}), 'is_active': None, 'medication': (['active_ingredient', 'dosage_form', 'id', 'name', 'strength_text'], ['active_ingredient', 'dosage_form', 'id', 'name', 'strength_text'], {'active_ingredient': None, 'dosage_form': None, 'id':...
+E                 
+E                 ...Full output truncated, use '-vv' to show
+
+tests\unit\test_contract_interaction.py:94: AssertionError
+_ test_operation_matches_contract[post-/patients/{patient_id}/food-interaction-checks] _
+
+specs = ({'openapi': '3.1.0', 'info': {'title': 'DrugTime API', 'version': '0.1.0', 'description': 'H\u1ee3p \u0111\u1ed3ng API gi\u1eefa Backend ...d_name'], ...}, ...}, 'securitySchemes': {'bearerAuth': {'type': 'http', 'scheme': 'bearer', 'bearerFormat': 'JWT'}}}})
+method = 'post', path = '/patients/{patient_id}/food-interaction-checks'
+
+    @pytest.mark.parametrize("method, path", OPERATIONS)
+    def test_operation_matches_contract(specs, method, path):
+        contract, app = specs
+        c_op, a_op = contract["paths"][path][method], app["paths"][path][method]
+    
+        assert c_op["operationId"] == a_op["operationId"]
+        assert set(c_op["responses"]) <= set(a_op["responses"]), (method, path)
+        if "requestBody" in c_op:
+            assert _shape(contract, _body(c_op)) == _shape(app, _body(a_op)), (method, path)
+        for code in ("200", "201"):
+            if code in c_op["responses"]:
+>               assert _shape(contract, _body(c_op, code)) == _shape(app, _body(a_op, code)), (
+                    method,
+                    path,
+                    code,
+                )
+E               AssertionError: ('post', '/patients/{patient_id}/food-interaction-checks', '200')
+E               assert (['as_of', 'd...': None, ...}) == (['as_of', 'd...': None, ...})
+E                 
+E                 At index 2 diff: {'as_of': None, 'disclaimer': None, 'medications': (['ingredients', 'medication', 'status', 'warnings'], ['ingredients', 'medication', 'status', 'warnings'], {'ingredients': (['id', 'standard_name'], ['id', 'standard_name'], {'id': None, 'standard_name': None}), 'medication': (['active_ingredient', 'dosage_form', 'id', 'name', 'strength_text'], ['active_ingredient', 'dosage_form', 'id', 'name', 'strength_text'], {'active_ingredient': None, 'dosage_form': None, 'id': None, 'name': None, 'strength_text': None}), 'status': None, 'warnings': (['food_to_avoi...
+E                 
+E                 ...Full output truncated, use '-vv' to show
+
+tests\unit\test_contract_interaction.py:94: AssertionError
+______________ test_operations_match_contract[get-/medications] _______________
+
+specs = ({'openapi': '3.1.0', 'info': {'title': 'DrugTime API', 'version': '0.1.0', 'description': 'H\u1ee3p \u0111\u1ed3ng API gi\u1eefa Backend ...d_name'], ...}, ...}, 'securitySchemes': {'bearerAuth': {'type': 'http', 'scheme': 'bearer', 'bearerFormat': 'JWT'}}}})
+method = 'get', path = '/medications'
+
+    @pytest.mark.parametrize("method, path", OPERATIONS)
+    def test_operations_match_contract(specs, method, path):
+        contract, app = specs
+        c_op, a_op = contract["paths"][path][method], app["paths"][path][method]
+    
+        assert set(c_op["responses"]) <= set(a_op["responses"]), path
+        if "requestBody" in c_op:
+            assert _shape(contract, _request(contract, c_op)) == _shape(app, _request(app, a_op))
+        for code in ("200", "201"):
+            if code in c_op["responses"]:
+>               assert _shape(contract, _response(contract, c_op, code)) == _shape(
+                    app, _response(app, a_op, code)
+                ), (method, path, code)
+E               AssertionError: ('get', '/medications', '200')
+E               assert (['items'], [... None, ...})}) == (['items'], [... None, ...})})
+E                 
+E                 At index 2 diff: {'items': (['doses_per_day', 'dosing_mode', 'ended_at', 'has_interaction_data', 'id', 'intake_timing', 'medication', 'pill_color', 'pill_shape', 'quantity_per_dose', 'schedules', 'status', 'stock_quantity'], ['doses_per_day', 'dosing_mode', 'ended_at', 'has_interaction_data', 'id', 'intake_timing', 'medication', 'pill_color', 'pill_shape', 'quantity_per_dose', 'schedules', 'status', 'stock_quantity'], {'doses_per_day': None, 'dosing_mode': None, 'ended_at': None, 'has_interaction_data': None, 'id': None, 'intake_timing': None, 'medication': (['active_in...
+E                 
+E                 ...Full output truncated, use '-vv' to show
+
+tests\unit\test_contract_medication.py:98: AssertionError
+______________ test_operations_match_contract[post-/medications] ______________
+
+specs = ({'openapi': '3.1.0', 'info': {'title': 'DrugTime API', 'version': '0.1.0', 'description': 'H\u1ee3p \u0111\u1ed3ng API gi\u1eefa Backend ...d_name'], ...}, ...}, 'securitySchemes': {'bearerAuth': {'type': 'http', 'scheme': 'bearer', 'bearerFormat': 'JWT'}}}})
+method = 'post', path = '/medications'
+
+    @pytest.mark.parametrize("method, path", OPERATIONS)
+    def test_operations_match_contract(specs, method, path):
+        contract, app = specs
+        c_op, a_op = contract["paths"][path][method], app["paths"][path][method]
+    
+        assert set(c_op["responses"]) <= set(a_op["responses"]), path
+        if "requestBody" in c_op:
+            assert _shape(contract, _request(contract, c_op)) == _shape(app, _request(app, a_op))
+        for code in ("200", "201"):
+            if code in c_op["responses"]:
+>               assert _shape(contract, _response(contract, c_op, code)) == _shape(
+                    app, _response(app, a_op, code)
+                ), (method, path, code)
+E               AssertionError: ('post', '/medications', '200')
+E               assert (['doses_per_...': None, ...}) == (['doses_per_...': None, ...})
+E                 
+E                 At index 2 diff: {'doses_per_day': None, 'dosing_mode': None, 'ended_at': None, 'has_interaction_data': None, 'id': None, 'intake_timing': None, 'medication': (['active_ingredient', 'dosage_form', 'id', 'name', 'strength_text'], ['active_ingredient', 'dosage_form', 'id', 'name', 'strength_text'], {'active_ingredient': None, 'dosage_form': None, 'id': None, 'name': None, 'strength_text': None}), 'pill_color': None, 'pill_shape': None, 'quantity_per_dose': None, 'schedules': (['days_of_week', 'effective_from', 'id', 'intake_time', 'reminder_enabled'], ['days_of_week', 'ef...
+E                 
+E                 ...Full output truncated, use '-vv' to show
+
+tests\unit\test_contract_medication.py:98: AssertionError
+____________ test_operations_match_contract[get-/medications/{id}] ____________
+
+specs = ({'openapi': '3.1.0', 'info': {'title': 'DrugTime API', 'version': '0.1.0', 'description': 'H\u1ee3p \u0111\u1ed3ng API gi\u1eefa Backend ...d_name'], ...}, ...}, 'securitySchemes': {'bearerAuth': {'type': 'http', 'scheme': 'bearer', 'bearerFormat': 'JWT'}}}})
+method = 'get', path = '/medications/{id}'
+
+    @pytest.mark.parametrize("method, path", OPERATIONS)
+    def test_operations_match_contract(specs, method, path):
+        contract, app = specs
+        c_op, a_op = contract["paths"][path][method], app["paths"][path][method]
+    
+        assert set(c_op["responses"]) <= set(a_op["responses"]), path
+        if "requestBody" in c_op:
+            assert _shape(contract, _request(contract, c_op)) == _shape(app, _request(app, a_op))
+        for code in ("200", "201"):
+            if code in c_op["responses"]:
+>               assert _shape(contract, _response(contract, c_op, code)) == _shape(
+                    app, _response(app, a_op, code)
+                ), (method, path, code)
+E               AssertionError: ('get', '/medications/{id}', '200')
+E               assert (['doses_per_...': None, ...}) == (['doses_per_...': None, ...})
+E                 
+E                 At index 2 diff: {'doses_per_day': None, 'dosing_mode': None, 'ended_at': None, 'has_interaction_data': None, 'id': None, 'intake_timing': None, 'medication': (['active_ingredient', 'dosage_form', 'id', 'name', 'strength_text'], ['active_ingredient', 'dosage_form', 'id', 'name', 'strength_text'], {'active_ingredient': None, 'dosage_form': None, 'id': None, 'name': None, 'strength_text': None}), 'pill_color': None, 'pill_shape': None, 'quantity_per_dose': None, 'schedules': (['days_of_week', 'effective_from', 'id', 'intake_time', 'reminder_enabled'], ['days_of_week', 'ef...
+E                 
+E                 ...Full output truncated, use '-vv' to show
+
+tests\unit\test_contract_medication.py:98: AssertionError
+___________ test_operations_match_contract[patch-/medications/{id}] ___________
+
+specs = ({'openapi': '3.1.0', 'info': {'title': 'DrugTime API', 'version': '0.1.0', 'description': 'H\u1ee3p \u0111\u1ed3ng API gi\u1eefa Backend ...d_name'], ...}, ...}, 'securitySchemes': {'bearerAuth': {'type': 'http', 'scheme': 'bearer', 'bearerFormat': 'JWT'}}}})
+method = 'patch', path = '/medications/{id}'
+
+    @pytest.mark.parametrize("method, path", OPERATIONS)
+    def test_operations_match_contract(specs, method, path):
+        contract, app = specs
+        c_op, a_op = contract["paths"][path][method], app["paths"][path][method]
+    
+        assert set(c_op["responses"]) <= set(a_op["responses"]), path
+        if "requestBody" in c_op:
+            assert _shape(contract, _request(contract, c_op)) == _shape(app, _request(app, a_op))
+        for code in ("200", "201"):
+            if code in c_op["responses"]:
+>               assert _shape(contract, _response(contract, c_op, code)) == _shape(
+                    app, _response(app, a_op, code)
+                ), (method, path, code)
+E               AssertionError: ('patch', '/medications/{id}', '200')
+E               assert (['doses_per_...': None, ...}) == (['doses_per_...': None, ...})
+E                 
+E                 At index 2 diff: {'doses_per_day': None, 'dosing_mode': None, 'ended_at': None, 'has_interaction_data': None, 'id': None, 'intake_timing': None, 'medication': (['active_ingredient', 'dosage_form', 'id', 'name', 'strength_text'], ['active_ingredient', 'dosage_form', 'id', 'name', 'strength_text'], {'active_ingredient': None, 'dosage_form': None, 'id': None, 'name': None, 'strength_text': None}), 'pill_color': None, 'pill_shape': None, 'quantity_per_dose': None, 'schedules': (['days_of_week', 'effective_from', 'id', 'intake_time', 'reminder_enabled'], ['days_of_week', 'ef...
+E                 
+E                 ...Full output truncated, use '-vv' to show
+
+tests\unit\test_contract_medication.py:98: AssertionError
+______ test_operations_match_contract[post-/medications/{id}/schedules] _______
+
+specs = ({'openapi': '3.1.0', 'info': {'title': 'DrugTime API', 'version': '0.1.0', 'description': 'H\u1ee3p \u0111\u1ed3ng API gi\u1eefa Backend ...d_name'], ...}, ...}, 'securitySchemes': {'bearerAuth': {'type': 'http', 'scheme': 'bearer', 'bearerFormat': 'JWT'}}}})
+method = 'post', path = '/medications/{id}/schedules'
+
+    @pytest.mark.parametrize("method, path", OPERATIONS)
+    def test_operations_match_contract(specs, method, path):
+        contract, app = specs
+        c_op, a_op = contract["paths"][path][method], app["paths"][path][method]
+    
+        assert set(c_op["responses"]) <= set(a_op["responses"]), path
+        if "requestBody" in c_op:
+            assert _shape(contract, _request(contract, c_op)) == _shape(app, _request(app, a_op))
+        for code in ("200", "201"):
+            if code in c_op["responses"]:
+>               assert _shape(contract, _response(contract, c_op, code)) == _shape(
+                    app, _response(app, a_op, code)
+                ), (method, path, code)
+E               AssertionError: ('post', '/medications/{id}/schedules', '201')
+E               assert (['doses_per_...': None, ...}) == (['doses_per_...': None, ...})
+E                 
+E                 At index 2 diff: {'doses_per_day': None, 'dosing_mode': None, 'ended_at': None, 'has_interaction_data': None, 'id': None, 'intake_timing': None, 'medication': (['active_ingredient', 'dosage_form', 'id', 'name', 'strength_text'], ['active_ingredient', 'dosage_form', 'id', 'name', 'strength_text'], {'active_ingredient': None, 'dosage_form': None, 'id': None, 'name': None, 'strength_text': None}), 'pill_color': None, 'pill_shape': None, 'quantity_per_dose': None, 'schedules': (['days_of_week', 'effective_from', 'id', 'intake_time', 'reminder_enabled'], ['days_of_week', 'ef...
+E                 
+E                 ...Full output truncated, use '-vv' to show
+
+tests\unit\test_contract_medication.py:98: AssertionError
+_ test_operations_match_contract[patch-/medications/{id}/schedules/{schedule_id}] _
+
+specs = ({'openapi': '3.1.0', 'info': {'title': 'DrugTime API', 'version': '0.1.0', 'description': 'H\u1ee3p \u0111\u1ed3ng API gi\u1eefa Backend ...d_name'], ...}, ...}, 'securitySchemes': {'bearerAuth': {'type': 'http', 'scheme': 'bearer', 'bearerFormat': 'JWT'}}}})
+method = 'patch', path = '/medications/{id}/schedules/{schedule_id}'
+
+    @pytest.mark.parametrize("method, path", OPERATIONS)
+    def test_operations_match_contract(specs, method, path):
+        contract, app = specs
+        c_op, a_op = contract["paths"][path][method], app["paths"][path][method]
+    
+        assert set(c_op["responses"]) <= set(a_op["responses"]), path
+        if "requestBody" in c_op:
+            assert _shape(contract, _request(contract, c_op)) == _shape(app, _request(app, a_op))
+        for code in ("200", "201"):
+            if code in c_op["responses"]:
+>               assert _shape(contract, _response(contract, c_op, code)) == _shape(
+                    app, _response(app, a_op, code)
+                ), (method, path, code)
+E               AssertionError: ('patch', '/medications/{id}/schedules/{schedule_id}', '200')
+E               assert (['doses_per_...': None, ...}) == (['doses_per_...': None, ...})
+E                 
+E                 At index 2 diff: {'doses_per_day': None, 'dosing_mode': None, 'ended_at': None, 'has_interaction_data': None, 'id': None, 'intake_timing': None, 'medication': (['active_ingredient', 'dosage_form', 'id', 'name', 'strength_text'], ['active_ingredient', 'dosage_form', 'id', 'name', 'strength_text'], {'active_ingredient': None, 'dosage_form': None, 'id': None, 'name': None, 'strength_text': None}), 'pill_color': None, 'pill_shape': None, 'quantity_per_dose': None, 'schedules': (['days_of_week', 'effective_from', 'id', 'intake_time', 'reminder_enabled'], ['days_of_week', 'ef...
+E                 
+E                 ...Full output truncated, use '-vv' to show
+
+tests\unit\test_contract_medication.py:98: AssertionError
+_ test_operations_match_contract[delete-/medications/{id}/schedules/{schedule_id}] _
+
+specs = ({'openapi': '3.1.0', 'info': {'title': 'DrugTime API', 'version': '0.1.0', 'description': 'H\u1ee3p \u0111\u1ed3ng API gi\u1eefa Backend ...d_name'], ...}, ...}, 'securitySchemes': {'bearerAuth': {'type': 'http', 'scheme': 'bearer', 'bearerFormat': 'JWT'}}}})
+method = 'delete', path = '/medications/{id}/schedules/{schedule_id}'
+
+    @pytest.mark.parametrize("method, path", OPERATIONS)
+    def test_operations_match_contract(specs, method, path):
+        contract, app = specs
+        c_op, a_op = contract["paths"][path][method], app["paths"][path][method]
+    
+        assert set(c_op["responses"]) <= set(a_op["responses"]), path
+        if "requestBody" in c_op:
+            assert _shape(contract, _request(contract, c_op)) == _shape(app, _request(app, a_op))
+        for code in ("200", "201"):
+            if code in c_op["responses"]:
+>               assert _shape(contract, _response(contract, c_op, code)) == _shape(
+                    app, _response(app, a_op, code)
+                ), (method, path, code)
+E               AssertionError: ('delete', '/medications/{id}/schedules/{schedule_id}', '200')
+E               assert (['doses_per_...': None, ...}) == (['doses_per_...': None, ...})
+E                 
+E                 At index 2 diff: {'doses_per_day': None, 'dosing_mode': None, 'ended_at': None, 'has_interaction_data': None, 'id': None, 'intake_timing': None, 'medication': (['active_ingredient', 'dosage_form', 'id', 'name', 'strength_text'], ['active_ingredient', 'dosage_form', 'id', 'name', 'strength_text'], {'active_ingredient': None, 'dosage_form': None, 'id': None, 'name': None, 'strength_text': None}), 'pill_color': None, 'pill_shape': None, 'quantity_per_dose': None, 'schedules': (['days_of_week', 'effective_from', 'id', 'intake_time', 'reminder_enabled'], ['days_of_week', 'ef...
+E                 
+E                 ...Full output truncated, use '-vv' to show
+
+tests\unit\test_contract_medication.py:98: AssertionError
+____ test_operations_match_contract[get-/patients/{patient_id}/schedules] _____
+
+specs = ({'openapi': '3.1.0', 'info': {'title': 'DrugTime API', 'version': '0.1.0', 'description': 'H\u1ee3p \u0111\u1ed3ng API gi\u1eefa Backend ...d_name'], ...}, ...}, 'securitySchemes': {'bearerAuth': {'type': 'http', 'scheme': 'bearer', 'bearerFormat': 'JWT'}}}})
+method = 'get', path = '/patients/{patient_id}/schedules'
+
+    @pytest.mark.parametrize("method, path", OPERATIONS)
+    def test_operations_match_contract(specs, method, path):
+        contract, app = specs
+        c_op, a_op = contract["paths"][path][method], app["paths"][path][method]
+    
+        assert set(c_op["responses"]) <= set(a_op["responses"]), path
+        if "requestBody" in c_op:
+            assert _shape(contract, _request(contract, c_op)) == _shape(app, _request(app, a_op))
+        for code in ("200", "201"):
+            if code in c_op["responses"]:
+>               assert _shape(contract, _response(contract, c_op, code)) == _shape(
+                    app, _response(app, a_op, code)
+                ), (method, path, code)
+E               AssertionError: ('get', '/patients/{patient_id}/schedules', '200')
+E               assert (['items', 'n...ursor': None}) == (['items', 'n...ursor': None})
+E                 
+E                 At index 2 diff: {'items': (['days_of_week', 'doses_per_day', 'effective_from', 'ended_at', 'id', 'intake_time', 'intake_timing', 'medication', 'quantity_per_dose', 'reminder_enabled', 'user_medication_id'], ['days_of_week', 'doses_per_day', 'effective_from', 'ended_at', 'id', 'intake_time', 'intake_timing', 'medication', 'quantity_per_dose', 'reminder_enabled', 'user_medication_id'], {'days_of_week': None, 'doses_per_day': None, 'effective_from': None, 'ended_at': None, 'id': None, 'intake_time': None, 'intake_timing': None, 'medication': (['active_ingredient', 'dosage...
+E                 
+E                 ...Full output truncated, use '-vv' to show
+
+tests\unit\test_contract_medication.py:98: AssertionError
+_ test_operations_match_contract[get-/patients/{patient_id}/medications/{id}] _
+
+specs = ({'openapi': '3.1.0', 'info': {'title': 'DrugTime API', 'version': '0.1.0', 'description': 'H\u1ee3p \u0111\u1ed3ng API gi\u1eefa Backend ...d_name'], ...}, ...}, 'securitySchemes': {'bearerAuth': {'type': 'http', 'scheme': 'bearer', 'bearerFormat': 'JWT'}}}})
+method = 'get', path = '/patients/{patient_id}/medications/{id}'
+
+    @pytest.mark.parametrize("method, path", OPERATIONS)
+    def test_operations_match_contract(specs, method, path):
+        contract, app = specs
+        c_op, a_op = contract["paths"][path][method], app["paths"][path][method]
+    
+        assert set(c_op["responses"]) <= set(a_op["responses"]), path
+        if "requestBody" in c_op:
+            assert _shape(contract, _request(contract, c_op)) == _shape(app, _request(app, a_op))
+        for code in ("200", "201"):
+            if code in c_op["responses"]:
+>               assert _shape(contract, _response(contract, c_op, code)) == _shape(
+                    app, _response(app, a_op, code)
+                ), (method, path, code)
+E               AssertionError: ('get', '/patients/{patient_id}/medications/{id}', '200')
+E               assert (['doses_per_...': None, ...}) == (['doses_per_...': None, ...})
+E                 
+E                 At index 2 diff: {'doses_per_day': None, 'dosing_mode': None, 'ended_at': None, 'has_interaction_data': None, 'id': None, 'intake_timing': None, 'medication': (['active_ingredient', 'dosage_form', 'id', 'name', 'strength_text'], ['active_ingredient', 'dosage_form', 'id', 'name', 'strength_text'], {'active_ingredient': None, 'dosage_form': None, 'id': None, 'name': None, 'strength_text': None}), 'pill_color': None, 'pill_shape': None, 'quantity_per_dose': None, 'schedules': (['days_of_week', 'effective_from', 'id', 'intake_time', 'reminder_enabled'], ['days_of_week', 'ef...
+E                 
+E                 ...Full output truncated, use '-vv' to show
+
+tests\unit\test_contract_medication.py:98: AssertionError
+_ test_operations_match_contract[get-/patients/{patient_id}/catalog/medications] _
+
+specs = ({'openapi': '3.1.0', 'info': {'title': 'DrugTime API', 'version': '0.1.0', 'description': 'H\u1ee3p \u0111\u1ed3ng API gi\u1eefa Backend ...d_name'], ...}, ...}, 'securitySchemes': {'bearerAuth': {'type': 'http', 'scheme': 'bearer', 'bearerFormat': 'JWT'}}}})
+method = 'get', path = '/patients/{patient_id}/catalog/medications'
+
+    @pytest.mark.parametrize("method, path", OPERATIONS)
+    def test_operations_match_contract(specs, method, path):
+        contract, app = specs
+        c_op, a_op = contract["paths"][path][method], app["paths"][path][method]
+    
+        assert set(c_op["responses"]) <= set(a_op["responses"]), path
+        if "requestBody" in c_op:
+            assert _shape(contract, _request(contract, c_op)) == _shape(app, _request(app, a_op))
+        for code in ("200", "201"):
+            if code in c_op["responses"]:
+>               assert _shape(contract, _response(contract, c_op, code)) == _shape(
+                    app, _response(app, a_op, code)
+                ), (method, path, code)
+E               AssertionError: ('get', '/patients/{patient_id}/catalog/medications', '200')
+E               assert (['items'], [... None, ...})}) == (['items'], [... None, ...})})
+E                 
+E                 At index 2 diff: {'items': (['active_ingredient', 'dosage_form', 'id', 'name', 'strength_text'], ['active_ingredient', 'dosage_form', 'id', 'name', 'strength_text'], {'active_ingredient': None, 'dosage_form': None, 'id': None, 'name': None, 'strength_text': None})} != {'items': (['active_ingredient', 'catalog_removed_at', 'catalog_status', 'dosage_form', 'id', 'name', 'strength_text'], ['active_ingredient', 'catalog_removed_at', 'catalog_status', 'dosage_form', 'id', 'name', 'strength_text'], {'active_ingredient': None, 'catalog_removed_at': None, 'catalog_status': None...
+E                 
+E                 ...Full output truncated, use '-vv' to show
+
+tests\unit\test_contract_medication.py:98: AssertionError
+_ test_operations_match_contract[get-/patients/{patient_id}/catalog/medications/{id}] _
+
+specs = ({'openapi': '3.1.0', 'info': {'title': 'DrugTime API', 'version': '0.1.0', 'description': 'H\u1ee3p \u0111\u1ed3ng API gi\u1eefa Backend ...d_name'], ...}, ...}, 'securitySchemes': {'bearerAuth': {'type': 'http', 'scheme': 'bearer', 'bearerFormat': 'JWT'}}}})
+method = 'get', path = '/patients/{patient_id}/catalog/medications/{id}'
+
+    @pytest.mark.parametrize("method, path", OPERATIONS)
+    def test_operations_match_contract(specs, method, path):
+        contract, app = specs
+        c_op, a_op = contract["paths"][path][method], app["paths"][path][method]
+    
+        assert set(c_op["responses"]) <= set(a_op["responses"]), path
+        if "requestBody" in c_op:
+            assert _shape(contract, _request(contract, c_op)) == _shape(app, _request(app, a_op))
+        for code in ("200", "201"):
+            if code in c_op["responses"]:
+>               assert _shape(contract, _response(contract, c_op, code)) == _shape(
+                    app, _response(app, a_op, code)
+                ), (method, path, code)
+E               AssertionError: ('get', '/patients/{patient_id}/catalog/medications/{id}', '200')
+E               assert (['active_ing...': None, ...}) == (['active_ing...': None, ...})
+E                 
+E                 At index 0 diff: ['active_ingredient', 'dosage_form', 'id', 'manufacturer_country', 'manufacturer_name', 'name', 'packaging_spec', 'source', 'strength_text'] != ['active_ingredient', 'catalog_removed_at', 'catalog_status', 'dosage_form', 'id', 'manufacturer_country', 'manufacturer_name', 'name', 'packaging_spec', 'source', 'strength_text']
+E                 Use -v to get more diff
+
+tests\unit\test_contract_medication.py:98: AssertionError
+__________ test_operations_match_contract[get-/catalog/medications] ___________
+
+specs = ({'openapi': '3.1.0', 'info': {'title': 'DrugTime API', 'version': '0.1.0', 'description': 'H\u1ee3p \u0111\u1ed3ng API gi\u1eefa Backend ...d_name'], ...}, ...}, 'securitySchemes': {'bearerAuth': {'type': 'http', 'scheme': 'bearer', 'bearerFormat': 'JWT'}}}})
+method = 'get', path = '/catalog/medications'
+
+    @pytest.mark.parametrize("method, path", OPERATIONS)
+    def test_operations_match_contract(specs, method, path):
+        contract, app = specs
+        c_op, a_op = contract["paths"][path][method], app["paths"][path][method]
+    
+        assert set(c_op["responses"]) <= set(a_op["responses"]), path
+        if "requestBody" in c_op:
+            assert _shape(contract, _request(contract, c_op)) == _shape(app, _request(app, a_op))
+        for code in ("200", "201"):
+            if code in c_op["responses"]:
+>               assert _shape(contract, _response(contract, c_op, code)) == _shape(
+                    app, _response(app, a_op, code)
+                ), (method, path, code)
+E               AssertionError: ('get', '/catalog/medications', '200')
+E               assert (['items'], [... None, ...})}) == (['items'], [... None, ...})})
+E                 
+E                 At index 2 diff: {'items': (['active_ingredient', 'dosage_form', 'id', 'name', 'strength_text'], ['active_ingredient', 'dosage_form', 'id', 'name', 'strength_text'], {'active_ingredient': None, 'dosage_form': None, 'id': None, 'name': None, 'strength_text': None})} != {'items': (['active_ingredient', 'catalog_removed_at', 'catalog_status', 'dosage_form', 'id', 'name', 'strength_text'], ['active_ingredient', 'catalog_removed_at', 'catalog_status', 'dosage_form', 'id', 'name', 'strength_text'], {'active_ingredient': None, 'catalog_removed_at': None, 'catalog_status': None...
+E                 
+E                 ...Full output truncated, use '-vv' to show
+
+tests\unit\test_contract_medication.py:98: AssertionError
+________ test_operations_match_contract[get-/catalog/medications/{id}] ________
+
+specs = ({'openapi': '3.1.0', 'info': {'title': 'DrugTime API', 'version': '0.1.0', 'description': 'H\u1ee3p \u0111\u1ed3ng API gi\u1eefa Backend ...d_name'], ...}, ...}, 'securitySchemes': {'bearerAuth': {'type': 'http', 'scheme': 'bearer', 'bearerFormat': 'JWT'}}}})
+method = 'get', path = '/catalog/medications/{id}'
+
+    @pytest.mark.parametrize("method, path", OPERATIONS)
+    def test_operations_match_contract(specs, method, path):
+        contract, app = specs
+        c_op, a_op = contract["paths"][path][method], app["paths"][path][method]
+    
+        assert set(c_op["responses"]) <= set(a_op["responses"]), path
+        if "requestBody" in c_op:
+            assert _shape(contract, _request(contract, c_op)) == _shape(app, _request(app, a_op))
+        for code in ("200", "201"):
+            if code in c_op["responses"]:
+>               assert _shape(contract, _response(contract, c_op, code)) == _shape(
+                    app, _response(app, a_op, code)
+                ), (method, path, code)
+E               AssertionError: ('get', '/catalog/medications/{id}', '200')
+E               assert (['active_ing...': None, ...}) == (['active_ing...': None, ...})
+E                 
+E                 At index 0 diff: ['active_ingredient', 'dosage_form', 'id', 'manufacturer_country', 'manufacturer_name', 'name', 'packaging_spec', 'source', 'strength_text'] != ['active_ingredient', 'catalog_removed_at', 'catalog_status', 'dosage_form', 'id', 'manufacturer_country', 'manufacturer_name', 'name', 'packaging_spec', 'source', 'strength_text']
+E                 Use -v to get more diff
+
+tests\unit\test_contract_medication.py:98: AssertionError
+___________ test_operations_match_contract[get-/medications/search] ___________
+
+specs = ({'openapi': '3.1.0', 'info': {'title': 'DrugTime API', 'version': '0.1.0', 'description': 'H\u1ee3p \u0111\u1ed3ng API gi\u1eefa Backend ...d_name'], ...}, ...}, 'securitySchemes': {'bearerAuth': {'type': 'http', 'scheme': 'bearer', 'bearerFormat': 'JWT'}}}})
+method = 'get', path = '/medications/search'
+
+    @pytest.mark.parametrize("method, path", OPERATIONS)
+    def test_operations_match_contract(specs, method, path):
+        contract, app = specs
+        c_op, a_op = contract["paths"][path][method], app["paths"][path][method]
+    
+        assert set(c_op["responses"]) <= set(a_op["responses"]), path
+        if "requestBody" in c_op:
+            assert _shape(contract, _request(contract, c_op)) == _shape(app, _request(app, a_op))
+        for code in ("200", "201"):
+            if code in c_op["responses"]:
+>               assert _shape(contract, _response(contract, c_op, code)) == _shape(
+                    app, _response(app, a_op, code)
+                ), (method, path, code)
+E               AssertionError: ('get', '/medications/search', '200')
+E               assert (['items'], [... None, ...})}) == (['items'], [... None, ...})})
+E                 
+E                 At index 2 diff: {'items': (['active_ingredient', 'dosage_form', 'id', 'name', 'strength_text'], ['active_ingredient', 'dosage_form', 'id', 'name', 'strength_text'], {'active_ingredient': None, 'dosage_form': None, 'id': None, 'name': None, 'strength_text': None})} != {'items': (['active_ingredient', 'catalog_removed_at', 'catalog_status', 'dosage_form', 'id', 'name', 'strength_text'], ['active_ingredient', 'catalog_removed_at', 'catalog_status', 'dosage_form', 'id', 'name', 'strength_text'], {'active_ingredient': None, 'catalog_removed_at': None, 'catalog_status': None...
+E                 
+E                 ...Full output truncated, use '-vv' to show
+
+tests\unit\test_contract_medication.py:98: AssertionError
+_____________ test_openapi_operations_match_contract_100_percent ______________
+
+specs = ({'openapi': '3.1.0', 'info': {'title': 'DrugTime API', 'version': '0.1.0', 'description': 'H\u1ee3p \u0111\u1ed3ng API gi\u1eefa Backend ...d_name'], ...}, ...}, 'securitySchemes': {'bearerAuth': {'type': 'http', 'scheme': 'bearer', 'bearerFormat': 'JWT'}}}})
+
+    def test_openapi_operations_match_contract_100_percent(specs):
+        contract, app = specs
+        contract_ops = _ops(contract)
+        app_ops = _ops(app)
+    
+        assert contract_ops - app_ops == set()
+>       assert app_ops - contract_ops == set()
+E       AssertionError: assert {('get', '/ad...ut-all'), ...} == set()
+E         
+E         Extra items in the left set:
+E         ('post', '/auth/logout-all')
+E         ('get', '/admin/catalog/removed-medications')
+E         ('post', '/auth/mobile/session/refresh')
+E         ('post', '/admin/catalog/sync-runs/{run_id}/approve')
+E         ('post', '/admin/medications/{med_id}/restore')...
+E         
+E         ...Full output truncated, use '-vv' to show
+
+tests\unit\test_contract_openapi_parity.py:54: AssertionError
+_ test_t5_and_t7_operations_match_contract_metadata_and_shapes[get-/admin/catalog/sync-runs] _
+
+specs = ({'openapi': '3.1.0', 'info': {'title': 'DrugTime API', 'version': '0.1.0', 'description': 'H\u1ee3p \u0111\u1ed3ng API gi\u1eefa Backend ...d_name'], ...}, ...}, 'securitySchemes': {'bearerAuth': {'type': 'http', 'scheme': 'bearer', 'bearerFormat': 'JWT'}}}})
+method = 'get', path = '/admin/catalog/sync-runs'
+
+    @pytest.mark.parametrize("method, path", T5_T7_OPERATIONS)
+    def test_t5_and_t7_operations_match_contract_metadata_and_shapes(specs, method, path):
+        contract, app = specs
+        c_op = contract["paths"][path][method]
+        a_op = app["paths"][path][method]
+    
+        assert a_op["operationId"] == c_op["operationId"]
+        assert set(c_op["responses"]) <= set(a_op["responses"]), (method, path)
+    
+        if c_op.get("security"):
+            c_schemes = {name for req in c_op["security"] for name in req}
+            assert "bearerAuth" in c_schemes
+        else:
+            assert not a_op.get("security")
+    
+        if "requestBody" in c_op:
+            assert _shape(contract, _request(contract, c_op)) == _shape(app, _request(app, a_op))
+    
+        for code in ("200", "201", "202"):
+            if code in c_op["responses"]:
+>               assert _shape(contract, _response(contract, c_op, code)) == _shape(
+                    app, _response(app, a_op, code)
+                ), (method, path, code)
+E               AssertionError: ('get', '/admin/catalog/sync-runs', '200')
+E               assert (['items', 'l...total': None}) == (['items', 'l...total': None})
+E                 
+E                 At index 2 diff: {'items': (['error_details', 'finished_at', 'id', 'records_failed', 'records_inserted', 'records_updated', 'source', 'started_at', 'status', 'triggered_by'], ['error_details', 'finished_at', 'id', 'records_failed', 'records_inserted', 'records_updated', 'source', 'started_at', 'status', 'triggered_by'], {'error_details': None, 'finished_at': None, 'id': None, 'records_failed': None, 'records_inserted': None, 'records_updated': None, 'source': None, 'started_at': None, 'status': None, 'triggered_by': None}), 'limit': None, 'offset': None, 'total': None} ...
+E                 
+E                 ...Full output truncated, use '-vv' to show
+
+tests\unit\test_contract_openapi_parity.py:77: AssertionError
+_ test_t5_and_t7_operations_match_contract_metadata_and_shapes[get-/admin/medications] _
+
+specs = ({'openapi': '3.1.0', 'info': {'title': 'DrugTime API', 'version': '0.1.0', 'description': 'H\u1ee3p \u0111\u1ed3ng API gi\u1eefa Backend ...d_name'], ...}, ...}, 'securitySchemes': {'bearerAuth': {'type': 'http', 'scheme': 'bearer', 'bearerFormat': 'JWT'}}}})
+method = 'get', path = '/admin/medications'
+
+    @pytest.mark.parametrize("method, path", T5_T7_OPERATIONS)
+    def test_t5_and_t7_operations_match_contract_metadata_and_shapes(specs, method, path):
+        contract, app = specs
+        c_op = contract["paths"][path][method]
+        a_op = app["paths"][path][method]
+    
+        assert a_op["operationId"] == c_op["operationId"]
+        assert set(c_op["responses"]) <= set(a_op["responses"]), (method, path)
+    
+        if c_op.get("security"):
+            c_schemes = {name for req in c_op["security"] for name in req}
+            assert "bearerAuth" in c_schemes
+        else:
+            assert not a_op.get("security")
+    
+        if "requestBody" in c_op:
+            assert _shape(contract, _request(contract, c_op)) == _shape(app, _request(app, a_op))
+    
+        for code in ("200", "201", "202"):
+            if code in c_op["responses"]:
+>               assert _shape(contract, _response(contract, c_op, code)) == _shape(
+                    app, _response(app, a_op, code)
+                ), (method, path, code)
+E               AssertionError: ('get', '/admin/medications', '200')
+E               assert (['items', 't...total': None}) == (['items', 't...total': None})
+E                 
+E                 At index 2 diff: {'items': (['deleted_at', 'dosage_form', 'id', 'manufacturer_country', 'manufacturer_name', 'name', 'packaging_spec', 'raw_active_ingredient', 'source', 'source_ref', 'strength_text'], ['id', 'name'], {'deleted_at': None, 'dosage_form': None, 'id': None, 'manufacturer_country': None, 'manufacturer_name': None, 'name': None, 'packaging_spec': None, 'raw_active_ingredient': None, 'source': None, 'source_ref': None, 'strength_text': None}), 'total': None} != {'items': (['catalog_removed_at', 'catalog_status', 'deleted_at', 'dosage_form', 'id', 'manufacture...
+E                 
+E                 ...Full output truncated, use '-vv' to show
+
+tests\unit\test_contract_openapi_parity.py:77: AssertionError
+_ test_t5_and_t7_operations_match_contract_metadata_and_shapes[post-/admin/medications] _
+
+specs = ({'openapi': '3.1.0', 'info': {'title': 'DrugTime API', 'version': '0.1.0', 'description': 'H\u1ee3p \u0111\u1ed3ng API gi\u1eefa Backend ...d_name'], ...}, ...}, 'securitySchemes': {'bearerAuth': {'type': 'http', 'scheme': 'bearer', 'bearerFormat': 'JWT'}}}})
+method = 'post', path = '/admin/medications'
+
+    @pytest.mark.parametrize("method, path", T5_T7_OPERATIONS)
+    def test_t5_and_t7_operations_match_contract_metadata_and_shapes(specs, method, path):
+        contract, app = specs
+        c_op = contract["paths"][path][method]
+        a_op = app["paths"][path][method]
+    
+        assert a_op["operationId"] == c_op["operationId"]
+        assert set(c_op["responses"]) <= set(a_op["responses"]), (method, path)
+    
+        if c_op.get("security"):
+            c_schemes = {name for req in c_op["security"] for name in req}
+            assert "bearerAuth" in c_schemes
+        else:
+            assert not a_op.get("security")
+    
+        if "requestBody" in c_op:
+            assert _shape(contract, _request(contract, c_op)) == _shape(app, _request(app, a_op))
+    
+        for code in ("200", "201", "202"):
+            if code in c_op["responses"]:
+>               assert _shape(contract, _response(contract, c_op, code)) == _shape(
+                    app, _response(app, a_op, code)
+                ), (method, path, code)
+E               AssertionError: ('post', '/admin/medications', '201')
+E               assert (['deleted_at...': None, ...}) == (['catalog_re...': None, ...})
+E                 
+E                 At index 0 diff: ['deleted_at', 'dosage_form', 'id', 'manufacturer_country', 'manufacturer_name', 'name', 'packaging_spec', 'raw_active_ingredient', 'source', 'source_ref', 'strength_text'] != ['catalog_removed_at', 'catalog_status', 'deleted_at', 'dosage_form', 'id', 'manufacturer_country', 'manufacturer_name', 'name', 'packaging_spec', 'raw_active_ingredient', 'source', 'source_ref', 'strength_text']
+E                 Use -v to get more diff
+
+tests\unit\test_contract_openapi_parity.py:77: AssertionError
+_ test_t5_and_t7_operations_match_contract_metadata_and_shapes[get-/admin/medications/{med_id}] _
+
+specs = ({'openapi': '3.1.0', 'info': {'title': 'DrugTime API', 'version': '0.1.0', 'description': 'H\u1ee3p \u0111\u1ed3ng API gi\u1eefa Backend ...d_name'], ...}, ...}, 'securitySchemes': {'bearerAuth': {'type': 'http', 'scheme': 'bearer', 'bearerFormat': 'JWT'}}}})
+method = 'get', path = '/admin/medications/{med_id}'
+
+    @pytest.mark.parametrize("method, path", T5_T7_OPERATIONS)
+    def test_t5_and_t7_operations_match_contract_metadata_and_shapes(specs, method, path):
+        contract, app = specs
+        c_op = contract["paths"][path][method]
+        a_op = app["paths"][path][method]
+    
+        assert a_op["operationId"] == c_op["operationId"]
+        assert set(c_op["responses"]) <= set(a_op["responses"]), (method, path)
+    
+        if c_op.get("security"):
+            c_schemes = {name for req in c_op["security"] for name in req}
+            assert "bearerAuth" in c_schemes
+        else:
+            assert not a_op.get("security")
+    
+        if "requestBody" in c_op:
+            assert _shape(contract, _request(contract, c_op)) == _shape(app, _request(app, a_op))
+    
+        for code in ("200", "201", "202"):
+            if code in c_op["responses"]:
+>               assert _shape(contract, _response(contract, c_op, code)) == _shape(
+                    app, _response(app, a_op, code)
+                ), (method, path, code)
+E               AssertionError: ('get', '/admin/medications/{med_id}', '200')
+E               assert (['deleted_at...': None, ...}) == (['catalog_re...': None, ...})
+E                 
+E                 At index 0 diff: ['deleted_at', 'dosage_form', 'id', 'manufacturer_country', 'manufacturer_name', 'name', 'packaging_spec', 'raw_active_ingredient', 'source', 'source_ref', 'strength_text'] != ['catalog_removed_at', 'catalog_status', 'deleted_at', 'dosage_form', 'id', 'manufacturer_country', 'manufacturer_name', 'name', 'packaging_spec', 'raw_active_ingredient', 'source', 'source_ref', 'strength_text']
+E                 Use -v to get more diff
+
+tests\unit\test_contract_openapi_parity.py:77: AssertionError
+_ test_t5_and_t7_operations_match_contract_metadata_and_shapes[patch-/admin/medications/{med_id}] _
+
+specs = ({'openapi': '3.1.0', 'info': {'title': 'DrugTime API', 'version': '0.1.0', 'description': 'H\u1ee3p \u0111\u1ed3ng API gi\u1eefa Backend ...d_name'], ...}, ...}, 'securitySchemes': {'bearerAuth': {'type': 'http', 'scheme': 'bearer', 'bearerFormat': 'JWT'}}}})
+method = 'patch', path = '/admin/medications/{med_id}'
+
+    @pytest.mark.parametrize("method, path", T5_T7_OPERATIONS)
+    def test_t5_and_t7_operations_match_contract_metadata_and_shapes(specs, method, path):
+        contract, app = specs
+        c_op = contract["paths"][path][method]
+        a_op = app["paths"][path][method]
+    
+        assert a_op["operationId"] == c_op["operationId"]
+        assert set(c_op["responses"]) <= set(a_op["responses"]), (method, path)
+    
+        if c_op.get("security"):
+            c_schemes = {name for req in c_op["security"] for name in req}
+            assert "bearerAuth" in c_schemes
+        else:
+            assert not a_op.get("security")
+    
+        if "requestBody" in c_op:
+            assert _shape(contract, _request(contract, c_op)) == _shape(app, _request(app, a_op))
+    
+        for code in ("200", "201", "202"):
+            if code in c_op["responses"]:
+>               assert _shape(contract, _response(contract, c_op, code)) == _shape(
+                    app, _response(app, a_op, code)
+                ), (method, path, code)
+E               AssertionError: ('patch', '/admin/medications/{med_id}', '200')
+E               assert (['deleted_at...': None, ...}) == (['catalog_re...': None, ...})
+E                 
+E                 At index 0 diff: ['deleted_at', 'dosage_form', 'id', 'manufacturer_country', 'manufacturer_name', 'name', 'packaging_spec', 'raw_active_ingredient', 'source', 'source_ref', 'strength_text'] != ['catalog_removed_at', 'catalog_status', 'deleted_at', 'dosage_form', 'id', 'manufacturer_country', 'manufacturer_name', 'name', 'packaging_spec', 'raw_active_ingredient', 'source', 'source_ref', 'strength_text']
+E                 Use -v to get more diff
+
+tests\unit\test_contract_openapi_parity.py:77: AssertionError
+______ test_interaction_contract_keeps_composition_versions_scale_and_q1 ______
+
+    def test_interaction_contract_keeps_composition_versions_scale_and_q1():
+        contract = _read_contract()
+        schemas = contract["components"]["schemas"]
+        create = schemas["DrugInteractionCreate"]
+        assert len(create["oneOf"]) == 2
+        assert create["oneOf"][0]["required"] == ["ingredient_b_id"]
+        assert create["oneOf"][1]["required"] == ["ingredient_b_external_name"]
+        assert create["additionalProperties"] is False
+        assert "verification_status" not in create["properties"]
+    
+        update = schemas["DrugInteractionUpdate"]
+        assert update["minProperties"] == 2
+        assert update["properties"]["expected_version"]["minimum"] == 1
+        severity = schemas["InteractionSeverity"]
+        assert (severity["minimum"], severity["maximum"]) == (1, 4)
+        for label in (
+            "c\u1ea7n theo d\xf5i",
+            "c\u1ea7n th\u1eadn tr\u1ecdng",
+            "c\xe2n nh\u1eafc l\u1ee3i \xedch/nguy c\u01a1",
+            "ph\u1ed1i h\u1ee3p nguy hi\u1ec3m",
+        ):
+            assert label in severity["description"]
+    
+        for path in ("/admin/drug-interactions", "/admin/drug-food-interactions"):
+            description = _operation(contract, "post", path)["description"].lower()
+            assert "hi\u1ec7u l\u1ef1c ngay" in description
+>           assert "kh\xf4ng c\xf3 b\u01b0\u1edbc duy\u1ec7t" in description
+E           AssertionError: assert 'kh\xf4ng c\xf3 b\u01b0\u1edbc duy\u1ec7t' in 't\u1ea1o quy t\u1eafc m\u1edbi \u1edf phi\xean b\u1ea3n 1, c\xf3 hi\u1ec7u l\u1ef1c ngay. th\u1ee9 t\u1ef1 ki\u1ec3m: body sai c\u1ea5u tr\xfac (422) \u2192 ho\u1ea1t ch\u1ea5t kh\xf4ng t\u1ed3n t\u1ea1i (422 ... superseded`). n\u1ed9i dung phi\xean b\u1ea3n \u0111\xe3 t\u1ea1o kh\xf4ng bao gi\u1edd \u0111\u1ed5i. c\xe1c request ghi tr\xean c\xf9ng m\u1ed9t quy t\u1eafc \u0111\u01b0\u1ee3c x\u1eed l\xfd l\u1ea7n l\u01b0\u1ee3t.'
+
+tests\unit\test_contract_openapi_semantics.py:200: AssertionError
+_ test_profile_condition_contract_keeps_self_only_no_store_and_error_semantics _
+
+    def test_profile_condition_contract_keeps_self_only_no_store_and_error_semantics():
+        contract = _read_contract()
+        schemas = contract["components"]["schemas"]
+        profile_get = _operation(contract, "get", "/profile")
+        cache_control = profile_get["responses"]["200"]["headers"]["Cache-Control"]["schema"]
+        assert cache_control.get("const", cache_control.get("enum")) in ("no-store", ["no-store"])
+        profile = schemas["HealthProfileResponse"]
+>       assert set(profile["required"]) == {"full_name", "date_of_birth", "gender", "conditions"}
+E       AssertionError: assert {'conditions'...phone_number'} == {'conditions'...me', 'gender'}
+E         
+E         Extra items in the left set:
+E         'phone_number'
+E         'email'
+E         Use -v to get more diff
+
+tests\unit\test_contract_openapi_semantics.py:245: AssertionError
+_ test_new_operations_match_canonical_security_and_statuses[/patients/{patient_id}/medications-get] _
+
+path = '/patients/{patient_id}/medications', method = 'get'
+
+    @pytest.mark.parametrize("path,method", PATHS)
+    def test_new_operations_match_canonical_security_and_statuses(path, method):
+        spec = create_app().openapi()
+        actual = spec["paths"][path][method]
+        expected = CANONICAL["paths"][path][method]
+        assert actual["operationId"] == expected["operationId"]
+        assert actual["security"] == expected["security"]
+        assert set(actual["responses"]) == set(expected["responses"])
+        assert actual["x-health-audit-self"] is True
+        for code in expected["responses"]:
+            if code.startswith("2"):
+>               assert _shape(spec, _response(spec, actual, code)) == _shape(
+                    CANONICAL, _response(CANONICAL, expected, code)
+                )
+E               AssertionError: assert (['items', 'n...ursor': None}) == (['items', 'n...ursor': None})
+E                 
+E                 At index 2 diff: {'items': (['doses_per_day', 'dosing_mode', 'ended_at', 'has_interaction_data', 'id', 'intake_timing', 'medication', 'pill_color', 'pill_shape', 'quantity_per_dose', 'schedules', 'status', 'stock_quantity'], ['doses_per_day', 'dosing_mode', 'ended_at', 'has_interaction_data', 'id', 'intake_timing', 'medication', 'pill_color', 'pill_shape', 'quantity_per_dose', 'schedules', 'status', 'stock_quantity'], {'doses_per_day': None, 'dosing_mode': None, 'ended_at': None, 'has_interaction_data': None, 'id': None, 'intake_timing': None, 'medication': (['active_in...
+E                 
+E                 ...Full output truncated, use '-vv' to show
+
+tests\unit\test_contract_patient_switcher.py:41: AssertionError
+___________ test_verify_has_no_side_effect_until_final_confirmation ___________
+
+    def test_verify_has_no_side_effect_until_final_confirmation():
+        s = Scenario()
+        challenge, otp = s.issue()
+>       s.service.confirm(s.uid, challenge, otp, verify_only=True)
+E       TypeError: DeletionCreation.confirm() got an unexpected keyword argument 'verify_only'
+
+tests\unit\test_deletion_lifecycle.py:12: TypeError
+__ test_cancel_retries_do_not_recreate_links_consents_or_allow_consumed_otp ___
+
+    def test_cancel_retries_do_not_recreate_links_consents_or_allow_consumed_otp():
+        s = Scenario()
+        proof = s.issue()
+>       saved, _ = s.service.confirm(s.uid, *proof)
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       TypeError: DeletionCreation.confirm() takes 3 positional arguments but 4 were given
+
+tests\unit\test_deletion_lifecycle.py:21: TypeError
+_____________ test_deadline_is_exclusive_and_lookup_never_cancels _____________
+
+    def test_deadline_is_exclusive_and_lookup_never_cancels():
+        s = Scenario()
+>       saved, _ = s.service.confirm(s.uid, *s.issue())
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       TypeError: DeletionCreation.confirm() takes 3 positional arguments but 4 were given
+
+tests\unit\test_deletion_lifecycle.py:34: TypeError
+============================== warnings summary ===============================
+.venv\Lib\site-packages\fastapi\testclient.py:1
+  D:\Captone\DrugTime\backend\.venv\Lib\site-packages\fastapi\testclient.py:1: StarletteDeprecationWarning: Using `httpx` with `starlette.testclient` is deprecated; install `httpx2` instead.
+    from starlette.testclient import TestClient as TestClient  # noqa
+
+tests/unit/test_identity_auth.py::test_mobile_verify_auto_provisions_new_user_and_flags_incomplete_profile
+tests/unit/test_identity_auth.py::test_admin_session_expires_after_20_minutes
+tests/unit/test_identity_auth.py::test_mobile_access_token_is_15_minutes_with_sid
+tests/unit/test_identity_auth.py::test_mobile_verify_returns_refresh_fields
+tests/unit/test_identity_auth.py::test_mobile_verify_response_has_no_supabase_field
+tests/unit/test_identity_auth.py::test_admin_login_response_has_no_supabase_field
+tests/unit/test_identity_auth.py::test_refresh_rejects_user_whose_admin_role_was_removed
+  D:\Captone\DrugTime\backend\.venv\Lib\site-packages\jwt\api_jwt.py:149: InsecureKeyLengthWarning: The HMAC key is 11 bytes long, which is below the minimum recommended length of 32 bytes for SHA256. See RFC 7518 Section 3.2.
+    return self._jws.encode(
+
+tests/unit/test_identity_auth.py::test_refresh_rejects_user_whose_admin_role_was_removed
+  D:\Captone\DrugTime\backend\.venv\Lib\site-packages\jwt\api_jwt.py:370: InsecureKeyLengthWarning: The HMAC key is 11 bytes long, which is below the minimum recommended length of 32 bytes for SHA256. See RFC 7518 Section 3.2.
+    decoded = self.decode_complete(
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+=========================== short test summary info ===========================
+FAILED tests/unit/test_contract_auth.py::test_auth_operations_match_contract[post-/auth/mobile/verify]
+FAILED tests/unit/test_contract_auth.py::test_auth_operations_match_contract[post-/auth/mobile/session/refresh]
+FAILED tests/unit/test_contract_auth.py::test_auth_operations_match_contract[post-/auth/logout]
+FAILED tests/unit/test_contract_auth.py::test_auth_operations_match_contract[post-/auth/logout-all]
+FAILED tests/unit/test_contract_interaction.py::test_operation_matches_contract[get-/patients/{patient_id}/food-interactions]
+FAILED tests/unit/test_contract_interaction.py::test_operation_matches_contract[post-/patients/{patient_id}/food-interaction-checks]
+FAILED tests/unit/test_contract_medication.py::test_operations_match_contract[get-/medications]
+FAILED tests/unit/test_contract_medication.py::test_operations_match_contract[post-/medications]
+FAILED tests/unit/test_contract_medication.py::test_operations_match_contract[get-/medications/{id}]
+FAILED tests/unit/test_contract_medication.py::test_operations_match_contract[patch-/medications/{id}]
+FAILED tests/unit/test_contract_medication.py::test_operations_match_contract[post-/medications/{id}/schedules]
+FAILED tests/unit/test_contract_medication.py::test_operations_match_contract[patch-/medications/{id}/schedules/{schedule_id}]
+FAILED tests/unit/test_contract_medication.py::test_operations_match_contract[delete-/medications/{id}/schedules/{schedule_id}]
+FAILED tests/unit/test_contract_medication.py::test_operations_match_contract[get-/patients/{patient_id}/schedules]
+FAILED tests/unit/test_contract_medication.py::test_operations_match_contract[get-/patients/{patient_id}/medications/{id}]
+FAILED tests/unit/test_contract_medication.py::test_operations_match_contract[get-/patients/{patient_id}/catalog/medications]
+FAILED tests/unit/test_contract_medication.py::test_operations_match_contract[get-/patients/{patient_id}/catalog/medications/{id}]
+FAILED tests/unit/test_contract_medication.py::test_operations_match_contract[get-/catalog/medications]
+FAILED tests/unit/test_contract_medication.py::test_operations_match_contract[get-/catalog/medications/{id}]
+FAILED tests/unit/test_contract_medication.py::test_operations_match_contract[get-/medications/search]
+FAILED tests/unit/test_contract_openapi_parity.py::test_openapi_operations_match_contract_100_percent
+FAILED tests/unit/test_contract_openapi_parity.py::test_t5_and_t7_operations_match_contract_metadata_and_shapes[get-/admin/catalog/sync-runs]
+FAILED tests/unit/test_contract_openapi_parity.py::test_t5_and_t7_operations_match_contract_metadata_and_shapes[get-/admin/medications]
+FAILED tests/unit/test_contract_openapi_parity.py::test_t5_and_t7_operations_match_contract_metadata_and_shapes[post-/admin/medications]
+FAILED tests/unit/test_contract_openapi_parity.py::test_t5_and_t7_operations_match_contract_metadata_and_shapes[get-/admin/medications/{med_id}]
+FAILED tests/unit/test_contract_openapi_parity.py::test_t5_and_t7_operations_match_contract_metadata_and_shapes[patch-/admin/medications/{med_id}]
+FAILED tests/unit/test_contract_openapi_semantics.py::test_interaction_contract_keeps_composition_versions_scale_and_q1
+FAILED tests/unit/test_contract_openapi_semantics.py::test_profile_condition_contract_keeps_self_only_no_store_and_error_semantics
+FAILED tests/unit/test_contract_patient_switcher.py::test_new_operations_match_canonical_security_and_statuses[/patients/{patient_id}/medications-get]
+FAILED tests/unit/test_deletion_lifecycle.py::test_verify_has_no_side_effect_until_final_confirmation
+FAILED tests/unit/test_deletion_lifecycle.py::test_cancel_retries_do_not_recreate_links_consents_or_allow_consumed_otp
+FAILED tests/unit/test_deletion_lifecycle.py::test_deadline_is_exclusive_and_lookup_never_cancels
+32 failed, 2812 passed, 1 skipped, 9 warnings in 160.32s (0:02:40)

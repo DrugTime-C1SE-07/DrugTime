@@ -1,0 +1,118 @@
+{
+  "project": "DrugTime",
+  "functions": [
+    {
+      "code": "CATSYNC",
+      "name": "Đồng bộ danh mục thuốc và gỡ hàng loạt chờ duyệt (QD-36)",
+      "sheet": "Catalog sync QD-36",
+      "description": "Đồng bộ danh mục từ nguồn: chuyển trạng thái mục thuốc, giữ đợt gỡ hàng loạt chờ duyệt, chặn kích hoạt đồng bộ mới khi đang chờ duyệt.",
+      "created_by": "Ngọc Việt",
+      "created_date": "2026-12-11",
+      "reviewed_by": "",
+      "reviewed_date": "",
+      "priority": "High",
+      "remarks": "Sửa hồi quy sau merge fa426ce: backend import lại được và luồng ngưỡng gỡ QD-36 chạy lại. Mọi test tự động pass; chưa có thao tác tay nào.",
+      "cases": [
+        {
+          "id": "TC-CATSYNC-01",
+          "description": "Xác nhận module catalog import được, không còn NameError",
+          "precondition": "Backend ở nhánh fix/adhoc-20261211-catalog-next-status-undefined",
+          "steps": ["Import drugtime.modules.catalog.repository, service, api"],
+          "data": "(none)",
+          "expected": "Không có NameError _NEXT_STATUS; ruff F821 sạch",
+          "actual": "3 test pass trong test_catalog_imports.py; ruff F821: All checks passed",
+          "status": "Pass",
+          "comments": "AC1 · test_catalog_modules_import_without_name_errors"
+        },
+        {
+          "id": "TC-CATSYNC-02",
+          "description": "Kiểm tra trạng thái mục thuốc sau đồng bộ theo từng lý do (active, rút số đăng ký, admin_go)",
+          "precondition": "DB local đã áp đủ migration; có mục thuốc ở từng trạng thái",
+          "steps": ["Chạy run_sync với dòng nguồn rút số đăng ký và dòng nguồn bình thường", "Đọc catalog_status của từng mục"],
+          "data": "Mục active + dòng rut_so_dang_ky; mục admin_go + dòng bình thường",
+          "expected": "active chuyển rut_so_dang_ky qua kế hoạch gỡ; admin_go giữ nguyên; rut_so_dang_ky và khong_con_trong_nguon trở về active",
+          "actual": "20 test tích hợp catalog pass, gồm test_status_by_reason__AC2",
+          "status": "Pass",
+          "comments": "AC2 · Chuyển trạng thái · test_status_by_reason__AC2"
+        },
+        {
+          "id": "TC-CATSYNC-03",
+          "description": "Xác nhận đồng bộ không khôi phục mục admin_go",
+          "precondition": "Một mục ở trạng thái admin_go",
+          "steps": ["Chạy run_sync với dòng nguồn bình thường cho mục đó"],
+          "data": "source_ref của mục admin_go",
+          "expected": "Mục vẫn là admin_go",
+          "actual": "Pass trong lần chạy tích hợp catalog",
+          "status": "Pass",
+          "comments": "AC2 · Chuyển trạng thái (cấm) · test_admin_removed_not_restored_by_sync__AC5"
+        },
+        {
+          "id": "TC-CATSYNC-04",
+          "description": "Xác nhận đợt gỡ vượt ngưỡng chuyển sang chờ duyệt và chưa gỡ mục nào",
+          "precondition": "Nguồn có nhiều mục đang active; nguồn mới thiếu hơn 5% số đó",
+          "steps": ["Chạy run_sync", "Đọc catalog_sync_runs và catalog_status"],
+          "data": "Số mục biến mất vượt 5% hoặc 500 mục",
+          "expected": "Run ở trạng thái cho_duyet; không mục nào bị gỡ",
+          "actual": "Pass: test tích hợp và unit nhánh có lock (test_run_sync_with_lock_holds_mass_removal_for_review)",
+          "status": "Pass",
+          "comments": "AC3 · BVA (vượt ngưỡng) · test_sync_over_threshold_goes_pending__AC9"
+        },
+        {
+          "id": "TC-CATSYNC-05",
+          "description": "Xác nhận đợt gỡ dưới ngưỡng được áp dụng ngay",
+          "precondition": "101 mục active; nguồn mới thiếu 1 mục",
+          "steps": ["Chạy run_sync", "Đọc trạng thái mục bị thiếu"],
+          "data": "1 trên 101 mục (dưới 5%)",
+          "expected": "Mục thiếu chuyển khong_con_trong_nguon; run thanh_cong",
+          "actual": "Pass: test_run_sync_with_lock_applies_removal_below_threshold",
+          "status": "Pass",
+          "comments": "AC4 · BVA (dưới ngưỡng) · test_run_sync_with_lock_applies_removal_below_threshold"
+        },
+        {
+          "id": "TC-CATSYNC-06",
+          "description": "Xác nhận run đang chờ duyệt chặn kích hoạt đồng bộ thủ công và theo lịch",
+          "precondition": "Có run ở trạng thái cho_duyet",
+          "steps": ["POST /admin/catalog/sync", "Gọi sync_if_due"],
+          "data": "source dav_drugbank",
+          "expected": "Thủ công trả sync_pending_review; theo lịch không enqueue",
+          "actual": "Pass: test_pending_run_blocks_manual_and_scheduled_sync__AC10 và unit trigger_catalog_sync",
+          "status": "Pass",
+          "comments": "AC3, AC5 · test_pending_run_blocks_manual_and_scheduled_sync__AC10"
+        },
+        {
+          "id": "TC-CATSYNC-07",
+          "description": "Xác nhận không ghi gì khi mất advisory lock trước khi ghi",
+          "precondition": "Repository mô phỏng mất lock",
+          "steps": ["Chạy run_sync với lock bị mất trước khi ghi"],
+          "data": "lose_lock_before_write=True",
+          "expected": "OperationalError; không upsert, không gỡ; run không thành công",
+          "actual": "Pass: test_run_sync_aborts_write_when_advisory_lock_lost_fencing",
+          "status": "Pass",
+          "comments": "AC3, AC4 · Đoán lỗi (mất lock) · test_run_sync_aborts_write_when_advisory_lock_lost_fencing"
+        },
+        {
+          "id": "TC-CATSYNC-08",
+          "description": "Xác nhận duyệt đợt gỡ thì gỡ mục và gửi cảnh báo, từ chối thì giữ danh mục",
+          "precondition": "Run ở trạng thái cho_duyet",
+          "steps": ["Admin duyệt", "Với run khác: Admin từ chối kèm lý do"],
+          "data": "review_note có nội dung",
+          "expected": "Duyệt: mục bị gỡ và có cảnh báo; từ chối: danh mục giữ nguyên, ghi lý do",
+          "actual": "Pass: test_approve_removes_and_alerts__AC10, test_reject_keeps_catalog_and_records_reason__AC10",
+          "status": "Pass",
+          "comments": "AC3 · Chuyển trạng thái · test_approve_removes_and_alerts__AC10"
+        },
+        {
+          "id": "TC-CATSYNC-09",
+          "description": "Xác nhận đồng bộ lặp giữ thời điểm gỡ và không phát cảnh báo mới",
+          "precondition": "Mục đã rút số đăng ký và đã cảnh báo",
+          "steps": ["Chạy lại run_sync cùng dữ liệu"],
+          "data": "Cùng nguồn",
+          "expected": "removed_at giữ nguyên; không có thông báo mới",
+          "actual": "Pass: test_repeat_sync_keeps_removed_at_and_no_new_alert__AC4",
+          "status": "Pass",
+          "comments": "AC2 · Gửi trùng · test_repeat_sync_keeps_removed_at_and_no_new_alert__AC4"
+        }
+      ]
+    }
+  ]
+}

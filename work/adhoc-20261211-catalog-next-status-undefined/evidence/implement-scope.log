@@ -1,0 +1,19 @@
+Phạm vi giai đoạn 'implement' của adhoc-20261211-catalog-next-status-undefined:
+  [OK]        backend/src/drugtime/modules/catalog/repository.py
+  [OK]        backend/src/drugtime/modules/catalog/service.py
+  [OK]        backend/tests/unit/test_admin_catalog_sync.py
+  [OK]        backend/tests/unit/test_catalog_imports.py
+  [OK]        backend/tests/unit/test_catalog_scheduling.py
+  [OK]        backend/tests/unit/test_catalog_sync_logging.py
+  [NGOÀI]     .gitignore
+  [NGOÀI]     AGENTS.md
+  [NGOÀI]     backend/src/drugtime/modules/adherence/application/scan_missed_doses.py
+  [NGOÀI]     backend/src/drugtime/modules/adherence/domain/alert.py
+  [NGOÀI]     backend/src/drugtime/notification_gateway/fcm.py
+  [NGOÀI]     backend/tests/unit/test_alert_dispatch.py
+  [NGOÀI]     frontend/mobile/lib/core/notification/family_push_service.dart
+  [NGOÀI]     frontend/mobile/lib/core/notification/notification_service.dart
+  [NGOÀI]     frontend/mobile/lib/main.dart
+  [NGOÀI]     frontend/mobile/test/core/notification/family_push_service_test.dart
+  [NGOÀI]     frontend/mobile/test/core/notification/notification_service_test.dart
+CHẶN: 11 file ngoài phạm vi. Ghi vào mục 'Phát sinh' và hỏi người dùng.

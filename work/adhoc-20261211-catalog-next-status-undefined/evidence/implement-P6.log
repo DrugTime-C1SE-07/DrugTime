@@ -1,0 +1,24 @@
+....................                                                     [100%]
+============================== warnings summary ===============================
+tests/integration/test_catalog_removal_sync.py::test_withdrawn_keeps_schedule_and_reminders__AC1_AC2
+  D:\Captone\DrugTime\backend\.venv\Lib\site-packages\fastapi\testclient.py:1: StarletteDeprecationWarning: Using `httpx` with `starlette.testclient` is deprecated; install `httpx2` instead.
+    from starlette.testclient import TestClient as TestClient  # noqa
+
+tests/integration/test_catalog_removal_sync.py: 11 warnings
+tests/integration/test_catalog_removal_admin.py: 4 warnings
+tests/integration/test_catalog_removal_alerts.py: 6 warnings
+tests/integration/test_catalog_sync_scheduling.py: 4 warnings
+tests/integration/test_catalog_sync_logging.py: 2 warnings
+  D:\Captone\DrugTime\backend\src\drugtime\modules\catalog\repository.py:291: SADeprecationWarning: The Result.tuples() method is deprecated, Row now behaves like a tuple and can unpack types directly. (deprecated since: 2.1.0)
+    ).tuples()
+
+tests/integration/test_catalog_removal_sync.py: 11 warnings
+tests/integration/test_catalog_removal_admin.py: 4 warnings
+tests/integration/test_catalog_removal_alerts.py: 6 warnings
+tests/integration/test_catalog_sync_scheduling.py: 4 warnings
+tests/integration/test_catalog_sync_logging.py: 2 warnings
+  D:\Captone\DrugTime\backend\src\drugtime\modules\catalog\repository.py:312: SADeprecationWarning: The Result.tuples() method is deprecated, Row now behaves like a tuple and can unpack types directly. (deprecated since: 2.1.0)
+    ).tuples()
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+20 passed, 55 warnings in 20.26s

@@ -1,0 +1,7 @@
+Traceback (most recent call last):
+  File "<string>", line 1, in <module>
+    import drugtime.modules.catalog.repository
+  File "D:\Captone\DrugTime\backend\src\drugtime\modules\catalog\repository.py", line 49, in <module>
+    f"catalog_status={_NEXT_STATUS}, "
+                      ^^^^^^^^^^^^
+NameError: name '_NEXT_STATUS' is not defined
