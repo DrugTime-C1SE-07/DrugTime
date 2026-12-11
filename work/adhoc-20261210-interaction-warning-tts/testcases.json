@@ -1,0 +1,540 @@
+{
+  "project": "DrugTime",
+  "functions": [
+    {
+      "code": "DDITTS",
+      "name": "Đọc to cảnh báo tương tác thuốc (Mobile)",
+      "sheet": "Đọc to cảnh báo tương tác",
+      "description": "Nút \"Nghe cảnh báo\" đọc tiếng Việt nội dung hộp thoại cảnh báo tương tác và hộp thoại chưa đủ dữ liệu; chữ tối thiểu 14sp",
+      "created_by": "Ngọc Việt",
+      "created_date": "2026-12-10",
+      "reviewed_by": "",
+      "reviewed_date": "",
+      "priority": "High",
+      "remarks": "29 test tự động pass (widget/unit, engine đọc giả và kênh flutter_tts giả). 4 test cần thiết bị thật đang Pending. Vòng sửa sau review đã thêm TC-29..33 cho lỗi H1, M1, M2, M3. Lỗi tràn nút \"Xác nhận & Tiếp tục\" khi chữ phóng to được phát hiện và sửa trong implement.",
+      "ep": [
+        {
+          "field": "Tên thuốc trong tương tác",
+          "valid": [
+            "Có tên biệt dược",
+            "Không có tên biệt dược (đọc tên hoạt chất)"
+          ],
+          "invalid": []
+        },
+        {
+          "field": "warning_message",
+          "valid": [
+            "Có nội dung"
+          ],
+          "invalid": [
+            "(blank)"
+          ]
+        },
+        {
+          "field": "disclaimer",
+          "valid": [
+            "Có nội dung"
+          ],
+          "invalid": [
+            "(blank) hoặc chỉ khoảng trắng"
+          ]
+        }
+      ],
+      "decision_tables": [
+        {
+          "title": "Nội dung lời đọc theo kết quả kiểm tra",
+          "conditions": [
+            {
+              "name": "Có tương tác?",
+              "values": [
+                "Yes",
+                "Yes",
+                "No"
+              ]
+            },
+            {
+              "name": "Có mức 4 (chống chỉ định)?",
+              "values": [
+                "Yes",
+                "No",
+                "-"
+              ]
+            }
+          ],
+          "actions": [
+            {
+              "name": "Đọc \"Trong đó có chống chỉ định.\"",
+              "rules": [
+                1
+              ]
+            },
+            {
+              "name": "Không nhắc chống chỉ định",
+              "rules": [
+                2
+              ]
+            },
+            {
+              "name": "Đọc \"Chưa đủ dữ liệu\", không nói \"không có tương tác\"",
+              "rules": [
+                3
+              ]
+            }
+          ]
+        }
+      ],
+      "cases": [
+        {
+          "id": "TC-DDITTS-01",
+          "description": "Hiển thị nút loa có nhãn đọc được và đủ lớn để bấm",
+          "precondition": "Đang thêm hoặc sửa thuốc; kiểm tra tương tác trả về kết quả có tương tác, hộp thoại \"Cảnh báo tương tác\" đang mở",
+          "steps": [
+            "Quan sát phần đầu nội dung hộp thoại",
+            "Đo chiều cao nút \"Nghe cảnh báo\""
+          ],
+          "data": "(không có)",
+          "expected": "Có nút \"Nghe cảnh báo\" (nhãn trợ năng \"Nghe cảnh báo\"), cao ≥ 48dp",
+          "actual": "Tìm thấy nhãn \"Nghe cảnh báo\", chiều cao nút ≥ 48",
+          "status": "Pass",
+          "comments": "AC1 · read_aloud_button_test: has readable label and 48dp tap target"
+        },
+        {
+          "id": "TC-DDITTS-02",
+          "description": "Đọc nội dung cảnh báo khi bấm nút loa",
+          "precondition": "Đang thêm hoặc sửa thuốc; kiểm tra tương tác trả về kết quả có tương tác, hộp thoại \"Cảnh báo tương tác\" đang mở",
+          "steps": [
+            "Bấm \"Nghe cảnh báo\""
+          ],
+          "data": "3 tương tác mức 4 (Lopid), 3 (Zocor), 2 (Amlor) + 1 thuốc chưa đủ dữ liệu \"Trà thảo mộc\"",
+          "expected": "Engine đọc nhận đúng một văn bản bằng buildInteractionSpeech(kết quả)",
+          "actual": "Reader giả nhận đúng 1 văn bản, trùng buildInteractionSpeech",
+          "status": "Pass",
+          "comments": "AC2 · interaction_check_test: warning dialog speaks built text via injected reader"
+        },
+        {
+          "id": "TC-DDITTS-03",
+          "description": "Nêu số tương tác và nhắc chống chỉ định khi có mức 4",
+          "precondition": "Hàm tạo lời đọc (không cần thiết bị)",
+          "steps": [
+            "Tạo lời đọc cho kết quả có 2 tương tác mức 2 và 4"
+          ],
+          "data": "severity [2, 4]",
+          "expected": "Lời đọc bắt đầu \"Cảnh báo tương tác thuốc. Phát hiện 2 tương tác.\" và có \"Trong đó có chống chỉ định.\"; không đọc mô tả dài và nguồn",
+          "actual": "Đúng như kỳ vọng",
+          "status": "Pass",
+          "comments": "AC2 · Decision Table (R1) · interaction_speech_text_test: summary counts interactions and announces contraindication"
+        },
+        {
+          "id": "TC-DDITTS-04",
+          "description": "Không nhắc chống chỉ định khi mức cao nhất dưới 4",
+          "precondition": "Hàm tạo lời đọc (không cần thiết bị)",
+          "steps": [
+            "Tạo lời đọc cho kết quả có 1 tương tác mức 3"
+          ],
+          "data": "severity [3]",
+          "expected": "Lời đọc không chứa \"chống chỉ định\"",
+          "actual": "Không chứa \"chống chỉ định\"",
+          "status": "Pass",
+          "comments": "AC2 · Decision Table (R2) · interaction_speech_text_test: does not announce contraindication when max severity below 4"
+        },
+        {
+          "id": "TC-DDITTS-05",
+          "description": "Đọc tương tác từ nặng tới nhẹ, cùng mức giữ thứ tự máy chủ",
+          "precondition": "Hàm tạo lời đọc (không cần thiết bị)",
+          "steps": [
+            "Tạo lời đọc cho 3 tương tác theo thứ tự máy chủ B1(2), A1(4), B2(2)"
+          ],
+          "data": "B1 mức 2, A1 mức 4, B2 mức 2",
+          "expected": "Thứ tự đọc: \"Tương tác 1: A1\", \"Tương tác 2: B1\", \"Tương tác 3: B2\"",
+          "actual": "Đúng thứ tự A1, B1, B2",
+          "status": "Pass",
+          "comments": "AC2 · interaction_speech_text_test: orders findings by severity descending, ties keep server order"
+        },
+        {
+          "id": "TC-DDITTS-06",
+          "description": "Đọc tên hai thuốc, nhãn mức độ trùng thẻ hiển thị và khuyến nghị",
+          "precondition": "Hàm tạo lời đọc (không cần thiết bị)",
+          "steps": [
+            "Tạo lời đọc cho 1 tương tác mức 4"
+          ],
+          "data": "Lopid + Lipobay, warning \"Phối hợp nguy hiểm\"",
+          "expected": "Có \"Tương tác 1: Lopid và Lipobay. Mức độ: Chống chỉ định tuyệt đối. Khuyến nghị: Phối hợp nguy hiểm\"",
+          "actual": "Đúng chuỗi kỳ vọng",
+          "status": "Pass",
+          "comments": "AC2 · EP (1,3) · interaction_speech_text_test: each finding reads names, severity title and warning message"
+        },
+        {
+          "id": "TC-DDITTS-07",
+          "description": "Dùng tên hoạt chất khi thiếu tên biệt dược",
+          "precondition": "Hàm tạo lời đọc (không cần thiết bị)",
+          "steps": [
+            "Tạo lời đọc cho tương tác không có medication name"
+          ],
+          "data": "medication_a_name = null, medication_b_name = null; hoạt chất Gemfibrozil, Cerivastatin",
+          "expected": "Lời đọc có \"Gemfibrozil và Cerivastatin\"",
+          "actual": "Có \"Gemfibrozil và Cerivastatin\"",
+          "status": "Pass",
+          "comments": "AC2 · EP (2) · interaction_speech_text_test: falls back to ingredient name when medication name is null"
+        },
+        {
+          "id": "TC-DDITTS-08",
+          "description": "Đọc khuyến nghị dự phòng khi máy chủ không gửi khuyến nghị",
+          "precondition": "Hàm tạo lời đọc (không cần thiết bị)",
+          "steps": [
+            "Tạo lời đọc cho tương tác có warning_message rỗng"
+          ],
+          "data": "warning_message = (blank)",
+          "expected": "Lời đọc có \"Khuyến nghị: Tham khảo ý kiến bác sĩ/dược sĩ để điều chỉnh liều hoặc lựa chọn thuốc thay thế.\"",
+          "actual": "Có câu khuyến nghị dự phòng",
+          "status": "Pass",
+          "comments": "AC2 · EP (5) · interaction_speech_text_test: uses fallback advice when warning message is empty"
+        },
+        {
+          "id": "TC-DDITTS-09",
+          "description": "Đọc thuốc chưa đủ dữ liệu và đọc lời miễn trừ cuối cùng",
+          "precondition": "Hàm tạo lời đọc (không cần thiết bị)",
+          "steps": [
+            "Tạo lời đọc cho kết quả có tương tác và 1 thuốc chưa đủ dữ liệu"
+          ],
+          "data": "Thuốc Nam, lý do \"Chưa map\"; disclaimer NFR03",
+          "expected": "Có \"chưa đủ dữ liệu để kiểm tra tương tác: Thuốc Nam, Chưa map.\"; kết thúc bằng \"Lưu ý: <disclaimer>\"",
+          "actual": "Đúng như kỳ vọng",
+          "status": "Pass",
+          "comments": "AC2 · EP (4) · interaction_speech_text_test: lists insufficient data medications and reads disclaimer last"
+        },
+        {
+          "id": "TC-DDITTS-10",
+          "description": "Bỏ phần lưu ý khi lời miễn trừ rỗng",
+          "precondition": "Hàm tạo lời đọc (không cần thiết bị)",
+          "steps": [
+            "Tạo lời đọc với disclaimer chỉ có khoảng trắng"
+          ],
+          "data": "disclaimer = \"  \"",
+          "expected": "Lời đọc không chứa \"Lưu ý\"",
+          "actual": "Không chứa \"Lưu ý\"",
+          "status": "Pass",
+          "comments": "AC2 · EP (6) · interaction_speech_text_test: skips empty disclaimer"
+        },
+        {
+          "id": "TC-DDITTS-11",
+          "description": "Đọc trạng thái chưa đủ dữ liệu mà không nói \"không có tương tác\"",
+          "precondition": "Hàm tạo lời đọc (không cần thiết bị)",
+          "steps": [
+            "Tạo lời đọc cho kết quả chưa đủ dữ liệu, 2 thuốc"
+          ],
+          "data": "Thuốc Nam (Chưa map), Cao Ích Mẫu (lý do rỗng)",
+          "expected": "Bắt đầu \"Chưa đủ dữ liệu để kiểm tra tương tác thuốc.\"; có \"Thuốc Nam, Chưa map; Cao Ích Mẫu.\"; không chứa \"không có tương tác\" hay \"chưa thấy\"",
+          "actual": "Đúng như kỳ vọng",
+          "status": "Pass",
+          "comments": "AC3 · Decision Table (R3) · QD-37 · interaction_speech_text_test: lists every medication and never claims no interaction"
+        },
+        {
+          "id": "TC-DDITTS-12",
+          "description": "Đọc nội dung hộp thoại chưa đủ dữ liệu khi bấm loa",
+          "precondition": "Đang thêm thuốc; kiểm tra tương tác trả trạng thái chưa đủ dữ liệu, hộp thoại \"THIẾU DỮ LIỆU ĐỐI SOÁT TƯƠNG TÁC\" đang mở",
+          "steps": [
+            "Bấm \"Nghe cảnh báo\""
+          ],
+          "data": "1 thuốc \"Trà thảo mộc\", lý do \"Chưa map\"",
+          "expected": "Engine đọc nhận đúng buildInsufficientDataSpeech(kết quả)",
+          "actual": "Reader giả nhận đúng văn bản kỳ vọng",
+          "status": "Pass",
+          "comments": "AC3 · interaction_check_test: insufficient dialog speaks insufficient-data text"
+        },
+        {
+          "id": "TC-DDITTS-13",
+          "description": "Dừng đọc khi bấm nút loa lần nữa",
+          "precondition": "Đang thêm hoặc sửa thuốc; kiểm tra tương tác trả về kết quả có tương tác, hộp thoại \"Cảnh báo tương tác\" đang mở",
+          "steps": [
+            "Bấm \"Nghe cảnh báo\"",
+            "Khi đang đọc, bấm \"Dừng đọc\""
+          ],
+          "data": "Văn bản \"Xin chào\"",
+          "expected": "Lần 1: bắt đầu đọc, nút đổi thành \"Dừng đọc\". Lần 2: gọi stop() 1 lần, nút về \"Nghe cảnh báo\"",
+          "actual": "Đúng như kỳ vọng",
+          "status": "Pass",
+          "comments": "AC4 · read_aloud_button_test: tap speaks text, second tap stops"
+        },
+        {
+          "id": "TC-DDITTS-14",
+          "description": "Trở về trạng thái chờ khi đọc xong",
+          "precondition": "Đang thêm hoặc sửa thuốc; kiểm tra tương tác trả về kết quả có tương tác, hộp thoại \"Cảnh báo tương tác\" đang mở",
+          "steps": [
+            "Bấm \"Nghe cảnh báo\"",
+            "Chờ đọc hết"
+          ],
+          "data": "(không có)",
+          "expected": "Nút về \"Nghe cảnh báo\", không gọi stop()",
+          "actual": "Đúng như kỳ vọng",
+          "status": "Pass",
+          "comments": "AC4 · read_aloud_button_test: returns to idle when speech finishes"
+        },
+        {
+          "id": "TC-DDITTS-15",
+          "description": "Dừng đọc khi đóng bằng nút mũi tên quay lại",
+          "precondition": "Đang thêm hoặc sửa thuốc; kiểm tra tương tác trả về kết quả có tương tác, hộp thoại \"Cảnh báo tương tác\" đang mở",
+          "steps": [
+            "Bấm \"Nghe cảnh báo\"",
+            "Bấm nút mũi tên quay lại ở góc trái"
+          ],
+          "data": "(không có)",
+          "expected": "stop() được gọi 1 lần; hộp thoại trả false",
+          "actual": "stop() 1 lần; kết quả false",
+          "status": "Pass",
+          "comments": "AC5 · interaction_check_test: closing by back arrow stops speech and keeps return value"
+        },
+        {
+          "id": "TC-DDITTS-16",
+          "description": "Dừng đọc khi bấm \"Quay lại chỉnh sửa\"",
+          "precondition": "Đang thêm hoặc sửa thuốc; kiểm tra tương tác trả về kết quả có tương tác, hộp thoại \"Cảnh báo tương tác\" đang mở",
+          "steps": [
+            "Bấm \"Nghe cảnh báo\"",
+            "Bấm \"Quay lại chỉnh sửa\""
+          ],
+          "data": "(không có)",
+          "expected": "stop() được gọi 1 lần; hộp thoại trả false",
+          "actual": "stop() 1 lần; kết quả false",
+          "status": "Pass",
+          "comments": "AC5 · interaction_check_test: closing by edit button stops speech and keeps return value"
+        },
+        {
+          "id": "TC-DDITTS-17",
+          "description": "Dừng đọc khi bấm \"Xác nhận & Tiếp tục\"",
+          "precondition": "Đang thêm hoặc sửa thuốc; kiểm tra tương tác trả về kết quả có tương tác, hộp thoại \"Cảnh báo tương tác\" đang mở (có chống chỉ định)",
+          "steps": [
+            "Bấm \"Nghe cảnh báo\"",
+            "Bấm \"Xác nhận & Tiếp tục\""
+          ],
+          "data": "(không có)",
+          "expected": "stop() được gọi 1 lần; hộp thoại trả true",
+          "actual": "stop() 1 lần; kết quả true",
+          "status": "Pass",
+          "comments": "AC5 · interaction_check_test: closing by proceed button stops speech and keeps return value"
+        },
+        {
+          "id": "TC-DDITTS-18",
+          "description": "Dừng đọc khi đóng hộp thoại chưa đủ dữ liệu",
+          "precondition": "Đang thêm thuốc; kiểm tra tương tác trả trạng thái chưa đủ dữ liệu, hộp thoại \"THIẾU DỮ LIỆU ĐỐI SOÁT TƯƠNG TÁC\" đang mở",
+          "steps": [
+            "Bấm \"Nghe cảnh báo\"",
+            "Bấm \"Quay lại chỉnh sửa\""
+          ],
+          "data": "(không có)",
+          "expected": "stop() được gọi 1 lần; hộp thoại trả false",
+          "actual": "stop() 1 lần; kết quả false",
+          "status": "Pass",
+          "comments": "AC5 · interaction_check_test: closing insufficient dialog stops speech"
+        },
+        {
+          "id": "TC-DDITTS-19",
+          "description": "Dừng đọc khi app chuyển sang nền",
+          "precondition": "Đang thêm hoặc sửa thuốc; kiểm tra tương tác trả về kết quả có tương tác, hộp thoại \"Cảnh báo tương tác\" đang mở",
+          "steps": [
+            "Bấm \"Nghe cảnh báo\"",
+            "Chuyển app sang nền (inactive → hidden → paused)"
+          ],
+          "data": "(không có)",
+          "expected": "stop() được gọi 1 lần; nút về \"Nghe cảnh báo\"",
+          "actual": "Đúng như kỳ vọng",
+          "status": "Pass",
+          "comments": "AC6 · read_aloud_button_test: stops when app is paused"
+        },
+        {
+          "id": "TC-DDITTS-20",
+          "description": "Báo lỗi dễ hiểu khi máy không có giọng tiếng Việt",
+          "precondition": "Đang thêm hoặc sửa thuốc; kiểm tra tương tác trả về kết quả có tương tác, hộp thoại \"Cảnh báo tương tác\" đang mở; engine không có giọng vi-VN",
+          "steps": [
+            "Bấm \"Nghe cảnh báo\""
+          ],
+          "data": "Engine báo không có vi-VN",
+          "expected": "Hiện \"Máy chưa có giọng đọc tiếng Việt. Hãy cài giọng tiếng Việt trong Cài đặt > Chuyển văn bản thành giọng nói.\"; nút về \"Nghe cảnh báo\"; không crash",
+          "actual": "Đúng như kỳ vọng",
+          "status": "Pass",
+          "comments": "AC7 · read_aloud_button_test: shows message when Vietnamese voice is missing"
+        },
+        {
+          "id": "TC-DDITTS-21",
+          "description": "Hiển thị mọi chữ trong hộp thoại cảnh báo từ 14sp trở lên",
+          "precondition": "Đang thêm hoặc sửa thuốc; kiểm tra tương tác trả về kết quả có tương tác, hộp thoại \"Cảnh báo tương tác\" đang mở; bung thẻ tương tác đầu tiên",
+          "steps": [
+            "Bung thẻ tương tác đầu",
+            "Đo cỡ chữ của mọi đoạn văn bản trong hộp thoại"
+          ],
+          "data": "3 tương tác + 1 thuốc chưa đủ dữ liệu",
+          "expected": "Không có chữ nào dưới 14sp",
+          "actual": "Không có chữ dưới 14sp",
+          "status": "Pass",
+          "comments": "AC9 · interaction_check_test: no text below 14sp in warning dialog, cards expanded"
+        },
+        {
+          "id": "TC-DDITTS-22",
+          "description": "Hiển thị mọi chữ trong hộp thoại chưa đủ dữ liệu từ 14sp trở lên",
+          "precondition": "Đang thêm thuốc; kiểm tra tương tác trả trạng thái chưa đủ dữ liệu, hộp thoại \"THIẾU DỮ LIỆU ĐỐI SOÁT TƯƠNG TÁC\" đang mở",
+          "steps": [
+            "Đo cỡ chữ của mọi đoạn văn bản trong hộp thoại"
+          ],
+          "data": "1 thuốc chưa đủ dữ liệu",
+          "expected": "Không có chữ nào dưới 14sp",
+          "actual": "Không có chữ dưới 14sp",
+          "status": "Pass",
+          "comments": "AC9 · interaction_check_test: no text below 14sp in insufficient dialog"
+        },
+        {
+          "id": "TC-DDITTS-23",
+          "description": "Không tràn bố cục trên màn nhỏ với chữ phóng to tối đa",
+          "precondition": "Đang thêm hoặc sửa thuốc; kiểm tra tương tác trả về kết quả có tương tác, hộp thoại \"Cảnh báo tương tác\" đang mở; màn 360dp, cỡ chữ hệ thống 1.5",
+          "steps": [
+            "Bung thẻ tương tác đầu",
+            "Quan sát toàn bộ hộp thoại và nút \"Xác nhận & Tiếp tục\""
+          ],
+          "data": "Màn 360×740dp, text scale 1.5, 3 tương tác",
+          "expected": "Không có lỗi tràn bố cục; nút \"Xác nhận & Tiếp tục\" bấm được",
+          "actual": "Không lỗi tràn; nút bấm được (lần chạy implement phát hiện và đã sửa lỗi tràn 238px của nút này)",
+          "status": "Pass",
+          "comments": "AC10 · BVA (max) · interaction_check_test: no overflow at 360dp and text scale 1.5 with 3 findings"
+        },
+        {
+          "id": "TC-DDITTS-24",
+          "description": "Không tự đọc khi mở hộp thoại",
+          "precondition": "Đang thêm hoặc sửa thuốc; kiểm tra tương tác trả về kết quả có tương tác, hộp thoại \"Cảnh báo tương tác\" đang mở",
+          "steps": [
+            "Mở hộp thoại",
+            "Bấm \"Quay lại chỉnh sửa\" mà không bấm loa"
+          ],
+          "data": "(không có)",
+          "expected": "Engine không được gọi speak() hay stop()",
+          "actual": "Không có lời gọi nào",
+          "status": "Pass",
+          "comments": "AC11 · interaction_check_test: opening and closing without tap never calls speak"
+        },
+        {
+          "id": "TC-DDITTS-25",
+          "description": "Đọc tiếng Việt trên Android thật khi không có mạng",
+          "precondition": "Điện thoại Android thật, đã cài Google TTS và tải giọng tiếng Việt; bật chế độ máy bay; bản cài debug từ nhánh task",
+          "steps": [
+            "Thêm thuốc gây tương tác chống chỉ định (ví dụ Lopid khi đã có Lipobay)",
+            "Ở hộp thoại cảnh báo, bấm \"Nghe cảnh báo\"",
+            "Nghe hết",
+            "Bấm lại khi đang đọc"
+          ],
+          "data": "Lopid + Lipobay (mức 4)",
+          "expected": "Nghe giọng tiếng Việt rõ, chậm; đọc \"chống chỉ định\" trước; nội dung đúng như chữ trên màn; bấm lại thì dừng ngay",
+          "actual": "",
+          "status": "Pending",
+          "comments": "AC8 · manual"
+        },
+        {
+          "id": "TC-DDITTS-26",
+          "description": "Đọc tiếng Việt trên iPhone thật khi máy gạt im lặng",
+          "precondition": "iPhone thật, iOS có giọng tiếng Việt; bật chế độ máy bay và gạt im lặng; bản cài từ nhánh task",
+          "steps": [
+            "Thêm thuốc gây tương tác mức 2–3",
+            "Bấm \"Nghe cảnh báo\""
+          ],
+          "data": "Amlor + Zocor (mức 2)",
+          "expected": "Vẫn nghe đọc tiếng Việt dù máy gạt im lặng; nhạc nền (nếu có) nhỏ lại trong lúc đọc",
+          "actual": "",
+          "status": "Pending",
+          "comments": "AC8 · manual"
+        },
+        {
+          "id": "TC-DDITTS-27",
+          "description": "Báo lỗi trên máy Android không có giọng tiếng Việt",
+          "precondition": "Máy Android không có giọng vi-VN (ROM không có Google TTS, hoặc đã gỡ giọng tiếng Việt)",
+          "steps": [
+            "Mở hộp thoại cảnh báo tương tác",
+            "Bấm \"Nghe cảnh báo\"",
+            "Bấm \"Đã hiểu & Tiếp tục\""
+          ],
+          "data": "Bất kỳ cặp thuốc có tương tác",
+          "expected": "Hiện \"Máy chưa có giọng đọc tiếng Việt. Hãy cài giọng tiếng Việt trong Cài đặt > Chuyển văn bản thành giọng nói.\"; app không crash; vẫn lưu được thuốc",
+          "actual": "",
+          "status": "Pending",
+          "comments": "AC7 · manual"
+        },
+        {
+          "id": "TC-DDITTS-28",
+          "description": "Bấm nút loa liên tục nhiều lần không làm treo hay đọc chồng",
+          "precondition": "Điện thoại thật có giọng tiếng Việt; hộp thoại cảnh báo đang mở",
+          "steps": [
+            "Bấm \"Nghe cảnh báo\" nhanh 6 lần liên tiếp",
+            "Chờ 5 giây"
+          ],
+          "data": "6 lần bấm trong khoảng 2 giây",
+          "expected": "Chỉ có tối đa một giọng đọc; nút hiển thị đúng trạng thái cuối; app không treo",
+          "actual": "",
+          "status": "Pending",
+          "comments": "AC4 · Error guessing (bấm liên tục) · manual"
+        },
+        {
+          "id": "TC-DDITTS-29",
+          "description": "Không đọc khi người dùng dừng trong lúc engine còn đang chuẩn bị",
+          "precondition": "Lớp FlutterTtsSpeechReader với kênh flutter_tts giả (không cần thiết bị); isLanguageAvailable trả kết quả chậm",
+          "steps": [
+            "Bấm đọc lần đầu",
+            "Khi engine chưa chuẩn bị xong, bấm dừng (hoặc đóng hộp thoại, hoặc chuyển app xuống nền)",
+            "Engine chuẩn bị xong"
+          ],
+          "data": "Văn bản \"Lopid và Lipobay\"",
+          "expected": "Engine không bao giờ nhận lệnh speak; lượt đọc kết thúc",
+          "actual": "Không có lời gọi speak; lượt đọc kết thúc",
+          "status": "Pass",
+          "comments": "AC4, AC5, AC6 · Error guessing (dừng giữa lúc khởi động) · review H1 · speech_reader_test: stop during slow configure never calls plugin speak"
+        },
+        {
+          "id": "TC-DDITTS-30",
+          "description": "Kết thúc lượt đọc ngay khi dừng dù engine iOS không báo lại",
+          "precondition": "Lớp FlutterTtsSpeechReader với kênh flutter_tts giả (không cần thiết bị); mô phỏng iOS: stop không trả kết quả cho speak",
+          "steps": [
+            "Bấm đọc",
+            "Khi đang đọc, bấm dừng"
+          ],
+          "data": "(không có)",
+          "expected": "Lượt đọc kết thúc trong 1 giây sau khi dừng, không treo",
+          "actual": "Kết thúc ngay sau stop",
+          "status": "Pass",
+          "comments": "AC4, AC5 · review M3 · speech_reader_test: speak completes after stop even if plugin never answers (iOS)"
+        },
+        {
+          "id": "TC-DDITTS-31",
+          "description": "Báo \"Không đọc được lúc này\" khi engine lỗi giữa chừng",
+          "precondition": "Đang thêm hoặc sửa thuốc; hộp thoại \"Cảnh báo tương tác\" đang mở; engine trả kết quả 0 (lỗi) mà người dùng không bấm dừng",
+          "steps": [
+            "Bấm \"Nghe cảnh báo\""
+          ],
+          "data": "Engine trả 0",
+          "expected": "Hiện \"Không đọc được lúc này. Vui lòng thử lại.\"; không hiện thông báo thiếu giọng; nút về \"Nghe cảnh báo\"",
+          "actual": "Đúng như kỳ vọng",
+          "status": "Pass",
+          "comments": "AC7 · review M1 · speech_reader_test: plugin result 0 without stop throws engineError; read_aloud_button_test: shows retry message on engine error"
+        },
+        {
+          "id": "TC-DDITTS-32",
+          "description": "Không báo nhầm \"thiếu giọng\" khi lỗi cấu hình engine",
+          "precondition": "Lớp FlutterTtsSpeechReader với kênh flutter_tts giả (không cần thiết bị); setSpeechRate ném PlatformException",
+          "steps": [
+            "Bấm đọc"
+          ],
+          "data": "PlatformException(code: rate)",
+          "expected": "Lỗi được phân loại engineError (thông báo thử lại), không phải voiceMissing",
+          "actual": "Phân loại engineError",
+          "status": "Pass",
+          "comments": "AC7 · review M2 · speech_reader_test: configure PlatformException throws engineError"
+        },
+        {
+          "id": "TC-DDITTS-33",
+          "description": "Không crash khi engine trả lỗi ngoài dự kiến",
+          "precondition": "Đang thêm hoặc sửa thuốc; hộp thoại \"Cảnh báo tương tác\" đang mở; engine ném lỗi lạ (không phải lỗi nền tảng)",
+          "steps": [
+            "Bấm \"Nghe cảnh báo\""
+          ],
+          "data": "StateError(\"plugin returned junk\")",
+          "expected": "Không có ngoại lệ lọt ra; hiện \"Không đọc được lúc này. Vui lòng thử lại.\"; nút về \"Nghe cảnh báo\"",
+          "actual": "Đúng như kỳ vọng",
+          "status": "Pass",
+          "comments": "AC7 · review M2 · read_aloud_button_test: unexpected error shows retry message"
+        }
+      ]
+    }
+  ]
+}

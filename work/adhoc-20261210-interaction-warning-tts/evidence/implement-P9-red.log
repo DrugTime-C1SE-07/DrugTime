@@ -1,0 +1,77 @@
+﻿00:00 +0: loading D:/Captone/DrugTime/frontend/mobile/test/core/speech/speech_reader_test.dart
+00:00 +0: speaks Vietnamese text after configuring
+00:00 +1: stop during slow configure never calls plugin speak
+00:00 +1 -1: stop during slow configure never calls plugin speak [E]
+  Expected: not contains 'speak'
+    Actual: [
+              'isLanguageAvailable',
+              'stop',
+              'setLanguage',
+              'setSpeechRate',
+              'awaitSpeakCompletion',
+              'speak'
+            ]
+  
+  package:matcher                                     expect
+  package:flutter_test/src/widget_tester.dart 473:18  expect
+  test\core\speech\speech_reader_test.dart 87:5       main.<fn>
+  
+00:00 +1 -1: speak completes after stop even if plugin never answers (iOS)
+00:01 +1 -2: speak completes after stop even if plugin never answers (iOS) [E]
+  TimeoutException after 0:00:01.000000: Future not completed
+  dart:async  _startMicrotaskLoop
+  
+00:01 +1 -2: result 0 after stop completes normally (Android)
+00:01 +2 -2: plugin result 0 without stop throws engineError
+00:01 +2 -3: plugin result 0 without stop throws engineError [E]
+  Expected: throws <Instance of 'SpeechException'> with `reason`: SpeechFailure:<SpeechFailure.engineError>
+    Actual: <Instance of 'Future<void>'>
+     Which: emitted <null>
+  
+  package:matcher                                    expectLater
+  package:flutter_test/src/widget_tester.dart 507:8  expectLater
+  test\core\speech\speech_reader_test.dart 117:11    main.<fn>
+  
+00:01 +2 -3: missing vi-VN voice throws voiceMissing
+00:01 +2 -4: missing vi-VN voice throws voiceMissing [E]
+  Expected: throws <Instance of 'SpeechException'> with `reason`: SpeechFailure:<SpeechFailure.voiceMissing>
+    Actual: <Instance of 'Future<void>'>
+     Which: threw SpeechUnavailableException:<SpeechUnavailableException(vi-VN voice not available)>
+            stack package:drugtime_mobile/core/speech/speech_reader.dart 72:7  FlutterTtsSpeechReader._configure
+                  ===== asynchronous gap ===========================
+                  package:matcher                                              expectLater
+                  package:flutter_test/src/widget_tester.dart 507:8            expectLater
+                  test\core\speech\speech_reader_test.dart 127:11              main.<fn>
+                  
+            which is not an instance of 'SpeechException'
+  
+  package:matcher                                    expectLater
+  package:flutter_test/src/widget_tester.dart 507:8  expectLater
+  test\core\speech\speech_reader_test.dart 127:11    main.<fn>
+  
+00:01 +2 -4: configure PlatformException throws engineError
+00:01 +2 -5: configure PlatformException throws engineError [E]
+  Expected: throws <Instance of 'SpeechException'> with `reason`: SpeechFailure:<SpeechFailure.engineError>
+    Actual: <Instance of 'Future<void>'>
+     Which: threw SpeechUnavailableException:<SpeechUnavailableException(PlatformException(rate, boom, null, null))>
+            stack package:drugtime_mobile/core/speech/speech_reader.dart 50:7  FlutterTtsSpeechReader.speak
+                  ===== asynchronous gap ===========================
+                  package:matcher                                              expectLater
+                  package:flutter_test/src/widget_tester.dart 507:8            expectLater
+                  test\core\speech\speech_reader_test.dart 138:11              main.<fn>
+                  
+            which is not an instance of 'SpeechException'
+  
+  package:matcher                                    expectLater
+  package:flutter_test/src/widget_tester.dart 507:8  expectLater
+  test\core\speech\speech_reader_test.dart 138:11    main.<fn>
+  
+00:01 +2 -5: can speak again after a stopped utterance
+00:01 +3 -5: Some tests failed.
+
+Failing tests:
+  D:/Captone/DrugTime/frontend/mobile/test/core/speech/speech_reader_test.dart: configure PlatformException throws engineError
+  D:/Captone/DrugTime/frontend/mobile/test/core/speech/speech_reader_test.dart: missing vi-VN voice throws voiceMissing
+  D:/Captone/DrugTime/frontend/mobile/test/core/speech/speech_reader_test.dart: plugin result 0 without stop throws engineError
+  D:/Captone/DrugTime/frontend/mobile/test/core/speech/speech_reader_test.dart: speak completes after stop even if plugin never answers (iOS)
+  D:/Captone/DrugTime/frontend/mobile/test/core/speech/speech_reader_test.dart: stop during slow configure never calls plugin speak
