@@ -1,0 +1,1294 @@
+........................................................................ [  3%]
+........................................FFFF.........FF.FF.sssssssssssss [  7%]
+s....................................................................... [ 11%]
+........................................................................ [ 15%]
+........................F.............................................FF [ 19%]
+F.......FFF........FFFF..F.F..................F......X.................E [ 23%]
+EEEEE................................................................... [ 27%]
+........................................................................ [ 31%]
+..F...................................................FF................ [ 35%]
+........................................................................ [ 39%]
+...................................................s.ss................. [ 42%]
+........................................................................ [ 46%]
+........................................................................ [ 50%]
+........................................................................ [ 54%]
+........................................................................ [ 58%]
+........................................................................ [ 62%]
+........................................................................ [ 66%]
+........................................................................ [ 70%]
+................................F....................................... [ 74%]
+.....................sssssssssssssssssssssssssssssssssssssssssssssssssss [ 78%]
+ssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssss [ 82%]
+ssssssssssssssssssssssF................................................. [ 85%]
+..F..................................................................... [ 89%]
+........................................................................ [ 93%]
+........................................................................ [ 97%]
+..........................................                               [100%]
+=================================== ERRORS ====================================
+_ ERROR at setup of test_change_email_with_both_proofs_and_invalidate_deletion_otp__AC2 _
+
+client = <starlette.testclient.TestClient object at 0x000001BC5706E9C0>
+make = Factory(db=<sqlalchemy.engine.base.Connection object at 0x000001BC5392F3E0>, _allergens=[])
+auth = <function _auth at 0x000001BC4C4B81A0>
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x000001BC569D51D0>
+
+    @pytest.fixture
+    def flow(client, make, auth, monkeypatch):
+        uid = make.user()
+        old = f"{uid}@test.local"
+        new = f"new-{uid}@example.test"
+        provider = AuthProvider(old)
+        clock = SimpleNamespace(at=datetime(2026, 11, 11, 3, tzinfo=UTC))
+        outbox = []
+        settings = SimpleNamespace(
+            email_change_otp_hmac_key="email-" * 8,
+        )
+        monkeypatch.setattr(email_change_http, "SupabaseAuth", lambda: provider)
+        monkeypatch.setattr(deletion_http.identity, "verified_email", provider.verified_email)
+        for module in (email_change_http, deletion_http):
+            monkeypatch.setattr(module, "now", lambda: clock.at)
+>           monkeypatch.setattr(module, "get_settings", lambda: settings)
+E           AttributeError: <module 'drugtime.modules.consent.adapters.inbound.deletion_http' from 'D:\\Captone\\DrugTime\\backend\\src\\drugtime\\modules\\consent\\adapters\\inbound\\deletion_http.py'> has no attribute 'get_settings'
+
+tests\integration\test_email_change_flow.py:58: AttributeError
+_ ERROR at setup of test_email_resend_cooldown_and_replaced_expired_otp__AC2 __
+
+client = <starlette.testclient.TestClient object at 0x000001BC5A223CE0>
+make = Factory(db=<sqlalchemy.engine.base.Connection object at 0x000001BC5592FB60>, _allergens=[])
+auth = <function _auth at 0x000001BC4C4B81A0>
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x000001BC56140750>
+
+    @pytest.fixture
+    def flow(client, make, auth, monkeypatch):
+        uid = make.user()
+        old = f"{uid}@test.local"
+        new = f"new-{uid}@example.test"
+        provider = AuthProvider(old)
+        clock = SimpleNamespace(at=datetime(2026, 11, 11, 3, tzinfo=UTC))
+        outbox = []
+        settings = SimpleNamespace(
+            email_change_otp_hmac_key="email-" * 8,
+        )
+        monkeypatch.setattr(email_change_http, "SupabaseAuth", lambda: provider)
+        monkeypatch.setattr(deletion_http.identity, "verified_email", provider.verified_email)
+        for module in (email_change_http, deletion_http):
+            monkeypatch.setattr(module, "now", lambda: clock.at)
+>           monkeypatch.setattr(module, "get_settings", lambda: settings)
+E           AttributeError: <module 'drugtime.modules.consent.adapters.inbound.deletion_http' from 'D:\\Captone\\DrugTime\\backend\\src\\drugtime\\modules\\consent\\adapters\\inbound\\deletion_http.py'> has no attribute 'get_settings'
+
+tests\integration\test_email_change_flow.py:58: AttributeError
+_ ERROR at setup of test_email_change_recovery_blocks_deletion_until_addresses_agree__AC2[before_auth] _
+
+client = <starlette.testclient.TestClient object at 0x000001BC5A223BD0>
+make = Factory(db=<sqlalchemy.engine.base.Connection object at 0x000001BC538AD6D0>, _allergens=[])
+auth = <function _auth at 0x000001BC4C4B81A0>
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x000001BC561401A0>
+
+    @pytest.fixture
+    def flow(client, make, auth, monkeypatch):
+        uid = make.user()
+        old = f"{uid}@test.local"
+        new = f"new-{uid}@example.test"
+        provider = AuthProvider(old)
+        clock = SimpleNamespace(at=datetime(2026, 11, 11, 3, tzinfo=UTC))
+        outbox = []
+        settings = SimpleNamespace(
+            email_change_otp_hmac_key="email-" * 8,
+        )
+        monkeypatch.setattr(email_change_http, "SupabaseAuth", lambda: provider)
+        monkeypatch.setattr(deletion_http.identity, "verified_email", provider.verified_email)
+        for module in (email_change_http, deletion_http):
+            monkeypatch.setattr(module, "now", lambda: clock.at)
+>           monkeypatch.setattr(module, "get_settings", lambda: settings)
+E           AttributeError: <module 'drugtime.modules.consent.adapters.inbound.deletion_http' from 'D:\\Captone\\DrugTime\\backend\\src\\drugtime\\modules\\consent\\adapters\\inbound\\deletion_http.py'> has no attribute 'get_settings'
+
+tests\integration\test_email_change_flow.py:58: AttributeError
+_ ERROR at setup of test_email_change_recovery_blocks_deletion_until_addresses_agree__AC2[after_auth] _
+
+client = <starlette.testclient.TestClient object at 0x000001BC5A222140>
+make = Factory(db=<sqlalchemy.engine.base.Connection object at 0x000001BC538ADC70>, _allergens=[])
+auth = <function _auth at 0x000001BC4C4B81A0>
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x000001BC56141E80>
+
+    @pytest.fixture
+    def flow(client, make, auth, monkeypatch):
+        uid = make.user()
+        old = f"{uid}@test.local"
+        new = f"new-{uid}@example.test"
+        provider = AuthProvider(old)
+        clock = SimpleNamespace(at=datetime(2026, 11, 11, 3, tzinfo=UTC))
+        outbox = []
+        settings = SimpleNamespace(
+            email_change_otp_hmac_key="email-" * 8,
+        )
+        monkeypatch.setattr(email_change_http, "SupabaseAuth", lambda: provider)
+        monkeypatch.setattr(deletion_http.identity, "verified_email", provider.verified_email)
+        for module in (email_change_http, deletion_http):
+            monkeypatch.setattr(module, "now", lambda: clock.at)
+>           monkeypatch.setattr(module, "get_settings", lambda: settings)
+E           AttributeError: <module 'drugtime.modules.consent.adapters.inbound.deletion_http' from 'D:\\Captone\\DrugTime\\backend\\src\\drugtime\\modules\\consent\\adapters\\inbound\\deletion_http.py'> has no attribute 'get_settings'
+
+tests\integration\test_email_change_flow.py:58: AttributeError
+_ ERROR at setup of test_email_change_recovery_blocks_deletion_until_addresses_agree__AC2[db_rollback] _
+
+client = <starlette.testclient.TestClient object at 0x000001BC5A223460>
+make = Factory(db=<sqlalchemy.engine.base.Connection object at 0x000001BC538AD400>, _allergens=[])
+auth = <function _auth at 0x000001BC4C4B81A0>
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x000001BC56164A60>
+
+    @pytest.fixture
+    def flow(client, make, auth, monkeypatch):
+        uid = make.user()
+        old = f"{uid}@test.local"
+        new = f"new-{uid}@example.test"
+        provider = AuthProvider(old)
+        clock = SimpleNamespace(at=datetime(2026, 11, 11, 3, tzinfo=UTC))
+        outbox = []
+        settings = SimpleNamespace(
+            email_change_otp_hmac_key="email-" * 8,
+        )
+        monkeypatch.setattr(email_change_http, "SupabaseAuth", lambda: provider)
+        monkeypatch.setattr(deletion_http.identity, "verified_email", provider.verified_email)
+        for module in (email_change_http, deletion_http):
+            monkeypatch.setattr(module, "now", lambda: clock.at)
+>           monkeypatch.setattr(module, "get_settings", lambda: settings)
+E           AttributeError: <module 'drugtime.modules.consent.adapters.inbound.deletion_http' from 'D:\\Captone\\DrugTime\\backend\\src\\drugtime\\modules\\consent\\adapters\\inbound\\deletion_http.py'> has no attribute 'get_settings'
+
+tests\integration\test_email_change_flow.py:58: AttributeError
+_ ERROR at setup of test_email_change_holds_deletion_confirmation_until_old_otp_invalidated__AC2 _
+
+client = <starlette.testclient.TestClient object at 0x000001BC5A222690>
+make = Factory(db=<sqlalchemy.engine.base.Connection object at 0x000001BC538ACB90>, _allergens=[])
+auth = <function _auth at 0x000001BC4C4B81A0>
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x000001BC56165470>
+
+    @pytest.fixture
+    def flow(client, make, auth, monkeypatch):
+        uid = make.user()
+        old = f"{uid}@test.local"
+        new = f"new-{uid}@example.test"
+        provider = AuthProvider(old)
+        clock = SimpleNamespace(at=datetime(2026, 11, 11, 3, tzinfo=UTC))
+        outbox = []
+        settings = SimpleNamespace(
+            email_change_otp_hmac_key="email-" * 8,
+        )
+        monkeypatch.setattr(email_change_http, "SupabaseAuth", lambda: provider)
+        monkeypatch.setattr(deletion_http.identity, "verified_email", provider.verified_email)
+        for module in (email_change_http, deletion_http):
+            monkeypatch.setattr(module, "now", lambda: clock.at)
+>           monkeypatch.setattr(module, "get_settings", lambda: settings)
+E           AttributeError: <module 'drugtime.modules.consent.adapters.inbound.deletion_http' from 'D:\\Captone\\DrugTime\\backend\\src\\drugtime\\modules\\consent\\adapters\\inbound\\deletion_http.py'> has no attribute 'get_settings'
+
+tests\integration\test_email_change_flow.py:58: AttributeError
+================================== FAILURES ===================================
+__________ test_pending_queue_filters_orders_and_paginates__AC1_AC6 ___________
+
+client = <starlette.testclient.TestClient object at 0x000001BC57C94D10>
+make = Factory(db=<sqlalchemy.engine.base.Connection object at 0x000001BC542C74D0>, _allergens=[])
+admin_auth = (UUID('5b5961c6-3847-4fd9-a4f4-ae2db788d8ea'), {'Authorization': 'Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIi...IsInR5cCI6ImFkbWluX3dlYiIsImlhdCI6MTc5NzAwMTQwMiwiZXhwIjoxNzk3MDAyNjAyfQ.YxixB3DFQKzna4diygZkJEPKz0i-zkjB5ofwzu2bPPI'})
+create_request = <function create_request.<locals>.insert at 0x000001BC56B29FE0>
+
+    def test_pending_queue_filters_orders_and_paginates__AC1_AC6(
+        client, make, admin_auth, create_request
+    ):
+        _, headers = admin_auth
+        later = create_request(requested_at=SENT_AT + timedelta(hours=1))
+        patient = make.user(consents=())
+        first = create_request(user_id=patient)
+        second = create_request()
+        for status in ("da_duyet", "tu_choi", "hoan_tat"):
+            create_request(status)
+    
+        page = _page(client, headers, limit=2)
+>       assert page["total"] == 3
+E       assert 55 == 3
+
+tests\integration\test_admin_deletion_requests_api.py:77: AssertionError
+_______ test_pending_queue_reflects_committed_transition__AC2[da_duyet] _______
+
+client = <starlette.testclient.TestClient object at 0x000001BC56D616A0>
+db = <sqlalchemy.engine.base.Connection object at 0x000001BC56B0CC80>
+admin_auth = (UUID('65d5f8b6-3cf6-45bc-9c11-a3d371bffc0c'), {'Authorization': 'Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIi...IsInR5cCI6ImFkbWluX3dlYiIsImlhdCI6MTc5NzAwMTQwMywiZXhwIjoxNzk3MDAyNjAzfQ.fm92OU3AgRe8Tm2zQ1jSP9nX2qarXNixtlT73c3BZqk'})
+create_request = <function create_request.<locals>.insert at 0x000001BC55E3CEB0>
+status = 'da_duyet'
+
+    @pytest.mark.parametrize("status", ["da_duyet", "tu_choi"])
+    def test_pending_queue_reflects_committed_transition__AC2(
+        client, db, admin_auth, create_request, status
+    ):
+        admin_id, headers = admin_auth
+        request_id = create_request()
+>       assert [item["id"] for item in _page(client, headers)["items"]] == [request_id]
+E       assert [110, 37, 88, 13, 14, 15, ...] == [110]
+E         
+E         Left contains 19 more items, first extra item: 37
+E         Use -v to get more diff
+
+tests\integration\test_admin_deletion_requests_api.py:99: AssertionError
+_______ test_pending_queue_reflects_committed_transition__AC2[tu_choi] ________
+
+client = <starlette.testclient.TestClient object at 0x000001BC55DB0E20>
+db = <sqlalchemy.engine.base.Connection object at 0x000001BC56B0E7B0>
+admin_auth = (UUID('2d302f9b-7282-4fe4-b07a-4d70331fd376'), {'Authorization': 'Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIi...IsInR5cCI6ImFkbWluX3dlYiIsImlhdCI6MTc5NzAwMTQwMywiZXhwIjoxNzk3MDAyNjAzfQ._jFjDPdaB0NeQwLcIZpFr026rybJrOmWUUdX2Wi97lM'})
+create_request = <function create_request.<locals>.insert at 0x000001BC55E29010>
+status = 'tu_choi'
+
+    @pytest.mark.parametrize("status", ["da_duyet", "tu_choi"])
+    def test_pending_queue_reflects_committed_transition__AC2(
+        client, db, admin_auth, create_request, status
+    ):
+        admin_id, headers = admin_auth
+        request_id = create_request()
+>       assert [item["id"] for item in _page(client, headers)["items"]] == [request_id]
+E       assert [111, 37, 88, 13, 14, 15, ...] == [111]
+E         
+E         Left contains 19 more items, first extra item: 37
+E         Use -v to get more diff
+
+tests\integration\test_admin_deletion_requests_api.py:99: AssertionError
+_____ test_pending_queue_shows_recorded_deletion_but_not_withdrawal__AC3 ______
+
+client = <starlette.testclient.TestClient object at 0x000001BC57EAC490>
+db = <sqlalchemy.engine.base.Connection object at 0x000001BC57EC86E0>
+make = Factory(db=<sqlalchemy.engine.base.Connection object at 0x000001BC57EC86E0>, _allergens=[])
+auth = <function _auth at 0x000001BC4C4B81A0>
+admin_auth = (UUID('3400a97d-b1f6-4f76-9b33-0cd02516339f'), {'Authorization': 'Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIi...IsInR5cCI6ImFkbWluX3dlYiIsImlhdCI6MTc5NzAwMTQwMywiZXhwIjoxNzk3MDAyNjAzfQ.ObEvIladtXfjMmIKJ2MW7oDru35Zg9FhFXXO13z0WNI'})
+create_request = <function create_request.<locals>.insert at 0x000001BC57ED52D0>
+
+    def test_pending_queue_shows_recorded_deletion_but_not_withdrawal__AC3(
+        client, db, make, auth, admin_auth, create_request
+    ):
+        _, headers = admin_auth
+        patient = make.user(consents=("ai_meal",))
+        before = _page(client, headers)
+        withdrawn = client.post("/consents/ai_meal/withdraw", headers=auth(patient))
+        assert withdrawn.status_code == 200, withdrawn.text
+        assert _page(client, headers) == before
+    
+        recorded_at = db.execute(text("SELECT clock_timestamp()")).scalar_one()
+        request_id = create_request(user_id=patient, requested_at=recorded_at)
+        page = _page(client, headers)
+        checked_at = db.execute(text("SELECT clock_timestamp()")).scalar_one()
+        assert page["total"] == before["total"] + 1
+>       assert request_id in {item["id"] for item in page["items"]}
+E       assert 112 in {13, 14, 15, 16, 17, 18, ...}
+
+tests\integration\test_admin_deletion_requests_api.py:136: AssertionError
+------------------------------ Captured log call ------------------------------
+WARNING  drugtime.modules.ai_meal.adapters.outbound.redis_meal_cache:redis_meal_cache.py:144 ai_meal cache_invalidate_failed error=TimeoutError
+_________________ test_pending_queue_accepts_query_boundaries _________________
+
+client = <starlette.testclient.TestClient object at 0x000001BC583397B0>
+admin_auth = (UUID('0a7d7596-2dfb-4418-bcee-1f014afd8119'), {'Authorization': 'Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIi...IsInR5cCI6ImFkbWluX3dlYiIsImlhdCI6MTc5NzAwMTQwNCwiZXhwIjoxNzk3MDAyNjA0fQ.IFFWHrMICkJfkAtR5mnFK8QhwC01iiKqJV_XicnFtzo'})
+create_request = <function create_request.<locals>.insert at 0x000001BC58331B10>
+
+    def test_pending_queue_accepts_query_boundaries(client, admin_auth, create_request):
+        _, headers = admin_auth
+        create_request()
+        assert len(_page(client, headers, skip=0, limit=1)["items"]) == 1
+>       assert _page(client, headers, skip=1, limit=100) == {"items": [], "total": 1}
+E       AssertionError: assert {'items': [{'..., 'total': 53} == {'items': [], 'total': 1}
+E         
+E         Differing items:
+E         {'total': 53} != {'total': 1}
+E         {'items': [{'id': 37, 'user_id': 'd7fde179-c79d-4ebe-8e69-aeeae6d01847', 'requested_at': '2026-11-09T21:21:29.843517+0...id': '983b8659-fd84-4573-a72e-2b7bf53f91c5', 'requested_at': '2026-11-11T10:00:00+07:00', 'status': 'cho_duyet'}, ...]} != {'items': []}
+E         Use -v to get more diff
+
+tests\integration\test_admin_deletion_requests_api.py:221: AssertionError
+__ test_integration_missed_dose_alert_dispatch_and_inbox_fetch__AC1_AC2_AC6 ___
+
+client_as = <function client_as.<locals>.factory at 0x000001BC5822C040>
+admin_engine = Engine(postgresql+psycopg://postgres:***@127.0.0.1:54322/postgres)
+
+    def test_integration_missed_dose_alert_dispatch_and_inbox_fetch__AC1_AC2_AC6(client_as, admin_engine):
+        """AC1/AC2/AC6: Dispatch c\u1ea3nh b\xe1o b\u1ecf l\u1ee1 v\xe0o notifications v\xe0 ng\u01b0\u1eddi th\xe2n \u0111\u1ecdc qua GET /notifications."""
+        patient_id, caregiver_id = _seed_patient_caregiver_pair(admin_engine, caregiver_platform="android")
+        dose_log_id = 998877
+        scheduled_at = datetime(2026, 10, 19, 8, tzinfo=ZoneInfo("Asia/Ho_Chi_Minh"))
+    
+        notifications = SqlNotifications()
+        with _admin_uow(admin_engine) as uow:
+            nid = notifications.create_missed_alert(
+                uow,
+                recipient_id=caregiver_id,
+                patient_id=patient_id,
+                dedupe_key=dedupe_key(dose_log_id, caregiver_id),
+                content="B\xe1c Nguy\u1ec5n V\u0103n B\u1ec7nh Nh\xe2n ch\u01b0a ghi nh\u1eadn li\u1ec1u thu\u1ed1c \u0111\xfang gi\u1edd",
+                medication_name="Integration medicine",
+                scheduled_at=scheduled_at,
+            )
+            assert nid is not None
+    
+        # Ng\u01b0\u1eddi th\xe2n g\u1ecdi GET /notifications
+        client = client_as(caregiver_id)
+        resp = client.get("/notifications")
+>       assert resp.status_code == 200
+E       assert 401 == 200
+E        +  where 401 = <Response [401 Unauthorized]>.status_code
+
+tests\integration\test_alert_dispatch_api.py:147: AssertionError
+___________ test_integration_patch_notification_marks_as_read__AC7 ____________
+
+client_as = <function client_as.<locals>.factory at 0x000001BC579AB1C0>
+admin_engine = Engine(postgresql+psycopg://postgres:***@127.0.0.1:54322/postgres)
+
+    def test_integration_patch_notification_marks_as_read__AC7(client_as, admin_engine):
+        """AC7: PATCH /notifications/{id} c\u1eadp nh\u1eadt is_read=true."""
+        patient_id, caregiver_id = _seed_patient_caregiver_pair(admin_engine)
+        dose_log_id = 998878
+        scheduled_at = datetime(2026, 10, 19, 9, tzinfo=ZoneInfo("Asia/Ho_Chi_Minh"))
+    
+        notifications = SqlNotifications()
+        with _admin_uow(admin_engine) as uow:
+            nid = notifications.create_missed_alert(
+                uow,
+                recipient_id=caregiver_id,
+                patient_id=patient_id,
+                dedupe_key=dedupe_key(dose_log_id, caregiver_id),
+                content="C\u1ea3nh b\xe1o ki\u1ec3m tra",
+                medication_name="Integration medicine",
+                scheduled_at=scheduled_at,
+            )
+            assert nid is not None
+    
+        client = client_as(caregiver_id)
+        patch_resp = client.patch(f"/notifications/{nid}", json={"is_read": True})
+>       assert patch_resp.status_code == 200
+E       assert 401 == 200
+E        +  where 401 = <Response [401 Unauthorized]>.status_code
+
+tests\integration\test_alert_dispatch_api.py:191: AssertionError
+________________ test_integration_alert_timing_and_naming_flow ________________
+
+client_as = <function client_as.<locals>.factory at 0x000001BC5704B1C0>
+admin_engine = Engine(postgresql+psycopg://postgres:***@127.0.0.1:54322/postgres)
+
+    def test_integration_alert_timing_and_naming_flow(client_as, admin_engine):
+        """AC8 / QD-25 / NFR05: \u0110o th\u1eddi gian dispatch v\xe0 truy v\u1ea5n tr\xean Postgres th\u1eadt < 2s, ki\u1ec3m tra t\xean b\u1ec7nh nh\xe2n."""
+        patient_id, caregiver_id = _seed_patient_caregiver_pair(admin_engine, caregiver_platform="android")
+        dose_log_id = 998879
+        scheduled_at = datetime(2026, 10, 19, 10, tzinfo=ZoneInfo("Asia/Ho_Chi_Minh"))
+    
+        start_time = perf_counter()
+    
+        notifications = SqlNotifications()
+        with _admin_uow(admin_engine) as uow:
+            nid = notifications.create_missed_alert(
+                uow,
+                recipient_id=caregiver_id,
+                patient_id=patient_id,
+                dedupe_key=dedupe_key(dose_log_id, caregiver_id),
+                content="B\xe1c Nguy\u1ec5n V\u0103n B\u1ec7nh Nh\xe2n ch\u01b0a ghi nh\u1eadn li\u1ec1u thu\u1ed1c \u0111\xfang gi\u1edd",
+                medication_name="Integration medicine",
+                scheduled_at=scheduled_at,
+            )
+            assert nid is not None
+    
+        client = client_as(caregiver_id)
+        resp = client.get("/notifications")
+>       assert resp.status_code == 200
+E       assert 401 == 200
+E        +  where 401 = <Response [401 Unauthorized]>.status_code
+
+tests\integration\test_alert_dispatch_api.py:223: AssertionError
+___________ test_admin_role_revocation_applies_on_next_request__AC8 ___________
+
+client = <starlette.testclient.TestClient object at 0x000001BC55870C00>
+db = <sqlalchemy.engine.base.Connection object at 0x000001BC542C5130>
+make = Factory(db=<sqlalchemy.engine.base.Connection object at 0x000001BC542C5130>, _allergens=[])
+auth = <function _auth at 0x000001BC4C4B81A0>
+
+    def test_admin_role_revocation_applies_on_next_request__AC8(client, db, make, auth):
+        admin = make.user(admin=True)
+        headers = auth(admin)
+>       assert client.get("/admin/catalog/sync-runs", headers=headers).status_code == 200
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests\integration\test_catalog_sync_history.py:85: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+.venv\Lib\site-packages\httpx\_client.py:1053: in get
+    return self.request(
+.venv\Lib\site-packages\starlette\testclient.py:518: in request
+    return super().request(
+.venv\Lib\site-packages\httpx\_client.py:825: in request
+    return self.send(request, auth=auth, follow_redirects=follow_redirects)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+.venv\Lib\site-packages\httpx\_client.py:928: in send
+    raise exc
+.venv\Lib\site-packages\httpx\_client.py:922: in send
+    response.read()
+.venv\Lib\site-packages\httpx\_models.py:881: in read
+    self._content = b"".join(self.iter_bytes())
+                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+.venv\Lib\site-packages\httpx\_models.py:897: in iter_bytes
+    for raw_bytes in self.iter_raw():
+                     ^^^^^^^^^^^^^^^
+.venv\Lib\site-packages\httpx\_models.py:951: in iter_raw
+    for raw_stream_bytes in self.stream:
+                            ^^^^^^^^^^^
+.venv\Lib\site-packages\httpx\_client.py:153: in __iter__
+    for chunk in self._stream:
+                 ^^^^^^^^^^^^
+.venv\Lib\site-packages\starlette\testclient.py:384: in iter_body
+    exit_stack.close()
+C:\Users\VietD\AppData\Local\Programs\Python\Python314\Lib\contextlib.py:627: in close
+    self.__exit__(None, None, None)
+C:\Users\VietD\AppData\Local\Programs\Python\Python314\Lib\contextlib.py:619: in __exit__
+    raise exc
+C:\Users\VietD\AppData\Local\Programs\Python\Python314\Lib\contextlib.py:604: in __exit__
+    if cb(*exc_details):
+       ^^^^^^^^^^^^^^^^
+.venv\Lib\site-packages\starlette\testclient.py:399: in close_app
+    raise exception
+.venv\Lib\site-packages\anyio\from_thread.py:272: in _call_func
+    retval = await retval_or_awaitable
+             ^^^^^^^^^^^^^^^^^^^^^^^^^
+.venv\Lib\site-packages\starlette\testclient.py:366: in run_app
+    await self.app(scope, receive, send)
+.venv\Lib\site-packages\fastapi\applications.py:1194: in __call__
+    await super().__call__(scope, receive, send)
+.venv\Lib\site-packages\starlette\applications.py:96: in __call__
+    await self.middleware_stack(scope, receive, send)
+.venv\Lib\site-packages\starlette\middleware\errors.py:186: in __call__
+    raise exc
+.venv\Lib\site-packages\starlette\middleware\errors.py:164: in __call__
+    await self.app(scope, receive, _send)
+.venv\Lib\site-packages\fastapi\telemetry\_asgi.py:151: in __call__
+    await self.app(scope, receive, send)
+.venv\Lib\site-packages\starlette\middleware\base.py:203: in __call__
+    response = await self.dispatch_func(request, call_next)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+src\drugtime\main.py:129: in sensitive_no_store
+    return await call_next(request)
+           ^^^^^^^^^^^^^^^^^^^^^^^^
+.venv\Lib\site-packages\starlette\middleware\base.py:179: in call_next
+    raise app_exc from app_exc.__cause__ or app_exc.__context__
+.venv\Lib\site-packages\starlette\middleware\base.py:149: in coro
+    await self.app(scope, receive_or_disconnect, send_no_error)
+.venv\Lib\site-packages\starlette\middleware\exceptions.py:63: in __call__
+    await wrap_app_handling_exceptions(self.app, conn)(scope, receive, send)
+.venv\Lib\site-packages\starlette\_exception_handler.py:53: in wrapped_app
+    raise exc
+.venv\Lib\site-packages\starlette\_exception_handler.py:42: in wrapped_app
+    await app(scope, receive, sender)
+.venv\Lib\site-packages\fastapi\middleware\asyncexitstack.py:18: in __call__
+    await self.app(scope, receive, send)
+.venv\Lib\site-packages\starlette\routing.py:683: in __call__
+    await self.middleware_stack(scope, receive, send)
+.venv\Lib\site-packages\fastapi\routing.py:2811: in app
+    await route.handle(scope, receive, send)
+.venv\Lib\site-packages\fastapi\routing.py:1839: in handle
+    await self.original_router.handle(scope, receive, send)
+.venv\Lib\site-packages\fastapi\routing.py:2894: in handle
+    await included_router._handle_selected(scope, receive, send)
+.venv\Lib\site-packages\fastapi\routing.py:1850: in _handle_selected
+    await route.handle(scope, receive, send)
+.venv\Lib\site-packages\fastapi\routing.py:1839: in handle
+    await self.original_router.handle(scope, receive, send)
+.venv\Lib\site-packages\fastapi\routing.py:2894: in handle
+    await included_router._handle_selected(scope, receive, send)
+.venv\Lib\site-packages\fastapi\routing.py:1865: in _handle_selected
+    await original_route.handle(scope, receive, send)
+.venv\Lib\site-packages\fastapi\routing.py:1328: in handle
+    await effective_context.app(scope, receive, send)
+.venv\Lib\site-packages\fastapi\routing.py:166: in app
+    await wrap_app_handling_exceptions(app, request)(scope, receive, send)
+.venv\Lib\site-packages\starlette\_exception_handler.py:53: in wrapped_app
+    raise exc
+.venv\Lib\site-packages\starlette\_exception_handler.py:42: in wrapped_app
+    await app(scope, receive, sender)
+.venv\Lib\site-packages\fastapi\routing.py:152: in app
+    response = await f(request)
+               ^^^^^^^^^^^^^^^^
+.venv\Lib\site-packages\fastapi\routing.py:745: in app
+    raw_response = await run_endpoint_function(
+.venv\Lib\site-packages\fastapi\routing.py:374: in run_endpoint_function
+    return await run_in_threadpool(
+.venv\Lib\site-packages\starlette\concurrency.py:34: in run_in_threadpool
+    return await anyio.to_thread.run_sync(func)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+.venv\Lib\site-packages\anyio\to_thread.py:65: in run_sync
+    return await get_async_backend().run_sync_in_worker_thread(
+.venv\Lib\site-packages\anyio\_backends\_asyncio.py:2779: in run_sync_in_worker_thread
+    return await future
+           ^^^^^^^^^^^^
+.venv\Lib\site-packages\anyio\_backends\_asyncio.py:1124: in run
+    result = context.run(func, *args)
+             ^^^^^^^^^^^^^^^^^^^^^^^^
+.venv\Lib\site-packages\fastapi\telemetry\_api.py:244: in _run_sync_endpoint
+    return function(**arguments)
+           ^^^^^^^^^^^^^^^^^^^^^
+src\drugtime\modules\catalog\adapters\inbound\http.py:128: in get_catalog_sync_runs
+    page = list_sync_runs(
+src\drugtime\modules\catalog\application\list_sync_runs.py:34: in list_sync_runs
+    return reader.list_runs(uow, source=source, status=status, limit=limit, offset=offset)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+src\drugtime\modules\catalog\adapters\outbound\sql_sync_runs.py:62: in list_runs
+    items = [_run(row) for row in rows]
+             ^^^^^^^^^
+src\drugtime\modules\catalog\adapters\outbound\sql_sync_runs.py:121: in _run
+    source=CatalogSyncSource(row.source),
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+C:\Users\VietD\AppData\Local\Programs\Python\Python314\Lib\enum.py:708: in __call__
+    return cls.__new__(cls, value)
+           ^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+cls = <enum 'CatalogSyncSource'>, value = 'qd_5948'
+
+    def __new__(cls, value):
+        # all enum instances are actually created during class construction
+        # without calling this method; this method is called by the metaclass'
+        # __call__ (i.e. Color(3) ), and by pickle
+        if type(value) is cls:
+            # For lookups like Color(Color.RED)
+            return value
+        # by-value search for a matching enum member
+        # see if it's in the reverse mapping (for hashable values)
+        try:
+            return cls._value2member_map_[value]
+        except KeyError:
+            # Not found, no need to do long O(n) search
+            pass
+        except TypeError:
+            # not there, now do long search -- O(n) behavior
+            for name, unhashable_values in cls._unhashable_values_map_.items():
+                if value in unhashable_values:
+                    return cls[name]
+            for name, member in cls._member_map_.items():
+                if value == member._value_:
+                    return cls[name]
+        # still not found -- verify that members exist, in-case somebody got here mistakenly
+        # (such as via super when trying to override __new__)
+        if not cls._member_map_:
+            if getattr(cls, '_%s__in_progress' % cls.__name__, False):
+                raise TypeError('do not use `super().__new__; call the appropriate __new__ directly') from None
+            raise TypeError("%r has no members defined" % cls)
+        #
+        # still not found -- try _missing_ hook
+        try:
+            exc = None
+            result = cls._missing_(value)
+        except Exception as e:
+            exc = e
+            result = None
+        try:
+            if isinstance(result, cls):
+                return result
+            elif (
+                    Flag is not None and issubclass(cls, Flag)
+                    and cls._boundary_ is EJECT and isinstance(result, int)
+                ):
+                return result
+            else:
+                ve_exc = ValueError("%r is not a valid %s" % (value, cls.__qualname__))
+                if result is None and exc is None:
+>                   raise ve_exc
+E                   ValueError: 'qd_5948' is not a valid CatalogSyncSource
+
+C:\Users\VietD\AppData\Local\Programs\Python\Python314\Lib\enum.py:1193: ValueError
+_____________ test_invalid_otp_cannot_create_request__AC2[short] ______________
+
+variant = 'short'
+deletion_api = namespace(issue=<function deletion_api.<locals>.issue at 0x000001BC566F3E20>, confirm=<function deletion_api.<locals>....b-3728-40ee-8483-4156991e6f28@example.test'}, outbox=[('866620eb-3728-40ee-8483-4156991e6f28@example.test', '012345')])
+make = Factory(db=<sqlalchemy.engine.base.Connection object at 0x000001BC542C59A0>, _allergens=[])
+db = <sqlalchemy.engine.base.Connection object at 0x000001BC542C59A0>
+
+    @pytest.mark.parametrize("variant", ["short", "long", "unicode", "wrong", "expired", "replaced"])
+    def test_invalid_otp_cannot_create_request__AC2(variant, deletion_api, make, db):
+        uid = make.user()
+        payload = deletion_api.issue(uid)
+        if variant in {"short", "long", "unicode"}:
+            payload["otp"] = {"short": "12345", "long": "1234567", "unicode": "\uff11\uff12\uff13\uff14\uff15\uff16"}[variant]
+        if variant == "wrong":
+            payload["otp"] = f"{(int(payload['otp']) + 1) % 1_000_000:06d}"
+        if variant == "expired":
+            deletion_api.clock.at += timedelta(minutes=5)
+        if variant == "replaced":
+            deletion_api.clock.at += timedelta(minutes=1)
+            deletion_api.issue(uid)
+        r = deletion_api.confirm(uid, payload)
+        assert r.status_code == 422 and not rows(db, uid)
+        detail = r.json()["detail"]
+        if variant in {"short", "long", "unicode"}:
+>           assert isinstance(detail, list) and payload["otp"] not in r.text
+E           AssertionError: assert (False)
+E            +  where False = isinstance('deletion_otp_invalid', list)
+
+tests\integration\test_deletion_creation_flow.py:134: AssertionError
+______________ test_invalid_otp_cannot_create_request__AC2[long] ______________
+
+variant = 'long'
+deletion_api = namespace(issue=<function deletion_api.<locals>.issue at 0x000001BC59BD9850>, confirm=<function deletion_api.<locals>....a-0884-4fbb-9196-b0d400a27390@example.test'}, outbox=[('e0382b2a-0884-4fbb-9196-b0d400a27390@example.test', '012345')])
+make = Factory(db=<sqlalchemy.engine.base.Connection object at 0x000001BC56747A70>, _allergens=[])
+db = <sqlalchemy.engine.base.Connection object at 0x000001BC56747A70>
+
+    @pytest.mark.parametrize("variant", ["short", "long", "unicode", "wrong", "expired", "replaced"])
+    def test_invalid_otp_cannot_create_request__AC2(variant, deletion_api, make, db):
+        uid = make.user()
+        payload = deletion_api.issue(uid)
+        if variant in {"short", "long", "unicode"}:
+            payload["otp"] = {"short": "12345", "long": "1234567", "unicode": "\uff11\uff12\uff13\uff14\uff15\uff16"}[variant]
+        if variant == "wrong":
+            payload["otp"] = f"{(int(payload['otp']) + 1) % 1_000_000:06d}"
+        if variant == "expired":
+            deletion_api.clock.at += timedelta(minutes=5)
+        if variant == "replaced":
+            deletion_api.clock.at += timedelta(minutes=1)
+            deletion_api.issue(uid)
+        r = deletion_api.confirm(uid, payload)
+        assert r.status_code == 422 and not rows(db, uid)
+        detail = r.json()["detail"]
+        if variant in {"short", "long", "unicode"}:
+>           assert isinstance(detail, list) and payload["otp"] not in r.text
+E           AssertionError: assert (False)
+E            +  where False = isinstance('deletion_otp_invalid', list)
+
+tests\integration\test_deletion_creation_flow.py:134: AssertionError
+____________ test_invalid_otp_cannot_create_request__AC2[unicode] _____________
+
+variant = 'unicode'
+deletion_api = namespace(issue=<function deletion_api.<locals>.issue at 0x000001BC59C1B1C0>, confirm=<function deletion_api.<locals>....6-f9a6-44e4-b70e-e3bc5da01a69@example.test'}, outbox=[('cb992ef6-f9a6-44e4-b70e-e3bc5da01a69@example.test', '012345')])
+make = Factory(db=<sqlalchemy.engine.base.Connection object at 0x000001BC59BE4E60>, _allergens=[])
+db = <sqlalchemy.engine.base.Connection object at 0x000001BC59BE4E60>
+
+    @pytest.mark.parametrize("variant", ["short", "long", "unicode", "wrong", "expired", "replaced"])
+    def test_invalid_otp_cannot_create_request__AC2(variant, deletion_api, make, db):
+        uid = make.user()
+        payload = deletion_api.issue(uid)
+        if variant in {"short", "long", "unicode"}:
+            payload["otp"] = {"short": "12345", "long": "1234567", "unicode": "\uff11\uff12\uff13\uff14\uff15\uff16"}[variant]
+        if variant == "wrong":
+            payload["otp"] = f"{(int(payload['otp']) + 1) % 1_000_000:06d}"
+        if variant == "expired":
+            deletion_api.clock.at += timedelta(minutes=5)
+        if variant == "replaced":
+            deletion_api.clock.at += timedelta(minutes=1)
+            deletion_api.issue(uid)
+        r = deletion_api.confirm(uid, payload)
+        assert r.status_code == 422 and not rows(db, uid)
+        detail = r.json()["detail"]
+        if variant in {"short", "long", "unicode"}:
+>           assert isinstance(detail, list) and payload["otp"] not in r.text
+E           AssertionError: assert (False)
+E            +  where False = isinstance('deletion_otp_invalid', list)
+
+tests\integration\test_deletion_creation_flow.py:134: AssertionError
+____ test_deadline_handoff_keeps_request_out_of_legacy_worker__AC8[-1-200] ____
+
+offset_seconds = -1, expected = 200
+deletion_api = namespace(issue=<function deletion_api.<locals>.issue at 0x000001BC59F5A560>, confirm=<function deletion_api.<locals>....3615-41f6-8ef9-ddebfad79efa@example.test', '012345'), ('5460b0bd-3615-41f6-8ef9-ddebfad79efa@example.test', '012345')])
+make = Factory(db=<sqlalchemy.engine.base.Connection object at 0x000001BC542C7E30>, _allergens=[])
+db = <sqlalchemy.engine.base.Connection object at 0x000001BC542C7E30>
+
+    @pytest.mark.parametrize("offset_seconds,expected", [(-1, 200), (0, 409), (1, 409)])
+    def test_deadline_handoff_keeps_request_out_of_legacy_worker__AC8(
+        offset_seconds, expected, deletion_api, make, db
+    ):
+        uid = make.user()
+        assert deletion_api.confirm(uid, deletion_api.issue(uid)).status_code == 201
+        (row,) = rows(db, uid)
+        deletion_api.clock.at = row["scheduled_deletion_at"] + timedelta(seconds=offset_seconds)
+        retry = deletion_api.confirm(uid, deletion_api.issue(uid))
+        assert retry.status_code == expected, retry.text
+        if expected == 409:
+            assert retry.json() == {"detail": "deletion_request_due"}
+        assert rows(db, uid)[0]["scheduled_deletion_at"] == row["scheduled_deletion_at"]
+        with unit_of_work() as uow:
+>           assert row["id"] not in SqlDeletionRequests().approved_ids(uow)
+E           assert 119 not in [37, 88, 15, 16, 17, 18, ...]
+E            +  where [37, 88, 15, 16, 17, 18, ...] = approved_ids(<drugtime.shared.db.SqlUnitOfWork object at 0x000001BC5955E7B0>)
+E            +    where approved_ids = <drugtime.modules.consent.adapters.outbound.sql_consent.SqlDeletionRequests object at 0x000001BC59DDE0B0>.approved_ids
+E            +      where <drugtime.modules.consent.adapters.outbound.sql_consent.SqlDeletionRequests object at 0x000001BC59DDE0B0> = SqlDeletionRequests()
+
+tests\integration\test_deletion_creation_flow.py:219: AssertionError
+____ test_deadline_handoff_keeps_request_out_of_legacy_worker__AC8[0-409] _____
+
+offset_seconds = 0, expected = 409
+deletion_api = namespace(issue=<function deletion_api.<locals>.issue at 0x000001BC5A07EE50>, confirm=<function deletion_api.<locals>....bf78-45b0-a12b-17fda3e07dc1@example.test', '012345'), ('e732e26d-bf78-45b0-a12b-17fda3e07dc1@example.test', '012345')])
+make = Factory(db=<sqlalchemy.engine.base.Connection object at 0x000001BC56746990>, _allergens=[])
+db = <sqlalchemy.engine.base.Connection object at 0x000001BC56746990>
+
+    @pytest.mark.parametrize("offset_seconds,expected", [(-1, 200), (0, 409), (1, 409)])
+    def test_deadline_handoff_keeps_request_out_of_legacy_worker__AC8(
+        offset_seconds, expected, deletion_api, make, db
+    ):
+        uid = make.user()
+        assert deletion_api.confirm(uid, deletion_api.issue(uid)).status_code == 201
+        (row,) = rows(db, uid)
+        deletion_api.clock.at = row["scheduled_deletion_at"] + timedelta(seconds=offset_seconds)
+        retry = deletion_api.confirm(uid, deletion_api.issue(uid))
+        assert retry.status_code == expected, retry.text
+        if expected == 409:
+            assert retry.json() == {"detail": "deletion_request_due"}
+        assert rows(db, uid)[0]["scheduled_deletion_at"] == row["scheduled_deletion_at"]
+        with unit_of_work() as uow:
+>           assert row["id"] not in SqlDeletionRequests().approved_ids(uow)
+E           assert 120 not in [37, 88, 15, 16, 17, 18, ...]
+E            +  where [37, 88, 15, 16, 17, 18, ...] = approved_ids(<drugtime.shared.db.SqlUnitOfWork object at 0x000001BC5A073950>)
+E            +    where approved_ids = <drugtime.modules.consent.adapters.outbound.sql_consent.SqlDeletionRequests object at 0x000001BC583E9470>.approved_ids
+E            +      where <drugtime.modules.consent.adapters.outbound.sql_consent.SqlDeletionRequests object at 0x000001BC583E9470> = SqlDeletionRequests()
+
+tests\integration\test_deletion_creation_flow.py:219: AssertionError
+____ test_deadline_handoff_keeps_request_out_of_legacy_worker__AC8[1-409] _____
+
+offset_seconds = 1, expected = 409
+deletion_api = namespace(issue=<function deletion_api.<locals>.issue at 0x000001BC56718BF0>, confirm=<function deletion_api.<locals>....8ee7-4b75-a3fa-88656f687258@example.test', '012345'), ('cb6ca285-8ee7-4b75-a3fa-88656f687258@example.test', '012345')])
+make = Factory(db=<sqlalchemy.engine.base.Connection object at 0x000001BC57ECA990>, _allergens=[])
+db = <sqlalchemy.engine.base.Connection object at 0x000001BC57ECA990>
+
+    @pytest.mark.parametrize("offset_seconds,expected", [(-1, 200), (0, 409), (1, 409)])
+    def test_deadline_handoff_keeps_request_out_of_legacy_worker__AC8(
+        offset_seconds, expected, deletion_api, make, db
+    ):
+        uid = make.user()
+        assert deletion_api.confirm(uid, deletion_api.issue(uid)).status_code == 201
+        (row,) = rows(db, uid)
+        deletion_api.clock.at = row["scheduled_deletion_at"] + timedelta(seconds=offset_seconds)
+        retry = deletion_api.confirm(uid, deletion_api.issue(uid))
+        assert retry.status_code == expected, retry.text
+        if expected == 409:
+            assert retry.json() == {"detail": "deletion_request_due"}
+        assert rows(db, uid)[0]["scheduled_deletion_at"] == row["scheduled_deletion_at"]
+        with unit_of_work() as uow:
+>           assert row["id"] not in SqlDeletionRequests().approved_ids(uow)
+E           assert 121 not in [37, 88, 15, 16, 17, 18, ...]
+E            +  where [37, 88, 15, 16, 17, 18, ...] = approved_ids(<drugtime.shared.db.SqlUnitOfWork object at 0x000001BC575BE930>)
+E            +    where approved_ids = <drugtime.modules.consent.adapters.outbound.sql_consent.SqlDeletionRequests object at 0x000001BC579982C0>.approved_ids
+E            +      where <drugtime.modules.consent.adapters.outbound.sql_consent.SqlDeletionRequests object at 0x000001BC579982C0> = SqlDeletionRequests()
+
+tests\integration\test_deletion_creation_flow.py:219: AssertionError
+_ test_verify_create_lookup_cancel_replay_and_no_access_resurrection[consent] _
+
+client = <starlette.testclient.TestClient object at 0x000001BC57EDE9C0>
+auth = <function _auth at 0x000001BC4C4B81A0>
+deletion_api = namespace(issue=<function deletion_api.<locals>.issue at 0x000001BC55793E20>, confirm=<function deletion_api.<locals>....2-b8ad-44d3-b849-c159709e8289@example.test'}, outbox=[('aa7015d2-b8ad-44d3-b849-c159709e8289@example.test', '012345')])
+make = Factory(db=<sqlalchemy.engine.base.Connection object at 0x000001BC57CCDE50>, _allergens=[])
+db = <sqlalchemy.engine.base.Connection object at 0x000001BC57CCDE50>
+withdraw = 'consent'
+
+    @pytest.mark.parametrize("withdraw", ["consent", "link"])
+    def test_verify_create_lookup_cancel_replay_and_no_access_resurrection(
+        client, auth, deletion_api, make, db, withdraw
+    ):
+        uid = make.user()
+        family = make.family_of(uid)
+        path = f"/patients/{uid}/schedules"
+        assert client.get(path, headers=auth(family)).status_code == 200
+        proof = deletion_api.issue(uid)
+        assert client.post(BASE + "/otp/verify", headers=auth(uid), json=proof).status_code == 204
+        assert client.get(BASE + "/current", headers=auth(uid)).json() is None
+        created = deletion_api.confirm(uid, proof)
+        assert created.status_code == 201
+        assert client.get(path, headers=auth(family)).status_code == 403
+        assert make.access_logs(uid)[-1]["result"] == "denied"
+        for _ in range(2):
+            lookup = client.get(BASE + "/current", headers=auth(uid))
+            assert lookup.json() == created.json()
+            assert lookup.headers["cache-control"] == "no-store"
+        if withdraw == "consent":
+            make.revoke_consent(uid, "family_sharing")
+        else:
+            db.execute(
+                text(
+                    "UPDATE caregiver_links SET status='revoked', sharing_enabled=false, "
+                    "revoked_at=clock_timestamp() WHERE patient_user_id=:p AND family_user_id=:f"
+                ),
+                {"p": uid, "f": family},
+            )
+        for _ in range(2):
+            response = client.post(BASE + "/current/cancel", headers=auth(uid))
+>           assert response.status_code == 204 and response.headers["cache-control"] == "no-store"
+E           assert (409 == 204)
+E            +  where 409 = <Response [409 Conflict]>.status_code
+
+tests\integration\test_deletion_lifecycle.py:53: AssertionError
+__ test_verify_create_lookup_cancel_replay_and_no_access_resurrection[link] ___
+
+client = <starlette.testclient.TestClient object at 0x000001BC5596AAD0>
+auth = <function _auth at 0x000001BC4C4B81A0>
+deletion_api = namespace(issue=<function deletion_api.<locals>.issue at 0x000001BC5664DBC0>, confirm=<function deletion_api.<locals>....a-98c7-4867-9c99-5e1fc8e6c070@example.test'}, outbox=[('32bb9a3a-98c7-4867-9c99-5e1fc8e6c070@example.test', '012345')])
+make = Factory(db=<sqlalchemy.engine.base.Connection object at 0x000001BC538CB7A0>, _allergens=[])
+db = <sqlalchemy.engine.base.Connection object at 0x000001BC538CB7A0>
+withdraw = 'link'
+
+    @pytest.mark.parametrize("withdraw", ["consent", "link"])
+    def test_verify_create_lookup_cancel_replay_and_no_access_resurrection(
+        client, auth, deletion_api, make, db, withdraw
+    ):
+        uid = make.user()
+        family = make.family_of(uid)
+        path = f"/patients/{uid}/schedules"
+        assert client.get(path, headers=auth(family)).status_code == 200
+        proof = deletion_api.issue(uid)
+        assert client.post(BASE + "/otp/verify", headers=auth(uid), json=proof).status_code == 204
+        assert client.get(BASE + "/current", headers=auth(uid)).json() is None
+        created = deletion_api.confirm(uid, proof)
+        assert created.status_code == 201
+        assert client.get(path, headers=auth(family)).status_code == 403
+        assert make.access_logs(uid)[-1]["result"] == "denied"
+        for _ in range(2):
+            lookup = client.get(BASE + "/current", headers=auth(uid))
+            assert lookup.json() == created.json()
+            assert lookup.headers["cache-control"] == "no-store"
+        if withdraw == "consent":
+            make.revoke_consent(uid, "family_sharing")
+        else:
+            db.execute(
+                text(
+                    "UPDATE caregiver_links SET status='revoked', sharing_enabled=false, "
+                    "revoked_at=clock_timestamp() WHERE patient_user_id=:p AND family_user_id=:f"
+                ),
+                {"p": uid, "f": family},
+            )
+        for _ in range(2):
+            response = client.post(BASE + "/current/cancel", headers=auth(uid))
+>           assert response.status_code == 204 and response.headers["cache-control"] == "no-store"
+E           assert (409 == 204)
+E            +  where 409 = <Response [409 Conflict]>.status_code
+
+tests\integration\test_deletion_lifecycle.py:53: AssertionError
+_______________ test_cancel_restores_only_existing_valid_access _______________
+
+client = <starlette.testclient.TestClient object at 0x000001BC57189480>
+auth = <function _auth at 0x000001BC4C4B81A0>
+deletion_api = namespace(issue=<function deletion_api.<locals>.issue at 0x000001BC57E52E50>, confirm=<function deletion_api.<locals>....0-4d6c-4c62-9c39-bde412e143ef@example.test'}, outbox=[('de28ed60-4d6c-4c62-9c39-bde412e143ef@example.test', '012345')])
+make = Factory(db=<sqlalchemy.engine.base.Connection object at 0x000001BC5392D4F0>, _allergens=[])
+
+    def test_cancel_restores_only_existing_valid_access(client, auth, deletion_api, make):
+        uid = make.user()
+        family = make.family_of(uid)
+        path = f"/patients/{uid}/schedules"
+        deletion_api.confirm(uid, deletion_api.issue(uid))
+        assert client.get(path, headers=auth(family)).status_code == 403
+>       assert client.post(BASE + "/current/cancel", headers=auth(uid)).status_code == 204
+E       AssertionError: assert 409 == 204
+E        +  where 409 = <Response [409 Conflict]>.status_code
+E        +    where <Response [409 Conflict]> = post(('/data-deletion-requests' + '/current/cancel'), headers={'Authorization': 'Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiJkZTI4ZWQ2MC00ZDZjLTRjNjItOWMzOS1iZGU0MTJlMTQ...zk3MDAyMzgxLCJzaWQiOiIwNjZhZmUwYi1mYjZlLTQzYjctOWNiNC0xYzgxYmRmZmIxZDQifQ.CEG0EF1Y-IQ532D67FIZy2yNPDhEqNsS9iVAsK5Bhdg'})
+E        +      where post = <starlette.testclient.TestClient object at 0x000001BC57189480>.post
+E        +      and   {'Authorization': 'Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiJkZTI4ZWQ2MC00ZDZjLTRjNjItOWMzOS1iZGU0MTJlMTQ...zk3MDAyMzgxLCJzaWQiOiIwNjZhZmUwYi1mYjZlLTQzYjctOWNiNC0xYzgxYmRmZmIxZDQifQ.CEG0EF1Y-IQ532D67FIZy2yNPDhEqNsS9iVAsK5Bhdg'} = <function _auth at 0x000001BC4C4B81A0>(UUID('de28ed60-4d6c-4c62-9c39-bde412e143ef'))
+
+tests\integration\test_deletion_lifecycle.py:66: AssertionError
+______________________ test_cancel_deadline[offset0-204] ______________________
+
+client = <starlette.testclient.TestClient object at 0x000001BC55AAA9C0>
+auth = <function _auth at 0x000001BC4C4B81A0>
+deletion_api = namespace(issue=<function deletion_api.<locals>.issue at 0x000001BC55ADA2A0>, confirm=<function deletion_api.<locals>....c-f48c-41b3-a7c0-6cac89a6e41a@example.test'}, outbox=[('99d056ec-f48c-41b3-a7c0-6cac89a6e41a@example.test', '012345')])
+make = Factory(db=<sqlalchemy.engine.base.Connection object at 0x000001BC5392F110>, _allergens=[])
+offset = datetime.timedelta(days=-1, seconds=86399), expected = 204
+
+    @pytest.mark.parametrize(
+        "offset,expected",
+        [(timedelta(seconds=-1), 204), (timedelta(0), 409), (timedelta(seconds=1), 409)],
+    )
+    def test_cancel_deadline(client, auth, deletion_api, make, offset, expected):
+        uid = make.user()
+        result = deletion_api.confirm(uid, deletion_api.issue(uid)).json()
+        deletion_api.clock.at = datetime.fromisoformat(result["scheduled_deletion_at"]) + offset
+>       assert client.post(BASE + "/current/cancel", headers=auth(uid)).status_code == expected
+E       AssertionError: assert 409 == 204
+E        +  where 409 = <Response [409 Conflict]>.status_code
+E        +    where <Response [409 Conflict]> = post(('/data-deletion-requests' + '/current/cancel'), headers={'Authorization': 'Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiI5OWQwNTZlYy1mNDhjLTQxYjMtYTdjMC02Y2FjODlhNmU...zk3MDAyMzgyLCJzaWQiOiIwZTQ5NGI1Ny1iYmI0LTQ5MDctYjU2ZC0zYTBmYzY2YjQ1OTIifQ.HQAfTwUrAYhtiEnvJAWYTVkzEBpnEBdUqwH0shWllFc'})
+E        +      where post = <starlette.testclient.TestClient object at 0x000001BC55AAA9C0>.post
+E        +      and   {'Authorization': 'Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiI5OWQwNTZlYy1mNDhjLTQxYjMtYTdjMC02Y2FjODlhNmU...zk3MDAyMzgyLCJzaWQiOiIwZTQ5NGI1Ny1iYmI0LTQ5MDctYjU2ZC0zYTBmYzY2YjQ1OTIifQ.HQAfTwUrAYhtiEnvJAWYTVkzEBpnEBdUqwH0shWllFc'} = <function _auth at 0x000001BC4C4B81A0>(UUID('99d056ec-f48c-41b3-a7c0-6cac89a6e41a'))
+
+tests\integration\test_deletion_lifecycle.py:78: AssertionError
+_________ test_worker_due_only_legacy_approval_and_cancelled_excluded _________
+
+deletion_api = namespace(issue=<function deletion_api.<locals>.issue at 0x000001BC58343D70>, confirm=<function deletion_api.<locals>....e-0967-45ed-b848-b964e17dad9a@example.test'}, outbox=[('02da667e-0967-45ed-b848-b964e17dad9a@example.test', '012345')])
+make = Factory(db=<sqlalchemy.engine.base.Connection object at 0x000001BC5392E210>, _allergens=[])
+db = <sqlalchemy.engine.base.Connection object at 0x000001BC5392E210>
+
+    def test_worker_due_only_legacy_approval_and_cancelled_excluded(deletion_api, make, db):
+        store = SqlDeletionRequests()
+        uid = make.user()
+        deletion_api.confirm(uid, deletion_api.issue(uid))
+        rid = request_id(db, uid)
+        with unit_of_work() as uow:
+>           assert rid not in store.approved_ids(uow)
+E           assert 139 not in [37, 88, 15, 16, 17, 18, ...]
+E            +  where [37, 88, 15, 16, 17, 18, ...] = approved_ids(<drugtime.shared.db.SqlUnitOfWork object at 0x000001BC5428F8F0>)
+E            +    where approved_ids = <drugtime.modules.consent.adapters.outbound.sql_consent.SqlDeletionRequests object at 0x000001BC5A0BBAD0>.approved_ids
+
+tests\integration\test_deletion_lifecycle.py:87: AssertionError
+__________________ test_cancel_worker_serialization[cancel] ___________________
+
+first = 'cancel'
+client = <starlette.testclient.TestClient object at 0x000001BC583109E0>
+auth = <function _auth at 0x000001BC4C4B81A0>
+deletion_api = namespace(issue=<function deletion_api.<locals>.issue at 0x000001BC56D217A0>, confirm=<function deletion_api.<locals>....4-fce4-4ac2-b82c-be64a6533bf4@example.test'}, outbox=[('3fe02054-fce4-4ac2-b82c-be64a6533bf4@example.test', '012345')])
+make = Factory(db=<sqlalchemy.engine.base.Connection object at 0x000001BC5392FB60>, _allergens=[])
+db = <sqlalchemy.engine.base.Connection object at 0x000001BC5392FB60>
+
+    @pytest.mark.parametrize("first", ["cancel", "worker"])
+    def test_cancel_worker_serialization(first, client, auth, deletion_api, make, db):
+        uid = make.user()
+        deletion_api.confirm(uid, deletion_api.issue(uid))
+        rid = request_id(db, uid)
+        gate, release = Event(), Event()
+        erased = []
+    
+        class PausedRequests(SqlDeletionRequests):
+            def get(self, uow, request_id):
+                from drugtime.modules.consent.adapters.outbound.sql_deletion_creation import (
+                    SqlDeletionCreation,
+                )
+    
+                SqlDeletionCreation().lock(uow, uid)
+                gate.set()
+                assert release.wait(10)
+                return super().get(uow, request_id)
+    
+        class Eraser:
+            def erase_user(self, uow, user_id):
+                erased.append(user_id)
+    
+        class Remover:
+            def delete_account(self, user_id):
+                pass
+    
+        if first == "cancel":
+            # A queued job is stale by the time it acquires the user's lock.
+>           assert client.post(BASE + "/current/cancel", headers=auth(uid)).status_code == 204
+E           AssertionError: assert 409 == 204
+E            +  where 409 = <Response [409 Conflict]>.status_code
+E            +    where <Response [409 Conflict]> = post(('/data-deletion-requests' + '/current/cancel'), headers={'Authorization': 'Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiIzZmUwMjA1NC1mY2U0LTRhYzItYjgyYy1iZTY0YTY1MzN...zk3MDAyMzgzLCJzaWQiOiJjMTU4NjdhNy0yMmVmLTRiYmItYTBiNS03YWJiNGExNWZlNDcifQ.2lCcGTdDOj59sUh5uVAJAlMdRryeI46eERwoJejg5T4'})
+E            +      where post = <starlette.testclient.TestClient object at 0x000001BC583109E0>.post
+E            +      and   {'Authorization': 'Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiIzZmUwMjA1NC1mY2U0LTRhYzItYjgyYy1iZTY0YTY1MzN...zk3MDAyMzgzLCJzaWQiOiJjMTU4NjdhNy0yMmVmLTRiYmItYTBiNS03YWJiNGExNWZlNDcifQ.2lCcGTdDOj59sUh5uVAJAlMdRryeI46eERwoJejg5T4'} = <function _auth at 0x000001BC4C4B81A0>(UUID('3fe02054-fce4-4ac2-b82c-be64a6533bf4'))
+
+tests\integration\test_deletion_lifecycle.py:160: AssertionError
+_ test_post_doses_batch_creates_dose_log_for_authenticated_patient__AC1_AC10_AC18 _
+
+client_as = <function client_as.<locals>.factory at 0x000001BC5765A770>
+
+    def test_post_doses_batch_creates_dose_log_for_authenticated_patient__AC1_AC10_AC18(
+        client_as,
+    ):
+        patient_id, schedule_id = _seed_patient_schedule()
+        client_uuid = str(uuid4())
+    
+        payload = {
+            "client_uuid": client_uuid,
+            "schedule_id": schedule_id,
+            "scheduled_at": "2026-10-02T01:00:59.999Z",
+            "taken_at": "2026-10-02T01:05:59.999Z",
+        }
+        body = _post_item(client_as(patient_id), payload)
+    
+        assert body["summary"] == {"total": 1, "synced": 1, "failed": 0}
+        item = body["items"][0]
+        assert item["result"] == "synced"
+        assert item["dose_status"] == "da_uong"
+>       assert item["scheduled_at"] == "2026-10-02T01:00:00Z"
+E       AssertionError: assert '2026-10-02T01:00:59.999000Z' == '2026-10-02T01:00:00Z'
+E         
+E         - 2026-10-02T01:00:00Z
+E         + 2026-10-02T01:00:59.999000Z
+E         ?                  +++++++
+
+tests\integration\test_dose_confirmation_api.py:175: AssertionError
+__ test_unknown_catalog_id_422_still_audits_self_and_blocks_unauthorized_403 __
+
+client = <starlette.testclient.TestClient object at 0x000001BC5A2DCC00>
+make = Factory(db=<sqlalchemy.engine.base.Connection object at 0x000001BC53887E30>, _allergens=[])
+auth = <function _auth at 0x000001BC4C4B81A0>
+
+    def test_unknown_catalog_id_422_still_audits_self_and_blocks_unauthorized_403(client, make, auth):
+        """AC4 + AC5: ch\xednh ch\u1ee7 g\u1eedi ID danh m\u1ee5c kh\xf4ng t\u1ed3n t\u1ea1i -> 422 + allowed; ng\u01b0\u1eddi l\u1ea1 -> 403."""
+        p = make.user()
+        stranger = make.user()
+    
+        r_stranger = _check(client, auth, stranger, p, {"candidate_medication_id": 2_000_000_000})
+        assert r_stranger.status_code == 403 and r_stranger.json() == {"detail": "khong_co_quyen"}
+    
+        r_self = _check(client, auth, p, p, {"candidate_medication_id": 2_000_000_000})
+        assert r_self.status_code == 422 and r_self.json() == {"detail": "catalog_medication_not_found"}
+    
+>       assert make.access_logs(p) == [
+            _log(stranger, "khong_co_quyen", "denied", "khong_co_quyen"),
+            _log(p, "patient", "allowed"),
+        ]
+E       AssertionError: assert [{'actor_user...denied', ...}] == [{'actor_user...llowed', ...}]
+E         
+E         Right contains one more item: {'actor_user_id': UUID('8ac33100-2f9d-4883-941a-cf4d29a33432'), 'actor_role': 'patient', 'data_scope': 'canh_bao_tuong_tac', 'result': 'allowed', ...}
+E         Use -v to get more diff
+
+tests\integration\test_food_interaction_checks_api.py:296: AssertionError
+____________________ test_conditions_carry_category__AC15 _____________________
+
+client = <starlette.testclient.TestClient object at 0x000001BC595729C0>
+db = <sqlalchemy.engine.base.Connection object at 0x000001BC559BF020>
+make = Factory(db=<sqlalchemy.engine.base.Connection object at 0x000001BC559BF020>, _allergens=[])
+auth = <function _auth at 0x000001BC4C4B81A0>
+seed = {'sql': '-- FILE SINH T\u1ef0 \u0110\u1ed8NG b\u1edfi backend/scripts/build_knowledge_seed.py --catalog-out \u2014 KH\xd4NG S\u1eecA TAY.\\n-- Ngu\u1ed3n: wo...g', 'Kh\xe1ng sinh Quinolon', 6, True, 'T\u1ed5ng quan d\u1ecb \u1ee9ng thu\u1ed1c: https://pmc.ncbi.nlm.nih.gov/articles/PMC12841114'), ...]}
+
+    def test_conditions_carry_category__AC15(client, db, make, auth, seed):
+        from uuid import uuid4
+    
+        created = {}
+        for nature in ("benh_ly", "benh_ly", "sinh_ly_binh_thuong", "sinh_ly_binh_thuong"):
+            cid = db.execute(
+                text(
+                    "INSERT INTO conditions (name, medical_nature, data_role) "
+                    "VALUES (:name, CAST(:nature AS medical_nature), "
+                    "'dieu_chinh_thuoc_khac') RETURNING id"
+                ),
+                {"name": f"AC15 {nature} {uuid4().hex[:8]}", "nature": nature},
+            ).scalar_one()
+            created[cid] = _category(nature)
+    
+        response = client.get("/conditions?limit=100", headers=auth(make.user(consents=())))
+        assert response.status_code == 200
+        items = response.json()["items"]
+        by_id = {item["id"]: item["category"] for item in items}
+        by_name = {item["name"]: item["category"] for item in items}
+        for cid, category in created.items():
+>           assert by_id[cid] == category, cid
+                   ^^^^^^^^^^
+E           KeyError: 356
+
+tests\integration\test_health_profile_catalog.py:239: KeyError
+______ test_catalog_and_legacy_selection_roundtrip__AC04_AC05_AC06_AC10 _______
+
+client = <starlette.testclient.TestClient object at 0x000001BC59572F10>
+db = <sqlalchemy.engine.base.Connection object at 0x000001BC559BE120>
+make = Factory(db=<sqlalchemy.engine.base.Connection object at 0x000001BC559BE120>, _allergens=['t_2bc997a3464340dfadd7', 't_9f216ce1012548a9976e'])
+auth = <function _auth at 0x000001BC4C4B81A0>
+
+    def test_catalog_and_legacy_selection_roundtrip__AC04_AC05_AC06_AC10(client, db, make, auth):
+        user = make.user()
+        headers = auth(user)
+        cid = condition(db)
+        link = db.execute(
+            text(
+                "INSERT INTO user_conditions (user_id, condition_id, stage) "
+                "VALUES (:user, :cid, 'Recorded') RETURNING id"
+            ),
+            {"user": user, "cid": cid},
+        ).scalar_one()
+        current = snapshot(client, headers)
+        assert current["conditions"] == reported([cid])
+        assert current["allergies"] == {"status": "unreported"}
+        drug, food = make.allergen(category="drug"), make.allergen(category="food")
+        catalog_headers = auth(make.user(consents=()))
+        allergens = client.get("/allergens", headers=catalog_headers)
+        assert allergens.status_code == 200
+        ids = [r["id"] for r in allergens.json()["items"]]
+        assert {drug, food} <= set(ids)
+        catalog = client.get("/conditions?limit=100", headers=catalog_headers)
+        assert catalog.status_code == 200
+>       assert cid in {row["id"] for row in catalog.json()["items"]}
+E       assert 360 in {1, 2, 3, 4, 25, 26, ...}
+
+tests\integration\test_health_setup_api.py:67: AssertionError
+__________ test_legacy_null_snapshot_can_be_read_and_marked__AC3_AC4 __________
+
+inbox = namespace(db=<sqlalchemy.engine.base.Connection object at 0x000001BC59BE75C0>, make=Factory(db=<sqlalchemy.engine.base...Q.st4TJdGM0GBfOj57SscvFpFr-v_MCb5HSJ83YA5Iy_g'}, client=<starlette.testclient.TestClient object at 0x000001BC59B89480>)
+
+    def test_legacy_null_snapshot_can_be_read_and_marked__AC3_AC4(inbox):
+        d = inbox
+        # Simulate retained legacy rows; never backfill from current schedules.
+        d.db.execute(
+            text("UPDATE notifications SET medication_name=NULL,scheduled_at=NULL WHERE id=:i"),
+            {"i": d.nid},
+        )
+>       body = assert_item(d.client.get(f"/notifications/{d.nid}", headers=d.headers))
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests\integration\test_migration_notification_snapshot.py:75: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+response = <Response [200 OK]>
+
+    def assert_item(response):
+        assert response.status_code == 200, response.text
+        assert response.headers["cache-control"] == "no-store"
+        body = response.json()
+        schema = CONTRACT["components"]["schemas"]["NotificationItem"]
+>       assert set(body) == set(schema["required"])
+E       AssertionError: assert {'about_patie...is_read', ...} == {'about_patie...is_read', ...}
+E         
+E         Extra items in the left set:
+E         'scheduled_at'
+E         'medication_name'
+E         Use -v to get more diff
+
+tests\integration\test_notification_access.py:32: AssertionError
+______ test_allowed_list_detail_patch_use_read_audit_and_replay__AC3_AC4 ______
+
+inbox = namespace(db=<sqlalchemy.engine.base.Connection object at 0x000001BC538CB2F0>, make=Factory(db=<sqlalchemy.engine.base...Q.K9vUmgaP2NzMOvRvC-7Zmsf3dZjIsLaBsUfhEStMGNk'}, client=<starlette.testclient.TestClient object at 0x000001BC5B95B020>)
+
+    def test_allowed_list_detail_patch_use_read_audit_and_replay__AC3_AC4(inbox):
+        d = inbox
+        before_doses = d.db.execute(text("SELECT count(*) FROM dose_logs")).scalar_one()
+        body = call(d, "list").json()
+        assert (body["total"], body["unread_count"]) == (1, 1)
+>       item = assert_item(call(d, "detail"))
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests\integration\test_notification_access.py:87: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+response = <Response [200 OK]>
+
+    def assert_item(response):
+        assert response.status_code == 200, response.text
+        assert response.headers["cache-control"] == "no-store"
+        body = response.json()
+        schema = CONTRACT["components"]["schemas"]["NotificationItem"]
+>       assert set(body) == set(schema["required"])
+E       AssertionError: assert {'about_patie...is_read', ...} == {'about_patie...is_read', ...}
+E         
+E         Extra items in the left set:
+E         'scheduled_at'
+E         'medication_name'
+E         Use -v to get more diff
+
+tests\integration\test_notification_access.py:32: AssertionError
+__ test_scan_snapshot_survives_catalog_schedule_edit_and_replay__AC2_AC3_AC4 __
+
+db = <sqlalchemy.engine.base.Connection object at 0x000001BC5854DA90>
+make = Factory(db=<sqlalchemy.engine.base.Connection object at 0x000001BC5854DA90>, _allergens=[])
+client = <starlette.testclient.TestClient object at 0x000001BC583116A0>
+auth = <function _auth at 0x000001BC4C4B81A0>
+role_engines = {'api_role': Engine(postgresql+psycopg://api_role:***@127.0.0.1:54322/postgres), 'worker_role': Engine(postgresql+psycopg://worker_role:***@127.0.0.1:54322/postgres)}
+
+    def test_scan_snapshot_survives_catalog_schedule_edit_and_replay__AC2_AC3_AC4(
+        db, make, client, auth, role_engines
+    ):
+        patient = make.user()
+        family = make.family_of(patient)  # No Android token: iOS still gets inbox rows.
+        data = HistoryData(db, make, client, auth, patient)
+        occurrence = data.schedule(at=AT)
+        data.sync(AT + LATE_CONFIRMATION_WINDOW)  # 3.19: patient \u0111\xe3 \u0111\u1ed3ng b\u1ed9 sau h\u1ea1n ch\xf3t
+        schedules = Mock(wraps=SchedulesAdapter())
+        schedules.occurrences_between.return_value = [occurrence]
+        ports = dict(
+            now=AT + timedelta(hours=3),
+            grace=timedelta(hours=2),
+            overlap=timedelta(minutes=10),
+            cursor=Mock(),
+            schedules=schedules,
+            dose_logs=SqlDoseLogs(),
+            access=AccessGuardAdapter(),
+            tokens=DeviceTokensAdapter(),
+            notifications=SqlNotifications(),
+            patient_names=PatientNamesAdapter(),
+            checkpoints=SqlSyncCheckpoints(),
+            pending=SqlPendingVerifications(LATE_CONFIRMATION_WINDOW),
+        )
+        ports["cursor"].get.return_value = None
+        for _ in range(2):
+            with role_engines["worker_role"].begin() as connection:
+                assert scan(SqlUnitOfWork(connection), **ports).alerts == []
+        headers = auth(family)
+        response = client.get("/notifications", headers=headers)
+        assert response.status_code == 200
+        body = response.json()
+        assert body["total"] == body["unread_count"] == 1
+        nid = body["items"][0]["id"]
+>       original = assert_item(client.get(f"/notifications/{nid}", headers=headers))
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests\integration\test_notification_snapshot_flow.py:64: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+response = <Response [200 OK]>
+
+    def assert_item(response):
+        assert response.status_code == 200, response.text
+        assert response.headers["cache-control"] == "no-store"
+        body = response.json()
+        schema = CONTRACT["components"]["schemas"]["NotificationItem"]
+>       assert set(body) == set(schema["required"])
+E       AssertionError: assert {'about_patie...is_read', ...} == {'about_patie...is_read', ...}
+E         
+E         Extra items in the left set:
+E         'scheduled_at'
+E         'medication_name'
+E         Use -v to get more diff
+
+tests\integration\test_notification_access.py:32: AssertionError
+============================== warnings summary ===============================
+.venv\Lib\site-packages\fastapi\testclient.py:1
+  D:\Captone\DrugTime\backend\.venv\Lib\site-packages\fastapi\testclient.py:1: StarletteDeprecationWarning: Using `httpx` with `starlette.testclient` is deprecated; install `httpx2` instead.
+    from starlette.testclient import TestClient as TestClient  # noqa
+
+tests/integration/test_catalog_ingredient_mapping.py: 3 warnings
+tests/integration/test_catalog_removal_admin.py: 4 warnings
+tests/integration/test_catalog_removal_alerts.py: 6 warnings
+tests/integration/test_catalog_removal_review.py: 6 warnings
+tests/integration/test_catalog_removal_sync.py: 11 warnings
+tests/integration/test_catalog_sync_logging.py: 2 warnings
+tests/integration/test_catalog_sync_scheduling.py: 4 warnings
+  D:\Captone\DrugTime\backend\src\drugtime\modules\catalog\repository.py:291: SADeprecationWarning: The Result.tuples() method is deprecated, Row now behaves like a tuple and can unpack types directly. (deprecated since: 2.1.0)
+    ).tuples()
+
+tests/integration/test_catalog_ingredient_mapping.py: 3 warnings
+tests/integration/test_catalog_removal_admin.py: 4 warnings
+tests/integration/test_catalog_removal_alerts.py: 6 warnings
+tests/integration/test_catalog_removal_review.py: 6 warnings
+tests/integration/test_catalog_removal_sync.py: 11 warnings
+tests/integration/test_catalog_sync_logging.py: 2 warnings
+tests/integration/test_catalog_sync_scheduling.py: 4 warnings
+  D:\Captone\DrugTime\backend\src\drugtime\modules\catalog\repository.py:312: SADeprecationWarning: The Result.tuples() method is deprecated, Row now behaves like a tuple and can unpack types directly. (deprecated since: 2.1.0)
+    ).tuples()
+
+tests/integration/test_medication_schedule_invariants.py: 2337 warnings
+  D:\Captone\DrugTime\backend\tests\integration\test_medication_schedule_invariants.py:69: SADeprecationWarning: The Row.t attribute is deprecated in favor of Row._t; all Row methods and library-level attributes are intended to be underscored to avoid name conflicts.  Please use Row._t. (deprecated since: 2.0.19)
+    by_time.setdefault(r.t, []).append(r)
+
+tests/integration/test_medication_schedule_invariants.py: 2337 warnings
+  D:\Captone\DrugTime\backend\tests\integration\test_medication_schedule_invariants.py:69: SADeprecationWarning: The Row._t attribute is deprecated, Row now behaves like a tuple and can unpack types directly. (deprecated since: 2.1.0)
+    by_time.setdefault(r.t, []).append(r)
+
+tests/integration/test_medication_schedule_invariants.py: 592 warnings
+  D:\Captone\DrugTime\backend\tests\integration\test_medication_schedule_invariants.py:83: SADeprecationWarning: The Row.t attribute is deprecated in favor of Row._t; all Row methods and library-level attributes are intended to be underscored to avoid name conflicts.  Please use Row._t. (deprecated since: 2.0.19)
+    assert opened and len({r.t for r in opened}) == len(opened), ("I4", where, opened)
+
+tests/integration/test_medication_schedule_invariants.py: 592 warnings
+  D:\Captone\DrugTime\backend\tests\integration\test_medication_schedule_invariants.py:83: SADeprecationWarning: The Row._t attribute is deprecated, Row now behaves like a tuple and can unpack types directly. (deprecated since: 2.1.0)
+    assert opened and len({r.t for r in opened}) == len(opened), ("I4", where, opened)
+
+tests/integration/test_profile_contact_phone.py::test_contact_phone_concurrent_duplicate__AC23
+  D:\Captone\DrugTime\backend\.venv\Lib\site-packages\pydantic\_internal\_generate_schema.py:2422: UnsupportedFieldAttributeWarning: The 'alias' attribute with value 'q' was provided to the `Field()` function, which has no effect in the context it was used. 'alias' is field-specific metadata, and can only be attached to a model field using `Annotated` metadata or by assignment. This may have happened because an `Annotated` type alias using the `type` statement was used, or if the `Field()` function was attached to a single member of a union type.
+    warnings.warn(
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+=========================== short test summary info ===========================
+FAILED tests/integration/test_admin_deletion_requests_api.py::test_pending_queue_filters_orders_and_paginates__AC1_AC6
+FAILED tests/integration/test_admin_deletion_requests_api.py::test_pending_queue_reflects_committed_transition__AC2[da_duyet]
+FAILED tests/integration/test_admin_deletion_requests_api.py::test_pending_queue_reflects_committed_transition__AC2[tu_choi]
+FAILED tests/integration/test_admin_deletion_requests_api.py::test_pending_queue_shows_recorded_deletion_but_not_withdrawal__AC3
+FAILED tests/integration/test_admin_deletion_requests_api.py::test_pending_queue_accepts_query_boundaries
+FAILED tests/integration/test_alert_dispatch_api.py::test_integration_missed_dose_alert_dispatch_and_inbox_fetch__AC1_AC2_AC6
+FAILED tests/integration/test_alert_dispatch_api.py::test_integration_patch_notification_marks_as_read__AC7
+FAILED tests/integration/test_alert_dispatch_api.py::test_integration_alert_timing_and_naming_flow
+FAILED tests/integration/test_catalog_sync_history.py::test_admin_role_revocation_applies_on_next_request__AC8
+FAILED tests/integration/test_deletion_creation_flow.py::test_invalid_otp_cannot_create_request__AC2[short]
+FAILED tests/integration/test_deletion_creation_flow.py::test_invalid_otp_cannot_create_request__AC2[long]
+FAILED tests/integration/test_deletion_creation_flow.py::test_invalid_otp_cannot_create_request__AC2[unicode]
+FAILED tests/integration/test_deletion_creation_flow.py::test_deadline_handoff_keeps_request_out_of_legacy_worker__AC8[-1-200]
+FAILED tests/integration/test_deletion_creation_flow.py::test_deadline_handoff_keeps_request_out_of_legacy_worker__AC8[0-409]
+FAILED tests/integration/test_deletion_creation_flow.py::test_deadline_handoff_keeps_request_out_of_legacy_worker__AC8[1-409]
+FAILED tests/integration/test_deletion_lifecycle.py::test_verify_create_lookup_cancel_replay_and_no_access_resurrection[consent]
+FAILED tests/integration/test_deletion_lifecycle.py::test_verify_create_lookup_cancel_replay_and_no_access_resurrection[link]
+FAILED tests/integration/test_deletion_lifecycle.py::test_cancel_restores_only_existing_valid_access
+FAILED tests/integration/test_deletion_lifecycle.py::test_cancel_deadline[offset0-204]
+FAILED tests/integration/test_deletion_lifecycle.py::test_worker_due_only_legacy_approval_and_cancelled_excluded
+FAILED tests/integration/test_deletion_lifecycle.py::test_cancel_worker_serialization[cancel]
+FAILED tests/integration/test_dose_confirmation_api.py::test_post_doses_batch_creates_dose_log_for_authenticated_patient__AC1_AC10_AC18
+FAILED tests/integration/test_food_interaction_checks_api.py::test_unknown_catalog_id_422_still_audits_self_and_blocks_unauthorized_403
+FAILED tests/integration/test_health_profile_catalog.py::test_conditions_carry_category__AC15
+FAILED tests/integration/test_health_setup_api.py::test_catalog_and_legacy_selection_roundtrip__AC04_AC05_AC06_AC10
+FAILED tests/integration/test_migration_notification_snapshot.py::test_legacy_null_snapshot_can_be_read_and_marked__AC3_AC4
+FAILED tests/integration/test_notification_access.py::test_allowed_list_detail_patch_use_read_audit_and_replay__AC3_AC4
+FAILED tests/integration/test_notification_snapshot_flow.py::test_scan_snapshot_survives_catalog_schedule_edit_and_replay__AC2_AC3_AC4
+ERROR tests/integration/test_email_change_flow.py::test_change_email_with_both_proofs_and_invalidate_deletion_otp__AC2
+ERROR tests/integration/test_email_change_flow.py::test_email_resend_cooldown_and_replaced_expired_otp__AC2
+ERROR tests/integration/test_email_change_flow.py::test_email_change_recovery_blocks_deletion_until_addresses_agree__AC2[before_auth]
+ERROR tests/integration/test_email_change_flow.py::test_email_change_recovery_blocks_deletion_until_addresses_agree__AC2[after_auth]
+ERROR tests/integration/test_email_change_flow.py::test_email_change_recovery_blocks_deletion_until_addresses_agree__AC2[db_rollback]
+ERROR tests/integration/test_email_change_flow.py::test_email_change_holds_deletion_confirmation_until_old_otp_invalidated__AC2
+28 failed, 1645 passed, 162 skipped, 1 xpassed, 5932 warnings, 6 errors in 777.02s (0:12:57)

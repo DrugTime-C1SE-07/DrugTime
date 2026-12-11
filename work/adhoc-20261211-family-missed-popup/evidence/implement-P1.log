@@ -1,0 +1,81 @@
+..F.............FF..                                                     [100%]
+================================== FAILURES ===================================
+______________ test_dispatch_creates_alert_for_android_caregiver ______________
+
+    def test_dispatch_creates_alert_for_android_caregiver():
+        # AC1: B\u1ecf l\u1ee1 li\u1ec1u, ng\u01b0\u1eddi th\xe2n c\xf3 li\xean k\u1ebft v\xe0 token Android -> notification v\xe0 Alert.
+        patient_id = uuid4()
+        caregiver_id = uuid4()
+        scheduled_at = datetime(2026, 10, 13, 8, 0, tzinfo=UTC)
+    
+        occ = SimpleNamespace(patient_id=patient_id, schedule_id=1, scheduled_at=scheduled_at)
+        notifications = FakeNotifications()
+    
+        alerts = scan_alerts(
+            None,
+            now=datetime(2026, 10, 13, 11, 0, tzinfo=UTC),
+            grace=timedelta(minutes=120),
+            overlap=timedelta(minutes=30),
+            cursor=FakeScanCursor(datetime(2026, 10, 13, 7, 0, tzinfo=UTC)),
+            schedules=FakeSchedules([occ]),
+            dose_logs=FakeDoseLogs({(1, scheduled_at): 999}),
+            access=FakeAccessGuard({patient_id: [caregiver_id]}),
+            tokens=FakeTokens({caregiver_id: ["token_android_123"]}),
+            notifications=notifications,
+            checkpoints=SyncedCheckpoints(),
+            pending=FakePending(),
+            patient_names=FakePatientNames({patient_id: "Nguy\u1ec5n V\u0103n A"}),
+        )
+    
+        assert len(notifications.created) == 1
+        assert notifications.created[0][0] == caregiver_id
+        assert "Nguy\u1ec5n V\u0103n A" in notifications.created[0][3]
+    
+        assert len(alerts) == 1
+        assert alerts[0].recipient_id == caregiver_id
+        assert alerts[0].device_token == "token_android_123"
+        # 3.19 Q10 (QD-26): th\xe2n push l\xe0 c\xe2u chung; t\xean patient ch\u1ec9 c\xf3 trong h\u1ed9p th\u01b0.
+        assert alerts[0].body == "B\u1ea1n c\xf3 c\u1ea3nh b\xe1o m\u1edbi v\u1ec1 ng\u01b0\u1eddi th\xe2n"
+        assert "Nguy\u1ec5n V\u0103n A" not in alerts[0].body
+>       assert alerts[0].data_type == "missed_dose"
+E       AssertionError: assert None == 'missed_dose'
+E        +  where None = Alert(notification_id=101, recipient_id=UUID('446e5a35-fd8e-4837-85b0-0e37acf46e27'), device_token='token_android_123'...me', body='B\u1ea1n c\xf3 c\u1ea3nh b\xe1o m\u1edbi v\u1ec1 ng\u01b0\u1eddi th\xe2n', patient_id=UUID('1a2b1b0f-3840-4166-a389-b6e81096cf09'), data_type=None).data_type
+
+tests\unit\test_alert_dispatch.py:209: AssertionError
+___ test_missed_dose_alert_sends_notification_then_high_priority_data_only ____
+
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x000002275A1C7D10>
+
+    def test_missed_dose_alert_sends_notification_then_high_priority_data_only(monkeypatch):
+        # AC1: client c\u0169 nh\u1eadn kh\u1ed1i notification; client m\u1edbi nh\u1eadn data-only priority HIGH.
+        gateway, posted = _gateway_with_posts(monkeypatch)
+        alert = Alert(11, uuid4(), "tok", data_type="missed_dose")
+    
+        gateway.send([alert])
+    
+>       assert len(posted) == 2
+E       AssertionError: assert 1 == 2
+E        +  where 1 = len([{'token': 'tok', 'notification': {'title': 'DrugTime', 'body': 'B\u1ea1n c\xf3 c\u1ea3nh b\xe1o m\u1edbi v\u1ec1 ng\u01b0\u1eddi th\xe2n'}, 'android': {'not..., 'channel_id': 'family_alerts', 'tag': 'family_alert_11'}}, 'data': {'notification_id': '11', 'type': 'missed_dose'}}])
+
+tests\unit\test_alert_dispatch.py:545: AssertionError
+_______ test_missed_dose_data_send_failure_does_not_block_notification ________
+
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x000002275A1B7BD0>
+caplog = <_pytest.logging.LogCaptureFixture object at 0x000002275A1E1F90>
+
+    def test_missed_dose_data_send_failure_does_not_block_notification(monkeypatch, caplog):
+        gateway, posted = _gateway_with_posts(monkeypatch, fail_data=True)
+        secret = "unit-sensitive-device-token"
+    
+        gateway.send([Alert(12, uuid4(), secret, data_type="missed_dose")])
+    
+>       assert len(posted) == 2
+E       AssertionError: assert 1 == 2
+E        +  where 1 = len([{'token': 'unit-sensitive-device-token', 'notification': {'title': 'DrugTime', 'body': 'B\u1ea1n c\xf3 c\u1ea3nh b\xe1o m\u1edbi v\u1ec1 ng\u01b0\u1eddi ..., 'channel_id': 'family_alerts', 'tag': 'family_alert_12'}}, 'data': {'notification_id': '12', 'type': 'missed_dose'}}])
+
+tests\unit\test_alert_dispatch.py:562: AssertionError
+=========================== short test summary info ===========================
+FAILED tests/unit/test_alert_dispatch.py::test_dispatch_creates_alert_for_android_caregiver
+FAILED tests/unit/test_alert_dispatch.py::test_missed_dose_alert_sends_notification_then_high_priority_data_only
+FAILED tests/unit/test_alert_dispatch.py::test_missed_dose_data_send_failure_does_not_block_notification
+3 failed, 17 passed in 3.92s

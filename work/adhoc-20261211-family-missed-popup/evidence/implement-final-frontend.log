@@ -1,0 +1,6 @@
+05:28 +2311 ~2: D:/Captone/DrugTime/frontend/mobile/test/features/simple_mode/simple_mode_schedule_test.dart: AppShell keeps Hồ sơ and switches the real Lịch tab by mode
+05:28 +2312 ~2: D:/Captone/DrugTime/frontend/mobile/test/features/simple_mode/simple_mode_schedule_test.dart: AppShell keeps Hồ sơ and switches the real Lịch tab by mode
+05:31 +2313 ~2: D:/Captone/DrugTime/frontend/mobile/test/features/medication_capture/scan_medication_screen_test.dart: network and recognition failures show Retry that re-runs OcrController.start() without retaking (AC8)
+05:31 +2314 ~2: D:/Captone/DrugTime/frontend/mobile/test/features/medication_capture/scan_medication_screen_test.dart: expiring encrypted image on failure screen hides Retry and shows expired message (AC8, AC9)
+05:32 +2315 ~2: D:/Captone/DrugTime/frontend/mobile/test/features/medication_capture/scan_medication_screen_test.dart: unauthorized (401) and cleanup failure release/lock UI fail-closed without Retry/Manual/Gallery/Retake (AC9)
+05:34 +2316 ~2: All tests passed!

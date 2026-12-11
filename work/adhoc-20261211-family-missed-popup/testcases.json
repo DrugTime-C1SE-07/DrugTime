@@ -1,0 +1,178 @@
+{
+  "project": "DrugTime",
+  "functions": [
+    {
+      "code": "FAMMISS",
+      "name": "Thông báo liều bỏ lỡ cho người thân dạng bung màn hình",
+      "sheet": "Family missed popup",
+      "description": "Khi bệnh nhân bỏ lỡ liều, backend gửi hai message FCM (data-only ưu tiên cao và bản legacy có khối notification); app mobile hiện thông báo full-screen trên channel mức cao, thay bản của OS, chỉ một thông báo.",
+      "created_by": "Ngọc Việt",
+      "created_date": "2026-12-11",
+      "reviewed_by": "",
+      "reviewed_date": "",
+      "priority": "High",
+      "remarks": "Test tự động: backend và mobile pass. Ba test tích hợp hộp thư (GET/PATCH /notifications) fail trước khi có thay đổi của task (xem 05-test-report). Test trên máy Android thật do người dùng kiểm tay, không có log chi tiết.",
+      "cases": [
+        {
+          "id": "TC-FAMMISS-01",
+          "description": "Liều bỏ lỡ gửi đúng hai message FCM theo thứ tự: bản legacy trước, data-only sau",
+          "precondition": "Alert có data_type missed_dose; một token Android",
+          "steps": [
+            "Gọi FcmGateway._send_one với alert liều bỏ lỡ",
+            "Đọc các payload gửi đi"
+          ],
+          "data": "Alert missed_dose, 1 token",
+          "expected": "Hai lần gửi: (1) có khối notification, tag family_alert_<id>, không có type; (2) data-only, priority HIGH, data gồm notification_id và type missed_dose",
+          "actual": "test_missed_dose_alert_sends_notification_then_high_priority_data_only pass (tests/unit/test_alert_dispatch.py)",
+          "status": "Pass",
+          "comments": "AC1 · unit · evidence/implement-P2-nohack.log"
+        },
+        {
+          "id": "TC-FAMMISS-02",
+          "description": "Gửi data-only lỗi không chặn bản legacy",
+          "precondition": "Gateway giả lập: lần gửi thứ hai ném lỗi",
+          "steps": [
+            "Gửi alert liều bỏ lỡ",
+            "Quan sát kết quả và log"
+          ],
+          "data": "Lỗi mạng ở message data-only",
+          "expected": "Bản legacy đã gửi; lỗi được ghi log có notification id; không ném lỗi ra ngoài",
+          "actual": "test_missed_dose_data_send_failure_does_not_block_notification pass",
+          "status": "Pass",
+          "comments": "AC1 · Đường lỗi · unit"
+        },
+        {
+          "id": "TC-FAMMISS-03",
+          "description": "Token không còn đăng ký chỉ được báo một lần dù hai message",
+          "precondition": "Token trả UNREGISTERED ở cả hai message",
+          "steps": [
+            "Gửi alert liều bỏ lỡ"
+          ],
+          "data": "Token UNREGISTERED",
+          "expected": "Kết quả báo token cần xóa đúng một lần",
+          "actual": "test_missed_dose_unregistered_token_reported_once pass",
+          "status": "Pass",
+          "comments": "AC1 · Biên · unit"
+        },
+        {
+          "id": "TC-FAMMISS-04",
+          "description": "Loại cảnh báo khác vẫn chỉ gửi một message như cũ",
+          "precondition": "Alert không phải missed_dose",
+          "steps": [
+            "Gửi alert loại khác"
+          ],
+          "data": "Alert không có data_type missed_dose",
+          "expected": "Đúng một message, không đổi hành vi",
+          "actual": "test_other_alert_types_still_send_one_message pass",
+          "status": "Pass",
+          "comments": "Không hồi quy · unit"
+        },
+        {
+          "id": "TC-FAMMISS-05",
+          "description": "Người thân bị rút liên kết không nhận cảnh báo liều bỏ lỡ",
+          "precondition": "Bệnh nhân và người thân liên kết; sau đó rút liên kết",
+          "steps": [
+            "Rút liên kết",
+            "Worker quét liều bỏ lỡ"
+          ],
+          "data": "Liên kết đã rút",
+          "expected": "Không có thông báo, không gửi push cho người đó",
+          "actual": "test_integration_caregiver_revocation_stops_alert_immediately__AC4 và test_permission_lost_between_pending_and_verification__AC28 pass",
+          "status": "Pass",
+          "comments": "AC5 · Rút quyền · integration · evidence/test-integration-targeted-verbose.log"
+        },
+        {
+          "id": "TC-FAMMISS-06",
+          "description": "Cùng một liều quét hai lần chỉ tạo một thông báo",
+          "precondition": "Liều bỏ lỡ đã xác minh",
+          "steps": [
+            "Chạy hai lần quét chồng nhau"
+          ],
+          "data": "Cùng dose_log và recipient",
+          "expected": "Một dòng log, một thông báo, một lần push",
+          "actual": "test_overlapping_scans_single_effect__AC24 và test_verified_missed_creates_one_log_notification_push__AC17 pass",
+          "status": "Pass",
+          "comments": "AC6 · Idempotency · integration"
+        },
+        {
+          "id": "TC-FAMMISS-07",
+          "description": "Người thân tắt công tắc missed_dose_family_alerts không nhận thông báo",
+          "precondition": "Công tắc đã tắt",
+          "steps": [
+            "Liều bỏ lỡ xảy ra"
+          ],
+          "data": "missed_dose_family_alerts=false",
+          "expected": "Không có thông báo",
+          "status": "Pending",
+          "comments": "AC7 · cần viết test tích hợp hoặc chạy tay · Chưa chạy: không có test tự động nào kiểm tác động của công tắc lên việc gửi thông báo (chỉ có test GET/PUT tùy chọn). Logic ở adherence/adapters/outbound/other_modules.py:67, task này không sửa"
+        },
+        {
+          "id": "TC-FAMMISS-08",
+          "description": "App đang mở nhận push data-only hiện thông báo cục bộ full-screen một lần",
+          "precondition": "App foreground, đã đăng nhập",
+          "steps": [
+            "Nhận push type missed_dose với notification_id hợp lệ"
+          ],
+          "data": "type=missed_dose, notification_id=7",
+          "expected": "Hiện một thông báo cục bộ full-screen trên channel family_alerts_high; bản legacy cùng id không hiện thêm",
+          "actual": "foreground data push shows full-screen notification once; legacy copy for another id is still shown; invalid id or not foreground shows nothing: pass",
+          "status": "Pass",
+          "comments": "AC3 · unit (flutter test)"
+        },
+        {
+          "id": "TC-FAMMISS-09",
+          "description": "Thông báo cục bộ dùng channel mức cao, full-screen, riêng tư, tag và payload đúng",
+          "precondition": "Không",
+          "steps": [
+            "Tạo chi tiết thông báo cho id 5"
+          ],
+          "data": "id=5",
+          "expected": "Importance.max, fullScreenIntent, visibility private, tag family_alert_5, payload family:5",
+          "actual": "missed family details: full-screen, max importance, private, tag: pass; init creates the high-importance missed family channel: pass",
+          "status": "Pass",
+          "comments": "AC3, AC4, AC8 · unit"
+        },
+        {
+          "id": "TC-FAMMISS-10",
+          "description": "Bấm vào thông báo mở hộp thư cảnh báo như trước",
+          "precondition": "Thông báo liều bỏ lỡ đang hiện",
+          "steps": [
+            "Bấm vào thông báo"
+          ],
+          "data": "payload family:<id>",
+          "expected": "Chuyển tới hộp thư cảnh báo như luồng family hiện có",
+          "actual": "missed_dose: chuyển tới nền tảng và bấm vào mở hộp thư như family: pass",
+          "status": "Pass",
+          "comments": "AC4 · unit"
+        },
+        {
+          "id": "TC-FAMMISS-11",
+          "description": "Máy khóa, app đóng: thông báo bung full-screen, có âm và rung, màn khóa chỉ câu chung, chỉ một thông báo",
+          "precondition": "Máy Android thật, đã cấp full-screen-intent, tài khoản người thân liên kết với bệnh nhân",
+          "steps": [
+            "Khóa máy và đóng app",
+            "Làm bệnh nhân bỏ lỡ một liều",
+            "Quan sát màn hình"
+          ],
+          "data": "Liều bỏ lỡ thật",
+          "expected": "Bung full-screen có âm và rung; màn khóa không lộ tên thuốc hay tên bệnh nhân; không hiện thông báo đôi",
+          "actual": "Người dùng báo đã kiểm trên máy thật: ổn (2026-12-11). Không có log hay ảnh chụp",
+          "status": "Pass",
+          "comments": "AC2, AC9, AC10 · manual · chỉ có lời người dùng, chưa có bằng chứng ghi lại"
+        },
+        {
+          "id": "TC-FAMMISS-12",
+          "description": "Chưa cấp quyền full-screen-intent: vẫn hiện heads-up thường",
+          "precondition": "Android thật, tắt quyền full-screen-intent",
+          "steps": [
+            "Làm bệnh nhân bỏ lỡ một liều"
+          ],
+          "data": "Liều bỏ lỡ thật",
+          "expected": "Thông báo heads-up thường, không mất thông báo",
+          "status": "Pending",
+          "comments": "AC8 · manual · cần người chạy · Chưa chạy trên máy thật: logic fullScreenIntent đã có unit test, chưa kiểm khi quyền bị tắt"
+        }
+      ]
+    }
+  ]
+}
