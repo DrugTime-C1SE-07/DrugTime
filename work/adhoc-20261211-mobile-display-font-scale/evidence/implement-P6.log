@@ -1,0 +1,269 @@
+00:00 +0: loading D:/Captone/DrugTime/frontend/mobile/test/app/narrow_layout_scan_test.dart
+00:00 +0: (setUpAll)
+00:00 +0: không cắt chữ ở tab Trang chủ, 320.0x568.0
+══╡ EXCEPTION CAUGHT BY FLUTTER TEST FRAMEWORK ╞════════════════════════════════════════════════════
+The following TestFailure was thrown running a test:
+Expected: empty
+  Actual: ['Chào buổi sáng, Mai', 'Thêm thuốc']
+
+When the exception was thrown, this was the stack:
+#4      main.<anonymous closure> (file:///D:/Captone/DrugTime/frontend/mobile/test/app/narrow_layout_scan_test.dart:93:9)
+<asynchronous suspension>
+#5      testWidgets.<anonymous closure>.<anonymous closure> (package:flutter_test/src/widget_tester.dart:192:15)
+<asynchronous suspension>
+#6      TestWidgetsFlutterBinding._runTestBody (package:flutter_test/src/binding.dart:1953:5)
+<asynchronous suspension>
+<asynchronous suspension>
+(elided one frame from package:stack_trace)
+
+This was caught by the test expectation on the following line:
+  file:///D:/Captone/DrugTime/frontend/mobile/test/app/narrow_layout_scan_test.dart line 93
+The test description was:
+  không cắt chữ ở tab Trang chủ, 320.0x568.0
+════════════════════════════════════════════════════════════════════════════════════════════════════
+00:05 +0 -1: không cắt chữ ở tab Trang chủ, 320.0x568.0 [E]
+  Test failed. See exception logs above.
+  The test description was: không cắt chữ ở tab Trang chủ, 320.0x568.0
+  
+00:05 +0 -1: không cắt chữ ở tab Thuốc, 320.0x568.0
+══╡ EXCEPTION CAUGHT BY FLUTTER TEST FRAMEWORK ╞════════════════════════════════════════════════════
+The following TestFailure was thrown running a test:
+Expected: empty
+  Actual: ['Tìm theo tên thuốc, hoạt chất…']
+
+When the exception was thrown, this was the stack:
+#4      main.<anonymous closure> (file:///D:/Captone/DrugTime/frontend/mobile/test/app/narrow_layout_scan_test.dart:93:9)
+<asynchronous suspension>
+#5      testWidgets.<anonymous closure>.<anonymous closure> (package:flutter_test/src/widget_tester.dart:192:15)
+<asynchronous suspension>
+#6      TestWidgetsFlutterBinding._runTestBody (package:flutter_test/src/binding.dart:1953:5)
+<asynchronous suspension>
+<asynchronous suspension>
+(elided one frame from package:stack_trace)
+
+This was caught by the test expectation on the following line:
+  file:///D:/Captone/DrugTime/frontend/mobile/test/app/narrow_layout_scan_test.dart line 93
+The test description was:
+  không cắt chữ ở tab Thuốc, 320.0x568.0
+════════════════════════════════════════════════════════════════════════════════════════════════════
+00:08 +0 -2: không cắt chữ ở tab Thuốc, 320.0x568.0 [E]
+  Test failed. See exception logs above.
+  The test description was: không cắt chữ ở tab Thuốc, 320.0x568.0
+  
+00:08 +0 -2: không cắt chữ ở tab Lịch nhắc, 320.0x568.0
+══╡ EXCEPTION CAUGHT BY FLUTTER TEST FRAMEWORK ╞════════════════════════════════════════════════════
+The following TestFailure was thrown running a test:
+Expected: a value less than or equal to <325.22>
+  Actual: <497.0>
+   Which: is not a value less than or equal to <325.22>
+
+When the exception was thrown, this was the stack:
+#4      main.<anonymous closure> (file:///D:/Captone/DrugTime/frontend/mobile/test/app/narrow_layout_scan_test.dart:90:11)
+<asynchronous suspension>
+#5      testWidgets.<anonymous closure>.<anonymous closure> (package:flutter_test/src/widget_tester.dart:192:15)
+<asynchronous suspension>
+#6      TestWidgetsFlutterBinding._runTestBody (package:flutter_test/src/binding.dart:1953:5)
+<asynchronous suspension>
+<asynchronous suspension>
+(elided one frame from package:stack_trace)
+
+This was caught by the test expectation on the following line:
+  file:///D:/Captone/DrugTime/frontend/mobile/test/app/narrow_layout_scan_test.dart line 90
+The test description was:
+  không cắt chữ ở tab Lịch nhắc, 320.0x568.0
+════════════════════════════════════════════════════════════════════════════════════════════════════
+00:11 +0 -3: không cắt chữ ở tab Lịch nhắc, 320.0x568.0 [E]
+  Test failed. See exception logs above.
+  The test description was: không cắt chữ ở tab Lịch nhắc, 320.0x568.0
+  
+00:11 +0 -3: không cắt chữ ở tab Hồ sơ, 320.0x568.0
+00:12 +1 -3: không cắt chữ ở tab Trang chủ, 320.0x640.0
+══╡ EXCEPTION CAUGHT BY FLUTTER TEST FRAMEWORK ╞════════════════════════════════════════════════════
+The following TestFailure was thrown running a test:
+Expected: empty
+  Actual: ['Chào buổi sáng, Mai', 'Thêm thuốc']
+
+When the exception was thrown, this was the stack:
+#4      main.<anonymous closure> (file:///D:/Captone/DrugTime/frontend/mobile/test/app/narrow_layout_scan_test.dart:93:9)
+<asynchronous suspension>
+#5      testWidgets.<anonymous closure>.<anonymous closure> (package:flutter_test/src/widget_tester.dart:192:15)
+<asynchronous suspension>
+#6      TestWidgetsFlutterBinding._runTestBody (package:flutter_test/src/binding.dart:1953:5)
+<asynchronous suspension>
+<asynchronous suspension>
+(elided one frame from package:stack_trace)
+
+This was caught by the test expectation on the following line:
+  file:///D:/Captone/DrugTime/frontend/mobile/test/app/narrow_layout_scan_test.dart line 93
+The test description was:
+  không cắt chữ ở tab Trang chủ, 320.0x640.0
+════════════════════════════════════════════════════════════════════════════════════════════════════
+00:14 +1 -4: không cắt chữ ở tab Trang chủ, 320.0x640.0 [E]
+  Test failed. See exception logs above.
+  The test description was: không cắt chữ ở tab Trang chủ, 320.0x640.0
+  
+00:14 +1 -4: không cắt chữ ở tab Thuốc, 320.0x640.0
+══╡ EXCEPTION CAUGHT BY FLUTTER TEST FRAMEWORK ╞════════════════════════════════════════════════════
+The following TestFailure was thrown running a test:
+Expected: empty
+  Actual: ['Tìm theo tên thuốc, hoạt chất…']
+
+When the exception was thrown, this was the stack:
+#4      main.<anonymous closure> (file:///D:/Captone/DrugTime/frontend/mobile/test/app/narrow_layout_scan_test.dart:93:9)
+<asynchronous suspension>
+#5      testWidgets.<anonymous closure>.<anonymous closure> (package:flutter_test/src/widget_tester.dart:192:15)
+<asynchronous suspension>
+#6      TestWidgetsFlutterBinding._runTestBody (package:flutter_test/src/binding.dart:1953:5)
+<asynchronous suspension>
+<asynchronous suspension>
+(elided one frame from package:stack_trace)
+
+This was caught by the test expectation on the following line:
+  file:///D:/Captone/DrugTime/frontend/mobile/test/app/narrow_layout_scan_test.dart line 93
+The test description was:
+  không cắt chữ ở tab Thuốc, 320.0x640.0
+════════════════════════════════════════════════════════════════════════════════════════════════════
+00:16 +1 -5: không cắt chữ ở tab Thuốc, 320.0x640.0 [E]
+  Test failed. See exception logs above.
+  The test description was: không cắt chữ ở tab Thuốc, 320.0x640.0
+  
+00:16 +1 -5: không cắt chữ ở tab Lịch nhắc, 320.0x640.0
+══╡ EXCEPTION CAUGHT BY FLUTTER TEST FRAMEWORK ╞════════════════════════════════════════════════════
+The following TestFailure was thrown running a test:
+Expected: a value less than or equal to <372.74>
+  Actual: <497.0>
+   Which: is not a value less than or equal to <372.74>
+
+When the exception was thrown, this was the stack:
+#4      main.<anonymous closure> (file:///D:/Captone/DrugTime/frontend/mobile/test/app/narrow_layout_scan_test.dart:90:11)
+<asynchronous suspension>
+#5      testWidgets.<anonymous closure>.<anonymous closure> (package:flutter_test/src/widget_tester.dart:192:15)
+<asynchronous suspension>
+#6      TestWidgetsFlutterBinding._runTestBody (package:flutter_test/src/binding.dart:1953:5)
+<asynchronous suspension>
+<asynchronous suspension>
+(elided one frame from package:stack_trace)
+
+This was caught by the test expectation on the following line:
+  file:///D:/Captone/DrugTime/frontend/mobile/test/app/narrow_layout_scan_test.dart line 90
+The test description was:
+  không cắt chữ ở tab Lịch nhắc, 320.0x640.0
+════════════════════════════════════════════════════════════════════════════════════════════════════
+00:19 +1 -6: không cắt chữ ở tab Lịch nhắc, 320.0x640.0 [E]
+  Test failed. See exception logs above.
+  The test description was: không cắt chữ ở tab Lịch nhắc, 320.0x640.0
+  
+00:19 +1 -6: không cắt chữ ở tab Hồ sơ, 320.0x640.0
+00:19 +2 -6: không cắt chữ ở tab Trang chủ, 360.0x640.0
+══╡ EXCEPTION CAUGHT BY FLUTTER TEST FRAMEWORK ╞════════════════════════════════════════════════════
+The following TestFailure was thrown running a test:
+Expected: empty
+  Actual: ['Chào buổi sáng, Mai']
+
+When the exception was thrown, this was the stack:
+#4      main.<anonymous closure> (file:///D:/Captone/DrugTime/frontend/mobile/test/app/narrow_layout_scan_test.dart:93:9)
+<asynchronous suspension>
+#5      testWidgets.<anonymous closure>.<anonymous closure> (package:flutter_test/src/widget_tester.dart:192:15)
+<asynchronous suspension>
+#6      TestWidgetsFlutterBinding._runTestBody (package:flutter_test/src/binding.dart:1953:5)
+<asynchronous suspension>
+<asynchronous suspension>
+(elided one frame from package:stack_trace)
+
+This was caught by the test expectation on the following line:
+  file:///D:/Captone/DrugTime/frontend/mobile/test/app/narrow_layout_scan_test.dart line 93
+The test description was:
+  không cắt chữ ở tab Trang chủ, 360.0x640.0
+════════════════════════════════════════════════════════════════════════════════════════════════════
+00:21 +2 -7: không cắt chữ ở tab Trang chủ, 360.0x640.0 [E]
+  Test failed. See exception logs above.
+  The test description was: không cắt chữ ở tab Trang chủ, 360.0x640.0
+  
+00:21 +2 -7: không cắt chữ ở tab Thuốc, 360.0x640.0
+══╡ EXCEPTION CAUGHT BY FLUTTER TEST FRAMEWORK ╞════════════════════════════════════════════════════
+The following TestFailure was thrown running a test:
+Expected: empty
+  Actual: ['Tìm theo tên thuốc, hoạt chất…']
+
+When the exception was thrown, this was the stack:
+#4      main.<anonymous closure> (file:///D:/Captone/DrugTime/frontend/mobile/test/app/narrow_layout_scan_test.dart:93:9)
+<asynchronous suspension>
+#5      testWidgets.<anonymous closure>.<anonymous closure> (package:flutter_test/src/widget_tester.dart:192:15)
+<asynchronous suspension>
+#6      TestWidgetsFlutterBinding._runTestBody (package:flutter_test/src/binding.dart:1953:5)
+<asynchronous suspension>
+<asynchronous suspension>
+(elided one frame from package:stack_trace)
+
+This was caught by the test expectation on the following line:
+  file:///D:/Captone/DrugTime/frontend/mobile/test/app/narrow_layout_scan_test.dart line 93
+The test description was:
+  không cắt chữ ở tab Thuốc, 360.0x640.0
+════════════════════════════════════════════════════════════════════════════════════════════════════
+00:23 +2 -8: không cắt chữ ở tab Thuốc, 360.0x640.0 [E]
+  Test failed. See exception logs above.
+  The test description was: không cắt chữ ở tab Thuốc, 360.0x640.0
+  
+00:23 +2 -8: không cắt chữ ở tab Lịch nhắc, 360.0x640.0
+══╡ EXCEPTION CAUGHT BY FLUTTER TEST FRAMEWORK ╞════════════════════════════════════════════════════
+The following TestFailure was thrown running a test:
+Expected: a value less than or equal to <372.74>
+  Actual: <479.0>
+   Which: is not a value less than or equal to <372.74>
+
+When the exception was thrown, this was the stack:
+#4      main.<anonymous closure> (file:///D:/Captone/DrugTime/frontend/mobile/test/app/narrow_layout_scan_test.dart:90:11)
+<asynchronous suspension>
+#5      testWidgets.<anonymous closure>.<anonymous closure> (package:flutter_test/src/widget_tester.dart:192:15)
+<asynchronous suspension>
+#6      TestWidgetsFlutterBinding._runTestBody (package:flutter_test/src/binding.dart:1953:5)
+<asynchronous suspension>
+<asynchronous suspension>
+(elided one frame from package:stack_trace)
+
+This was caught by the test expectation on the following line:
+  file:///D:/Captone/DrugTime/frontend/mobile/test/app/narrow_layout_scan_test.dart line 90
+The test description was:
+  không cắt chữ ở tab Lịch nhắc, 360.0x640.0
+════════════════════════════════════════════════════════════════════════════════════════════════════
+00:26 +2 -9: không cắt chữ ở tab Lịch nhắc, 360.0x640.0 [E]
+  Test failed. See exception logs above.
+  The test description was: không cắt chữ ở tab Lịch nhắc, 360.0x640.0
+  
+00:26 +2 -9: không cắt chữ ở tab Hồ sơ, 360.0x640.0
+00:26 +3 -9: AC2: liều đến giờ ở 320x568, nút xác nhận và giờ vẫn bấm được
+══╡ EXCEPTION CAUGHT BY FLUTTER TEST FRAMEWORK ╞════════════════════════════════════════════════════
+The following StateError was thrown running a test:
+Bad state: No element
+
+When the exception was thrown, this was the stack:
+#0      Iterable.first (dart:core/iterable.dart:663:7)
+#1      _FirstFinderMixin.filter (package:flutter_test/src/finders.dart:1383:28)
+#3      Iterable.single (dart:core/iterable.dart:694:13)
+#4      WidgetController.element (package:flutter_test/src/controller.dart:888:30)
+#5      WidgetController.ensureVisible (package:flutter_test/src/controller.dart:2389:32)
+#6      main.<anonymous closure> (file:///D:/Captone/DrugTime/frontend/mobile/test/app/narrow_layout_scan_test.dart:148:18)
+<asynchronous suspension>
+#7      testWidgets.<anonymous closure>.<anonymous closure> (package:flutter_test/src/widget_tester.dart:192:15)
+<asynchronous suspension>
+#8      TestWidgetsFlutterBinding._runTestBody (package:flutter_test/src/binding.dart:1953:5)
+<asynchronous suspension>
+<asynchronous suspension>
+(elided 2 frames from dart:async-patch and package:stack_trace)
+
+The test description was:
+  AC2: liều đến giờ ở 320x568, nút xác nhận và giờ vẫn bấm được
+════════════════════════════════════════════════════════════════════════════════════════════════════
+00:26 +3 -10: AC2: liều đến giờ ở 320x568, nút xác nhận và giờ vẫn bấm được [E]
+  Test failed. See exception logs above.
+  The test description was: AC2: liều đến giờ ở 320x568, nút xác nhận và giờ vẫn bấm được
+  
+00:26 +3 -10: (tearDownAll)
+00:26 +3 -10: Some tests failed.
+
+Failing tests:
+  D:/Captone/DrugTime/frontend/mobile/test/app/narrow_layout_scan_test.dart: AC2: liều đến giờ ở 320x568, nút xác nhận và giờ vẫn bấm được
+  D:/Captone/DrugTime/frontend/mobile/test/app/narrow_layout_scan_test.dart: không cắt chữ ở tab Lịch nhắc, 320.0x568.0
+  D:/Captone/DrugTime/frontend/mobile/test/app/narrow_layout_scan_test.dart: không cắt chữ ở tab Lịch nhắc, 320.0x640.0
+  D:/Captone/DrugTime/frontend/mobile/test/app/narrow_layout_scan_test.dart: không cắt chữ ở tab Lịch nhắc, 360.0x640.0
+  ... and 6 more
