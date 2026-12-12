@@ -1,0 +1,5 @@
+Test Case ID: TC-IOSIPA-21
+Tester: phucnguyenngoc (manual execution)
+Recorded At: 2026-12-12 21:09 +07:00
+Status: Pass
+Summary: Người kiểm thử (phucnguyenngoc) xác nhận đã chạy tay kịch bản ký tạm .ipa bằng Free Apple ID, cài đặt và khởi chạy DrugTime Mobile trên iPhone thật (iOS >= 15.5) không có GoogleService-Info.plist và kết nối tới DRUGTIME_API_BASE_URL; xác nhận đạt kỳ vọng (Pass).
