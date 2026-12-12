@@ -1,0 +1,3 @@
+backend unit+architecture: 2795 passed, 44 failed (cùng 44 test fail trước khi sửa: xem before.txt/after.txt), 1 skipped
+ruff check/format trên 4 file đã sửa: sạch
+tích hợp (alert dispatch + missed dose): 23 passed, 8 failed, giống hệt trước khi sửa (int-before.txt/int-after.txt); lỗi 401 từ môi trường
