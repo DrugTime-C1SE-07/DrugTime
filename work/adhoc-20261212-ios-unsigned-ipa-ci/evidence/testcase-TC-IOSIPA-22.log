@@ -1,0 +1,5 @@
+Test Case ID: TC-IOSIPA-22
+Tester: phucnguyenngoc (manual execution)
+Recorded At: 2026-12-12 21:09 +07:00
+Status: Pass
+Summary: Người kiểm thử (phucnguyenngoc) xác nhận đã chạy tay kịch bản mở thư viện ảnh (NSPhotoLibraryUsageDescription) và cấp quyền camera (PERMISSION_CAMERA=1) trên iPhone thật sau khi cài .ipa; xác nhận không crash và đạt kỳ vọng (Pass).

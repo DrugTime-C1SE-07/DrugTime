@@ -1,0 +1,3 @@
+﻿+36: D:/Captone/DrugTime/frontend/mobile/test/features/interaction_check/read_aloud_button_test.dart: shows message when Vietnamese voice is missing
+ReadAloudButton: SpeechUnavailableException(no vi-VN)
++43: All tests passed!

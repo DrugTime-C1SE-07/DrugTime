@@ -1,0 +1,10 @@
+﻿00:00 +0: loading D:/Captone/DrugTime/frontend/mobile/test/core/speech/speech_reader_test.dart
+00:00 +0: speaks Vietnamese text after configuring
+00:00 +1: stop during slow configure never calls plugin speak
+00:00 +2: speak completes after stop even if plugin never answers (iOS)
+00:00 +3: result 0 after stop completes normally (Android)
+00:00 +4: plugin result 0 without stop throws engineError
+00:00 +5: missing vi-VN voice throws voiceMissing
+00:00 +6: configure PlatformException throws engineError
+00:00 +7: can speak again after a stopped utterance
+00:00 +8: All tests passed!

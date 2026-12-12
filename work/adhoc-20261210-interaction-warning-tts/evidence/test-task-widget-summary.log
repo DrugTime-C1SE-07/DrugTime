@@ -1,0 +1,45 @@
+Lệnh: flutter test test/features/interaction_check/ --reporter json (nhánh frontend feat/adhoc-20261210-interaction-warning-tts)
+success InteractionCheckResult & Mapper parse JSON to InteractionCheckResult correctly
+success InteractionCheckResult & Mapper toRequestBody maps candidate and medication ids and doses
+success InMemoryInteractionCheckRepository returns stubResult or default noneFound
+success SharedPreferencesInteractionHistoryStore persists all 3 statuses and isolates by patientId
+success InteractionHistoryController loads per patient, records checks, updates actions and rechecks once
+success buildInteractionSpeech summary counts interactions and announces contraindication
+success buildInteractionSpeech does not announce contraindication when max severity below 4
+success buildInteractionSpeech orders findings by severity descending, ties keep server order
+success buildInteractionSpeech each finding reads names, severity title and warning message
+success buildInteractionSpeech falls back to ingredient name when medication name is null
+success buildInteractionSpeech uses fallback advice when warning message is empty
+success buildInteractionSpeech lists insufficient data medications and reads disclaimer last
+success buildInteractionSpeech skips empty disclaimer
+success buildInsufficientDataSpeech lists every medication and never claims no interaction
+success interactionSeverityTitle maps every level, unknown falls to mildest
+success InteractionWarningDialog Widget renders Severity 4 with Red Danger header and NFR03 Disclaimer
+success InteractionWarningDialog Widget confirms dialog returns true on proceed
+success InteractionHistoryScreen shows empty state (S06e-empty) instead of sample data
+success InteractionWarningDialog Widget renders InsufficientDataDialog and returns user decision
+success InteractionWarningDialog Widget renders InteractionNetworkErrorDialog and returns user decision
+success has readable label and 48dp tap target
+success InteractionWarningDialog Widget renders InteractionWarningDialog displaying BOTH interactions and insufficient data
+success tap speaks text, second tap stops
+success returns to idle when speech finishes
+success Read aloud in interaction dialogs warning dialog speaks built text via injected reader
+success stops on dispose while speaking
+success stops when app is paused
+success Read aloud in interaction dialogs insufficient dialog speaks insufficient-data text
+success shows message when Vietnamese voice is missing
+success Read aloud in interaction dialogs closing by back arrow stops speech and keeps return value
+success InteractionHistoryScreen filters 3 statuses, persists userActions, and runs real recheck
+success Read aloud in interaction dialogs closing by edit button stops speech and keeps return value
+success Read aloud in interaction dialogs closing by proceed button stops speech and keeps return value
+success Read aloud in interaction dialogs closing insufficient dialog stops speech
+success Interaction Check Flow on Add Medication shows warning dialog when interaction found, cancels on cancel, saves on confirm
+success Read aloud in interaction dialogs opening and closing without tap never calls speak
+success Read aloud in interaction dialogs no text below 14sp in warning dialog, cards expanded
+success Read aloud in interaction dialogs no text below 14sp in insufficient dialog
+success Read aloud in interaction dialogs no overflow at 360dp and text scale 1.5 with 3 findings
+success Interaction Check Flow on Add Medication saves directly without dialog when no interaction found
+success Interaction Check Flow on Add Medication shows insufficient data dialog when candidate lacks active ingredients
+success Interaction Check Flow on Add Medication shows both interaction findings and insufficient data warnings on mixed response
+success Interaction Check Flow on Add Medication shows network error dialog when interaction check throws, user can cancel or proceed
+Tổng: 43, success: 43

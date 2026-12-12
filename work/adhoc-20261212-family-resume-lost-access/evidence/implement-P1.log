@@ -1,0 +1,191 @@
+Resolving dependencies...
+Downloading packages...
+  _fe_analyzer_shared 103.0.0 (111.0.0 available)
+  _flutterfire_internals 1.3.79 (1.4.0 available)
+  analyzer 13.3.0 (14.7.0 available)
+  app_links 6.4.1 (7.2.2 available)
+  app_links_linux 1.0.4 (1.0.5 available)
+  archive 4.5.2 (4.7.1 available)
+  camera_android_camerax 0.7.6+1 (0.7.6+4 available)
+  camera_platform_interface 2.15.0 (2.15.1 available)
+  camera_web 0.3.5+7 (0.3.6 available)
+  cli_util 0.6.0 (0.6.2 available)
+  code_assets 1.2.1 (2.2.0 available)
+  coverage 1.16.0 (1.16.2 available)
+  cross_file 0.3.5+5 (0.4.0 available)
+  crypto 3.0.7 (3.0.8 available)
+  cryptography 2.8.1 (2.9.0 available)
+  cupertino_icons 1.0.9 (2.0.0 available)
+  dbus 0.7.15 (0.8.1 available)
+  firebase_core 5.1.0 (5.2.0 available)
+  firebase_core_platform_interface 8.1.1 (8.2.0 available)
+  firebase_core_web 4.1.0 (4.2.0 available)
+  firebase_messaging 17.0.1 (17.1.0 available)
+  firebase_messaging_platform_interface 4.11.1 (4.12.0 available)
+  firebase_messaging_web 4.3.1 (4.4.0 available)
+  flutter_lints 3.0.2 (6.0.0 available)
+  flutter_local_notifications 17.2.4 (23.0.4 available)
+  flutter_local_notifications_linux 4.0.1 (9.0.0 available)
+  flutter_local_notifications_platform_interface 7.2.0 (13.0.0 available)
+  flutter_secure_storage 10.3.4 (11.2.0 available)
+  flutter_secure_storage_darwin 0.3.2 (0.4.3 available)
+  flutter_secure_storage_windows 4.1.0 (4.2.2 available)
+  flutter_svg 2.3.0 (2.5.1 available)
+  google_mlkit_commons 0.13.0 (1.0.3 available)
+  google_mlkit_text_recognition 0.17.1 (1.0.3 available)
+  hooks 2.0.2 (2.2.0 available)
+  http 1.6.0 (1.7.0 available)
+  image 4.12.0 (4.13.1 available)
+  image_picker_ios 0.8.13+13 (0.8.13+16 available)
+  jni_flutter 1.0.4+1 (1.1.0 available)
+  lints 3.0.0 (6.1.0 available)
+  local_auth_android 2.3.0 (2.3.2 available)
+  lucide_icons_flutter 4.0.3 (4.0.5 available)
+  material_color_utilities 0.13.0 (0.13.1 available)
+  meta 1.18.3 (1.19.0 available)
+  mobile_scanner 7.4.2 (7.5.0 available)
+  native_toolchain_c 0.19.2 (0.19.6 available)
+  objective_c 9.5.0 (9.6.4 available)
+  package_config 2.2.0 (3.0.0 available)
+  permission_handler 12.0.3 (13.1.1 available)
+  permission_handler_android 13.0.1 (14.2.1 available)
+  permission_handler_apple 9.6.4 (9.7.0 available)
+  permission_handler_html 0.1.4+1 (0.1.5 available)
+  permission_handler_platform_interface 4.4.1 (4.5.0 available)
+  permission_handler_windows 0.2.2 (0.2.8 available)
+  petitparser 7.0.2 (7.3.0 available)
+  qr 3.0.2 (4.0.1 available)
+  record_use 0.6.0 (1.1.1 available)
+  share_plus 12.0.2 (13.3.1 available)
+  share_plus_platform_interface 6.1.0 (7.2.0 available)
+  shared_preferences_foundation 2.5.7 (2.6.2 available)
+  shelf_packages_handler 3.0.2 (3.0.3 available)
+  shelf_static 1.2.0 (1.2.1 available)
+  sqflite_common 2.5.14 (2.5.17 available)
+  sqflite_common_ffi 2.4.5 (2.4.7 available)
+  sqlite3 3.5.2 (3.9.3 available)
+  sync_http 0.3.1 (0.3.2 available)
+  synchronized 3.5.0 (3.6.1+2 available)
+  test 1.31.1 (1.34.0 available)
+  test_api 0.7.12 (0.7.16 available)
+  test_core 0.6.18 (0.6.22 available)
+  timezone 0.9.4 (0.11.2 available)
+  unorm_dart 0.3.3 (0.3.4 available)
+  url_launcher_windows 3.1.6 (3.1.7 available)
+  uuid 4.6.0 (4.7.0 available)
+  vector_graphics 1.2.4 (1.3.2 available)
+  vector_graphics_codec 1.1.13 (1.2.0 available)
+  vector_graphics_compiler 1.3.2 (1.3.8 available)
+  vector_math 2.4.0 (2.4.4 available)
+  win32 5.15.0 (6.4.0 available)
+  xml 7.0.1 (7.2.0 available)
+Got dependencies!
+79 packages have newer versions incompatible with dependency constraints.
+Try `flutter pub outdated` for more information.
+00:00 +0: loading D:/Captone/DrugTime/frontend/mobile/test/features/patient_monitor/patient_monitor_screen_test.dart
+00:00 +0: R2a: hôm nay ổn — không có card trạng thái, cảnh vui, không nút gọi/bữa ăn
+00:03 +1: R2b: liều bỏ lỡ — card đỏ có độ trễ giờ VN và nút Nhắc (AC4)
+00:04 +2: R2c: bấm Nhắc → đã nhắc, cooldown, toast, cảnh rung chuông (AC6, P14)
+00:05 +3: R2 quá giờ chưa xác nhận: card "chưa xác nhận", không nói "chưa uống" (review M5, QD-24/25)
+00:05 +4: R2c khi đã nhắc từ trước: mở màn thấy ngay trạng thái đã nhắc
+00:05 +5: Nhắc lỗi 429: báo lỗi, card vẫn là bỏ lỡ (AC7)
+00:06 +6: Nhắc lỗi 503: báo lỗi, card vẫn là bỏ lỡ (AC7)
+00:06 +7: R2d: uống bù — card xanh theo taken_at, chip Muộn, ăn mừng (AC5)
+00:06 +8: R3: chi tiết liều — giờ hẹn, giờ nhắc, dải 7 chấm đúng màu (AC8)
+00:07 +9: R3 liều đã uống muộn: dòng "đã uống" có độ trễ, không có nút nhắc
+00:07 +10: R5 + R5a: chip tồn kho ≤ 3 màu cam, banner tương tác mở chi tiết (AC13)
+00:08 +11: R5 + R5a: trạng thái không thấy tương tác hiện banner xanh và disclaimer (TC-FE-02)
+00:08 +12: R5a: hiển thị đủ chỉ xem, cách giờ, thiếu dữ liệu và disclaimer bắt buộc (TC-FE-03, TC-FE-04)
+00:08 +13: R5/R5a: 403 từ drug-drug hoặc food-warning chuyển ngay sang LostAccessView (TC-FE-05)
+00:08 +14: R5a: trạng thái đang tải, lỗi 500 và nút Thử lại phục hồi dữ liệu (TC-FE-06)
+00:09 +15: R6: Tuần này ↔ Tháng 11 gọi đúng khoảng và hiện số (AC14)
+00:09 +16: R8: mất quyền giữa chừng → xóa dữ liệu, chữ trung tính, về hub (AC9)
+00:09 +17: giảm chuyển động: màn hôm nay không còn khung hình chạy (AC16)
+00:09 +18: 320dp hub with large text and duplicate long names selects by ID
+00:09 +19: T1: ra nền rồi quay lại hai lần vẫn giữ màn và tải lại (AC1)
+══╡ EXCEPTION CAUGHT BY FLUTTER TEST FRAMEWORK ╞════════════════════════════════════════════════════
+The following TestFailure was thrown running a test:
+Expected: no matching candidates
+  Actual: _KeyWidgetFinder:<Found 1 widget with key [<'monitor-lost'>]: [
+            LostAccessView-[<'monitor-lost'>],
+          ]>
+   Which: means one was found but none were expected
+
+When the exception was thrown, this was the stack:
+#4      main.<anonymous closure> (file:///D:/Captone/DrugTime/frontend/mobile/test/features/patient_monitor/patient_monitor_screen_test.dart:823:7)
+<asynchronous suspension>
+#5      testWidgets.<anonymous closure>.<anonymous closure> (package:flutter_test/src/widget_tester.dart:192:15)
+<asynchronous suspension>
+#6      TestWidgetsFlutterBinding._runTestBody (package:flutter_test/src/binding.dart:1953:5)
+<asynchronous suspension>
+<asynchronous suspension>
+(elided one frame from package:stack_trace)
+
+This was caught by the test expectation on the following line:
+  file:///D:/Captone/DrugTime/frontend/mobile/test/features/patient_monitor/patient_monitor_screen_test.dart line 823
+The test description was:
+  T1: ra nền rồi quay lại hai lần vẫn giữ màn và tải lại (AC1)
+════════════════════════════════════════════════════════════════════════════════════════════════════
+00:10 +19 -1: T1: ra nền rồi quay lại hai lần vẫn giữ màn và tải lại (AC1) [E]
+  Test failed. See exception logs above.
+  The test description was: T1: ra nền rồi quay lại hai lần vẫn giữ màn và tải lại (AC1)
+  
+00:10 +19 -1: T3: bị rút quyền lúc ở nền → R8 đúng tên, không đọc dữ liệu (AC3)
+00:10 +20 -1: T4: mất mạng rồi có lại → cần kết nối, rồi đúng người (AC4)
+══╡ EXCEPTION CAUGHT BY FLUTTER TEST FRAMEWORK ╞════════════════════════════════════════════════════
+The following TestFailure was thrown running a test:
+Expected: 'mother'
+  Actual: <null>
+   Which: not an <Instance of 'String'>
+
+When the exception was thrown, this was the stack:
+#4      main.<anonymous closure> (file:///D:/Captone/DrugTime/frontend/mobile/test/features/patient_monitor/patient_monitor_screen_test.dart:852:5)
+<asynchronous suspension>
+#5      testWidgets.<anonymous closure>.<anonymous closure> (package:flutter_test/src/widget_tester.dart:192:15)
+<asynchronous suspension>
+#6      TestWidgetsFlutterBinding._runTestBody (package:flutter_test/src/binding.dart:1953:5)
+<asynchronous suspension>
+<asynchronous suspension>
+(elided one frame from package:stack_trace)
+
+This was caught by the test expectation on the following line:
+  file:///D:/Captone/DrugTime/frontend/mobile/test/features/patient_monitor/patient_monitor_screen_test.dart line 852
+The test description was:
+  T4: mất mạng rồi có lại → cần kết nối, rồi đúng người (AC4)
+════════════════════════════════════════════════════════════════════════════════════════════════════
+00:10 +20 -2: T4: mất mạng rồi có lại → cần kết nối, rồi đúng người (AC4) [E]
+  Test failed. See exception logs above.
+  The test description was: T4: mất mạng rồi có lại → cần kết nối, rồi đúng người (AC4)
+  
+00:10 +20 -2: T5: tab Lịch sử và Tương tác được tải lại sau resume (AC5)
+══╡ EXCEPTION CAUGHT BY FLUTTER TEST FRAMEWORK ╞════════════════════════════════════════════════════
+The following TestFailure was thrown running a test:
+Expected: a value greater than <1>
+  Actual: <1>
+   Which: is not a value greater than <1>
+
+When the exception was thrown, this was the stack:
+#4      main.<anonymous closure> (file:///D:/Captone/DrugTime/frontend/mobile/test/features/patient_monitor/patient_monitor_screen_test.dart:865:5)
+<asynchronous suspension>
+#5      testWidgets.<anonymous closure>.<anonymous closure> (package:flutter_test/src/widget_tester.dart:192:15)
+<asynchronous suspension>
+#6      TestWidgetsFlutterBinding._runTestBody (package:flutter_test/src/binding.dart:1953:5)
+<asynchronous suspension>
+<asynchronous suspension>
+(elided one frame from package:stack_trace)
+
+This was caught by the test expectation on the following line:
+  file:///D:/Captone/DrugTime/frontend/mobile/test/features/patient_monitor/patient_monitor_screen_test.dart line 865
+The test description was:
+  T5: tab Lịch sử và Tương tác được tải lại sau resume (AC5)
+════════════════════════════════════════════════════════════════════════════════════════════════════
+00:10 +20 -3: T5: tab Lịch sử và Tương tác được tải lại sau resume (AC5) [E]
+  Test failed. See exception logs above.
+  The test description was: T5: tab Lịch sử và Tương tác được tải lại sau resume (AC5)
+  
+00:10 +20 -3: Some tests failed.
+
+Failing tests:
+  D:/Captone/DrugTime/frontend/mobile/test/features/patient_monitor/patient_monitor_screen_test.dart: T1: ra nền rồi quay lại hai lần vẫn giữ màn và tải lại (AC1)
+  D:/Captone/DrugTime/frontend/mobile/test/features/patient_monitor/patient_monitor_screen_test.dart: T4: mất mạng rồi có lại → cần kết nối, rồi đúng người (AC4)
+  D:/Captone/DrugTime/frontend/mobile/test/features/patient_monitor/patient_monitor_screen_test.dart: T5: tab Lịch sử và Tương tác được tải lại sau resume (AC5)
