@@ -1,0 +1,174 @@
+Resolving dependencies...
+Downloading packages...
+  _fe_analyzer_shared 103.0.0 (111.0.0 available)
+  _flutterfire_internals 1.3.79 (1.4.0 available)
+  analyzer 13.3.0 (14.7.0 available)
+  app_links 6.4.1 (7.2.2 available)
+  app_links_linux 1.0.4 (1.0.5 available)
+  archive 4.5.2 (4.7.1 available)
+  camera_android_camerax 0.7.6+1 (0.7.6+4 available)
+  camera_platform_interface 2.15.0 (2.15.1 available)
+  camera_web 0.3.5+7 (0.3.6 available)
+  cli_util 0.6.0 (0.6.2 available)
+  code_assets 1.2.1 (2.2.0 available)
+  coverage 1.16.0 (1.16.2 available)
+  cross_file 0.3.5+5 (0.4.0 available)
+  crypto 3.0.7 (3.0.8 available)
+  cryptography 2.8.1 (2.9.0 available)
+  cupertino_icons 1.0.9 (2.0.0 available)
+  dbus 0.7.15 (0.8.1 available)
+  firebase_core 5.1.0 (5.2.0 available)
+  firebase_core_platform_interface 8.1.1 (8.2.0 available)
+  firebase_core_web 4.1.0 (4.2.0 available)
+  firebase_messaging 17.0.1 (17.1.0 available)
+  firebase_messaging_platform_interface 4.11.1 (4.12.0 available)
+  firebase_messaging_web 4.3.1 (4.4.0 available)
+  flutter_lints 3.0.2 (6.0.0 available)
+  flutter_local_notifications 17.2.4 (23.0.4 available)
+  flutter_local_notifications_linux 4.0.1 (9.0.0 available)
+  flutter_local_notifications_platform_interface 7.2.0 (13.0.0 available)
+  flutter_secure_storage 10.3.4 (11.2.0 available)
+  flutter_secure_storage_darwin 0.3.2 (0.4.3 available)
+  flutter_secure_storage_windows 4.1.0 (4.2.2 available)
+  flutter_svg 2.3.0 (2.5.1 available)
+  google_mlkit_commons 0.13.0 (1.0.3 available)
+  google_mlkit_text_recognition 0.17.1 (1.0.3 available)
+  hooks 2.0.2 (2.2.0 available)
+  http 1.6.0 (1.7.0 available)
+  image 4.12.0 (4.13.1 available)
+  image_picker_ios 0.8.13+13 (0.8.13+16 available)
+  jni_flutter 1.0.4+1 (1.1.0 available)
+  lints 3.0.0 (6.1.0 available)
+  local_auth_android 2.3.0 (2.3.2 available)
+  lucide_icons_flutter 4.0.3 (4.0.5 available)
+  material_color_utilities 0.13.0 (0.13.1 available)
+  meta 1.18.3 (1.19.0 available)
+  mobile_scanner 7.4.2 (7.5.0 available)
+  native_toolchain_c 0.19.2 (0.19.6 available)
+  objective_c 9.5.0 (9.6.4 available)
+  package_config 2.2.0 (3.0.0 available)
+  permission_handler 12.0.3 (13.1.1 available)
+  permission_handler_android 13.0.1 (14.2.1 available)
+  permission_handler_apple 9.6.4 (9.7.0 available)
+  permission_handler_html 0.1.4+1 (0.1.5 available)
+  permission_handler_platform_interface 4.4.1 (4.5.0 available)
+  permission_handler_windows 0.2.2 (0.2.8 available)
+  petitparser 7.0.2 (7.3.0 available)
+  qr 3.0.2 (4.0.1 available)
+  record_use 0.6.0 (1.1.1 available)
+  share_plus 12.0.2 (13.3.1 available)
+  share_plus_platform_interface 6.1.0 (7.2.0 available)
+  shared_preferences_foundation 2.5.7 (2.6.2 available)
+  shelf_packages_handler 3.0.2 (3.0.3 available)
+  shelf_static 1.2.0 (1.2.1 available)
+  sqflite_common 2.5.14 (2.5.17 available)
+  sqflite_common_ffi 2.4.5 (2.4.7 available)
+  sqlite3 3.5.2 (3.9.3 available)
+  sync_http 0.3.1 (0.3.2 available)
+  synchronized 3.5.0 (3.6.1+2 available)
+  test 1.31.1 (1.34.0 available)
+  test_api 0.7.12 (0.7.16 available)
+  test_core 0.6.18 (0.6.22 available)
+  timezone 0.9.4 (0.11.2 available)
+  unorm_dart 0.3.3 (0.3.4 available)
+  url_launcher_windows 3.1.6 (3.1.7 available)
+  uuid 4.6.0 (4.7.0 available)
+  vector_graphics 1.2.4 (1.3.2 available)
+  vector_graphics_codec 1.1.13 (1.2.0 available)
+  vector_graphics_compiler 1.3.2 (1.3.8 available)
+  vector_math 2.4.0 (2.4.4 available)
+  win32 5.15.0 (6.4.0 available)
+  xml 7.0.1 (7.2.0 available)
+Got dependencies!
+79 packages have newer versions incompatible with dependency constraints.
+Try `flutter pub outdated` for more information.
+00:00 +0: loading D:/Captone/DrugTime/frontend/mobile/test/features/patient_monitor/monitor_digest_test.dart
+00:00 +0: D:/Captone/DrugTime/frontend/mobile/test/features/patient_monitor/monitor_digest_test.dart: segmentOf / doseSegments (AC3) đoạn tiến độ theo trạng thái từng liều
+00:00 +1: D:/Captone/DrugTime/frontend/mobile/test/features/patient_monitor/monitor_digest_test.dart: segmentOf / doseSegments (AC3) quá giờ chưa xác nhận là overdue, không bị coi là bỏ lỡ (QD-24/25)
+00:00 +2: D:/Captone/DrugTime/frontend/mobile/test/features/patient_monitor/monitor_digest_test.dart: segmentOf / doseSegments (AC3) uống trễ có takenAt là late (QD-03)
+00:00 +3: D:/Captone/DrugTime/frontend/mobile/test/features/patient_monitor/monitor_digest_test.dart: segmentOf / doseSegments (AC3) liều đúng bằng asOf đã tới giờ
+00:00 +4: D:/Captone/DrugTime/frontend/mobile/test/features/patient_monitor/monitor_digest_test.dart: hubSummary (AC3, AC4) có liều bỏ lỡ: dòng đỏ nêu thuốc và giờ VN, có liều tới
+00:00 +5: D:/Captone/DrugTime/frontend/mobile/test/features/patient_monitor/monitor_digest_test.dart: hubSummary (AC3, AC4) quá giờ chưa xác nhận: báo chưa xác nhận
+00:00 +6: D:/Captone/DrugTime/frontend/mobile/test/features/patient_monitor/monitor_digest_test.dart: hubSummary (AC3, AC4) uống đủ: dòng xanh
+00:00 +7: D:/Captone/DrugTime/frontend/mobile/test/features/patient_monitor/monitor_digest_test.dart: hubSummary (AC3, AC4) không có lịch: trung tính
+00:00 +8: D:/Captone/DrugTime/frontend/mobile/test/features/patient_monitor/monitor_digest_test.dart: hubSummary (AC3, AC4) toàn liều tương lai: chưa tới giờ
+00:00 +9: D:/Captone/DrugTime/frontend/mobile/test/features/patient_monitor/monitor_digest_test.dart: careMood (AC4, AC5, AC6) bỏ lỡ chưa nhắc → missed; đã nhắc → nudged
+00:00 +10: D:/Captone/DrugTime/frontend/mobile/test/features/patient_monitor/monitor_digest_test.dart: careMood (AC4, AC5, AC6) nhắc cho liều khác không làm thành nudged
+00:00 +11: D:/Captone/DrugTime/frontend/mobile/test/features/patient_monitor/monitor_digest_test.dart: careMood (AC4, AC5, AC6) chỉ quá giờ chưa xác nhận (chưa nhắc) → overdue, không phải missed (review M5)
+00:00 +12: D:/Captone/DrugTime/frontend/mobile/test/features/patient_monitor/monitor_digest_test.dart: careMood (AC4, AC5, AC6) đã uống bù, không còn liều cần chú ý → recovered
+00:00 +13: D:/Captone/DrugTime/frontend/mobile/test/features/patient_monitor/monitor_digest_test.dart: careMood (AC4, AC5, AC6) mọi liều đúng giờ → ok
+00:00 +14: D:/Captone/DrugTime/frontend/mobile/test/features/patient_monitor/monitor_digest_test.dart: streakDays 5 ngày liên tục, hôm nay chưa tới giờ không làm đứt chuỗi
+00:00 +15: D:/Captone/DrugTime/frontend/mobile/test/features/patient_monitor/monitor_digest_test.dart: streakDays một ngày bỏ lỡ làm đứt chuỗi
+00:00 +16: D:/Captone/DrugTime/frontend/mobile/test/features/patient_monitor/monitor_digest_test.dart: streakDays hôm nay có liều bỏ lỡ → 0
+00:00 +17: D:/Captone/DrugTime/frontend/mobile/test/features/patient_monitor/monitor_digest_test.dart: streakDays không có dữ liệu → 0; không vượt quá khoảng from
+00:00 +18: D:/Captone/DrugTime/frontend/mobile/test/features/patient_monitor/monitor_digest_test.dart: streakDays ranh giới nửa đêm VN: 23:59 ngày 18 thuộc ngày 18
+00:00 +19: D:/Captone/DrugTime/frontend/mobile/test/features/patient_monitor/monitor_digest_test.dart: scheduleStrip (AC8) 7 ô theo ngày, đúng màu trạng thái, ngày không có liều là none
+00:00 +20: D:/Captone/DrugTime/frontend/mobile/test/features/patient_monitor/monitor_projector_test.dart: Vietnam calendar works outside device zone, merges individual occurrences without local storage
+00:00 +21: D:/Captone/DrugTime/frontend/mobile/test/features/patient_monitor/monitor_projector_test.dart: Vietnam calendar works outside device zone, merges individual occurrences without local storage
+00:00 +22: D:/Captone/DrugTime/frontend/mobile/test/features/patient_monitor/patient_monitor_controller_test.dart: trạng thái nhắc của liều cần chú ý (AC6, AC9) chỉ hỏi trạng thái cho liều bỏ lỡ; đã có nhắc → nudged
+00:00 +23: D:/Captone/DrugTime/frontend/mobile/test/features/patient_monitor/patient_monitor_controller_test.dart: trạng thái nhắc của liều cần chú ý (AC6, AC9) chưa có nhắc → missed
+00:00 +24: D:/Captone/DrugTime/frontend/mobile/test/features/patient_monitor/patient_monitor_controller_test.dart: trạng thái nhắc của liều cần chú ý (AC6, AC9) 403 khi hỏi trạng thái nhắc → thu hồi, xóa dữ liệu phiên
+00:00 +25: D:/Captone/DrugTime/frontend/mobile/test/features/patient_monitor/patient_monitor_controller_test.dart: one revoked summary does not cancel other patients or restore revoked data
+00:00 +26: D:/Captone/DrugTime/frontend/mobile/test/features/patient_monitor/patient_monitor_controller_test.dart: late mother response cannot populate father after switching
+00:00 +27: D:/Captone/DrugTime/frontend/mobile/test/features/patient_monitor/patient_monitor_controller_test.dart: background offline logout clear all sources and discard delayed reads
+00:00 +28: D:/Captone/DrugTime/frontend/mobile/test/features/patient_monitor/patient_monitor_controller_test.dart: quay lại khả dụng chỉ đọc lại người màn chi tiết còn đang xem (AC6)
+00:00 +29: D:/Captone/DrugTime/frontend/mobile/test/features/patient_monitor/patient_monitor_controller_test.dart: 503 list error preserves existing directory and is not an empty success
+00:00 +30: D:/Captone/DrugTime/frontend/mobile/test/features/patient_monitor/patient_monitor_controller_test.dart: successful directory removal and explicit 403 clear selected health immediately
+00:00 +31: D:/Captone/DrugTime/frontend/mobile/test/features/patient_monitor/patient_monitor_controller_test.dart: history is bounded by server date request window and never future
+00:00 +32: D:/Captone/DrugTime/frontend/mobile/test/features/patient_monitor/patient_monitor_controller_test.dart: loadInteractions (PB27 5.22 & PB28 5.25) TC-FE-03: tải thành công drug-drug và food-warning điền đủ dữ liệu
+00:00 +33: D:/Captone/DrugTime/frontend/mobile/test/features/patient_monitor/patient_monitor_controller_test.dart: loadInteractions (PB27 5.22 & PB28 5.25) TC-FE-05a: 403 từ drug-drug interaction gọi revoke ngay lập tức
+00:00 +34: D:/Captone/DrugTime/frontend/mobile/test/features/patient_monitor/patient_monitor_controller_test.dart: loadInteractions (PB27 5.22 & PB28 5.25) TC-FE-05b: 403 từ food-warning sau khi drug-drug 200 vẫn revoke ngay
+00:00 +35: D:/Captone/DrugTime/frontend/mobile/test/features/patient_monitor/patient_monitor_controller_test.dart: loadInteractions (PB27 5.22 & PB28 5.25) TC-FE-06a: lỗi 500 gán interactionError và giữ nguyên phiên
+00:00 +36: D:/Captone/DrugTime/frontend/mobile/test/features/patient_monitor/patient_monitor_controller_test.dart: loadInteractions (PB27 5.22 & PB28 5.25) TC-FE-06b: FormatException từ food-warning gán thông báo dữ liệu lỗi
+00:01 +37: D:/Captone/DrugTime/frontend/mobile/test/features/patient_monitor/patient_monitor_lookup_test.dart: 5.18 FM Lookup & Cabinet Tap Tests (PB26) TC-FE-01/02: Tapping cabinet medication opens patient-scoped DrugInfoSheet (S07-M2i)
+00:02 +38: D:/Captone/DrugTime/frontend/mobile/test/features/patient_monitor/patient_monitor_lookup_test.dart: 5.18 FM Lookup & Cabinet Tap Tests (PB26) TC-FE-01/02: Tapping cabinet medication opens patient-scoped DrugInfoSheet (S07-M2i)
+00:02 +39: D:/Captone/DrugTime/frontend/mobile/test/features/patient_monitor/patient_monitor_lookup_test.dart: 5.18 FM Lookup & Cabinet Tap Tests (PB26) TC-FE-01/02: Tapping cabinet medication opens patient-scoped DrugInfoSheet (S07-M2i)
+00:02 +40: D:/Captone/DrugTime/frontend/mobile/test/features/patient_monitor/patient_monitor_lookup_test.dart: 5.18 FM Lookup & Cabinet Tap Tests (PB26) TC-FE-01/02: Tapping cabinet medication opens patient-scoped DrugInfoSheet (S07-M2i)
+00:04 +41: D:/Captone/DrugTime/frontend/mobile/test/features/patient_monitor/patient_monitor_meal_entry_test.dart: TC-01, TC-14: PatientMonitorScreen launches meal UI for patient and clears on revoke
+00:05 +42: D:/Captone/DrugTime/frontend/mobile/test/features/patient_monitor/patient_monitor_meal_entry_test.dart: TC-01, TC-14: PatientMonitorScreen launches meal UI for patient and clears on revoke
+00:05 +43: D:/Captone/DrugTime/frontend/mobile/test/features/patient_monitor/patient_monitor_meal_entry_test.dart: TC-01, TC-14: PatientMonitorScreen launches meal UI for patient and clears on revoke
+00:05 +44: D:/Captone/DrugTime/frontend/mobile/test/features/patient_monitor/patient_monitor_meal_entry_test.dart: TC-01, TC-14: PatientMonitorScreen launches meal UI for patient and clears on revoke
+00:06 +45: D:/Captone/DrugTime/frontend/mobile/test/features/patient_monitor/patient_monitor_meal_entry_test.dart: TC-01, TC-14: PatientMonitorScreen launches meal UI for patient and clears on revoke
+00:06 +46: D:/Captone/DrugTime/frontend/mobile/test/features/patient_monitor/patient_monitor_meal_entry_test.dart: TC-01, TC-14: PatientMonitorScreen launches meal UI for patient and clears on revoke
+00:06 +47: D:/Captone/DrugTime/frontend/mobile/test/features/patient_monitor/patient_monitor_screen_test.dart: R2c: bấm Nhắc → đã nhắc, cooldown, toast, cảnh rung chuông (AC6, P14)
+00:06 +48: D:/Captone/DrugTime/frontend/mobile/test/features/patient_monitor/patient_monitor_screen_test.dart: R2c: bấm Nhắc → đã nhắc, cooldown, toast, cảnh rung chuông (AC6, P14)
+00:06 +49: D:/Captone/DrugTime/frontend/mobile/test/features/family_link/family_tab_screen_test.dart: AC11: Quét mã QR mở màn quét
+00:06 +50: D:/Captone/DrugTime/frontend/mobile/test/features/patient_monitor/patient_monitor_meal_entry_test.dart: TC-02: switching patient-a to patient-b in PatientMonitorScreen isolates meal cache
+00:07 +51: D:/Captone/DrugTime/frontend/mobile/test/features/patient_monitor/patient_monitor_meal_entry_test.dart: TC-02: switching patient-a to patient-b in PatientMonitorScreen isolates meal cache
+00:07 +52: D:/Captone/DrugTime/frontend/mobile/test/features/patient_monitor/patient_monitor_meal_entry_test.dart: TC-02: switching patient-a to patient-b in PatientMonitorScreen isolates meal cache
+00:07 +53: D:/Captone/DrugTime/frontend/mobile/test/features/patient_monitor/patient_monitor_meal_entry_test.dart: TC-02: switching patient-a to patient-b in PatientMonitorScreen isolates meal cache
+00:07 +54: D:/Captone/DrugTime/frontend/mobile/test/features/patient_monitor/patient_monitor_meal_entry_test.dart: TC-02: switching patient-a to patient-b in PatientMonitorScreen isolates meal cache
+00:07 +55: D:/Captone/DrugTime/frontend/mobile/test/features/patient_monitor/patient_monitor_meal_entry_test.dart: TC-02: switching patient-a to patient-b in PatientMonitorScreen isolates meal cache
+00:07 +56: D:/Captone/DrugTime/frontend/mobile/test/features/patient_monitor/patient_monitor_meal_entry_test.dart: TC-02: switching patient-a to patient-b in PatientMonitorScreen isolates meal cache
+00:08 +57: D:/Captone/DrugTime/frontend/mobile/test/features/patient_monitor/patient_monitor_meal_entry_test.dart: TC-02: switching patient-a to patient-b in PatientMonitorScreen isolates meal cache
+00:08 +58: D:/Captone/DrugTime/frontend/mobile/test/features/patient_monitor/patient_monitor_meal_entry_test.dart: TC-02: switching patient-a to patient-b in PatientMonitorScreen isolates meal cache
+00:08 +59: D:/Captone/DrugTime/frontend/mobile/test/features/patient_monitor/patient_monitor_meal_entry_test.dart: TC-02: switching patient-a to patient-b in PatientMonitorScreen isolates meal cache
+00:08 +60: D:/Captone/DrugTime/frontend/mobile/test/features/family_link/family_tab_screen_test.dart: hub người thân có dữ liệu theo dõi T7: đóng màn bằng pop hệ thống rồi resume → không đọc lại người đó
+00:08 +61: D:/Captone/DrugTime/frontend/mobile/test/features/family_link/family_tab_screen_test.dart: hub người thân có dữ liệu theo dõi T7: đóng màn bằng pop hệ thống rồi resume → không đọc lại người đó
+00:08 +62: D:/Captone/DrugTime/frontend/mobile/test/features/family_link/family_tab_screen_test.dart: hub người thân có dữ liệu theo dõi T7: đóng màn bằng pop hệ thống rồi resume → không đọc lại người đó
+00:09 +63: D:/Captone/DrugTime/frontend/mobile/test/features/family_link/family_tab_screen_test.dart: hub người thân có dữ liệu theo dõi T7: đóng màn bằng pop hệ thống rồi resume → không đọc lại người đó
+00:09 +64: D:/Captone/DrugTime/frontend/mobile/test/features/patient_monitor/patient_monitor_meal_entry_test.dart: TC-UNMOCK-01: PatientMonitorScreen default wiring calls GET /patients/{id}/health-setup and POST /patients/{id}/meal-suggestions
+00:09 +65: D:/Captone/DrugTime/frontend/mobile/test/features/patient_monitor/patient_monitor_meal_entry_test.dart: TC-UNMOCK-01: PatientMonitorScreen default wiring calls GET /patients/{id}/health-setup and POST /patients/{id}/meal-suggestions
+00:09 +66: D:/Captone/DrugTime/frontend/mobile/test/features/patient_monitor/patient_monitor_meal_entry_test.dart: TC-UNMOCK-01: PatientMonitorScreen default wiring calls GET /patients/{id}/health-setup and POST /patients/{id}/meal-suggestions
+00:10 +67: D:/Captone/DrugTime/frontend/mobile/test/features/patient_monitor/patient_monitor_screen_test.dart: R5 + R5a: chip tồn kho ≤ 3 màu cam, banner tương tác mở chi tiết (AC13)
+00:10 +68: D:/Captone/DrugTime/frontend/mobile/test/features/family_link/family_tab_screen_test.dart: hub người thân có dữ liệu theo dõi đổi sang "Theo dõi tôi" vẫn giữ nguyên vườn cây
+00:10 +69: D:/Captone/DrugTime/frontend/mobile/test/features/patient_monitor/patient_monitor_meal_entry_test.dart: TC-UNMOCK-02: GET /patients/{id}/health-setup 403 khong_co_quyen blocks meal API and revokes to R8
+00:10 +70: D:/Captone/DrugTime/frontend/mobile/test/features/patient_monitor/patient_monitor_screen_test.dart: R5 + R5a: trạng thái không thấy tương tác hiện banner xanh và disclaimer (TC-FE-02)
+00:10 +71: D:/Captone/DrugTime/frontend/mobile/test/features/family_link/family_tab_screen_test.dart: hub người thân có dữ liệu theo dõi R1: mỗi người một card + một chậu cây, thanh chia đoạn đúng (AC3)
+00:10 +72: D:/Captone/DrugTime/frontend/mobile/test/features/patient_monitor/patient_monitor_meal_entry_test.dart: TC-UNMOCK-06: 403 consent_revoked on meal-suggestions shows consent-denied without revoking PatientMonitorController and re-checks live on reopen
+00:10 +73: D:/Captone/DrugTime/frontend/mobile/test/features/patient_monitor/patient_monitor_meal_entry_test.dart: TC-UNMOCK-06: 403 consent_revoked on meal-suggestions shows consent-denied without revoking PatientMonitorController and re-checks live on reopen
+00:10 +74: D:/Captone/DrugTime/frontend/mobile/test/features/patient_monitor/patient_monitor_meal_entry_test.dart: TC-UNMOCK-06: 403 consent_revoked on meal-suggestions shows consent-denied without revoking PatientMonitorController and re-checks live on reopen
+00:11 +75: D:/Captone/DrugTime/frontend/mobile/test/features/patient_monitor/patient_monitor_meal_entry_test.dart: TC-UNMOCK-06: 403 consent_revoked on meal-suggestions shows consent-denied without revoking PatientMonitorController and re-checks live on reopen
+00:11 +76: D:/Captone/DrugTime/frontend/mobile/test/features/patient_monitor/patient_monitor_meal_entry_test.dart: TC-UNMOCK-06: 403 consent_revoked on meal-suggestions shows consent-denied without revoking PatientMonitorController and re-checks live on reopen
+00:11 +77: D:/Captone/DrugTime/frontend/mobile/test/features/patient_monitor/patient_monitor_meal_entry_test.dart: TC-UNMOCK-06: 403 consent_revoked on meal-suggestions shows consent-denied without revoking PatientMonitorController and re-checks live on reopen
+00:11 +78: D:/Captone/DrugTime/frontend/mobile/test/features/patient_monitor/patient_monitor_screen_test.dart: R6: Tuần này ↔ Tháng 11 gọi đúng khoảng và hiện số (AC14)
+00:11 +79: D:/Captone/DrugTime/frontend/mobile/test/features/patient_monitor/patient_monitor_meal_entry_test.dart: TC-UNMOCK-05: GET /patients/{id}/health-setup unreported blocks meal API read-only (QD-27)
+00:11 +80: D:/Captone/DrugTime/frontend/mobile/test/features/patient_monitor/patient_monitor_screen_test.dart: R8: mất quyền giữa chừng → xóa dữ liệu, chữ trung tính, về hub (AC9)
+00:11 +81: D:/Captone/DrugTime/frontend/mobile/test/features/patient_monitor/patient_monitor_meal_entry_test.dart: TC-UNMOCK-09: switching mother to father on default PatientMonitorScreen HTTP wiring isolates requests and clears stale data
+00:11 +82: D:/Captone/DrugTime/frontend/mobile/test/features/patient_monitor/patient_monitor_meal_entry_test.dart: TC-UNMOCK-09: switching mother to father on default PatientMonitorScreen HTTP wiring isolates requests and clears stale data
+00:12 +83: D:/Captone/DrugTime/frontend/mobile/test/features/patient_monitor/patient_monitor_meal_entry_test.dart: TC-UNMOCK-09: switching mother to father on default PatientMonitorScreen HTTP wiring isolates requests and clears stale data
+00:12 +84: D:/Captone/DrugTime/frontend/mobile/test/features/patient_monitor/patient_monitor_screen_test.dart: T1: ra nền rồi quay lại hai lần vẫn giữ màn và tải lại (AC1)
+00:12 +85: D:/Captone/DrugTime/frontend/mobile/test/features/patient_monitor/patient_monitor_screen_test.dart: T3: bị rút quyền lúc ở nền → R8 đúng tên, không đọc dữ liệu (AC3)
+00:12 +86: D:/Captone/DrugTime/frontend/mobile/test/features/patient_monitor/patient_monitor_screen_test.dart: T4: mất mạng rồi có lại → cần kết nối, rồi đúng người (AC4)
+00:13 +87: D:/Captone/DrugTime/frontend/mobile/test/features/patient_monitor/patient_monitor_screen_test.dart: T5: tab Lịch sử và Tương tác được tải lại sau resume (AC5)
+00:13 +88: All tests passed!

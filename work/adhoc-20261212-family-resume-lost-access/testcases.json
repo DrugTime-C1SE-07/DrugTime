@@ -1,0 +1,316 @@
+{
+  "project": "DrugTime",
+  "functions": [
+    {
+      "code": "FAMRESUME",
+      "name": "Giữ màn người thân khi quay lại app",
+      "sheet": "Family resume",
+      "description": "Màn theo dõi và gợi ý bữa ăn của người thân sau khi app ra nền hoặc mất mạng",
+      "created_by": "Ngọc Việt",
+      "created_date": "2026-12-13",
+      "reviewed_by": "",
+      "reviewed_date": "",
+      "priority": "High",
+      "remarks": "Test tự động pass; kiểm trên thiết bị và backend thật còn Pending",
+      "ep": [
+        {
+          "field": "Sự kiện khi đang xem",
+          "valid": [
+            "ra nền rồi quay lại cùng phiên"
+          ],
+          "invalid": [
+            "đổi tài khoản",
+            "đăng xuất",
+            "đã đóng màn"
+          ]
+        }
+      ],
+      "decision_tables": [
+        {
+          "title": "Quay lại app",
+          "conditions": [
+            {
+              "name": "Cùng phiên và còn xem màn?",
+              "values": [
+                "Yes",
+                "Yes",
+                "No"
+              ]
+            },
+            {
+              "name": "Còn quyền?",
+              "values": [
+                "Yes",
+                "No",
+                "-"
+              ]
+            }
+          ],
+          "actions": [
+            {
+              "name": "Tải lại dữ liệu",
+              "rules": [
+                1
+              ]
+            },
+            {
+              "name": "Không còn xem được",
+              "rules": [
+                2
+              ]
+            },
+            {
+              "name": "Không đọc dữ liệu",
+              "rules": [
+                3
+              ]
+            }
+          ]
+        }
+      ],
+      "cases": [
+        {
+          "id": "TC-FAMRESUME-01",
+          "description": "Giữ màn theo dõi khi ra nền rồi quay lại hai lần",
+          "precondition": "Đăng nhập người thân; đã liên kết và được chia sẻ với người bệnh \"Mẹ Hoa\" (test: dữ liệu giả lập)",
+          "steps": [
+            "Mở tab Người thân",
+            "Bấm thẻ người bệnh",
+            "Cho app ra nền rồi quay lại, lặp 2 lần"
+          ],
+          "data": "2 chu kỳ",
+          "expected": "Không hiện \"Không còn xem được\"; dữ liệu tải lại",
+          "actual": "Test tự động pass: không có monitor-lost, today được gọi lại mỗi chu kỳ",
+          "status": "Pass",
+          "comments": "AC1 · State Transition · T1"
+        },
+        {
+          "id": "TC-FAMRESUME-02",
+          "description": "Xóa dữ liệu người thân khỏi bộ nhớ khi ra nền",
+          "precondition": "Đăng nhập người thân; đã liên kết và được chia sẻ với người bệnh \"Mẹ Hoa\" (test: dữ liệu giả lập)",
+          "steps": [
+            "Mở tab Người thân",
+            "Bấm thẻ người bệnh",
+            "Cho app ra nền"
+          ],
+          "data": "snapshot, range, interactions, food",
+          "expected": "Các dữ liệu trên là null, linked rỗng",
+          "actual": "Test tự động pass: dữ liệu đã bị xóa",
+          "status": "Pass",
+          "comments": "AC2 · State Transition · T2"
+        },
+        {
+          "id": "TC-FAMRESUME-03",
+          "description": "Hiện mất quyền khi bị rút quyền lúc app ở nền",
+          "precondition": "Đăng nhập người thân; đã liên kết và được chia sẻ với người bệnh \"Mẹ Hoa\" (test: dữ liệu giả lập)",
+          "steps": [
+            "Mở tab Người thân",
+            "Bấm thẻ người bệnh",
+            "Cho app ra nền",
+            "Người bệnh hủy chia sẻ",
+            "Quay lại app"
+          ],
+          "data": "danh sách liên kết rỗng",
+          "expected": "\"Mẹ Hoa đã dừng chia sẻ hoặc hủy liên kết.\"; không đọc dữ liệu",
+          "actual": "Test tự động pass: hiện R8 đúng tên, không gọi today",
+          "status": "Pass",
+          "comments": "AC3 · Decision Table (R2) · T3"
+        },
+        {
+          "id": "TC-FAMRESUME-04",
+          "description": "Báo cần kết nối khi mất mạng rồi tải lại đúng người",
+          "precondition": "Đăng nhập người thân; đã liên kết và được chia sẻ với người bệnh \"Mẹ Hoa\" (test: dữ liệu giả lập)",
+          "steps": [
+            "Mở tab Người thân",
+            "Bấm thẻ người bệnh",
+            "Mất kết nối",
+            "Có kết nối lại"
+          ],
+          "data": "available=false rồi true",
+          "expected": "\"Cần kết nối lại\", sau đó đúng người đang xem",
+          "actual": "Test tự động pass",
+          "status": "Pass",
+          "comments": "AC4 · State Transition · T4"
+        },
+        {
+          "id": "TC-FAMRESUME-05",
+          "description": "Tải lại tab Lịch sử và Tương tác sau khi quay lại",
+          "precondition": "Đăng nhập người thân; đã liên kết và được chia sẻ với người bệnh \"Mẹ Hoa\" (test: dữ liệu giả lập)",
+          "steps": [
+            "Mở tab Người thân",
+            "Bấm thẻ người bệnh",
+            "Mở Lịch sử, cho ra nền rồi quay lại",
+            "Mở Tương tác, cho ra nền rồi quay lại"
+          ],
+          "data": "tab history, interactions",
+          "expected": "Dữ liệu tab đang mở được tải lại",
+          "actual": "Test tự động pass",
+          "status": "Pass",
+          "comments": "AC5 · State Transition · T5"
+        },
+        {
+          "id": "TC-FAMRESUME-06",
+          "description": "Không khôi phục người cũ khi đổi phiên, đăng xuất, rời màn",
+          "precondition": "Đăng nhập người thân; đã liên kết và được chia sẻ với người bệnh \"Mẹ Hoa\" (test: dữ liệu giả lập)",
+          "steps": [
+            "Mở tab Người thân",
+            "Bấm thẻ người bệnh",
+            "Đổi tài khoản / đăng xuất / rời màn",
+            "Cho ra nền rồi quay lại"
+          ],
+          "data": "session Minh, null, leave, stopWatching",
+          "expected": "patientId = null",
+          "actual": "Test tự động pass cả 4 nhánh",
+          "status": "Pass",
+          "comments": "AC6 · EP (2,3,4) · T6"
+        },
+        {
+          "id": "TC-FAMRESUME-07",
+          "description": "Không đọc lại người đã đóng màn bằng quay lại của hệ thống",
+          "precondition": "Đăng nhập người thân; đã liên kết và được chia sẻ với người bệnh \"Mẹ Hoa\" (test: dữ liệu giả lập)",
+          "steps": [
+            "Mở tab Người thân",
+            "Bấm thẻ người bệnh",
+            "Quay lại bằng nút/vuốt hệ thống",
+            "Cho ra nền rồi quay lại"
+          ],
+          "data": "pop route",
+          "expected": "Không nháy mất quyền; không chọn lại người đó",
+          "actual": "Test tự động pass",
+          "status": "Pass",
+          "comments": "AC1 · EP (4) · T7"
+        },
+        {
+          "id": "TC-FAMRESUME-08",
+          "description": "Giữ màn gợi ý bữa ăn khi ra nền rồi quay lại",
+          "precondition": "Đăng nhập người thân; đã liên kết và được chia sẻ với người bệnh \"Mẹ Hoa\" (test: dữ liệu giả lập)",
+          "steps": [
+            "Mở tab Người thân",
+            "Bấm thẻ người bệnh",
+            "Mở Gợi ý bữa ăn",
+            "Cho ra nền rồi quay lại"
+          ],
+          "data": "2 chu kỳ",
+          "expected": "Ở nền dữ liệu bị xóa; quay lại màn vẫn mở và tải lại từ server",
+          "actual": "Test tự động pass",
+          "status": "Pass",
+          "comments": "AC7 · State Transition · T8"
+        },
+        {
+          "id": "TC-FAMRESUME-09",
+          "description": "Đóng màn phân tích con mà giữ màn gợi ý",
+          "precondition": "Đăng nhập người thân; đã liên kết và được chia sẻ với người bệnh \"Mẹ Hoa\" (test: dữ liệu giả lập)",
+          "steps": [
+            "Mở tab Người thân",
+            "Bấm thẻ người bệnh",
+            "Mở Gợi ý bữa ăn",
+            "Khi màn phân tích đang chạy, cho ra nền rồi quay lại"
+          ],
+          "data": "AnalyzingView đang mở",
+          "expected": "Về màn gợi ý, không coi là mất quyền",
+          "actual": "Test tự động pass",
+          "status": "Pass",
+          "comments": "AC7 · Error Guessing · T9"
+        },
+        {
+          "id": "TC-FAMRESUME-10",
+          "description": "Đóng màn chi tiết món mà giữ màn gợi ý",
+          "precondition": "Đăng nhập người thân; đã liên kết và được chia sẻ với người bệnh \"Mẹ Hoa\" (test: dữ liệu giả lập)",
+          "steps": [
+            "Mở tab Người thân",
+            "Bấm thẻ người bệnh",
+            "Mở Gợi ý bữa ăn",
+            "Mở chi tiết một món",
+            "Cho ra nền rồi quay lại"
+          ],
+          "data": "MealDetailScreen đang mở",
+          "expected": "Về màn gợi ý, không coi là mất quyền",
+          "actual": "Test tự động pass",
+          "status": "Pass",
+          "comments": "AC7 · Error Guessing · T9b"
+        },
+        {
+          "id": "TC-FAMRESUME-11",
+          "description": "Đóng màn bữa ăn và báo mất quyền khi bị rút lúc ở nền",
+          "precondition": "Đăng nhập người thân; đã liên kết và được chia sẻ với người bệnh \"Mẹ Hoa\" (test: dữ liệu giả lập)",
+          "steps": [
+            "Mở tab Người thân",
+            "Bấm thẻ người bệnh",
+            "Mở Gợi ý bữa ăn",
+            "Cho ra nền",
+            "Người bệnh hủy chia sẻ",
+            "Quay lại"
+          ],
+          "data": "danh sách liên kết rỗng",
+          "expected": "Hiện \"Không còn xem được\"",
+          "actual": "Test tự động pass",
+          "status": "Pass",
+          "comments": "AC7 AC3 · Decision Table (R2) · T10"
+        },
+        {
+          "id": "TC-FAMRESUME-12",
+          "description": "Mở đa nhiệm rồi quay lại trên iPhone ở tab hôm nay và Lịch sử",
+          "precondition": "Hai tài khoản thật đã liên kết",
+          "steps": [
+            "Mở màn theo dõi người thân",
+            "Vuốt mở đa nhiệm",
+            "Chọn lại DrugTime",
+            "Lặp lại ở Lịch sử"
+          ],
+          "data": "thiết bị iOS thật",
+          "expected": "Giữ màn, dữ liệu tải lại, không báo mất quyền",
+          "actual": "",
+          "status": "Pending",
+          "comments": "AC1 AC5 · manual"
+        },
+        {
+          "id": "TC-FAMRESUME-13",
+          "description": "Quay lại app trên iPhone ở màn gợi ý bữa ăn",
+          "precondition": "Hai tài khoản thật đã liên kết",
+          "steps": [
+            "Mở Gợi ý bữa ăn",
+            "Ra nền",
+            "Quay lại"
+          ],
+          "data": "thiết bị iOS thật",
+          "expected": "Màn vẫn mở, thực đơn tải lại",
+          "actual": "",
+          "status": "Pending",
+          "comments": "AC7 · manual"
+        },
+        {
+          "id": "TC-FAMRESUME-14",
+          "description": "Từ chối 403 và ghi access_logs khi người thân bị rút quyền rồi quay lại",
+          "precondition": "Backend thật, hai tài khoản đã liên kết",
+          "steps": [
+            "Đang xem, cho ra nền",
+            "Người bệnh hủy liên kết",
+            "Quay lại app",
+            "Kiểm bảng access_logs"
+          ],
+          "data": "backend thật",
+          "expected": "Không đọc được dữ liệu; request bị từ chối có dòng denied",
+          "actual": "",
+          "status": "Pending",
+          "comments": "AC3 · Decision Table (R2) · manual"
+        },
+        {
+          "id": "TC-FAMRESUME-15",
+          "description": "Giữ màn khác của app đang mở trên màn gợi ý bữa ăn khi ra nền",
+          "precondition": "Đăng nhập người thân; đã liên kết và được chia sẻ với người bệnh \"Mẹ Hoa\" (test: dữ liệu giả lập)",
+          "steps": [
+            "Mở Gợi ý bữa ăn của người thân",
+            "Để màn nhắc liều mở lên trên",
+            "Cho app ra nền rồi quay lại",
+            "Đóng màn nhắc liều"
+          ],
+          "data": "route có tên /dose-reminder",
+          "expected": "Màn nhắc liều còn nguyên; đóng nó thì về màn gợi ý bữa ăn đã tải lại",
+          "actual": "Test tự động pass (route giả lập)",
+          "status": "Pass",
+          "comments": "AC7 · Error Guessing · T11"
+        }
+      ]
+    }
+  ]
+}
