@@ -1,0 +1,2 @@
+$ pytest tests/unit -k "catalog"
+561 passed, 1 skipped, 2143 deselected, 1 warning in 15.06s

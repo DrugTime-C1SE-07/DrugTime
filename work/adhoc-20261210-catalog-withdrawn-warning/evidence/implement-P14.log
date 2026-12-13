@@ -1,0 +1,4 @@
+$ pytest tests/unit/test_manage_notifications.py tests/unit/test_notification_http.py tests/unit/test_alert_dispatch.py
+42 passed, 1 warning in 9.97s
+$ scratch/smoke_removal_alerts.py
+inbox type filter OK

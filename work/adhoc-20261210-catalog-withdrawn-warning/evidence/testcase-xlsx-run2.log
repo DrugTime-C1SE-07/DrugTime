@@ -1,0 +1,21 @@
+# Vòng 2 sau P22
+$ testcase_xlsx.py validate adhoc-20261210-catalog-withdrawn-warning
+Spec adhoc-20261210-catalog-withdrawn-warning/testcases.json hợp lệ:
+  CATRM: 25 test case — Pass 22, Fail 0, Pending 3
+exit=0
+$ testcase_xlsx.py build adhoc-20261210-catalog-withdrawn-warning
+Spec adhoc-20261210-catalog-withdrawn-warning/testcases.json hợp lệ:
+  CATRM: 25 test case — Pass 22, Fail 0, Pending 3
+OK: đã ghi D:\Captone\DrugTime\work\adhoc-20261210-catalog-withdrawn-warning\testcases.xlsx
+exit=0
+$ testcase_xlsx.py merge adhoc-20261210-catalog-withdrawn-warning --into <docs worktree>
+Spec adhoc-20261210-catalog-withdrawn-warning/testcases.json hợp lệ:
+  CATRM: 25 test case — Pass 22, Fail 0, Pending 3
+CẢNH BÁO: TC-CATRM-04: file đích đang là Fail, spec là Pass
+CẢNH BÁO: TC-CATRM-06: file đích đang là Fail, spec là Pass
+CẢNH BÁO: TC-CATRM-07: file đích đang là Fail, spec là Pass
+CẢNH BÁO: TC-CATRM-08: file đích đang là Fail, spec là Pass
+CẢNH BÁO: TC-CATRM-10: file đích đang là Fail, spec là Pass
+CẢNH BÁO: TC-CATRM-16: file đích đang là Fail, spec là Pass
+OK: đã ghi D:\Captone\DrugTime\.claude\worktrees\docs-catalog-removal\Team1_DTU\04_Quality_&_Testing\Test_Cases.xlsx
+exit=0

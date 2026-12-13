@@ -1,0 +1,4 @@
+FAIL  upsert name (sync cũ): permission denied for function catalog_search_key
+FAIL  gỡ do đồng bộ (apply_removals): permission denied for function catalog_search_key
+FAIL  đổi cột không index (packaging_spec): permission denied for function catalog_search_key
+FAIL  đánh dấu đã báo (removal_notified_at): permission denied for function catalog_search_key

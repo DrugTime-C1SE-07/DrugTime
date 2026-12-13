@@ -1,0 +1,13 @@
+
+=================================== ERRORS ====================================
+_____________ ERROR collecting tests/unit/test_catalog_imports.py _____________
+tests\unit\test_catalog_imports.py:5: in <module>
+    from drugtime.modules.catalog import repository
+src\drugtime\modules\catalog\repository.py:49: in <module>
+    f"catalog_status={_NEXT_STATUS}, "
+                      ^^^^^^^^^^^^
+E   NameError: name '_NEXT_STATUS' is not defined
+=========================== short test summary info ===========================
+ERROR tests/unit/test_catalog_imports.py - NameError: name '_NEXT_STATUS' is ...
+!!!!!!!!!!!!!!!!!!! Interrupted: 1 error during collection !!!!!!!!!!!!!!!!!!!!
+1 error in 0.70s

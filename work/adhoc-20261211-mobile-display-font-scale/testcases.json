@@ -1,0 +1,190 @@
+{
+ "project": "DrugTime",
+ "functions": [
+  {
+   "code": "UIFONT",
+   "name": "Font và cỡ hiển thị mobile",
+   "sheet": "UI font and display scale",
+   "description": "Kiểu chữ Inter cố định, cỡ chữ không theo hệ thống, bố cục không vỡ ở màn hẹp (320-360dp).",
+   "created_by": "Ngọc Việt",
+   "created_date": "2026-12-11",
+   "reviewed_by": "",
+   "reviewed_date": "",
+   "priority": "Medium",
+   "remarks": "Test tự động pass; 3 test case thiết bị thật còn Pending.",
+   "ep": [
+    {
+     "field": "Cỡ chữ hệ thống",
+     "valid": [
+      "0.85",
+      "1.0",
+      "1.5",
+      "2.0"
+     ],
+     "invalid": []
+    }
+   ],
+   "decision_tables": [],
+   "cases": [
+    {
+     "id": "TC-UIFONT-01",
+     "description": "Mở app khi hệ thống đặt cỡ chữ 0.85, 1.0, 1.5, 2.0",
+     "precondition": "Đã đăng nhập, màn 375x812",
+     "steps": [
+      "Đặt cỡ chữ hệ thống theo từng mức",
+      "Mở app, vào màn chính"
+     ],
+     "data": "Cỡ chữ hệ thống: 0.85 / 1.0 / 1.5 / 2.0",
+     "expected": "TextScaler của app luôn là noScaling ở cả 4 mức",
+     "comments": "AC5 · EP (1-4) · text_scaling_policy_test",
+     "status": "Pass",
+     "actual": "8 test 'không phóng chữ khi hệ thống đặt x…' pass (DrugTimeApp và ReminderLaunchApp)"
+    },
+    {
+     "id": "TC-UIFONT-02",
+     "description": "Kiểm kiểu chữ ở theme thường",
+     "precondition": "Theme thường",
+     "steps": [
+      "Dựng AppBar, nút, ô nhập, dialog, snackbar, chữ thường",
+      "Đọc fontFamily hiệu lực"
+     ],
+     "data": "7 thành phần",
+     "expected": "Tất cả là Inter",
+     "comments": "AC6 · app_font_test",
+     "status": "Pass",
+     "actual": "Test 'AC6: theme thường dùng Inter ở mọi thành phần' pass"
+    },
+    {
+     "id": "TC-UIFONT-03",
+     "description": "Kiểm kiểu chữ ở chế độ đơn giản",
+     "precondition": "Theme chế độ đơn giản",
+     "steps": [
+      "Như TC-UIFONT-02"
+     ],
+     "data": "7 thành phần",
+     "expected": "Tất cả là Inter",
+     "comments": "AC6 · app_font_test",
+     "status": "Pass",
+     "actual": "Test 'AC6: chế độ đơn giản dùng Inter ở mọi thành phần' pass"
+    },
+    {
+     "id": "TC-UIFONT-04",
+     "description": "Quét 4 tab ở 320x568 không cắt chữ",
+     "precondition": "Đã đăng nhập, có dữ liệu mẫu (thuốc, liều)",
+     "steps": [
+      "Mở lần lượt Trang chủ, Thuốc, Lịch nhắc, Hồ sơ"
+     ],
+     "data": "Màn 320x568, Inter thật",
+     "expected": "Không exception, không đoạn chữ bị cắt do vượt maxLines",
+     "comments": "AC1, AC3 · BVA (320 rộng) · narrow_layout_scan_test",
+     "status": "Pass",
+     "actual": "4 test 'không cắt chữ ở tab …, 320.0x568.0' pass"
+    },
+    {
+     "id": "TC-UIFONT-05",
+     "description": "Quét 4 tab ở 320x640",
+     "precondition": "Như TC-UIFONT-04",
+     "steps": [
+      "Như TC-UIFONT-04"
+     ],
+     "data": "Màn 320x640",
+     "expected": "Như TC-UIFONT-04",
+     "comments": "AC1, AC3 · BVA · narrow_layout_scan_test",
+     "status": "Pass",
+     "actual": "4 test ở 320.0x640.0 pass"
+    },
+    {
+     "id": "TC-UIFONT-06",
+     "description": "Quét 4 tab ở 360x640",
+     "precondition": "Như TC-UIFONT-04",
+     "steps": [
+      "Như TC-UIFONT-04"
+     ],
+     "data": "Màn 360x640; lời chào được phép 1 dòng + … ở đúng 360dp",
+     "expected": "Như TC-UIFONT-04",
+     "comments": "AC1, AC3 · BVA (360) · narrow_layout_scan_test",
+     "status": "Pass",
+     "actual": "4 test ở 360.0x640.0 pass"
+    },
+    {
+     "id": "TC-UIFONT-07",
+     "description": "Bấm xác nhận liều trên Home ở 320x568",
+     "precondition": "Có liều 08:00 đến giờ",
+     "steps": [
+      "Cuộn tới liều",
+      "Bấm 'Đã uống'"
+     ],
+     "data": "Màn 320x568",
+     "expected": "Giờ và nút thấy được, bấm được, callback gọi 1 lần với scheduleId 1",
+     "comments": "AC2 · narrow_layout_scan_test",
+     "status": "Pass",
+     "actual": "Test 'AC2: liều đến giờ ở 320x568…' pass"
+    },
+    {
+     "id": "TC-UIFONT-08",
+     "description": "Viên chọn thanh điều hướng không đè icon tab khác",
+     "precondition": "Đã đăng nhập",
+     "steps": [
+      "Chọn lần lượt 4 tab ở 320 và 360dp"
+     ],
+     "data": "Màn 320x568, 320x640, 360x640",
+     "expected": "Viên chọn chứa nhãn, không chồng lên icon đang hiện",
+     "comments": "AC1 · narrow_layout_scan_test",
+     "status": "Pass",
+     "actual": "12 test 'viên chọn … không đè icon tab khác' pass"
+    },
+    {
+     "id": "TC-UIFONT-09",
+     "description": "Test cũ ở cỡ chữ 1.0, 375x812 không đổi hành vi",
+     "precondition": "Bộ test hiện có",
+     "steps": [
+      "Chạy toàn bộ flutter test"
+     ],
+     "data": "—",
+     "expected": "Toàn bộ pass",
+     "comments": "AC4 · regression",
+     "status": "Pass",
+     "actual": "flutter test: +2290 ~2, All tests passed (evidence/implement-final-frontend.log); lần chạy lại các thư mục chính: +669 ~1 pass (evidence/test-integration.log)"
+    },
+    {
+     "id": "TC-UIFONT-10",
+     "description": "Xem 4 tab trên điện thật, Font size lớn nhất và Display size lớn nhất",
+     "precondition": "Android, bản build mới",
+     "steps": [
+      "Đặt Font size và Display size lớn nhất",
+      "Mở Trang chủ, Thuốc, Lịch nhắc, Hồ sơ"
+     ],
+     "data": "Cài đặt máy mức lớn nhất",
+     "expected": "Chữ không đổi theo cỡ chữ hệ thống; không chữ bị cắt cụt, nút đủ chỗ; kiểu chữ Inter",
+     "comments": "AC1, AC5, AC6 · manual (cần thiết bị)",
+     "status": "Pending"
+    },
+    {
+     "id": "TC-UIFONT-11",
+     "description": "Lời chào Home và banner ở 320dp trên điện thật",
+     "precondition": "Máy Display size lớn (rộng <360dp)",
+     "steps": [
+      "Mở Trang chủ",
+      "Xem lời chào 2 dòng và chip banner"
+     ],
+     "data": "—",
+     "expected": "Lời chào 2 dòng không đè chip banner",
+     "comments": "AC1 · manual (chưa xem bằng mắt)",
+     "status": "Pending"
+    },
+    {
+     "id": "TC-UIFONT-12",
+     "description": "Chế độ đơn giản vẫn có chữ to khi hệ thống đặt cỡ chữ nhỏ",
+     "precondition": "Bật Chế độ đơn giản",
+     "steps": [
+      "Mở Trang chủ và Lịch ở chế độ đơn giản"
+     ],
+     "data": "Cỡ chữ hệ thống 0.85",
+     "expected": "Chữ ≥18sp theo cỡ riêng của chế độ",
+     "comments": "AC5 · manual",
+     "status": "Pending"
+    }
+   ]
+  }
+ ]
+}

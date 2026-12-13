@@ -1,0 +1,3 @@
+﻿+5: shows message when Vietnamese voice is missing
+ReadAloudButton: SpeechUnavailableException(no vi-VN)
++6: All tests passed!

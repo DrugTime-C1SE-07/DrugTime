@@ -1,0 +1,142 @@
+00:00 +0: loading D:/Captone/DrugTime/frontend/mobile/test/features/home/home_dose_timeline_test.dart
+00:00 +0: D:/Captone/DrugTime/frontend/mobile/test/features/home/home_dose_timeline_test.dart: liều bỏ lỡ pulse đúng một lần, dựng lại không pulse nữa (AC18)
+00:01 +1: D:/Captone/DrugTime/frontend/mobile/test/features/home/home_dose_timeline_test.dart: liều kế tiếp: nhãn đếm phút và nút Đã uống
+00:01 +2: D:/Captone/DrugTime/frontend/mobile/test/features/home/home_dose_timeline_test.dart: xác nhận thành công: thẻ ăn mừng → thu gọn có badge → liều kế mở (AC19)
+00:01 +3: D:/Captone/DrugTime/frontend/mobile/test/features/home/home_dose_timeline_test.dart: đưa vào hàng chờ đồng bộ: hiện "Đang chờ đồng bộ", không ăn mừng (AC19)
+00:02 +4: D:/Captone/DrugTime/frontend/mobile/test/features/home/home_dose_timeline_test.dart: nhãn liều kế tiếp
+00:02 +5: D:/Captone/DrugTime/frontend/mobile/test/features/home/home_dose_timeline_test.dart: DoseIcon theo hình/màu đã chọn (AC23) thuốc có hình/màu thì vẽ theo lựa chọn
+00:02 +6: D:/Captone/DrugTime/frontend/mobile/test/features/home/home_dose_timeline_test.dart: DoseIcon theo hình/màu đã chọn (AC23) khớp theo id danh mục khi chỉ một thuốc
+00:02 +7: D:/Captone/DrugTime/frontend/mobile/test/features/home/home_dose_timeline_test.dart: DoseIcon theo hình/màu đã chọn (AC23) chưa chọn hoặc nhập nhằng thì dùng icon mặc định
+00:10 +8: D:/Captone/DrugTime/frontend/mobile/test/features/home/home_dumi_ai_test.dart: bấm "Dumi AI" đẩy route gợi ý bữa ăn (AC1)
+00:12 +9: D:/Captone/DrugTime/frontend/mobile/test/features/home/home_dumi_ai_test.dart: bấm "Dumi AI" đẩy route gợi ý bữa ăn (AC1)
+00:12 +10: D:/Captone/DrugTime/frontend/mobile/test/features/home/home_dumi_ai_test.dart: bấm "Dumi AI" đẩy route gợi ý bữa ăn (AC1)
+00:12 +11: D:/Captone/DrugTime/frontend/mobile/test/features/home/home_dumi_ai_test.dart: bấm "Dumi AI" đẩy route gợi ý bữa ăn (AC1)
+00:12 +12: D:/Captone/DrugTime/frontend/mobile/test/features/home/home_dumi_ai_test.dart: bấm "Dumi AI" đẩy route gợi ý bữa ăn (AC1)
+00:12 +13: D:/Captone/DrugTime/frontend/mobile/test/features/home/home_dumi_ai_test.dart: bấm "Dumi AI" đẩy route gợi ý bữa ăn (AC1)
+00:12 +14: D:/Captone/DrugTime/frontend/mobile/test/features/home/home_dumi_ai_test.dart: bấm "Dumi AI" đẩy route gợi ý bữa ăn (AC1)
+00:12 +15: D:/Captone/DrugTime/frontend/mobile/test/features/home/home_dumi_ai_test.dart: bấm "Dumi AI" đẩy route gợi ý bữa ăn (AC1)
+00:12 +16: D:/Captone/DrugTime/frontend/mobile/test/features/home/home_dumi_ai_test.dart: bấm "Dumi AI" đẩy route gợi ý bữa ăn (AC1)
+00:12 +17: D:/Captone/DrugTime/frontend/mobile/test/features/home/home_dumi_ai_test.dart: bấm "Dumi AI" đẩy route gợi ý bữa ăn (AC1)
+00:12 +18: D:/Captone/DrugTime/frontend/mobile/test/features/home/home_dumi_ai_test.dart: bấm "Dumi AI" đẩy route gợi ý bữa ăn (AC1)
+00:12 +19: D:/Captone/DrugTime/frontend/mobile/test/features/home/home_dumi_ai_test.dart: bấm "Dumi AI" đẩy route gợi ý bữa ăn (AC1)
+00:12 +20: D:/Captone/DrugTime/frontend/mobile/test/features/home/home_dumi_ai_test.dart: bấm "Dumi AI" đẩy route gợi ý bữa ăn (AC1)
+00:12 +21: D:/Captone/DrugTime/frontend/mobile/test/features/home/home_dumi_ai_test.dart: bấm "Dumi AI" đẩy route gợi ý bữa ăn (AC1)
+00:12 +22: D:/Captone/DrugTime/frontend/mobile/test/features/home/home_dumi_ai_test.dart: bấm "Dumi AI" đẩy route gợi ý bữa ăn (AC1)
+00:12 +23: D:/Captone/DrugTime/frontend/mobile/test/features/home/home_dumi_ai_test.dart: bấm "Dumi AI" đẩy route gợi ý bữa ăn (AC1)
+00:12 +24: D:/Captone/DrugTime/frontend/mobile/test/features/home/home_dumi_ai_test.dart: bấm "Dumi AI" đẩy route gợi ý bữa ăn (AC1)
+00:12 +25: D:/Captone/DrugTime/frontend/mobile/test/features/home/home_dumi_ai_test.dart: bấm "Dumi AI" đẩy route gợi ý bữa ăn (AC1)
+00:12 +26: D:/Captone/DrugTime/frontend/mobile/test/features/home/home_dumi_ai_test.dart: bấm "Dumi AI" đẩy route gợi ý bữa ăn (AC1)
+00:13 +27: D:/Captone/DrugTime/frontend/mobile/test/features/home/home_dumi_ai_test.dart: bấm "Dumi AI" đẩy route gợi ý bữa ăn (AC1)
+00:14 +28: D:/Captone/DrugTime/frontend/mobile/test/features/home/home_empty_dumi_ai_test.dart: bấm "Dumi AI" đẩy route gợi ý, không còn "chưa khả dụng"
+00:14 +29: D:/Captone/DrugTime/frontend/mobile/test/features/home/home_screen_bell_test.dart: Tapping home notification bell opens the notification inbox
+00:15 +30: D:/Captone/DrugTime/frontend/mobile/test/features/home/home_screen_bell_test.dart: Tapping home notification bell opens the notification inbox
+00:15 +31: D:/Captone/DrugTime/frontend/mobile/test/features/home/home_screen_bell_test.dart: Tapping home notification bell opens the notification inbox
+00:16 +32: D:/Captone/DrugTime/frontend/mobile/test/features/home/home_screen_bell_test.dart: Tapping home notification bell opens the notification inbox
+00:16 +33: D:/Captone/DrugTime/frontend/mobile/test/features/home/home_screen_bell_test.dart: Tapping home notification bell opens the notification inbox
+00:16 +34: D:/Captone/DrugTime/frontend/mobile/test/features/home/home_screen_bell_test.dart: Tapping home notification bell opens the notification inbox
+00:16 +35: D:/Captone/DrugTime/frontend/mobile/test/features/home/home_screen_bell_test.dart: Tapping home notification bell opens the notification inbox
+00:16 +36: D:/Captone/DrugTime/frontend/mobile/test/features/home/home_screen_bell_test.dart: Tapping home notification bell opens the notification inbox
+00:16 +37: D:/Captone/DrugTime/frontend/mobile/test/features/home/home_screen_bell_test.dart: Tapping home notification bell opens the notification inbox
+00:16 +38: D:/Captone/DrugTime/frontend/mobile/test/features/home/home_screen_bell_test.dart: Tapping home notification bell opens the notification inbox
+00:16 +39: D:/Captone/DrugTime/frontend/mobile/test/features/home/home_screen_bell_test.dart: Tapping home notification bell opens the notification inbox
+00:16 +40: D:/Captone/DrugTime/frontend/mobile/test/features/home/home_greeting_cta_test.dart: 360×640: a dose card is visible without scrolling (AC7)
+00:16 +41: D:/Captone/DrugTime/frontend/mobile/test/features/home/home_greeting_cta_test.dart: 360×640: a dose card is visible without scrolling (AC7)
+00:16 +42: D:/Captone/DrugTime/frontend/mobile/test/features/home/home_greeting_cta_test.dart: 360×640: a dose card is visible without scrolling (AC7)
+00:17 +43: D:/Captone/DrugTime/frontend/mobile/test/features/home/home_greeting_cta_test.dart: 360×640: a dose card is visible without scrolling (AC7)
+00:17 +44: D:/Captone/DrugTime/frontend/mobile/test/features/home/home_greeting_cta_test.dart: 360×640: a dose card is visible without scrolling (AC7)
+00:17 +45: D:/Captone/DrugTime/frontend/mobile/test/features/home/home_greeting_cta_test.dart: 360×640: a dose card is visible without scrolling (AC7)
+00:17 +46: D:/Captone/DrugTime/frontend/mobile/test/features/home/home_greeting_cta_test.dart: 360×640: a dose card is visible without scrolling (AC7)
+00:17 +47: D:/Captone/DrugTime/frontend/mobile/test/features/home/home_greeting_cta_test.dart: 360×640: a dose card is visible without scrolling (AC7)
+00:17 +48: D:/Captone/DrugTime/frontend/mobile/test/features/home/home_screen_test.dart: profile completion opens welcome once over the empty home
+00:17 +49: D:/Captone/DrugTime/frontend/mobile/test/features/home/home_screen_test.dart: profile completion opens welcome once over the empty home
+00:17 +50: D:/Captone/DrugTime/frontend/mobile/test/features/home/home_screen_test.dart: profile completion opens welcome once over the empty home
+00:17 +51: D:/Captone/DrugTime/frontend/mobile/test/features/home/home_screen_test.dart: profile completion opens welcome once over the empty home
+00:18 +52: D:/Captone/DrugTime/frontend/mobile/test/features/home/home_screen_test.dart: profile completion opens welcome once over the empty home
+00:18 +53: D:/Captone/DrugTime/frontend/mobile/test/features/home/home_screen_test.dart: profile completion opens welcome once over the empty home
+00:18 +54: D:/Captone/DrugTime/frontend/mobile/test/features/home/home_screen_test.dart: profile completion opens welcome once over the empty home
+00:18 +55: D:/Captone/DrugTime/frontend/mobile/test/features/home/home_screen_test.dart: profile completion opens welcome once over the empty home
+00:18 +56: D:/Captone/DrugTime/frontend/mobile/test/features/home/home_screen_test.dart: profile completion opens welcome once over the empty home
+00:18 +57: D:/Captone/DrugTime/frontend/mobile/test/features/home/home_screen_test.dart: profile completion opens welcome once over the empty home
+00:19 +58: D:/Captone/DrugTime/frontend/mobile/test/features/home/home_screen_test.dart: profile completion opens welcome once over the empty home
+00:19 +59: D:/Captone/DrugTime/frontend/mobile/test/features/home/home_screen_test.dart: profile completion opens welcome once over the empty home
+00:19 +60: D:/Captone/DrugTime/frontend/mobile/test/features/home/home_screen_test.dart: profile completion opens welcome once over the empty home
+00:19 +61: D:/Captone/DrugTime/frontend/mobile/test/features/home/home_screen_test.dart: profile completion opens welcome once over the empty home
+00:19 +62: D:/Captone/DrugTime/frontend/mobile/test/features/home/home_screen_test.dart: profile completion opens welcome once over the empty home
+00:19 +63: D:/Captone/DrugTime/frontend/mobile/test/features/home/home_screen_test.dart: profile completion opens welcome once over the empty home
+00:19 +64: D:/Captone/DrugTime/frontend/mobile/test/features/home/home_screen_test.dart: profile completion opens welcome once over the empty home
+00:19 +65: D:/Captone/DrugTime/frontend/mobile/test/features/home/home_screen_test.dart: profile completion opens welcome once over the empty home
+00:19 +66: D:/Captone/DrugTime/frontend/mobile/test/features/home/home_screen_test.dart: profile completion opens welcome once over the empty home
+00:19 +67: D:/Captone/DrugTime/frontend/mobile/test/features/home/home_screen_test.dart: profile completion opens welcome once over the empty home
+00:19 +68: D:/Captone/DrugTime/frontend/mobile/test/features/home/home_screen_test.dart: profile completion opens welcome once over the empty home
+00:19 +69: D:/Captone/DrugTime/frontend/mobile/test/features/home/home_screen_test.dart: profile completion opens welcome once over the empty home
+00:19 +70: D:/Captone/DrugTime/frontend/mobile/test/features/home/home_screen_test.dart: profile completion opens welcome once over the empty home
+00:19 +71: D:/Captone/DrugTime/frontend/mobile/test/features/home/home_screen_test.dart: profile completion opens welcome once over the empty home
+00:19 +72: D:/Captone/DrugTime/frontend/mobile/test/features/home/home_screen_test.dart: profile completion opens welcome once over the empty home
+00:19 +73: D:/Captone/DrugTime/frontend/mobile/test/features/home/home_screen_test.dart: profile completion opens welcome once over the empty home
+00:19 +74: D:/Captone/DrugTime/frontend/mobile/test/features/home/home_screen_test.dart: profile completion opens welcome once over the empty home
+00:19 +75: D:/Captone/DrugTime/frontend/mobile/test/features/home/home_screen_test.dart: profile completion opens welcome once over the empty home
+00:20 +76: D:/Captone/DrugTime/frontend/mobile/test/features/home/home_screen_test.dart: profile completion opens welcome once over the empty home
+00:20 +77: D:/Captone/DrugTime/frontend/mobile/test/features/home/home_screen_test.dart: profile completion opens welcome once over the empty home
+00:20 +78: D:/Captone/DrugTime/frontend/mobile/test/features/home/home_screen_test.dart: profile completion opens welcome once over the empty home
+00:20 +79: D:/Captone/DrugTime/frontend/mobile/test/features/home/home_screen_test.dart: profile completion opens welcome once over the empty home
+00:20 +80: D:/Captone/DrugTime/frontend/mobile/test/features/home/home_screen_test.dart: profile completion opens welcome once over the empty home
+00:20 +81: D:/Captone/DrugTime/frontend/mobile/test/features/home/home_screen_test.dart: profile completion opens welcome once over the empty home
+00:20 +82: D:/Captone/DrugTime/frontend/mobile/test/features/home/home_screen_test.dart: profile completion opens welcome once over the empty home
+00:20 +83: D:/Captone/DrugTime/frontend/mobile/test/features/home/home_screen_test.dart: profile completion opens welcome once over the empty home
+00:20 +84: D:/Captone/DrugTime/frontend/mobile/test/features/home/home_screen_test.dart: profile completion opens welcome once over the empty home
+00:20 +85: D:/Captone/DrugTime/frontend/mobile/test/features/home/home_screen_test.dart: profile completion opens welcome once over the empty home
+00:20 +86: D:/Captone/DrugTime/frontend/mobile/test/features/home/home_screen_test.dart: profile completion opens welcome once over the empty home
+00:20 +87: D:/Captone/DrugTime/frontend/mobile/test/features/home/home_screen_test.dart: profile completion opens welcome once over the empty home
+00:20 +88: D:/Captone/DrugTime/frontend/mobile/test/features/home/home_screen_test.dart: profile completion opens welcome once over the empty home
+00:20 +89: D:/Captone/DrugTime/frontend/mobile/test/features/home/home_screen_test.dart: profile completion opens welcome once over the empty home
+00:20 +90: D:/Captone/DrugTime/frontend/mobile/test/features/home/home_screen_test.dart: profile completion opens welcome once over the empty home
+00:20 +91: D:/Captone/DrugTime/frontend/mobile/test/features/home/home_screen_test.dart: profile completion opens welcome once over the empty home
+00:20 +92: D:/Captone/DrugTime/frontend/mobile/test/features/home/home_screen_test.dart: profile completion opens welcome once over the empty home
+00:20 +93: D:/Captone/DrugTime/frontend/mobile/test/features/home/home_screen_test.dart: profile completion opens welcome once over the empty home
+00:20 +94: D:/Captone/DrugTime/frontend/mobile/test/features/home/home_screen_test.dart: profile completion opens welcome once over the empty home
+00:20 +95: D:/Captone/DrugTime/frontend/mobile/test/features/home/home_screen_test.dart: profile completion opens welcome once over the empty home
+00:20 +96: D:/Captone/DrugTime/frontend/mobile/test/features/home/home_screen_test.dart: profile completion opens welcome once over the empty home
+00:20 +97: D:/Captone/DrugTime/frontend/mobile/test/features/home/home_screen_test.dart: profile completion opens welcome once over the empty home
+00:20 +98: D:/Captone/DrugTime/frontend/mobile/test/features/home/home_screen_test.dart: profile completion opens welcome once over the empty home
+00:20 +99: D:/Captone/DrugTime/frontend/mobile/test/features/home/home_screen_test.dart: profile completion opens welcome once over the empty home
+00:20 +100: D:/Captone/DrugTime/frontend/mobile/test/features/home/home_screen_test.dart: profile completion opens welcome once over the empty home
+00:20 +101: D:/Captone/DrugTime/frontend/mobile/test/features/home/home_screen_test.dart: profile completion opens welcome once over the empty home
+00:20 +102: D:/Captone/DrugTime/frontend/mobile/test/features/home/home_screen_test.dart: profile completion opens welcome once over the empty home
+00:20 +103: D:/Captone/DrugTime/frontend/mobile/test/features/home/home_screen_test.dart: profile completion opens welcome once over the empty home
+00:21 +104: D:/Captone/DrugTime/frontend/mobile/test/features/home/home_screen_test.dart: profile completion opens welcome once over the empty home
+00:21 +105: D:/Captone/DrugTime/frontend/mobile/test/features/home/home_screen_test.dart: profile completion opens welcome once over the empty home
+00:21 +106: D:/Captone/DrugTime/frontend/mobile/test/features/home/home_screen_test.dart: profile completion opens welcome once over the empty home
+00:21 +107: D:/Captone/DrugTime/frontend/mobile/test/features/home/home_screen_test.dart: profile completion opens welcome once over the empty home
+00:21 +108: D:/Captone/DrugTime/frontend/mobile/test/features/home/home_screen_test.dart: profile completion opens welcome once over the empty home
+00:21 +109: D:/Captone/DrugTime/frontend/mobile/test/features/home/home_screen_test.dart: profile completion opens welcome once over the empty home
+00:21 +110: D:/Captone/DrugTime/frontend/mobile/test/features/home/home_screen_test.dart: profile completion opens welcome once over the empty home
+00:21 +111: D:/Captone/DrugTime/frontend/mobile/test/features/home/home_screen_test.dart: profile completion opens welcome once over the empty home
+00:21 +112: D:/Captone/DrugTime/frontend/mobile/test/features/home/home_screen_test.dart: profile completion opens welcome once over the empty home
+00:21 +113: D:/Captone/DrugTime/frontend/mobile/test/features/home/home_screen_test.dart: profile completion opens welcome once over the empty home
+00:21 +114: D:/Captone/DrugTime/frontend/mobile/test/features/home/home_screen_test.dart: profile completion opens welcome once over the empty home
+00:22 +115: D:/Captone/DrugTime/frontend/mobile/test/features/home/home_screen_test.dart: profile completion opens welcome once over the empty home
+00:22 +116: D:/Captone/DrugTime/frontend/mobile/test/features/home/home_screen_test.dart: profile completion opens welcome once over the empty home
+00:24 +117: D:/Captone/DrugTime/frontend/mobile/test/features/home/home_screen_test.dart: profile completion opens welcome once over the empty home
+00:25 +118: D:/Captone/DrugTime/frontend/mobile/test/features/home/home_screen_test.dart: profile completion opens welcome once over the empty home
+00:25 +119: D:/Captone/DrugTime/frontend/mobile/test/features/home/scene/living_banner_test.dart: cử chỉ (autoplay bật) chạm chip không làm pet phản ứng; kéo trên chip thì cuộn (AC26)
+00:25 +120: D:/Captone/DrugTime/frontend/mobile/test/features/home/home_screen_test.dart: banner changes directly from morning to noon to night in Vietnam
+00:25 +121: D:/Captone/DrugTime/frontend/mobile/test/features/home/scene/living_banner_test.dart: cử chỉ (autoplay bật) pet cao 84 dp; bong bóng đạo cụ nằm trên đầu, không đè thân (AC27)
+00:25 +122: D:/Captone/DrugTime/frontend/mobile/test/features/home/scene/living_banner_test.dart: cử chỉ (autoplay bật) pet cao 84 dp; bong bóng đạo cụ nằm trên đầu, không đè thân (AC27)
+00:26 +123: D:/Captone/DrugTime/frontend/mobile/test/features/home/scene/living_banner_test.dart: cử chỉ (autoplay bật) pet cao 84 dp; bong bóng đạo cụ nằm trên đầu, không đè thân (AC27)
+00:26 +124: D:/Captone/DrugTime/frontend/mobile/test/features/home/scene/living_banner_test.dart: cử chỉ (autoplay bật) pet cao 84 dp; bong bóng đạo cụ nằm trên đầu, không đè thân (AC27)
+00:26 +125: D:/Captone/DrugTime/frontend/mobile/test/features/home/home_screen_test.dart: trang chủ có thuốc: banner sống, pet chỉ hiện khi tải xong (AC14, AC15)
+00:26 +126: D:/Captone/DrugTime/frontend/mobile/test/features/home/scene/living_banner_test.dart: cử chỉ (autoplay bật) đang ngủ: gõ thì hé mắt rồi ngủ lại; kéo pet không nhấc lên (AC22)
+00:27 +127: D:/Captone/DrugTime/frontend/mobile/test/features/home/scene/living_banner_test.dart: cử chỉ (autoplay bật) đang ngủ: gõ thì hé mắt rồi ngủ lại; kéo pet không nhấc lên (AC22)
+00:27 +128: D:/Captone/DrugTime/frontend/mobile/test/features/home/scene/living_banner_test.dart: cử chỉ (autoplay bật) đang ngủ: gõ thì hé mắt rồi ngủ lại; kéo pet không nhấc lên (AC22)
+00:28 +129: D:/Captone/DrugTime/frontend/mobile/test/features/home/scene/living_banner_test.dart: cử chỉ (autoplay bật) đang ngủ: gõ thì hé mắt rồi ngủ lại; kéo pet không nhấc lên (AC22)
+00:28 +130: D:/Captone/DrugTime/frontend/mobile/test/features/home/scene/living_banner_test.dart: cử chỉ (autoplay bật) đang ngủ: gõ thì hé mắt rồi ngủ lại; kéo pet không nhấc lên (AC22)
+00:28 +131: D:/Captone/DrugTime/frontend/mobile/test/features/home/home_screen_test.dart: adhoc-20261130-client-data-cache offline retry never hides the stale notice (AC2)
+00:28 +132: D:/Captone/DrugTime/frontend/mobile/test/features/home/home_screen_test.dart: adhoc-20261130-client-data-cache offline retry never hides the stale notice (AC2)
+00:28 +133: D:/Captone/DrugTime/frontend/mobile/test/features/home/scene/living_banner_test.dart: banner tự lấy giờ và mốc chuỗi (lưu ý review M1, M2) không truyền now: qua 22:00 thì pet tự đi ngủ dù màn không dựng lại
+00:29 +134: D:/Captone/DrugTime/frontend/mobile/test/features/home/scene/living_banner_test.dart: banner tự lấy giờ và mốc chuỗi (lưu ý review M1, M2) không truyền now: qua 22:00 thì pet tự đi ngủ dù màn không dựng lại
+00:29 +135: D:/Captone/DrugTime/frontend/mobile/test/features/home/scene/living_banner_test.dart: banner tự lấy giờ và mốc chuỗi (lưu ý review M1, M2) không truyền now: qua 22:00 thì pet tự đi ngủ dù màn không dựng lại
+00:29 +136: D:/Captone/DrugTime/frontend/mobile/test/features/home/scene/living_banner_test.dart: banner tự lấy giờ và mốc chuỗi (lưu ý review M1, M2) không truyền now: qua 22:00 thì pet tự đi ngủ dù màn không dựng lại
+00:29 +137: D:/Captone/DrugTime/frontend/mobile/test/features/home/scene/living_banner_test.dart: banner tự lấy giờ và mốc chuỗi (lưu ý review M1, M2) không truyền now: qua 22:00 thì pet tự đi ngủ dù màn không dựng lại
+00:30 +138: D:/Captone/DrugTime/frontend/mobile/test/features/home/scene/living_banner_test.dart: banner tự lấy giờ và mốc chuỗi (lưu ý review M1, M2) mốc chuỗi về trước khi pet được tạo vẫn được cắm cờ
+00:30 +139: D:/Captone/DrugTime/frontend/mobile/test/features/home/scene/living_banner_test.dart: banner tự lấy giờ và mốc chuỗi (lưu ý review M1, M2) gỡ banner khi đang nhấn giữ pet không lỗi
+00:31 +140: All tests passed!

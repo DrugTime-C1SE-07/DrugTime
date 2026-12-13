@@ -1,0 +1,3 @@
+$ pytest tests/unit/test_catalog_removed_medications.py
+8 passed, 1 warning in 4.07s
+SQL smoke (local Supabase, rolled back): removed list OK

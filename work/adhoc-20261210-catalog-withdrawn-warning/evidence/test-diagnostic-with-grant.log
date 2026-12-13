@@ -1,0 +1,4 @@
+# CHẨN ĐOÁN, không phải kết quả chính thức. Trước: worker USAGE extensions=False. Tạm: GRANT USAGE ON SCHEMA extensions TO worker_role; GRANT EXECUTE ON FUNCTION public.catalog_search_key(text) TO worker_role. Sau đó: REVOKE EXECUTE ON FUNCTION public.catalog_search_key(text) FROM worker_role; REVOKE USAGE ON SCHEMA extensions FROM worker_role
+worker execute= (True, True)
+8 passed, 35 warnings in 15.88s
+worker execute= (False, False)

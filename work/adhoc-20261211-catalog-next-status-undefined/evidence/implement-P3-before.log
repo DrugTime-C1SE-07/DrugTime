@@ -1,0 +1,12 @@
+        assert repository.finished["failed"] == 1
+                    inserted, updated, failed_refs = repository.upsert_medications(
+                    for source_ref in failed_refs:
+                    inserted, updated, failed_refs = repository.upsert_medications(
+                    for source_ref in failed_refs:
+                    inserted, updated, failed_refs = repository.upsert_medications(
+                    for source_ref in failed_refs:
+FAILED tests/unit/test_catalog_sync_logging.py::test_sync_keeps_valid_rows_and_reports_invalid_rows
+FAILED tests/unit/test_catalog_sync_logging.py::test_clean_snapshot_soft_deletes_missing_records
+FAILED tests/unit/test_catalog_sync_logging.py::test_withdrawn_active_entry_is_removed_below_threshold
+FAILED tests/unit/test_catalog_sync_logging.py::test_over_threshold_finishes_pending_without_removal
+4 failed, 19 passed in 1.09s

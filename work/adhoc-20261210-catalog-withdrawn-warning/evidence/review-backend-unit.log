@@ -1,0 +1,15 @@
+
+Found 65 errors.
+[*] 4 fixable with `--fix` (3 unsafe fixes available with `--fix --unsafe-fixes`).
+tests/unit/test_identity_auth.py::test_refresh_rejects_user_whose_admin_role_was_removed
+  D:\Captone\DrugTime\backend\.venv\Lib\site-packages\jwt\api_jwt.py:370: InsecureKeyLengthWarning: The HMAC key is 11 bytes long, which is below the minimum recommended length of 32 bytes for SHA256. See RFC 7518 Section 3.2.
+    decoded = self.decode_complete(
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+=========================== short test summary info ===========================
+FAILED tests/unit/test_contract_openapi_semantics.py::test_interaction_contract_keeps_composition_versions_scale_and_q1
+FAILED tests/unit/test_contract_openapi_semantics.py::test_profile_condition_contract_keeps_self_only_no_store_and_error_semantics
+FAILED tests/unit/test_deletion_lifecycle.py::test_verify_has_no_side_effect_until_final_confirmation
+FAILED tests/unit/test_deletion_lifecycle.py::test_cancel_retries_do_not_recreate_links_consents_or_allow_consumed_otp
+FAILED tests/unit/test_deletion_lifecycle.py::test_deadline_is_exclusive_and_lookup_never_cancels
+5 failed, 2775 passed, 1 skipped, 8 warnings in 129.81s (0:02:09)

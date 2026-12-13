@@ -1,0 +1,1 @@
+$ supabase db reset -> see implement-db-reset.log (exit 0, both migrations applied)

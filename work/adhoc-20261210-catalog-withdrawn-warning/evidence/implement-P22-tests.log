@@ -1,0 +1,58 @@
+$ pytest test_catalog_removal_{sync,alerts,review,admin}.py test_migration_catalog_removal.py -v -rfE
+============================= test session starts =============================
+platform win32 -- Python 3.14.3, pytest-9.2.0, pluggy-1.7.0 -- D:\Captone\DrugTime\backend\.venv\Scripts\python.exe
+rootdir: D:\Captone\DrugTime\backend
+configfile: pyproject.toml
+plugins: anyio-4.16.0
+collecting ... collected 28 items
+
+tests/integration/test_catalog_removal_sync.py::test_withdrawn_keeps_schedule_and_reminders__AC1_AC2 PASSED [  3%]
+tests/integration/test_catalog_removal_sync.py::test_status_by_reason__AC2 PASSED [  7%]
+tests/integration/test_catalog_removal_sync.py::test_removed_medication_cannot_be_added__AC3 PASSED [ 10%]
+tests/integration/test_catalog_removal_sync.py::test_repeat_sync_keeps_removed_at_and_no_new_alert__AC4 PASSED [ 14%]
+tests/integration/test_catalog_removal_sync.py::test_admin_removed_not_restored_by_sync__AC5 PASSED [ 17%]
+tests/integration/test_catalog_removal_alerts.py::test_patient_and_eligible_caregivers_get_one_alert__AC6_AC8 PASSED [ 21%]
+tests/integration/test_catalog_removal_alerts.py::test_revoked_caregiver_gets_nothing__AC7 PASSED [ 25%]
+tests/integration/test_catalog_removal_alerts.py::test_notifications_default_filter_and_type__AC6 PASSED [ 28%]
+tests/integration/test_catalog_removal_review.py::test_sync_over_threshold_goes_pending__AC9 PASSED [ 32%]
+tests/integration/test_catalog_removal_review.py::test_approve_removes_and_alerts__AC10 PASSED [ 35%]
+tests/integration/test_catalog_removal_review.py::test_reject_keeps_catalog_and_records_reason__AC10 PASSED [ 39%]
+tests/integration/test_catalog_removal_review.py::test_unknown_run_is_404__AC10 PASSED [ 42%]
+tests/integration/test_catalog_removal_review.py::test_pending_run_blocks_manual_and_scheduled_sync__AC10 PASSED [ 46%]
+tests/integration/test_catalog_removal_admin.py::test_removed_list_counts_patients_and_restores__AC11 PASSED [ 50%]
+tests/integration/test_catalog_removal_admin.py::test_caregiver_view_has_status_and_audit__AC12 PASSED [ 53%]
+tests/integration/test_migration_catalog_removal.py::test_replay_backfills_removed_rows_and_keeps_active PASSED [ 57%]
+tests/integration/test_migration_catalog_removal.py::test_status_and_notified_columns_are_consistent PASSED [ 60%]
+tests/integration/test_migration_catalog_removal.py::test_one_open_run_per_source_and_pending_needs_snapshot PASSED [ 64%]
+tests/integration/test_migration_catalog_removal.py::test_indexes_exist PASSED [ 67%]
+tests/integration/test_migration_catalog_removal.py::test_api_role_updates_only_review_columns[status-True] PASSED [ 71%]
+tests/integration/test_migration_catalog_removal.py::test_api_role_updates_only_review_columns[reviewed_by-True] PASSED [ 75%]
+tests/integration/test_migration_catalog_removal.py::test_api_role_updates_only_review_columns[reviewed_at-True] PASSED [ 78%]
+tests/integration/test_migration_catalog_removal.py::test_api_role_updates_only_review_columns[review_note-True] PASSED [ 82%]
+tests/integration/test_migration_catalog_removal.py::test_api_role_updates_only_review_columns[pending_removals-False] PASSED [ 85%]
+tests/integration/test_migration_catalog_removal.py::test_api_role_updates_only_review_columns[pending_removal_count-False] PASSED [ 89%]
+tests/integration/test_migration_catalog_removal.py::test_api_role_updates_only_review_columns[records_inserted-False] PASSED [ 92%]
+tests/integration/test_migration_catalog_removal.py::test_worker_role_can_mark_removal_notified PASSED [ 96%]
+tests/integration/test_migration_catalog_removal.py::test_snapshot_trigger_allows_removal_alert_without_schedule PASSED [100%]
+
+============================== warnings summary ===============================
+tests/integration/test_catalog_removal_sync.py::test_withdrawn_keeps_schedule_and_reminders__AC1_AC2
+  D:\Captone\DrugTime\backend\.venv\Lib\site-packages\fastapi\testclient.py:1: StarletteDeprecationWarning: Using `httpx` with `starlette.testclient` is deprecated; install `httpx2` instead.
+    from starlette.testclient import TestClient as TestClient  # noqa
+
+tests/integration/test_catalog_removal_sync.py: 11 warnings
+tests/integration/test_catalog_removal_alerts.py: 6 warnings
+tests/integration/test_catalog_removal_review.py: 6 warnings
+tests/integration/test_catalog_removal_admin.py: 4 warnings
+  D:\Captone\DrugTime\backend\src\drugtime\modules\catalog\repository.py:197: SADeprecationWarning: The Result.tuples() method is deprecated, Row now behaves like a tuple and can unpack types directly. (deprecated since: 2.1.0)
+    ).tuples()
+
+tests/integration/test_catalog_removal_sync.py: 11 warnings
+tests/integration/test_catalog_removal_alerts.py: 6 warnings
+tests/integration/test_catalog_removal_review.py: 6 warnings
+tests/integration/test_catalog_removal_admin.py: 4 warnings
+  D:\Captone\DrugTime\backend\src\drugtime\modules\catalog\repository.py:218: SADeprecationWarning: The Result.tuples() method is deprecated, Row now behaves like a tuple and can unpack types directly. (deprecated since: 2.1.0)
+    ).tuples()
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+====================== 28 passed, 55 warnings in 19.58s =======================

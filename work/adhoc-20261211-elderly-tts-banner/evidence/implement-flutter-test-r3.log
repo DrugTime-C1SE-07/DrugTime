@@ -1,0 +1,172 @@
+Resolving dependencies...
+Downloading packages...
+  _fe_analyzer_shared 103.0.0 (111.0.0 available)
+  _flutterfire_internals 1.3.79 (1.4.0 available)
+  analyzer 13.3.0 (14.7.0 available)
+  app_links 6.4.1 (7.2.2 available)
+  app_links_linux 1.0.4 (1.0.5 available)
+  archive 4.5.2 (4.7.1 available)
+  camera_android_camerax 0.7.6+1 (0.7.6+4 available)
+  camera_platform_interface 2.15.0 (2.15.1 available)
+  camera_web 0.3.5+7 (0.3.6 available)
+  cli_util 0.6.0 (0.6.2 available)
+  code_assets 1.2.1 (2.2.0 available)
+  coverage 1.16.0 (1.16.2 available)
+  cross_file 0.3.5+5 (0.4.0 available)
+  crypto 3.0.7 (3.0.8 available)
+  cryptography 2.8.1 (2.9.0 available)
+  cupertino_icons 1.0.9 (2.0.0 available)
+  dbus 0.7.15 (0.8.1 available)
+  firebase_core 5.1.0 (5.2.0 available)
+  firebase_core_platform_interface 8.1.1 (8.2.0 available)
+  firebase_core_web 4.1.0 (4.2.0 available)
+  firebase_messaging 17.0.1 (17.1.0 available)
+  firebase_messaging_platform_interface 4.11.1 (4.12.0 available)
+  firebase_messaging_web 4.3.1 (4.4.0 available)
+  flutter_lints 3.0.2 (6.0.0 available)
+  flutter_local_notifications 17.2.4 (23.0.4 available)
+  flutter_local_notifications_linux 4.0.1 (9.0.0 available)
+  flutter_local_notifications_platform_interface 7.2.0 (13.0.0 available)
+  flutter_secure_storage 10.3.4 (11.2.0 available)
+  flutter_secure_storage_darwin 0.3.2 (0.4.3 available)
+  flutter_secure_storage_windows 4.1.0 (4.2.2 available)
+  flutter_svg 2.3.0 (2.5.1 available)
+  google_mlkit_commons 0.13.0 (1.0.3 available)
+  google_mlkit_text_recognition 0.17.1 (1.0.3 available)
+  hooks 2.0.2 (2.2.0 available)
+  http 1.6.0 (1.7.0 available)
+  image 4.12.0 (4.13.1 available)
+  image_picker_ios 0.8.13+13 (0.8.13+16 available)
+  jni_flutter 1.0.4+1 (1.1.0 available)
+  lints 3.0.0 (6.1.0 available)
+  local_auth_android 2.3.0 (2.3.2 available)
+  lucide_icons_flutter 4.0.3 (4.0.5 available)
+  material_color_utilities 0.13.0 (0.13.1 available)
+  meta 1.18.3 (1.19.0 available)
+  mobile_scanner 7.4.2 (7.5.0 available)
+  native_toolchain_c 0.19.2 (0.19.6 available)
+  objective_c 9.5.0 (9.6.4 available)
+  package_config 2.2.0 (3.0.0 available)
+  permission_handler 12.0.3 (13.1.1 available)
+  permission_handler_android 13.0.1 (14.2.1 available)
+  permission_handler_apple 9.6.4 (9.7.0 available)
+  permission_handler_html 0.1.4+1 (0.1.5 available)
+  permission_handler_platform_interface 4.4.1 (4.5.0 available)
+  permission_handler_windows 0.2.2 (0.2.8 available)
+  petitparser 7.0.2 (7.3.0 available)
+  qr 3.0.2 (4.0.1 available)
+  record_use 0.6.0 (1.1.1 available)
+  share_plus 12.0.2 (13.3.1 available)
+  share_plus_platform_interface 6.1.0 (7.2.0 available)
+  shared_preferences_foundation 2.5.7 (2.6.2 available)
+  shelf_packages_handler 3.0.2 (3.0.3 available)
+  shelf_static 1.2.0 (1.2.1 available)
+  sqflite_common 2.5.14 (2.5.17 available)
+  sqflite_common_ffi 2.4.5 (2.4.7 available)
+  sqlite3 3.5.2 (3.9.3 available)
+  sync_http 0.3.1 (0.3.2 available)
+  synchronized 3.5.0 (3.6.1+2 available)
+  test 1.31.1 (1.34.0 available)
+  test_api 0.7.12 (0.7.16 available)
+  test_core 0.6.18 (0.6.22 available)
+  timezone 0.9.4 (0.11.2 available)
+  unorm_dart 0.3.3 (0.3.4 available)
+  url_launcher_windows 3.1.6 (3.1.7 available)
+  uuid 4.6.0 (4.7.0 available)
+  vector_graphics 1.2.4 (1.3.2 available)
+  vector_graphics_codec 1.1.13 (1.2.0 available)
+  vector_graphics_compiler 1.3.2 (1.3.8 available)
+  vector_math 2.4.0 (2.4.4 available)
+  win32 5.15.0 (6.4.0 available)
+  xml 7.0.1 (7.2.0 available)
+Got dependencies!
+79 packages have newer versions incompatible with dependency constraints.
+Try `flutter pub outdated` for more information.
+00:00 +0: loading D:/Captone/DrugTime/frontend/mobile/test/core/speech/speech_reader_test.dart
+00:00 +0: D:/Captone/DrugTime/frontend/mobile/test/core/speech/speech_reader_test.dart: warmUp configures once; speak afterwards does not reconfigure
+00:00 +1: D:/Captone/DrugTime/frontend/mobile/test/core/speech/speech_reader_test.dart: warmUp swallows missing voice; speak still reports it
+FlutterTtsSpeechReader.warmUp failed: SpeechException(SpeechFailure.voiceMissing, null)
+00:00 +2: D:/Captone/DrugTime/frontend/mobile/test/core/speech/speech_reader_test.dart: android: slow rate, lower pitch, Google engine before language
+00:00 +3: D:/Captone/DrugTime/frontend/mobile/test/core/speech/speech_reader_test.dart: android: keeps default engine when Google TTS is not installed
+00:00 +4: D:/Captone/DrugTime/frontend/mobile/test/core/speech/speech_reader_test.dart: android: engine lookup failure does not block speaking
+FlutterTtsSpeechReader: keep default engine: PlatformException(e, null, null, null)
+00:00 +5: D:/Captone/DrugTime/frontend/mobile/test/core/speech/speech_reader_test.dart: ios: slow rate, lower pitch, no engine call
+00:00 +6: D:/Captone/DrugTime/frontend/mobile/test/core/speech/speech_reader_test.dart: speak sends normalized text to the engine
+00:00 +7: D:/Captone/DrugTime/frontend/mobile/test/core/speech/speech_reader_test.dart: normalizeForSpeech turns colon, dash, slash, semicolon and newline into periods
+00:00 +8: D:/Captone/DrugTime/frontend/mobile/test/core/speech/speech_reader_test.dart: normalizeForSpeech reads clock times and keeps dose units apart from numbers
+00:00 +9: D:/Captone/DrugTime/frontend/mobile/test/core/speech/speech_reader_test.dart: normalizeForSpeech collapses repeated stops and spaces, trims
+00:00 +10: D:/Captone/DrugTime/frontend/mobile/test/core/speech/speech_reader_test.dart: normalizeForSpeech keeps hyphens inside words and decimals
+00:00 +11: D:/Captone/DrugTime/frontend/mobile/test/core/speech/speech_reader_test.dart: speaks Vietnamese text after configuring
+00:00 +12: D:/Captone/DrugTime/frontend/mobile/test/core/speech/speech_reader_test.dart: stop during slow configure never calls plugin speak
+00:00 +13: D:/Captone/DrugTime/frontend/mobile/test/core/speech/speech_reader_test.dart: speak completes after stop even if plugin never answers (iOS)
+00:00 +14: D:/Captone/DrugTime/frontend/mobile/test/core/speech/speech_reader_test.dart: result 0 after stop completes normally (Android)
+00:00 +15: D:/Captone/DrugTime/frontend/mobile/test/core/speech/speech_reader_test.dart: plugin result 0 without stop throws engineError
+00:00 +16: D:/Captone/DrugTime/frontend/mobile/test/core/speech/speech_reader_test.dart: missing vi-VN voice throws voiceMissing
+00:00 +17: D:/Captone/DrugTime/frontend/mobile/test/core/speech/speech_reader_test.dart: configure PlatformException throws engineError
+00:00 +18: D:/Captone/DrugTime/frontend/mobile/test/core/speech/speech_reader_test.dart: can speak again after a stopped utterance
+00:00 +19: D:/Captone/DrugTime/frontend/mobile/test/features/interaction_check/interaction_check_test.dart: InteractionCheckResult & Mapper parse JSON to InteractionCheckResult correctly
+00:00 +20: D:/Captone/DrugTime/frontend/mobile/test/features/interaction_check/interaction_check_test.dart: InteractionCheckResult & Mapper toRequestBody maps candidate and medication ids and doses
+00:00 +21: D:/Captone/DrugTime/frontend/mobile/test/features/interaction_check/interaction_check_test.dart: InMemoryInteractionCheckRepository returns stubResult or default noneFound
+00:00 +22: D:/Captone/DrugTime/frontend/mobile/test/features/interaction_check/interaction_check_test.dart: InteractionWarningDialog Widget renders Severity 4 with Red Danger header and NFR03 Disclaimer
+00:01 +23: D:/Captone/DrugTime/frontend/mobile/test/features/interaction_check/interaction_check_test.dart: InteractionWarningDialog Widget renders Severity 4 with Red Danger header and NFR03 Disclaimer
+00:01 +24: D:/Captone/DrugTime/frontend/mobile/test/features/interaction_check/interaction_check_test.dart: InteractionWarningDialog Widget renders Severity 4 with Red Danger header and NFR03 Disclaimer
+00:01 +25: D:/Captone/DrugTime/frontend/mobile/test/features/interaction_check/interaction_check_test.dart: InteractionWarningDialog Widget renders Severity 4 with Red Danger header and NFR03 Disclaimer
+00:01 +26: D:/Captone/DrugTime/frontend/mobile/test/features/interaction_check/interaction_check_test.dart: InteractionWarningDialog Widget renders Severity 4 with Red Danger header and NFR03 Disclaimer
+00:01 +27: D:/Captone/DrugTime/frontend/mobile/test/features/interaction_check/interaction_check_test.dart: InteractionWarningDialog Widget renders Severity 4 with Red Danger header and NFR03 Disclaimer
+00:01 +28: D:/Captone/DrugTime/frontend/mobile/test/features/interaction_check/interaction_check_test.dart: InteractionWarningDialog Widget renders Severity 4 with Red Danger header and NFR03 Disclaimer
+00:01 +29: D:/Captone/DrugTime/frontend/mobile/test/features/interaction_check/interaction_check_test.dart: InteractionWarningDialog Widget renders Severity 4 with Red Danger header and NFR03 Disclaimer
+00:01 +30: D:/Captone/DrugTime/frontend/mobile/test/features/interaction_check/interaction_check_test.dart: InteractionWarningDialog Widget renders Severity 4 with Red Danger header and NFR03 Disclaimer
+00:01 +31: D:/Captone/DrugTime/frontend/mobile/test/features/interaction_check/interaction_check_test.dart: InteractionWarningDialog Widget renders Severity 4 with Red Danger header and NFR03 Disclaimer
+00:01 +32: D:/Captone/DrugTime/frontend/mobile/test/features/interaction_check/interaction_check_test.dart: InteractionWarningDialog Widget renders Severity 4 with Red Danger header and NFR03 Disclaimer
+00:01 +33: D:/Captone/DrugTime/frontend/mobile/test/features/interaction_check/interaction_check_test.dart: InteractionWarningDialog Widget renders Severity 4 with Red Danger header and NFR03 Disclaimer
+00:01 +34: D:/Captone/DrugTime/frontend/mobile/test/features/interaction_check/interaction_check_test.dart: InteractionWarningDialog Widget renders Severity 4 with Red Danger header and NFR03 Disclaimer
+00:01 +35: D:/Captone/DrugTime/frontend/mobile/test/features/interaction_check/interaction_check_test.dart: InteractionWarningDialog Widget renders Severity 4 with Red Danger header and NFR03 Disclaimer
+00:01 +36: D:/Captone/DrugTime/frontend/mobile/test/features/interaction_check/interaction_check_test.dart: InteractionWarningDialog Widget renders Severity 4 with Red Danger header and NFR03 Disclaimer
+00:01 +37: D:/Captone/DrugTime/frontend/mobile/test/features/interaction_check/interaction_check_test.dart: InteractionWarningDialog Widget renders Severity 4 with Red Danger header and NFR03 Disclaimer
+00:01 +38: D:/Captone/DrugTime/frontend/mobile/test/features/interaction_check/interaction_check_test.dart: InteractionWarningDialog Widget renders Severity 4 with Red Danger header and NFR03 Disclaimer
+00:01 +39: D:/Captone/DrugTime/frontend/mobile/test/features/interaction_check/interaction_flow_test.dart: Interaction Check Flow on Add Medication shows warning dialog when interaction found, cancels on cancel, saves on confirm
+00:02 +40: D:/Captone/DrugTime/frontend/mobile/test/features/interaction_check/interaction_flow_test.dart: Interaction Check Flow on Add Medication shows warning dialog when interaction found, cancels on cancel, saves on confirm
+00:02 +41: D:/Captone/DrugTime/frontend/mobile/test/features/interaction_check/interaction_flow_test.dart: Interaction Check Flow on Add Medication shows warning dialog when interaction found, cancels on cancel, saves on confirm
+00:02 +42: D:/Captone/DrugTime/frontend/mobile/test/features/interaction_check/interaction_flow_test.dart: Interaction Check Flow on Add Medication shows warning dialog when interaction found, cancels on cancel, saves on confirm
+00:02 +43: D:/Captone/DrugTime/frontend/mobile/test/features/interaction_check/interaction_flow_test.dart: Interaction Check Flow on Add Medication shows warning dialog when interaction found, cancels on cancel, saves on confirm
+00:02 +44: D:/Captone/DrugTime/frontend/mobile/test/features/interaction_check/interaction_flow_test.dart: Interaction Check Flow on Add Medication shows warning dialog when interaction found, cancels on cancel, saves on confirm
+00:02 +45: D:/Captone/DrugTime/frontend/mobile/test/features/interaction_check/interaction_flow_test.dart: Interaction Check Flow on Add Medication shows warning dialog when interaction found, cancels on cancel, saves on confirm
+00:02 +46: D:/Captone/DrugTime/frontend/mobile/test/features/interaction_check/interaction_flow_test.dart: Interaction Check Flow on Add Medication shows warning dialog when interaction found, cancels on cancel, saves on confirm
+00:02 +47: D:/Captone/DrugTime/frontend/mobile/test/features/interaction_check/interaction_flow_test.dart: Interaction Check Flow on Add Medication shows warning dialog when interaction found, cancels on cancel, saves on confirm
+00:02 +48: D:/Captone/DrugTime/frontend/mobile/test/features/interaction_check/interaction_flow_test.dart: Interaction Check Flow on Add Medication shows warning dialog when interaction found, cancels on cancel, saves on confirm
+00:02 +49: D:/Captone/DrugTime/frontend/mobile/test/features/interaction_check/interaction_flow_test.dart: Interaction Check Flow on Add Medication shows warning dialog when interaction found, cancels on cancel, saves on confirm
+00:02 +50: D:/Captone/DrugTime/frontend/mobile/test/features/interaction_check/interaction_flow_test.dart: Interaction Check Flow on Add Medication shows warning dialog when interaction found, cancels on cancel, saves on confirm
+00:03 +51: D:/Captone/DrugTime/frontend/mobile/test/features/interaction_check/interaction_flow_test.dart: Interaction Check Flow on Add Medication shows warning dialog when interaction found, cancels on cancel, saves on confirm
+00:03 +52: D:/Captone/DrugTime/frontend/mobile/test/features/interaction_check/interaction_flow_test.dart: Interaction Check Flow on Add Medication shows warning dialog when interaction found, cancels on cancel, saves on confirm
+00:03 +53: D:/Captone/DrugTime/frontend/mobile/test/features/interaction_check/interaction_flow_test.dart: Interaction Check Flow on Add Medication shows warning dialog when interaction found, cancels on cancel, saves on confirm
+00:03 +54: D:/Captone/DrugTime/frontend/mobile/test/features/interaction_check/interaction_flow_test.dart: Interaction Check Flow on Add Medication shows warning dialog when interaction found, cancels on cancel, saves on confirm
+00:03 +55: D:/Captone/DrugTime/frontend/mobile/test/features/interaction_check/interaction_flow_test.dart: Interaction Check Flow on Add Medication shows warning dialog when interaction found, cancels on cancel, saves on confirm
+00:03 +56: D:/Captone/DrugTime/frontend/mobile/test/features/interaction_check/interaction_flow_test.dart: Interaction Check Flow on Add Medication shows warning dialog when interaction found, cancels on cancel, saves on confirm
+00:03 +56: D:/Captone/DrugTime/frontend/mobile/test/features/interaction_check/read_aloud_button_test.dart: shows message when Vietnamese voice is missing
+ReadAloudBanner: SpeechException(SpeechFailure.voiceMissing, null)
+00:03 +57: D:/Captone/DrugTime/frontend/mobile/test/features/interaction_check/interaction_flow_test.dart: Interaction Check Flow on Add Medication shows warning dialog when interaction found, cancels on cancel, saves on confirm
+00:03 +58: D:/Captone/DrugTime/frontend/mobile/test/features/interaction_check/interaction_flow_test.dart: Interaction Check Flow on Add Medication shows warning dialog when interaction found, cancels on cancel, saves on confirm
+00:03 +59: D:/Captone/DrugTime/frontend/mobile/test/features/interaction_check/interaction_flow_test.dart: Interaction Check Flow on Add Medication shows warning dialog when interaction found, cancels on cancel, saves on confirm
+00:03 +59: D:/Captone/DrugTime/frontend/mobile/test/features/interaction_check/read_aloud_button_test.dart: shows retry message on engine error
+ReadAloudBanner: SpeechException(SpeechFailure.engineError, null)
+00:03 +60: D:/Captone/DrugTime/frontend/mobile/test/features/interaction_check/interaction_flow_test.dart: Interaction Check Flow on Add Medication shows warning dialog when interaction found, cancels on cancel, saves on confirm
+00:03 +60: D:/Captone/DrugTime/frontend/mobile/test/features/interaction_check/read_aloud_button_test.dart: unexpected error shows retry message
+ReadAloudBanner: unexpected Bad state: plugin returned junk
+00:03 +61: D:/Captone/DrugTime/frontend/mobile/test/features/interaction_check/interaction_flow_test.dart: Interaction Check Flow on Add Medication shows warning dialog when interaction found, cancels on cancel, saves on confirm
+00:03 +62: D:/Captone/DrugTime/frontend/mobile/test/features/interaction_check/interaction_flow_test.dart: Interaction Check Flow on Add Medication shows warning dialog when interaction found, cancels on cancel, saves on confirm
+00:03 +62: D:/Captone/DrugTime/frontend/mobile/test/features/interaction_check/read_aloud_button_test.dart: error message clears on next tap
+ReadAloudBanner: SpeechException(SpeechFailure.engineError, null)
+00:03 +63: D:/Captone/DrugTime/frontend/mobile/test/features/interaction_check/interaction_flow_test.dart: Interaction Check Flow on Add Medication shows warning dialog when interaction found, cancels on cancel, saves on confirm
+00:03 +63: D:/Captone/DrugTime/frontend/mobile/test/features/interaction_check/read_aloud_button_test.dart: returns to idle when engine never finishes
+ReadAloudBanner: speech timed out
+00:03 +64: D:/Captone/DrugTime/frontend/mobile/test/features/interaction_check/interaction_flow_test.dart: Interaction Check Flow on Add Medication shows warning dialog when interaction found, cancels on cancel, saves on confirm
+00:03 +65: D:/Captone/DrugTime/frontend/mobile/test/features/interaction_check/interaction_flow_test.dart: Interaction Check Flow on Add Medication shows warning dialog when interaction found, cancels on cancel, saves on confirm
+00:03 +66: D:/Captone/DrugTime/frontend/mobile/test/features/interaction_check/read_aloud_button_test.dart: warning dialog keeps speaker in banner at 320dp
+00:03 +67: D:/Captone/DrugTime/frontend/mobile/test/features/interaction_check/read_aloud_button_test.dart: warning dialog keeps speaker in banner at 320dp
+00:03 +68: D:/Captone/DrugTime/frontend/mobile/test/features/interaction_check/interaction_flow_test.dart: Interaction Check Flow on Add Medication saves directly without dialog when no interaction found
+00:03 +69: D:/Captone/DrugTime/frontend/mobile/test/features/interaction_check/interaction_flow_test.dart: Interaction Check Flow on Add Medication saves directly without dialog when no interaction found
+00:04 +70: D:/Captone/DrugTime/frontend/mobile/test/features/interaction_check/interaction_flow_test.dart: Interaction Check Flow on Add Medication saves directly without dialog when no interaction found
+00:04 +71: D:/Captone/DrugTime/frontend/mobile/test/features/interaction_check/interaction_flow_test.dart: Interaction Check Flow on Add Medication shows insufficient data dialog when candidate lacks active ingredients
+00:04 +72: D:/Captone/DrugTime/frontend/mobile/test/features/interaction_check/interaction_flow_test.dart: Interaction Check Flow on Add Medication shows both interaction findings and insufficient data warnings on mixed response
+00:05 +73: D:/Captone/DrugTime/frontend/mobile/test/features/interaction_check/interaction_flow_test.dart: Interaction Check Flow on Add Medication shows network error dialog when interaction check throws, user can cancel or proceed
+00:05 +74: All tests passed!
