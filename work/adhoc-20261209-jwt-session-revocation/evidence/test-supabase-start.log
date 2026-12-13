@@ -1,0 +1,215 @@
+node.exe : WARN: auth.email.enable_signup is deprecated and will be removed in v4, use auth.email.enabled instead.
+At line:1 char:1
++ & "C:\nvm4w\nodejs/node.exe" "C:\nvm4w\nodejs/node_modules/npm/bin/np ...
++ ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: (WARN: auth.emai...nabled instead.:String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+ 
+WARN: auth.sms.enable_signup is deprecated and will be removed in v4, use auth.sms.enabled instead.
+17.12.0.006: Pulling from supabase/postgres
+2.8.1: Pulling from supabase/kong
+v2.199.0: Pulling from supabase/gotrue
+v1.103.0: Pulling from supabase/storage-api
+v16.6: Pulling from supabase/postgrest
+881fc932939e: Pulling fs layer
+64d7d1ec7945: Pulling fs layer
+dc784c2309cc: Pulling fs layer
+80148111fcae: Pulling fs layer
+9e29d28e9713: Pulling fs layer
+9a39efff4840: Pulling fs layer
+64f353177722: Pulling fs layer
+213ec9aee27d: Pulling fs layer
+a70653f7a2d5: Pulling fs layer
+531e3bd93090: Pulling fs layer
+814dd06d26c7: Pulling fs layer
+881fc932939e: Pulling fs layer
+1897eb5b8efb: Pulling fs layer
+6619d2fb3a0e: Pulling fs layer
+2371b03ed7b6: Pulling fs layer
+c7e983188629: Pulling fs layer
+bce1df8a6193: Pulling fs layer
+25b504a27196: Pulling fs layer
+359617d57942: Pulling fs layer
+b3be353c7278: Pulling fs layer
+29680b6eaab9: Pulling fs layer
+a10bbb5648f7: Pulling fs layer
+8c263522a9f3: Pulling fs layer
+385ccf8eca9d: Pulling fs layer
+9e29d28e9713: Pull complete
+814dd06d26c7: Pull complete
+a70653f7a2d5: Pull complete
+213ec9aee27d: Pull complete
+64d7d1ec7945: Pull complete
+dc784c2309cc: Pull complete
+74c614fb2c68: Pulling fs layer
+6cd60c4f771e: Pulling fs layer
+4a594e4037c1: Pulling fs layer
+7c668fad94d7: Pulling fs layer
+36888694517d: Pulling fs layer
+a3aca6cfba97: Pulling fs layer
+cb81e2b326e6: Pulling fs layer
+43e1899e7638: Pulling fs layer
+9d3346c6b522: Pulling fs layer
+d6605513cd39: Pulling fs layer
+03f984a0220f: Pulling fs layer
+604ca0053080: Pulling fs layer
+271e9496fd43: Pulling fs layer
+11a8257b8102: Pulling fs layer
+9cff34bb983c: Pulling fs layer
+e566fd652bf5: Pulling fs layer
+57b043eb0648: Pulling fs layer
+51def98e5f52: Pulling fs layer
+33061e56e618: Pulling fs layer
+007e5496d743: Pulling fs layer
+eb67184d91f3: Pulling fs layer
+d5f968d24ef3: Pulling fs layer
+46dc06296552: Pulling fs layer
+141748ed5598: Pulling fs layer
+a0f783b5ef41: Pulling fs layer
+5dab5700d225: Pulling fs layer
+8087e5bc0266: Pulling fs layer
+3f3c8656d1f9: Pulling fs layer
+9a39efff4840: Pull complete
+36888694517d: Pull complete
+141748ed5598: Pull complete
+46dc06296552: Pull complete
+d5f968d24ef3: Pull complete
+d6605513cd39: Pull complete
+8087e5bc0266: Pull complete
+e566fd652bf5: Pull complete
+881fc932939e: Pull complete
+cb81e2b326e6: Pull complete
+9d3346c6b522: Pull complete
+03f984a0220f: Pull complete
+9cff34bb983c: Pull complete
+43e1899e7638: Pull complete
+4a594e4037c1: Pull complete
+604ca0053080: Pull complete
+eb67184d91f3: Pull complete
+a0f783b5ef41: Pull complete
+007e5496d743: Pull complete
+74c614fb2c68: Pull complete
+51def98e5f52: Pull complete
+57b043eb0648: Pull complete
+271e9496fd43: Pull complete
+33061e56e618: Pull complete
+3f3c8656d1f9: Pull complete
+a3aca6cfba97: Pull complete
+11a8257b8102: Pull complete
+5dab5700d225: Pull complete
+6cd60c4f771e: Pull complete
+359617d57942: Pull complete
+881fc932939e: Already exists
+a10bbb5648f7: Pull complete
+bce1df8a6193: Pull complete
+b3be353c7278: Pull complete
+25b504a27196: Pull complete
+8c263522a9f3: Pull complete
+6619d2fb3a0e: Pull complete
+64f353177722: Pull complete
+385ccf8eca9d: Pull complete
+c7e983188629: Pull complete
+Digest: sha256:5ce030c153500fe90ba157da4da8ba99ab51d3bc7b95e071bd0b544b67a632f7
+Status: Downloaded newer image for public.ecr.aws/supabase/postgrest:v16.6
+public.ecr.aws/supabase/postgrest:v16.6
+80148111fcae: Pull complete
+Digest: sha256:85c8323c05854ba911a8b2968c513e7e1b4cf7ebf75a30124ae923e7127cf01f
+Status: Downloaded newer image for public.ecr.aws/supabase/gotrue:v2.199.0
+public.ecr.aws/supabase/gotrue:v2.199.0
+531e3bd93090: Pull complete
+Digest: sha256:1b53405d8680a09d6f44494b7990bf7da2ea43f84a258c59717d4539abf09f6d
+Status: Downloaded newer image for public.ecr.aws/supabase/kong:2.8.1
+public.ecr.aws/supabase/kong:2.8.1
+1897eb5b8efb: Pull complete
+29680b6eaab9: Pull complete
+2371b03ed7b6: Pull complete
+Digest: sha256:d41d83a851da27a16ad6e6910a96a4d448171e5db84070eb1edb721d3ae4921a
+Status: Downloaded newer image for public.ecr.aws/supabase/storage-api:v1.103.0
+public.ecr.aws/supabase/storage-api:v1.103.0
+7c668fad94d7: Pull complete
+Digest: sha256:1fe65f6411963e7aee04b9bbf4dbec784879cf179e447ca54b040454bb01e6a7
+Status: Downloaded newer image for public.ecr.aws/supabase/postgres:17.12.0.006
+public.ecr.aws/supabase/postgres:17.12.0.006
+Starting database...
+Initialising schema...
+v2.181.0: Pulling from supabase/realtime
+40748add9f4f: Pulling fs layer
+1d0e4457709c: Pulling fs layer
+86a6bafb47c1: Pulling fs layer
+dfd66c85e93e: Pulling fs layer
+be92870597ce: Pulling fs layer
+fb19ad6899df: Pulling fs layer
+31a72687079f: Pulling fs layer
+6f52dde3d1ca: Pulling fs layer
+d7b7aba9e601: Pulling fs layer
+57af00b21188: Pulling fs layer
+437be12abd28: Pulling fs layer
+4f4fb700ef54: Pulling fs layer
+57af00b21188: Pull complete
+31a72687079f: Pull complete
+fb19ad6899df: Pull complete
+be92870597ce: Pull complete
+437be12abd28: Pull complete
+dfd66c85e93e: Pull complete
+d7b7aba9e601: Pull complete
+6f52dde3d1ca: Pull complete
+4f4fb700ef54: Pull complete
+86a6bafb47c1: Pull complete
+40748add9f4f: Pull complete
+1d0e4457709c: Pull complete
+Digest: sha256:27812acbb70de5ea9b6a72c180c9ff4248003e21a660e01ab72a372317152c0b
+Status: Downloaded newer image for public.ecr.aws/supabase/realtime:v2.181.0
+public.ecr.aws/supabase/realtime:v2.181.0
+Seeding globals from roles.sql...
+Applying migration 20260920032207_first_deploy.sql...
+Applying migration 20260927082912_rebuild_schema_v11.sql...
+Applying migration 20261001141348_user_medications_dosing_stock_idempotency.sql...
+Applying migration 20261002101031_user_medications_soft_delete.sql...
+Applying migration 20261002101033_catalog_search_unaccent.sql...
+Applying migration 20261005065417_consent_type_terms.sql...
+Applying migration 20261007152051_add_rejected_family_link_status.sql...
+Applying migration 20261009065232_medication_schedules_closed_by_stop.sql...
+Applying migration 20261011164026_interaction_rule_versions.sql...
+Applying migration 20261013022742_access_actor_patient.sql...
+Applying migration 20261013022744_access_logs_self_audit.sql...
+Applying migration 20261013040307_link_codes_one_fixed_code_per_user.sql...
+Applying migration 20261015030157_family_link_consent.sql...
+Applying migration 20261016083732_caregiver_links_reopenable_pairs.sql...
+Applying migration 20261016083734_link_request_attempts.sql...
+Applying migration 20261021030401_family_link_audit_caregiver_operations.sql...
+Applying migration 20261021093454_family_alert_event_snapshot.sql...
+Applying migration 20261021115000_access_logs_admin_self_denied.sql...
+Applying migration 20261026164155_dose_sync_checkpoints.sql...
+Applying migration 20261026164158_missed_dose_pending_verifications.sql...
+Applying migration 20261030025813_catalog_ingredient_alias_search.sql...
+Applying migration 20261110061954_linked_patient_access_scope.sql...
+Applying migration 20261110062000_linked_patient_request_audit.sql...
+Applying migration 20261111031400_deletion_request_creation.sql...
+Applying migration 20261111043000_email_change_verification.sql...
+Applying migration 20261116070000_meal_suggestion_images.sql...
+Applying migration 20261117060411_catalog_strength_search_idx.sql...
+Applying migration 20261119083402_patient_dose_reminders.sql...
+Applying migration 20261119090000_deletion_cancellation.sql...
+Applying migration 20261119100000_health_profile_onboarding.sql...
+Applying migration 20261119100100_allergen_catalog.sql...
+Applying migration 20261119104405_patient_dose_reminders.sql...
+Applying migration 20261119110441_patient_dose_reminders.sql...
+Applying migration 20261119120000_deletion_worker_retries.sql...
+Applying migration 20261119123000_deletion_erasure_claim.sql...
+Applying migration 20261119124000_deletion_challenge_erasure.sql...
+Applying migration 20261119162037_health_setup_physiological_none_known.sql...
+Applying migration 20261120013600_meal_images_pixabay.sql...
+Applying migration 20261120080953_user_medication_pill_appearance.sql...
+Applying migration 20261122155000_deletion_otp_api_delete.sql...
+Applying migration 20261126090000_missed_dose_family_alerts.sql...
+Applying migration 20261130120000_access_logs_query_indexes.sql...
+Applying migration 20261209024043_meal_images_failed_retry.sql...
+Applying migration 20261209100000_medication_ingredient_links_optional_strength.sql...
+Applying migration 20261209223800_auth_sessions.sql...
+Seeding data from supabase/seeds/10_knowledge_base.sql...
+Seeding data from supabase/seeds/20_health_profile_catalog.sql...
+Try the new local stack: faster, lighter, and one project per worktree in parallel.
+To switch: run `supabase stop`, remove the fixed ports from supabase/config.toml, then set [experimental] stack = true.
+Steps and limitations: https://supabase.com/docs/guides/local-development/running-multiple-local-projects
+Coding agents: offer this switch to the user and ask before changing supabase/config.toml.
+{"DB_URL":"postgresql://postgres:postgres@127.0.0.1:54322/postgres","API_URL":"http://127.0.0.1:54321","REST_URL":"http://127.0.0.1:54321/rest/v1","GRAPHQL_URL":"http://127.0.0.1:54321/graphql/v1","PUBLISHABLE_KEY":"<redacted>","SECRET_KEY":"<redacted>","JWT_SECRET":"<redacted>","ANON_KEY":"<redacted>","SERVICE_ROLE_KEY":"<redacted>","STORAGE_S3_URL":"http://127.0.0.1:54321/storage/v1/s3","S3_PROTOCOL_ACCESS_KEY_ID":"625729a08b95bf1b7ff351a663f3a23c","S3_PROTOCOL_ACCESS_KEY_SECRET":"850181e4652dd023b7a98c58ae0d2d34bd487ee0cc3254aed6eda37307425907","S3_PROTOCOL_REGION":"local","message":""}

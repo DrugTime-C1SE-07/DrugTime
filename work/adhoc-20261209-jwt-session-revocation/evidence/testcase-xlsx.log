@@ -1,0 +1,14 @@
+$ testcase_xlsx.py validate adhoc-20261209-jwt-session-revocation
+Spec adhoc-20261209-jwt-session-revocation/testcases.json hợp lệ:
+  SESSION: 23 test case — Pass 19, Fail 0, Pending 4
+exit=0
+$ testcase_xlsx.py build adhoc-20261209-jwt-session-revocation
+Spec adhoc-20261209-jwt-session-revocation/testcases.json hợp lệ:
+  SESSION: 23 test case — Pass 19, Fail 0, Pending 4
+OK: đã ghi D:\Captone\DrugTime\.claude\worktrees\peaceful-gould-4829be\work\adhoc-20261209-jwt-session-revocation\testcases.xlsx
+exit=0
+$ testcase_xlsx.py merge adhoc-20261209-jwt-session-revocation
+Spec adhoc-20261209-jwt-session-revocation/testcases.json hợp lệ:
+  SESSION: 23 test case — Pass 19, Fail 0, Pending 4
+OK: đã ghi D:\Captone\DrugTime\.claude\worktrees\peaceful-gould-4829be\docs\Team1_DTU\04_Quality_&_Testing\Test_Cases.xlsx
+exit=0
