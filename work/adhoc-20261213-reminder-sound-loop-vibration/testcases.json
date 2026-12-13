@@ -1,0 +1,357 @@
+{
+  "project": "DrugTime",
+  "functions": [
+    {
+      "code": "REMALM",
+      "name": "Chuông lặp & rung nhắc thuốc",
+      "sheet": "Chuông lặp & rung nhắc thuốc",
+      "description": "Phát lặp âm thanh nhắc uống thuốc tối đa 5 phút, rung báo thức Android (channel _v2 + Vibrator USAGE_ALARM) và dừng ngay khi tương tác",
+      "created_by": "phucnguyenngoc",
+      "created_date": "2026-12-13",
+      "reviewed_by": "",
+      "reviewed_date": "",
+      "priority": "High",
+      "remarks": "19/19 test case Pass (15 test case tự động từ 108/108 test nhắc thuốc + 2361/2361 full Flutter test + Kotlin compile thành công, và 4 test case thủ công trên thiết bị Android thật được người dùng xác nhận Pass ngày 2026-12-13).",
+      "ep": [
+        {
+          "field": "sound_kind",
+          "valid": [
+            "builtin (chime/gentle/friendly/urgent)",
+            "system (chuông mặc định)",
+            "custom (URI hợp lệ)",
+            "silent (Im lặng chỉ rung)"
+          ],
+          "invalid": [
+            "custom (file bị xóa hoặc MediaPlayer lỗi giải mã)"
+          ]
+        },
+        {
+          "field": "vibrate",
+          "valid": [
+            "true (bật Rung khi nhắc nhở)",
+            "false (tắt Rung khi nhắc nhở)"
+          ],
+          "invalid": []
+        },
+        {
+          "field": "reminder_source",
+          "valid": [
+            "Lịch uống thuốc (sender = null)",
+            "Lời nhắc thủ công từ người thân (sender != null)"
+          ],
+          "invalid": []
+        }
+      ],
+      "decision_tables": [
+        {
+          "title": "Hành vi âm thanh lặp và rung khi mở màn nhắc toàn màn hình",
+          "conditions": [
+            {
+              "name": "Nguồn nhắc = Lịch uống thuốc (sender == null)?",
+              "values": ["No", "Yes", "Yes", "Yes", "Yes"]
+            },
+            {
+              "name": "Âm thanh != silent?",
+              "values": ["-", "Yes", "Yes", "No", "No"]
+            },
+            {
+              "name": "vibrate == true?",
+              "values": ["-", "Yes", "No", "Yes", "No"]
+            }
+          ],
+          "actions": [
+            {
+              "name": "Không kích hoạt chuông/rung báo thức",
+              "rules": [1, 5]
+            },
+            {
+              "name": "Phát lặp âm thanh (USAGE_ALARM, tối đa 5 phút)",
+              "rules": [2, 3]
+            },
+            {
+              "name": "Rung lặp báo thức (USAGE_ALARM, tối đa 5 phút)",
+              "rules": [2, 4]
+            }
+          ]
+        }
+      ],
+      "cases": [
+        {
+          "id": "TC-REMALM-01",
+          "description": "Phát lặp âm thanh nhắc đã chọn (builtin, system, custom) kèm rung khi mở màn nhắc toàn màn hình",
+          "precondition": "Người dùng đã chọn âm thanh có tiếng (chime, urgent, system hoặc custom_1) và bật Rung khi nhắc nhở (vibrate = true).",
+          "steps": [
+            "Khởi tạo ReminderAlarmController với soundProvider trả lần lượt chime, urgent, system, custom_1 và vibrateProvider = true.",
+            "Gọi controller.start() khi màn nhắc toàn màn hình mở."
+          ],
+          "data": "sound = chime | urgent | system | custom_1 (content://media/external/audio/media/1), vibrate = true, maxDuration = 5 phút (300000 ms)",
+          "expected": "controller.isRinging == true; native.startAlarm được gọi 1 lần với đúng sound.id, vibrate = true, maxDuration = 5 phút.",
+          "actual": "Pass: cả 4 loại âm (chime, urgent, system, custom_1) đều gọi startAlarm với vibrate=true và maxDuration=5 phút (evidence/test-task-unit.log).",
+          "status": "Pass",
+          "comments": "AC1, AC4 · EP (1,2,3) · Decision Table (R2) · reminder_alarm_controller_test.dart"
+        },
+        {
+          "id": "TC-REMALM-02",
+          "description": "Dừng ngay âm thanh lặp và rung khi người dùng bấm Nhắc lại sau 10 phút hoặc Bỏ qua liều này trên DoseReminderScreen",
+          "precondition": "DoseReminderScreen đang mở và chuông báo thức đang kêu (isRinging == true).",
+          "steps": [
+            "Mở DoseReminderScreen với lịch uống 1 thuốc và ReminderAlarmController đang chạy.",
+            "Trường hợp 1: Bấm nút 'Nhắc lại sau 10 phút'.",
+            "Trường hợp 2: Mở lại màn nhắc và bấm nút 'Bỏ qua liều này'."
+          ],
+          "data": "medication = Paracetamol 500mg, sound = gentle, vibrate = true",
+          "expected": "Ở cả hai thao tác, alarm.isRinging chuyển thành false và native.stopAlarm() được gọi ngay lập tức (alarmStops == 1).",
+          "actual": "Pass: cả hai test snooze và skip đều chuyển isRinging=false và gọi stopAlarm đúng 1 lần (evidence/test-task-unit.log).",
+          "status": "Pass",
+          "comments": "AC2 · State Transition (Ringing -> Stopped) · reminder_alarm_widget_test.dart"
+        },
+        {
+          "id": "TC-REMALM-03",
+          "description": "Dừng ngay chuông và rung khi bấm mở khóa trên LockscreenPrivacyGate và không phát lại ở màn chi tiết (Q2-A)",
+          "precondition": "Thiết bị đang khóa (initialLocked = true), LockscreenPrivacyGate bọc DoseReminderScreen đang hiển thị và chuông đang kêu.",
+          "steps": [
+            "Mở LockscreenPrivacyGate ở trạng thái khóa.",
+            "Bấm thẻ che 'Thiết bị đang khóa. Mở khóa để xem chi tiết.' (lockscreen_unlock_button).",
+            "Chờ mở khóa thành công và DoseReminderScreen hiển thị."
+          ],
+          "data": "initialLocked = true, sound = chime, vibrate = true",
+          "expected": "alarm.isRinging == false, native.stopAlarm() gọi 1 lần, DoseReminderScreen hiển thị 'Paracetamol 500mg' và native.startAlarm không bị gọi lại lần 2 (alarmStarts.length == 1).",
+          "actual": "Pass: mở khóa dừng ngay báo thức (alarmStops=1), màn chi tiết hiện bình thường và alarmStarts giữ nguyên 1 (evidence/test-task-unit.log).",
+          "status": "Pass",
+          "comments": "AC1, AC2 · State Transition (Stopped -> No Restart) · reminder_alarm_widget_test.dart"
+        },
+        {
+          "id": "TC-REMALM-04",
+          "description": "Dừng ngay chuông và rung khi bấm Đã uống trực tiếp trên màn hình khóa",
+          "precondition": "LockscreenPrivacyGate đang hiển thị trên màn khóa và chuông đang kêu.",
+          "steps": [
+            "Mở LockscreenPrivacyGate với initialLocked = true.",
+            "Bấm nút 'Đã uống' (lockscreen_taken_button)."
+          ],
+          "data": "initialLocked = true, sound = urgent, vibrate = true",
+          "expected": "alarm.isRinging == false và native.stopAlarm() được gọi ngay lập tức trước khi kết thúc hiệu ứng ăn mừng.",
+          "actual": "Pass: bấm Đã uống trên màn khóa dừng báo thức ngay (isRinging=false, alarmStops=1) (evidence/test-task-unit.log).",
+          "status": "Pass",
+          "comments": "AC2 · State Transition (Ringing -> Stopped) · reminder_alarm_widget_test.dart"
+        },
+        {
+          "id": "TC-REMALM-05",
+          "description": "Kiểm tra biên 4 phút 59 giây (max-1s): chuông và rung vẫn tiếp tục hoạt động",
+          "precondition": "ReminderAlarmController vừa gọi start() với maxDuration = 5 phút.",
+          "steps": [
+            "Tua đồng hồ kiểm thử đúng 4 phút 59 giây (299 giây) mà không tương tác.",
+            "Kiểm tra trạng thái isRinging và số lần gọi stopAlarm."
+          ],
+          "data": "elapsed = 4m59s (299s), maxDuration = 5m00s (300s)",
+          "expected": "controller.isRinging vẫn là true và native.alarmStops == 0.",
+          "actual": "Pass: tại 4m59s isRinging=true và alarmStops=0 (evidence/test-task-unit.log).",
+          "status": "Pass",
+          "comments": "AC3 · BVA (max-1s) · reminder_alarm_controller_test.dart"
+        },
+        {
+          "id": "TC-REMALM-06",
+          "description": "Tự động dừng âm thanh và rung tại đúng 5 phút (300s), giữ màn nhắc, không ghi liều và không hủy nhắc lại +10 phút (Q1-A, QD-20)",
+          "precondition": "DoseReminderScreen đang mở và chuông đang phát lặp; outbox rỗng, scheduler chưa có lệnh hủy.",
+          "steps": [
+            "Mở DoseReminderScreen với ReminderAlarmController.",
+            "Không bấm nút nào, tua đồng hồ đúng 5 phút (300 giây).",
+            "Kiểm tra isRinging, native.alarmStops, outbox.enqueued, scheduler.cancelCalls và sự tồn tại của DoseReminderScreen."
+          ],
+          "data": "elapsed = 5m00s (300s), sound = chime, vibrate = true",
+          "expected": "alarm.isRinging == false, native.alarmStops == 1, outbox.enqueued rỗng, scheduler.cancelCalls == 0 và DoseReminderScreen vẫn hiển thị.",
+          "actual": "Pass: đúng 5 phút chuông tự dừng (alarmStops=1), outbox rỗng, cancelCalls=0, DoseReminderScreen vẫn còn (evidence/test-task-unit.log).",
+          "status": "Pass",
+          "comments": "AC3 · BVA (max) · reminder_alarm_controller_test.dart, reminder_alarm_widget_test.dart"
+        },
+        {
+          "id": "TC-REMALM-07",
+          "description": "Sau khi dừng tay ở 30 giây, vượt quá mốc 5 phút không gọi stopAlarm lần thứ hai",
+          "precondition": "ReminderAlarmController đang kêu.",
+          "steps": [
+            "Tua 30 giây rồi gọi controller.stop().",
+            "Tiếp tục tua thêm 6 phút (quá mốc 5 phút).",
+            "Kiểm tra tổng số lần gọi native.stopAlarm()."
+          ],
+          "data": "stopAt = 30s, extraElapsed = 6m",
+          "expected": "Timer 5 phút đã bị hủy khi stop(); native.alarmStops giữ nguyên bằng 1.",
+          "actual": "Pass: sau khi tua thêm 6 phút native.alarmStops vẫn là 1 (evidence/test-task-unit.log).",
+          "status": "Pass",
+          "comments": "AC2, AC3 · BVA (max+1) · reminder_alarm_controller_test.dart"
+        },
+        {
+          "id": "TC-REMALM-08",
+          "description": "Kênh thông báo Android _v2 và AndroidNotificationDetails bật rung có vibrationPattern tường minh, USAGE_ALARM, timeoutAfter 5 phút và FLAG_INSISTENT",
+          "precondition": "Tùy chọn vibrate = true, chọn âm gentle hoặc system hoặc custom.",
+          "steps": [
+            "Gọi ReminderSound.channelFor(vibrate: true) và NotificationService.init().",
+            "Gọi ReminderNotificationScheduler.scheduleOccurrences(...) với vibrate = true.",
+            "Kiểm tra channelId, vibrationPattern, audioAttributesUsage, timeoutAfter, additionalFlags."
+          ],
+          "data": "sound = gentle | system | custom_abc, vibrate = true",
+          "expected": "channelId có hậu tố _v2 (drugtime_reminder_gentle_v2, drugtime_reminder_channel_v2, drugtime_reminder_custom_abc_v2); vibrationPattern = [0, 600, 400, 600, 400]; audioAttributesUsage = AudioAttributesUsage.alarm; timeoutAfter = 300000; additionalFlags chứa 4 (FLAG_INSISTENT).",
+          "actual": "Pass: toàn bộ assertion trong reminder_sound_catalog_test, notification_service_test và reminder_notification_scheduler_test đều pass (evidence/test-task-unit.log).",
+          "status": "Pass",
+          "comments": "AC3, AC4 · EP (2) · reminder_sound_catalog_test.dart, notification_service_test.dart, reminder_notification_scheduler_test.dart"
+        },
+        {
+          "id": "TC-REMALM-09",
+          "description": "Tắt rung (vibrate = false): không rung ở cả thông báo lẫn màn nhắc toàn màn hình, vẫn phát lặp âm thanh",
+          "precondition": "Người dùng tắt Rung khi nhắc nhở (vibrate = false) và chọn âm friendly/system.",
+          "steps": [
+            "Lên lịch thông báo với ReminderPreferences(vibrate: false).",
+            "Khởi chạy ReminderAlarmController với sound = friendly, vibrate = false."
+          ],
+          "data": "sound = friendly | system, vibrate = false",
+          "expected": "Channel dùng hậu tố _no_vibration, enableVibration == false, vibrationPattern == null; ReminderAlarmController gọi startAlarm(sound: friendly, vibrate: false).",
+          "actual": "Pass: channelId là _no_vibration với vibrationPattern=null; controller gọi startAlarm với vibrate=false (evidence/test-task-unit.log).",
+          "status": "Pass",
+          "comments": "AC5 · Decision Table (R3) · reminder_alarm_controller_test.dart, reminder_notification_scheduler_test.dart"
+        },
+        {
+          "id": "TC-REMALM-10",
+          "description": "Chọn âm Im lặng (chỉ rung) với vibrate = true: không phát tiếng, chỉ rung lặp báo thức",
+          "precondition": "Người dùng chọn ReminderSounds.silent và bật vibrate = true.",
+          "steps": [
+            "Lên lịch thông báo với sound = silent, vibrate = true.",
+            "Khởi chạy ReminderAlarmController với sound = silent, vibrate = true."
+          ],
+          "data": "sound = silent, vibrate = true",
+          "expected": "Notification có playSound == false, enableVibration == true, vibrationPattern tường minh, FLAG_INSISTENT = 4; controller.isRinging == true và gọi startAlarm(sound: silent, vibrate: true).",
+          "actual": "Pass: notification không tiếng có rung + FLAG_INSISTENT; controller gọi startAlarm với silent & vibrate=true (evidence/test-task-unit.log).",
+          "status": "Pass",
+          "comments": "AC6 · Decision Table (R4) · reminder_alarm_controller_test.dart, reminder_notification_scheduler_test.dart"
+        },
+        {
+          "id": "TC-REMALM-11",
+          "description": "Chọn âm Im lặng (silent) và tắt rung (vibrate = false): không phát tiếng, không rung và không gắn FLAG_INSISTENT",
+          "precondition": "Người dùng chọn ReminderSounds.silent và tắt vibrate = false.",
+          "steps": [
+            "Lên lịch thông báo với sound = silent, vibrate = false.",
+            "Khởi chạy ReminderAlarmController với sound = silent, vibrate = false."
+          ],
+          "data": "sound = silent, vibrate = false",
+          "expected": "Notification có playSound == false, enableVibration == false, vibrationPattern == null, additionalFlags == null; controller.isRinging == false và không gọi native.startAlarm.",
+          "actual": "Pass: notification không tiếng, không rung, additionalFlags=null; controller không gọi startAlarm (evidence/test-task-unit.log).",
+          "status": "Pass",
+          "comments": "AC6 · Decision Table (R5) · reminder_alarm_controller_test.dart, reminder_notification_scheduler_test.dart"
+        },
+        {
+          "id": "TC-REMALM-12",
+          "description": "Âm tùy chỉnh (custom) lỗi không phát được tự động fallback về chuông mặc định (chime)",
+          "precondition": "Người dùng chọn âm custom_missing; native.startAlarm ném PlatformException ở lần gọi đầu.",
+          "steps": [
+            "Khởi chạy ReminderAlarmController với sound = custom_missing, vibrate = true.",
+            "Kiểm tra danh sách sound ID đã thử gọi trên native và trạng thái isRinging."
+          ],
+          "data": "sound = custom_missing (content://media/external/audio/media/999), vibrate = true",
+          "expected": "Controller bắt lỗi, ghi log, tự gọi lại startAlarm với ReminderSounds.fallback (chime), isRinging == true và không crash.",
+          "actual": "Pass: attemptedIds == ['custom_missing', 'chime'], isRinging == true, có ghi log lỗi (evidence/test-task-unit.log).",
+          "status": "Pass",
+          "comments": "AC7 · EP (5) · Error Guessing · reminder_alarm_controller_test.dart"
+        },
+        {
+          "id": "TC-REMALM-13",
+          "description": "Cả âm chính và âm dự phòng đều lỗi phần cứng vẫn không làm sập màn nhắc",
+          "precondition": "native.startAlarm luôn ném PlatformException('alarm_failed').",
+          "steps": [
+            "Khởi chạy ReminderAlarmController với sound = custom_broken, vibrate = true.",
+            "Kiểm tra không có ngoại lệ thoát ra và isRinging trở về false."
+          ],
+          "data": "sound = custom_broken, native error = PlatformException('alarm_failed')",
+          "expected": "start() hoàn tất không ném ngoại lệ, ghi 2 dòng log lỗi (âm chính + fallback) và isRinging == false.",
+          "actual": "Pass: không ném lỗi, logs.length == 2, isRinging == false (evidence/test-task-unit.log).",
+          "status": "Pass",
+          "comments": "AC7 · Error Guessing · reminder_alarm_controller_test.dart"
+        },
+        {
+          "id": "TC-REMALM-14",
+          "description": "Màn nhắc mở từ lời nhắc thủ công của người thân (sender != null) không kích hoạt chuông báo thức lặp và rung",
+          "precondition": "DoseReminderRouteArguments có sender = 'Con gái'.",
+          "steps": [
+            "Gọi ReminderAlarmController.start(isManualCaregiverReminder: true).",
+            "Mở DoseReminderScreen với sender = 'Con gái' và alarm != null."
+          ],
+          "data": "sender = 'Con gái', sound = urgent, vibrate = true",
+          "expected": "alarm.isRinging == false và native.alarmStarts rỗng.",
+          "actual": "Pass: cả unit test và widget test xác nhận không gọi startAlarm khi sender != null (evidence/test-task-unit.log).",
+          "status": "Pass",
+          "comments": "AC8 · Decision Table (R1) · reminder_alarm_controller_test.dart, reminder_alarm_widget_test.dart"
+        },
+        {
+          "id": "TC-REMALM-15",
+          "description": "Màn nhắc Chế độ đơn giản (SimpleModeReminderScreen) phát lặp khi mở và dừng ngay khi bấm Đóng",
+          "precondition": "Chế độ đơn giản đang bật; SimpleModeReminderScreen mở từ lịch nhắc thuốc.",
+          "steps": [
+            "Mở SimpleModeReminderScreen với ReminderAlarmController.",
+            "Kiểm tra alarm.isRinging == true.",
+            "Bấm nút 'Đóng' (simple-mode-reminder-close)."
+          ],
+          "data": "sound = friendly, vibrate = true",
+          "expected": "Khi mở: native.alarmStarts.length == 1, alarm.isRinging == true. Sau khi bấm Đóng: alarm.isRinging == false, native.alarmStops == 1.",
+          "actual": "Pass: SimpleModeReminderScreen bật báo thức khi mở và dừng ngay khi bấm Đóng (evidence/test-task-unit.log).",
+          "status": "Pass",
+          "comments": "AC1, AC2 · State Transition · reminder_alarm_widget_test.dart"
+        },
+        {
+          "id": "TC-REMALM-16",
+          "description": "[Android thật] Mở màn nhắc toàn màn hình khi khóa máy: âm thanh lặp liên tục không bị chồng tiếng và máy rung liên tục theo chu kỳ báo thức",
+          "precondition": "Cài bản build mới trên máy Android thật, bật Rung khi nhắc nhở, chọn âm có sẵn (hoặc custom), đặt lịch uống thuốc sau 1–2 phút và khóa màn hình.",
+          "steps": [
+            "Chờ đến đúng giờ uống thuốc khi màn hình đang khóa.",
+            "Quan sát màn khóa LockscreenPrivacyGate bật sáng.",
+            "Nghe loa ngoài trong ít nhất 15 giây và cầm máy kiểm tra rung."
+          ],
+          "data": "Thiết bị Android thật, sound = Chuông mặc định (hoặc custom), vibrate = true",
+          "expected": "Âm thanh nhắc phát lặp liên tục (không dừng sau 1–2 giây), không bị phát chồng 2 nguồn âm cùng lúc; máy rung lặp đều theo nhịp báo thức; màn khóa không lộ tên thuốc (NT-02).",
+          "actual": "Pass: người dùng kiểm thử thực tế trên thiết bị Android thật xác nhận âm thanh phát lặp liên tục không chồng tiếng và máy rung đều theo nhịp báo thức (2026-12-13).",
+          "status": "Pass",
+          "comments": "AC1, AC4 · manual (đã kiểm trên Android thật)"
+        },
+        {
+          "id": "TC-REMALM-17",
+          "description": "[Android thật] Không tương tác đủ 5 phút: âm thanh và rung tự tắt hẳn, giữ nguyên màn nhắc và vẫn nhận nhắc lại sau +10 phút",
+          "precondition": "Bật Nhắc lại nếu bỏ lỡ (repeatIfMissed = true) và Rung khi nhắc nhở trên máy Android thật.",
+          "steps": [
+            "Để lịch uống thuốc kích hoạt màn nhắc toàn màn hình.",
+            "Không chạm vào bất kỳ nút nào trong suốt 5 phút.",
+            "Kiểm tra trạng thái loa, rung, màn hình tại mốc 5 phút và chờ thêm đến mốc +10 phút."
+          ],
+          "data": "Thiết bị Android thật, repeatIfMissed = true, timeout = 5 phút",
+          "expected": "Tại phút thứ 5: âm thanh và rung tự động dừng hẳn, màn nhắc vẫn hiển thị, liều chưa bị ghi nhận. Đến mốc +10 phút: thông báo nhắc lại kích hoạt bình thường (QD-20).",
+          "actual": "Pass: người dùng kiểm thử thực tế trên thiết bị Android thật xác nhận tự tắt loa/rung sau 5 phút, giữ màn nhắc và mốc +10 phút vẫn nhắc lại (2026-12-13).",
+          "status": "Pass",
+          "comments": "AC3 · manual (đã kiểm trên Android thật)"
+        },
+        {
+          "id": "TC-REMALM-18",
+          "description": "[Android thật] Kiểm tra tắt rung (vibrate=false) và chế độ Im lặng chỉ rung (silent + vibrate=true)",
+          "precondition": "Cài bản build mới trên máy Android thật.",
+          "steps": [
+            "Vào Thông báo & Nhắc nhở, tắt 'Rung khi nhắc nhở' (vibrate = false), chọn âm có tiếng, chờ đến giờ nhắc.",
+            "Bật lại 'Rung khi nhắc nhở' (vibrate = true), chọn âm 'Im lặng (chỉ rung)', chờ đến giờ nhắc."
+          ],
+          "data": "Case A: sound = chime, vibrate = false; Case B: sound = silent, vibrate = true",
+          "expected": "Case A: chỉ nghe chuông lặp, máy hoàn toàn không rung ở cả notification lẫn màn nhắc. Case B: hoàn toàn không có tiếng, máy rung lặp liên tục cho đến khi tắt hoặc hết 5 phút.",
+          "actual": "Pass: người dùng kiểm thử thực tế trên thiết bị Android thật xác nhận tắt rung không rung và chế độ Im lặng chỉ rung hoạt động đúng (2026-12-13).",
+          "status": "Pass",
+          "comments": "AC5, AC6 · manual (đã kiểm trên Android thật)"
+        },
+        {
+          "id": "TC-REMALM-19",
+          "description": "[Android thật] Dừng ngay âm thanh và rung khi bấm Đã uống, mở khóa xem chi tiết, Nhắc lại sau 10 phút, hoặc bấm Đã uống trên thanh thông báo",
+          "precondition": "Màn nhắc toàn màn hình đang kêu và rung trên máy Android thật.",
+          "steps": [
+            "Lần 1: Bấm 'Đã uống' trên màn khóa → kiểm tra loa và rung dừng ngay.",
+            "Lần 2: Bấm mở khóa xem chi tiết → kiểm tra loa và rung dừng ngay và không phát lại ở màn chi tiết.",
+            "Lần 3: Kéo thanh thông báo bấm nút 'Đã uống' trực tiếp → kiểm tra loa và rung dừng ngay."
+          ],
+          "data": "Thiết bị Android thật, sound = urgent, vibrate = true",
+          "expected": "Mọi thao tác đều dừng ngay lập tức cả loa lẫn rung, không còn tiếng/rung kẹt sau khi đóng màn.",
+          "actual": "Pass: người dùng kiểm thử thực tế trên thiết bị Android thật xác nhận loa và rung dừng ngay ở mọi thao tác tương tác (2026-12-13).",
+          "status": "Pass",
+          "comments": "AC2 · manual (đã kiểm trên Android thật)"
+        }
+      ]
+    }
+  ]
+}
