@@ -1,0 +1,26 @@
+Phạm vi giai đoạn 'test' của adhoc-20261130-client-data-cache:
+  [OK]        docs/Team1_DTU/04_Quality_&_Testing/Test_Cases.xlsx
+  [NGOÀI]     frontend/mobile/lib/app/app.dart
+  [NGOÀI]     frontend/mobile/lib/app/app_shell.dart
+  [NGOÀI]     frontend/mobile/lib/features/adherence_history/presentation/screens/adherence_history_screen.dart
+  [NGOÀI]     frontend/mobile/lib/features/adherence_history/presentation/state/adherence_history_controller.dart
+  [NGOÀI]     frontend/mobile/lib/features/home/presentation/home_schedule_controller.dart
+  [NGOÀI]     frontend/mobile/lib/features/home/presentation/home_screen.dart
+  [NGOÀI]     frontend/mobile/lib/features/medication/presentation/screens/my_medications_screen.dart
+  [NGOÀI]     frontend/mobile/lib/features/medication/presentation/state/medication_controller.dart
+  [NGOÀI]     frontend/mobile/lib/features/profile/data/repositories/cached_health_setup_repository.dart
+  [NGOÀI]     frontend/mobile/lib/features/profile/presentation/state/profile_controller.dart
+  [NGOÀI]     frontend/mobile/lib/features/reminder/presentation/screens/dose_reminder_screen.dart
+  [NGOÀI]     frontend/mobile/lib/main.dart
+  [NGOÀI]     frontend/mobile/lib/shared/widgets/stale_data_notice.dart
+  [NGOÀI]     frontend/mobile/test/app/client_cache_account_switch_test.dart
+  [NGOÀI]     frontend/mobile/test/features/adherence_history/adherence_history_app_lifecycle_test.dart
+  [NGOÀI]     frontend/mobile/test/features/adherence_history/adherence_history_controller_test.dart
+  [NGOÀI]     frontend/mobile/test/features/adherence_history/adherence_history_screen_test.dart
+  [NGOÀI]     frontend/mobile/test/features/home/home_schedule_controller_test.dart
+  [NGOÀI]     frontend/mobile/test/features/home/home_screen_test.dart
+  [NGOÀI]     frontend/mobile/test/features/medication/medication_controller_test.dart
+  [NGOÀI]     frontend/mobile/test/features/medication/medication_stale_refresh_test.dart
+  [NGOÀI]     frontend/mobile/test/features/profile/cached_health_setup_repository_test.dart
+  [NGOÀI]     frontend/mobile/test/features/profile/profile_controller_test.dart
+CHẶN: 23 file ngoài phạm vi. Ghi vào mục 'Phát sinh' và hỏi người dùng.

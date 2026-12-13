@@ -1,0 +1,5 @@
+00:05 +169: D:/Captone/DrugTime/frontend/mobile/test/core/notification/reminder_edge_cases_test.dart: Task 2.08: Reminder Edge Cases — Hủy thông báo Subtask 67: Tắt nhắc nhở (reminder_enabled = false) EditMedicationScreen: Gạt tắt nhắc nhở và Lưu gọi cancelAllForSchedule
+00:05 +170: D:/Captone/DrugTime/frontend/mobile/test/core/notification/reminder_edge_cases_test.dart: Task 2.08: Reminder Edge Cases — Hủy thông báo Subtask 67: Tắt nhắc nhở (reminder_enabled = false) EditMedicationScreen: Gạt tắt nhắc nhở và Lưu gọi cancelAllForSchedule
+00:06 +171: All tests passed!
+Changed test\core\notification\reminder_sync_coordinator_test.dart
+Formatted 34 files (9 changed) in 0.13 seconds.

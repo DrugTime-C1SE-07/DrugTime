@@ -1,0 +1,47 @@
+GET /admin/catalog/removed-medications: 4 diff
+    /params[0]: backend=["catalog_status", "query", "{\"enum\": [\"admin_go\", \"khong_con_trong_nguon\", \"rut_so_dang_ky\"], \"types\": [\"null\"]}"] contract=["catalog_status", "query", "{\"enum\": [\"admin_go\", \"khong_con_trong_nguon\", \"rut_so_dang_ky\"]}"]
+    /responses/200/props/items/items/anyOf: only in contract
+    /responses/200/props/items/items/props: only in backend
+    /responses/200/props/items/items/required: only in backend
+POST /admin/catalog/sync-runs/{run_id}/approve: 1 diff
+    /responses/200/props/reviewed_by/types: only in backend
+POST /admin/catalog/sync-runs/{run_id}/reject: 1 diff
+    /responses/200/props/reviewed_by/types: only in backend
+POST /admin/medications/{med_id}/restore: OK
+POST /admin/catalog/sync: 1 diff
+    /body/types: only in backend
+GET /admin/catalog/sync-runs: 1 diff
+    /responses/200/props/items/items/props/reviewed_by/types: only in backend
+GET /admin/medications: OK
+GET /notifications: 1 diff
+    /params[3]: backend=["type", "query", "{\"items\": {\"enum\": [\"canh_bao_bo_lo_lieu_nguoi_than\", \"thuoc_bi_go_khoi_danh_muc\"]}, \"types\": [\"array\", \"null\"]}"] contract=["type", "query", "{\"items\": {\"enum\": [\"canh_bao_bo_lo_lieu_nguoi_than\", \"thuoc_bi_go_khoi_danh_muc\"]}, \"types\": [\"array\"]}"]
+GET /notifications/{id}: OK
+GET /medications: 1 diff
+    /responses/codes: backend=["200", "401", "403", "422"] contract=["200", "401", "403"]
+GET /medications/{id}: 2 diff
+    /params: backend=[["id", "path", "{\"types\": [\"integer\"]}"]] contract=[]
+    /responses/codes: backend=["200", "401", "403", "404", "422"] contract=["200", "401", "403", "404"]
+GET /catalog/medications: OK
+GET /catalog/medications/{id}: 2 diff
+    /responses/200/props/source/enum: backend=["dav_drugbank", "duoc_thu_qg", "qd_5948"] contract=["None", "dav_drugbank", "duoc_thu_qg", "qd_5948"]
+    /responses/200/props/source/types: only in backend
+GET /patients/{patient_id}/medications: 1 diff
+    /params[0]: backend=["cursor", "query", "{\"types\": [\"null\", \"string\"]}"] contract=["cursor", "query", "{\"types\": [\"string\"]}"]
+GET /patients/{patient_id}/schedules: 2 diff
+    /params: backend=[["cursor", "query", "{\"types\": [\"string\"]}"], ["limit", "query", "{\"types\": [\"integer\"]}"], ["patient_id", "path", "{\"types\": [\"string\"]}"]] contract=[["cursor", "query", "{\"types\": [\"string\"]}"], ["limit", "query", "{\"types\": [\"integer\"]}"]]
+    /responses/codes: backend=["200", "401", "403", "422", "503"] contract=["200", "401", "403", "422"]
+POST /patients/{patient_id}/food-interaction-checks: 1 diff
+    /params: backend=[["patient_id", "path", "{\"types\": [\"string\"]}"]] contract=[]
+GET /patients/{patient_id}/food-interactions: 1 diff
+    /params: backend=[["patient_id", "path", "{\"types\": [\"string\"]}"], ["user_medication_id", "query", "{\"types\": [\"integer\", \"null\"]}"]] contract=[["user_medication_id", "query", "{\"types\": [\"integer\"]}"]]
+TOTAL DIFFS: 19
+
+== Phân loại (agent, 2026-12-10) ==
+Lệnh: PYTHONPATH=src python work/<task>/scratch/openapi_diff.py ../api_contract/openapi.json
+So theo khung (tên field, required, kiểu có null, enum, mã trạng thái); bỏ qua title/description/format/maxLength và thân lỗi dùng chung ErrorDetail.
+Của task, không lệch nghĩa:
+- removed-medications items: contract allOf(MedicationResponse + active_patient_count); backend khai phẳng. Đối chiếu riêng: cùng tập field, backend required nhiều hơn (luôn trả đủ field) -> tương thích.
+- removed-medications `catalog_status`, notifications `type`: backend cho phép null (tham số tùy chọn, bỏ trống = không lọc); enum giống hệt contract.
+- reviewed_by: contract dùng AdminRef type ["object","null"]; backend anyOf[obj,null] -> cùng nghĩa (script không gộp type của $ref có properties).
+Có sẵn trước task (không thuộc phạm vi): 422 trên /medications*, /patients/{id}/schedules có 503, path param khai ở cấp path trong contract, cursor/user_medication_id nullable, source enum None, body POST /admin/catalog/sync.
+Kết luận: không lệch tên field, kiểu, mã lỗi trên các path task đổi.

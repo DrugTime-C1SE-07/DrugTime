@@ -1,0 +1,106 @@
+$ npm run lint (worktree admin)
+
+> drugtime-admin@0.1.0 lint
+> eslint . --ext .ts,.tsx
+
+$ npm test
+
+> drugtime-admin@0.1.0 test
+> node --test scripts/*.test.mjs
+
+▶ access-logs API client helpers (TC-AL-19, TC-AL-20)
+  ✔ exports query builder, filter validator, and Vietnamese labels (1.5449ms)
+  ✔ buildAccessLogsQuery omits empty/all filters and converts dates to +07:00 (0.6237ms)
+  ✔ validateAccessLogsFilters rejects malformed UUID and reversed date range (0.7409ms)
+✔ access-logs API client helpers (TC-AL-19, TC-AL-20) (5.4123ms)
+▶ admin access-logs route, BFF proxy, and Sidebar preservation (TC-AL-21)
+  ✔ Sidebar preserves scraper-logs and links /dashboard/access-logs (2.2709ms)
+  ✔ BFF route /api/access-logs and page /dashboard/access-logs exist without Supabase (2.1969ms)
+✔ admin access-logs route, BFF proxy, and Sidebar preservation (TC-AL-21) (7.3275ms)
+✔ admin notification history requests the five most recent runs in API order (68.4853ms)
+✔ admin notifications use real counts and timestamps for running, successful and failed syncs (38.8472ms)
+✔ admin notification history preserves empty data, denied sessions, server failures and cancellation (3.2344ms)
+✔ medication query keeps search and pagination in the API's query parameters (0.8799ms)
+✔ medication updates keep the source and source reference together (0.6248ms)
+✔ food rules omit drug-only filters and use their own endpoint (0.5924ms)
+✔ catalog list clients accept a larger export page and preserve existing detail queries (2.6017ms)
+✔ catalog export reads every medication page and stops at a full final page (5.4687ms)
+✔ catalog export combines all rule pages and keeps equal IDs from different groups (4.5031ms)
+✔ catalog export supports an empty catalog and an empty interaction group (4.7309ms)
+✔ catalog export rejects changed or incomplete pagination without downloading (3.7065ms)
+✔ catalog export preserves authorization and network errors and can retry the entire download (4.8021ms)
+✔ catalog export does not download if the request is aborted before the final response (1.472ms)
+✔ rule patches send the expected version without changing the ingredient (1.0171ms)
+✔ browser requests handle 204 without JSON and normalize authorization errors (2.3214ms)
+✔ formatTopbarSyncStatus formats real run states in Asia/Ho_Chi_Minh without placeholders (1.5536ms)
+✔ triggerCatalogSync and fetchLatestSyncRunClient call /api/session/catalog-sync and handle 202/409/503 (1.9749ms)
+✔ the admin stylesheets pass the D1 rules (161.6749ms)
+✔ clean decorative CSS passes (26.358ms)
+✔ gradient, blur and coloured shadow outside decorative surfaces are reported (18.6289ms)
+✔ motion limits: duration, unknown loops, missing reduced-motion override, layout keyframes (17.8523ms)
+✔ missing global reduced-motion block is reported (18.513ms)
+✔ small text, oversized card radius and pill buttons are reported (24.0494ms)
+✔ a login background video in public/ or a <video> element is reported (22.2753ms)
+✔ token pairs below AA are reported (13.9435ms)
+✔ sync statuses include review states with Vietnamese labels (4.1277ms)
+✔ pending review run is a warning in the topbar and names the removal count (43.4017ms)
+✔ missing pending_removal_count reads as zero (2.2096ms)
+✔ reject reason is trimmed and limited to 1..500 characters (0.754ms)
+✔ review states count as other outcomes, never dropped (2.4772ms)
+✔ removed list query keeps only known reasons (0.8454ms)
+✔ withdrawn registration cannot be restored (0.406ms)
+✔ restore posts JSON to the session proxy and surfaces 409 (44.6819ms)
+▶ niceTicks
+  ✔ cho vạch tròn số bao phủ min và max (2.6063ms)
+  ✔ dữ liệu phẳng (min = max) không chia cho 0 (0.5626ms)
+✔ niceTicks (8.2901ms)
+▶ scaleLinear
+  ✔ ánh xạ hai đầu domain vào hai đầu range (trục y ngược) (0.7543ms)
+✔ scaleLinear (1.6991ms)
+▶ layoutPoints
+  ✔ đặt điểm i tại tâm cột i (khớp tâm nhãn ngày) (1.6457ms)
+  ✔ điểm đầu/cuối cách mép SVG ≥ bán kính + nửa nét, y nằm trong vùng vẽ (0.9174ms)
+  ✔ giữ giá trị gốc để tooltip đọc (2.4127ms)
+  ✔ mảng rỗng trả [] (nhánh lỗi) (0.499ms)
+✔ layoutPoints (6.5241ms)
+▶ monotonePath
+  ✔ đi qua đúng mọi điểm (lệch 0) (0.9472ms)
+  ✔ không vọt quá: điểm điều khiển nằm trong khoảng y của hai điểm kề với dữ liệu đơn điệu (0.8078ms)
+  ✔ dữ liệu có đỉnh: không vọt quá đỉnh (0.6089ms)
+  ✔ một điểm hoặc rỗng không lỗi (0.4638ms)
+✔ monotonePath (3.4615ms)
+▶ areaPath
+  ✔ khép kín về đường đáy (0.75ms)
+✔ areaPath (0.9919ms)
+✔ sync filters preserve pagination and omit missing filters (2.9876ms)
+✔ sync totals use the supplied runs and preserve empty and zero counts (0.5886ms)
+✔ outcome counts cover every status and keep unknown statuses visible (0.5457ms)
+✔ sync series runs oldest to newest without mutating the input (0.797ms)
+▶ parsePage
+  ✔ falls back to page 1 for missing or invalid values (1.0469ms)
+  ✔ accepts positive integers (0.3264ms)
+✔ parsePage (2.8963ms)
+▶ skipFor
+  ✔ maps page to offset with PAGE_SIZE 20 (0.3366ms)
+✔ skipFor (2.2451ms)
+▶ pageCount
+  ✔ is at least 1 and rounds up (0.5919ms)
+✔ pageCount (1.0199ms)
+▶ overflowTarget
+  ✔ returns the last valid page when the current page is past the end (0.4482ms)
+  ✔ returns null when no redirect is needed (0.5283ms)
+✔ overflowTarget (1.6065ms)
+▶ formatRequestedAt
+  ✔ renders in Asia/Ho_Chi_Minh as dd/MM/yyyy HH:mm (0.9326ms)
+✔ formatRequestedAt (1.4454ms)
+▶ queueErrorView
+  ✔ maps API status to a view without data (0.4433ms)
+✔ queueErrorView (0.6733ms)
+ℹ tests 62
+ℹ suites 13
+ℹ pass 62
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 518.29

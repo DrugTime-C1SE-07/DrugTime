@@ -1,0 +1,336 @@
+Resolving dependencies...
+Downloading packages...
+  _fe_analyzer_shared 103.0.0 (111.0.0 available)
+  _flutterfire_internals 1.3.79 (1.4.0 available)
+  analyzer 13.3.0 (14.7.0 available)
+  app_links 6.4.1 (7.2.2 available)
+  app_links_linux 1.0.4 (1.0.5 available)
+  archive 4.5.2 (4.7.1 available)
+  camera_android_camerax 0.7.6+1 (0.7.6+4 available)
+  camera_platform_interface 2.15.0 (2.15.1 available)
+  camera_web 0.3.5+7 (0.3.6 available)
+  cli_util 0.6.0 (0.6.2 available)
+  code_assets 1.2.1 (2.2.0 available)
+  coverage 1.16.0 (1.16.2 available)
+  cross_file 0.3.5+5 (0.4.0 available)
+  crypto 3.0.7 (3.0.8 available)
+  cryptography 2.8.1 (2.9.0 available)
+  cupertino_icons 1.0.9 (2.0.0 available)
+  dbus 0.7.15 (0.8.1 available)
+  firebase_core 5.1.0 (5.2.0 available)
+  firebase_core_platform_interface 8.1.1 (8.2.0 available)
+  firebase_core_web 4.1.0 (4.2.0 available)
+  firebase_messaging 17.0.1 (17.1.0 available)
+  firebase_messaging_platform_interface 4.11.1 (4.12.0 available)
+  firebase_messaging_web 4.3.1 (4.4.0 available)
+  flutter_lints 3.0.2 (6.0.0 available)
+  flutter_local_notifications 17.2.4 (23.0.4 available)
+  flutter_local_notifications_linux 4.0.1 (9.0.0 available)
+  flutter_local_notifications_platform_interface 7.2.0 (13.0.0 available)
+  flutter_secure_storage 10.3.4 (11.2.0 available)
+  flutter_secure_storage_darwin 0.3.2 (0.4.3 available)
+  flutter_secure_storage_windows 4.1.0 (4.2.2 available)
+  flutter_svg 2.3.0 (2.5.1 available)
+  google_mlkit_commons 0.13.0 (1.0.3 available)
+  google_mlkit_text_recognition 0.17.1 (1.0.3 available)
+  hooks 2.0.2 (2.2.0 available)
+  http 1.6.0 (1.7.0 available)
+  image 4.12.0 (4.13.1 available)
+  image_picker_ios 0.8.13+13 (0.8.13+16 available)
+  jni_flutter 1.0.4+1 (1.1.0 available)
+  lints 3.0.0 (6.1.0 available)
+  local_auth_android 2.3.0 (2.3.2 available)
+  lucide_icons_flutter 4.0.3 (4.0.5 available)
+  material_color_utilities 0.13.0 (0.13.1 available)
+  meta 1.18.3 (1.19.0 available)
+  mobile_scanner 7.4.2 (7.5.0 available)
+  native_toolchain_c 0.19.2 (0.19.6 available)
+  objective_c 9.5.0 (9.6.4 available)
+  package_config 2.2.0 (3.0.0 available)
+  permission_handler 12.0.3 (13.1.1 available)
+  permission_handler_android 13.0.1 (14.2.1 available)
+  permission_handler_apple 9.6.4 (9.7.0 available)
+  permission_handler_html 0.1.4+1 (0.1.5 available)
+  permission_handler_platform_interface 4.4.1 (4.5.0 available)
+  permission_handler_windows 0.2.2 (0.2.8 available)
+  petitparser 7.0.2 (7.3.0 available)
+  qr 3.0.2 (4.0.1 available)
+  record_use 0.6.0 (1.1.1 available)
+  share_plus 12.0.2 (13.3.1 available)
+  share_plus_platform_interface 6.1.0 (7.2.0 available)
+  shared_preferences_foundation 2.5.7 (2.6.2 available)
+  shelf_packages_handler 3.0.2 (3.0.3 available)
+  shelf_static 1.2.0 (1.2.1 available)
+  sqflite_common 2.5.14 (2.5.17 available)
+  sqflite_common_ffi 2.4.5 (2.4.7 available)
+  sqlite3 3.5.2 (3.9.3 available)
+  sync_http 0.3.1 (0.3.2 available)
+  synchronized 3.5.0 (3.6.1+2 available)
+  test 1.31.1 (1.34.0 available)
+  test_api 0.7.12 (0.7.16 available)
+  test_core 0.6.18 (0.6.22 available)
+  timezone 0.9.4 (0.11.2 available)
+  unorm_dart 0.3.3 (0.3.4 available)
+  url_launcher_windows 3.1.6 (3.1.7 available)
+  uuid 4.6.0 (4.7.0 available)
+  vector_graphics 1.2.4 (1.3.2 available)
+  vector_graphics_codec 1.1.13 (1.2.0 available)
+  vector_graphics_compiler 1.3.2 (1.3.8 available)
+  vector_math 2.4.0 (2.4.4 available)
+  win32 5.15.0 (6.4.0 available)
+  xml 7.0.1 (7.2.0 available)
+Got dependencies!
+79 packages have newer versions incompatible with dependency constraints.
+Try `flutter pub outdated` for more information.
+00:00 +0: loading D:/Captone/DrugTime/frontend/mobile/test/features/patient_monitor/monitor_digest_test.dart
+00:00 +0: D:/Captone/DrugTime/frontend/mobile/test/features/patient_monitor/monitor_digest_test.dart: segmentOf / doseSegments (AC3) đoạn tiến độ theo trạng thái từng liều
+00:00 +1: D:/Captone/DrugTime/frontend/mobile/test/features/patient_monitor/monitor_digest_test.dart: segmentOf / doseSegments (AC3) quá giờ chưa xác nhận là overdue, không bị coi là bỏ lỡ (QD-24/25)
+00:00 +2: D:/Captone/DrugTime/frontend/mobile/test/features/patient_monitor/monitor_digest_test.dart: segmentOf / doseSegments (AC3) uống trễ có takenAt là late (QD-03)
+00:00 +3: D:/Captone/DrugTime/frontend/mobile/test/features/patient_monitor/monitor_digest_test.dart: segmentOf / doseSegments (AC3) liều đúng bằng asOf đã tới giờ
+00:00 +4: D:/Captone/DrugTime/frontend/mobile/test/features/patient_monitor/monitor_digest_test.dart: hubSummary (AC3, AC4) có liều bỏ lỡ: dòng đỏ nêu thuốc và giờ VN, có liều tới
+00:00 +5: D:/Captone/DrugTime/frontend/mobile/test/features/patient_monitor/monitor_digest_test.dart: hubSummary (AC3, AC4) quá giờ chưa xác nhận: báo chưa xác nhận
+00:00 +6: D:/Captone/DrugTime/frontend/mobile/test/features/patient_monitor/monitor_digest_test.dart: hubSummary (AC3, AC4) uống đủ: dòng xanh
+00:00 +7: D:/Captone/DrugTime/frontend/mobile/test/features/patient_monitor/monitor_digest_test.dart: hubSummary (AC3, AC4) không có lịch: trung tính
+00:00 +8: D:/Captone/DrugTime/frontend/mobile/test/features/patient_monitor/monitor_digest_test.dart: hubSummary (AC3, AC4) toàn liều tương lai: chưa tới giờ
+00:00 +9: D:/Captone/DrugTime/frontend/mobile/test/features/patient_monitor/monitor_digest_test.dart: careMood (AC4, AC5, AC6) bỏ lỡ chưa nhắc → missed; đã nhắc → nudged
+00:00 +10: D:/Captone/DrugTime/frontend/mobile/test/features/patient_monitor/monitor_digest_test.dart: careMood (AC4, AC5, AC6) nhắc cho liều khác không làm thành nudged
+00:00 +11: D:/Captone/DrugTime/frontend/mobile/test/features/patient_monitor/monitor_digest_test.dart: careMood (AC4, AC5, AC6) chỉ quá giờ chưa xác nhận (chưa nhắc) → overdue, không phải missed (review M5)
+00:00 +12: D:/Captone/DrugTime/frontend/mobile/test/features/patient_monitor/monitor_digest_test.dart: careMood (AC4, AC5, AC6) đã uống bù, không còn liều cần chú ý → recovered
+00:00 +13: D:/Captone/DrugTime/frontend/mobile/test/features/patient_monitor/monitor_digest_test.dart: careMood (AC4, AC5, AC6) mọi liều đúng giờ → ok
+00:00 +14: D:/Captone/DrugTime/frontend/mobile/test/features/patient_monitor/monitor_digest_test.dart: streakDays 5 ngày liên tục, hôm nay chưa tới giờ không làm đứt chuỗi
+00:00 +15: D:/Captone/DrugTime/frontend/mobile/test/features/patient_monitor/monitor_digest_test.dart: streakDays một ngày bỏ lỡ làm đứt chuỗi
+00:00 +16: D:/Captone/DrugTime/frontend/mobile/test/features/patient_monitor/monitor_digest_test.dart: streakDays hôm nay có liều bỏ lỡ → 0
+00:00 +17: D:/Captone/DrugTime/frontend/mobile/test/features/patient_monitor/monitor_digest_test.dart: streakDays không có dữ liệu → 0; không vượt quá khoảng from
+00:00 +18: D:/Captone/DrugTime/frontend/mobile/test/features/patient_monitor/monitor_digest_test.dart: streakDays ranh giới nửa đêm VN: 23:59 ngày 18 thuộc ngày 18
+00:00 +19: D:/Captone/DrugTime/frontend/mobile/test/features/patient_monitor/monitor_digest_test.dart: scheduleStrip (AC8) 7 ô theo ngày, đúng màu trạng thái, ngày không có liều là none
+00:00 +20: D:/Captone/DrugTime/frontend/mobile/test/features/patient_monitor/monitor_digest_test.dart: formatDelay giờ và phút
+00:00 +21: D:/Captone/DrugTime/frontend/mobile/test/features/patient_monitor/monitor_projector_test.dart: Vietnam calendar works outside device zone, merges individual occurrences without local storage
+00:00 +22: D:/Captone/DrugTime/frontend/mobile/test/features/patient_monitor/patient_monitor_controller_test.dart: trạng thái nhắc của liều cần chú ý (AC6, AC9) chỉ hỏi trạng thái cho liều bỏ lỡ; đã có nhắc → nudged
+00:00 +23: D:/Captone/DrugTime/frontend/mobile/test/features/patient_monitor/patient_monitor_controller_test.dart: trạng thái nhắc của liều cần chú ý (AC6, AC9) chưa có nhắc → missed
+00:00 +24: D:/Captone/DrugTime/frontend/mobile/test/features/patient_monitor/patient_monitor_controller_test.dart: trạng thái nhắc của liều cần chú ý (AC6, AC9) 403 khi hỏi trạng thái nhắc → thu hồi, xóa dữ liệu phiên
+00:00 +25: D:/Captone/DrugTime/frontend/mobile/test/features/patient_monitor/patient_monitor_controller_test.dart: one revoked summary does not cancel other patients or restore revoked data
+00:00 +26: D:/Captone/DrugTime/frontend/mobile/test/features/patient_monitor/patient_monitor_controller_test.dart: late mother response cannot populate father after switching
+00:00 +27: D:/Captone/DrugTime/frontend/mobile/test/features/patient_monitor/patient_monitor_controller_test.dart: background offline logout clear all sources and discard delayed reads
+00:00 +28: D:/Captone/DrugTime/frontend/mobile/test/features/patient_monitor/patient_monitor_controller_test.dart: quay lại khả dụng chỉ đọc lại người màn chi tiết còn đang xem (AC6)
+00:00 +29: D:/Captone/DrugTime/frontend/mobile/test/features/patient_monitor/patient_monitor_controller_test.dart: 503 list error preserves existing directory and is not an empty success
+00:00 +30: D:/Captone/DrugTime/frontend/mobile/test/features/patient_monitor/patient_monitor_controller_test.dart: successful directory removal and explicit 403 clear selected health immediately
+00:00 +31: D:/Captone/DrugTime/frontend/mobile/test/features/patient_monitor/patient_monitor_controller_test.dart: history is bounded by server date request window and never future
+00:00 +32: D:/Captone/DrugTime/frontend/mobile/test/features/patient_monitor/patient_monitor_controller_test.dart: loadInteractions (PB27 5.22 & PB28 5.25) TC-FE-03: tải thành công drug-drug và food-warning điền đủ dữ liệu
+00:00 +33: D:/Captone/DrugTime/frontend/mobile/test/features/patient_monitor/patient_monitor_controller_test.dart: loadInteractions (PB27 5.22 & PB28 5.25) TC-FE-05a: 403 từ drug-drug interaction gọi revoke ngay lập tức
+00:00 +34: D:/Captone/DrugTime/frontend/mobile/test/features/patient_monitor/patient_monitor_controller_test.dart: loadInteractions (PB27 5.22 & PB28 5.25) TC-FE-05b: 403 từ food-warning sau khi drug-drug 200 vẫn revoke ngay
+00:00 +35: D:/Captone/DrugTime/frontend/mobile/test/features/patient_monitor/patient_monitor_controller_test.dart: loadInteractions (PB27 5.22 & PB28 5.25) TC-FE-06a: lỗi 500 gán interactionError và giữ nguyên phiên
+00:00 +36: D:/Captone/DrugTime/frontend/mobile/test/features/patient_monitor/patient_monitor_controller_test.dart: loadInteractions (PB27 5.22 & PB28 5.25) TC-FE-06b: FormatException từ food-warning gán thông báo dữ liệu lỗi
+00:02 +37: D:/Captone/DrugTime/frontend/mobile/test/features/patient_monitor/patient_monitor_lookup_test.dart: 5.18 FM Lookup & Cabinet Tap Tests (PB26) TC-FE-01/02: Tapping cabinet medication opens patient-scoped DrugInfoSheet (S07-M2i)
+00:02 +38: D:/Captone/DrugTime/frontend/mobile/test/features/patient_monitor/patient_monitor_lookup_test.dart: 5.18 FM Lookup & Cabinet Tap Tests (PB26) TC-FE-01/02: Tapping cabinet medication opens patient-scoped DrugInfoSheet (S07-M2i)
+00:02 +39: D:/Captone/DrugTime/frontend/mobile/test/features/patient_monitor/patient_monitor_lookup_test.dart: 5.18 FM Lookup & Cabinet Tap Tests (PB26) TC-FE-01/02: Tapping cabinet medication opens patient-scoped DrugInfoSheet (S07-M2i)
+00:02 +40: D:/Captone/DrugTime/frontend/mobile/test/features/patient_monitor/patient_monitor_lookup_test.dart: 5.18 FM Lookup & Cabinet Tap Tests (PB26) TC-FE-01/02: Tapping cabinet medication opens patient-scoped DrugInfoSheet (S07-M2i)
+00:03 +41: D:/Captone/DrugTime/frontend/mobile/test/features/patient_monitor/patient_monitor_lookup_test.dart: 5.18 FM Lookup & Cabinet Tap Tests (PB26) TC-FE-01/02: Tapping cabinet medication opens patient-scoped DrugInfoSheet (S07-M2i)
+00:03 +42: D:/Captone/DrugTime/frontend/mobile/test/features/patient_monitor/patient_monitor_lookup_test.dart: 5.18 FM Lookup & Cabinet Tap Tests (PB26) TC-FE-01/02: Tapping cabinet medication opens patient-scoped DrugInfoSheet (S07-M2i)
+00:04 +43: D:/Captone/DrugTime/frontend/mobile/test/features/patient_monitor/patient_monitor_meal_entry_test.dart: TC-01, TC-14: PatientMonitorScreen launches meal UI for patient and clears on revoke
+00:05 +44: D:/Captone/DrugTime/frontend/mobile/test/features/patient_monitor/patient_monitor_meal_entry_test.dart: TC-01, TC-14: PatientMonitorScreen launches meal UI for patient and clears on revoke
+00:05 +45: D:/Captone/DrugTime/frontend/mobile/test/features/patient_monitor/patient_monitor_meal_entry_test.dart: TC-01, TC-14: PatientMonitorScreen launches meal UI for patient and clears on revoke
+00:05 +46: D:/Captone/DrugTime/frontend/mobile/test/features/patient_monitor/patient_monitor_meal_entry_test.dart: TC-01, TC-14: PatientMonitorScreen launches meal UI for patient and clears on revoke
+00:05 +47: D:/Captone/DrugTime/frontend/mobile/test/features/patient_monitor/patient_monitor_meal_entry_test.dart: TC-01, TC-14: PatientMonitorScreen launches meal UI for patient and clears on revoke
+00:05 +48: D:/Captone/DrugTime/frontend/mobile/test/features/patient_monitor/patient_monitor_meal_entry_test.dart: TC-01, TC-14: PatientMonitorScreen launches meal UI for patient and clears on revoke
+00:05 +49: D:/Captone/DrugTime/frontend/mobile/test/features/patient_monitor/patient_monitor_meal_entry_test.dart: TC-01, TC-14: PatientMonitorScreen launches meal UI for patient and clears on revoke
+00:05 +50: D:/Captone/DrugTime/frontend/mobile/test/features/patient_monitor/patient_monitor_meal_entry_test.dart: TC-01, TC-14: PatientMonitorScreen launches meal UI for patient and clears on revoke
+00:06 +51: D:/Captone/DrugTime/frontend/mobile/test/features/patient_monitor/patient_monitor_meal_entry_test.dart: TC-01, TC-14: PatientMonitorScreen launches meal UI for patient and clears on revoke
+00:06 +52: D:/Captone/DrugTime/frontend/mobile/test/features/patient_monitor/patient_monitor_meal_entry_test.dart: TC-01, TC-14: PatientMonitorScreen launches meal UI for patient and clears on revoke
+00:06 +53: D:/Captone/DrugTime/frontend/mobile/test/features/patient_monitor/patient_monitor_meal_entry_test.dart: TC-01, TC-14: PatientMonitorScreen launches meal UI for patient and clears on revoke
+00:06 +54: D:/Captone/DrugTime/frontend/mobile/test/features/meal_suggestion/dietary_sheet_test.dart: T1: nút tắt khi chưa chọn; "Không có" gửi none (AC1)
+00:06 +55: D:/Captone/DrugTime/frontend/mobile/test/features/meal_suggestion/dietary_sheet_test.dart: T1: nút tắt khi chưa chọn; "Không có" gửi none (AC1)
+00:06 +56: D:/Captone/DrugTime/frontend/mobile/test/features/meal_suggestion/dietary_sheet_test.dart: T1: nút tắt khi chưa chọn; "Không có" gửi none (AC1)
+00:06 +57: D:/Captone/DrugTime/frontend/mobile/test/features/meal_suggestion/dietary_sheet_test.dart: T1: nút tắt khi chưa chọn; "Không có" gửi none (AC1)
+00:06 +58: D:/Captone/DrugTime/frontend/mobile/test/features/meal_suggestion/family_meal_suggestion_test.dart: TC-09..TC-13: caregiverMode is read-only, displays disclaimer, clears & shows R8 on 403 retry
+00:07 +59: D:/Captone/DrugTime/frontend/mobile/test/features/meal_suggestion/family_meal_suggestion_test.dart: TC-09..TC-13: caregiverMode is read-only, displays disclaimer, clears & shows R8 on 403 retry
+00:07 +60: D:/Captone/DrugTime/frontend/mobile/test/features/meal_suggestion/family_meal_suggestion_test.dart: TC-09..TC-13: caregiverMode is read-only, displays disclaimer, clears & shows R8 on 403 retry
+00:07 +61: D:/Captone/DrugTime/frontend/mobile/test/features/meal_suggestion/family_meal_suggestion_test.dart: TC-09..TC-13: caregiverMode is read-only, displays disclaimer, clears & shows R8 on 403 retry
+00:07 +62: D:/Captone/DrugTime/frontend/mobile/test/features/meal_suggestion/family_meal_suggestion_test.dart: TC-09..TC-13: caregiverMode is read-only, displays disclaimer, clears & shows R8 on 403 retry
+00:07 +63: D:/Captone/DrugTime/frontend/mobile/test/features/meal_suggestion/family_meal_suggestion_test.dart: TC-09..TC-13: caregiverMode is read-only, displays disclaimer, clears & shows R8 on 403 retry
+00:07 +64: D:/Captone/DrugTime/frontend/mobile/test/features/meal_suggestion/family_meal_suggestion_test.dart: TC-09..TC-13: caregiverMode is read-only, displays disclaimer, clears & shows R8 on 403 retry
+00:07 +65: D:/Captone/DrugTime/frontend/mobile/test/features/meal_suggestion/family_meal_suggestion_test.dart: TC-09..TC-13: caregiverMode is read-only, displays disclaimer, clears & shows R8 on 403 retry
+00:08 +66: D:/Captone/DrugTime/frontend/mobile/test/features/meal_suggestion/family_meal_suggestion_test.dart: TC-09..TC-13: caregiverMode is read-only, displays disclaimer, clears & shows R8 on 403 retry
+00:08 +67: D:/Captone/DrugTime/frontend/mobile/test/features/meal_suggestion/family_meal_suggestion_test.dart: TC-09..TC-13: caregiverMode is read-only, displays disclaimer, clears & shows R8 on 403 retry
+00:08 +68: D:/Captone/DrugTime/frontend/mobile/test/features/meal_suggestion/family_meal_suggestion_test.dart: TC-09..TC-13: caregiverMode is read-only, displays disclaimer, clears & shows R8 on 403 retry
+00:08 +69: D:/Captone/DrugTime/frontend/mobile/test/features/meal_suggestion/family_meal_suggestion_test.dart: TC-09..TC-13: caregiverMode is read-only, displays disclaimer, clears & shows R8 on 403 retry
+00:08 +70: D:/Captone/DrugTime/frontend/mobile/test/features/meal_suggestion/family_meal_suggestion_test.dart: TC-09..TC-13: caregiverMode is read-only, displays disclaimer, clears & shows R8 on 403 retry
+00:08 +71: D:/Captone/DrugTime/frontend/mobile/test/features/meal_suggestion/family_meal_suggestion_test.dart: TC-09..TC-13: caregiverMode is read-only, displays disclaimer, clears & shows R8 on 403 retry
+00:09 +72: D:/Captone/DrugTime/frontend/mobile/test/features/meal_suggestion/family_meal_suggestion_test.dart: TC-09..TC-13: caregiverMode is read-only, displays disclaimer, clears & shows R8 on 403 retry
+00:09 +73: D:/Captone/DrugTime/frontend/mobile/test/features/meal_suggestion/family_meal_suggestion_test.dart: TC-09..TC-13: caregiverMode is read-only, displays disclaimer, clears & shows R8 on 403 retry
+00:09 +74: D:/Captone/DrugTime/frontend/mobile/test/features/meal_suggestion/family_meal_suggestion_test.dart: TC-09..TC-13: caregiverMode is read-only, displays disclaimer, clears & shows R8 on 403 retry
+00:09 +75: D:/Captone/DrugTime/frontend/mobile/test/features/meal_suggestion/dietary_sheet_test.dart: T3: "＋ Khác" thêm mục tự nhập, không thêm bản trùng (AC3)
+00:09 +76: D:/Captone/DrugTime/frontend/mobile/test/features/meal_suggestion/dietary_sheet_test.dart: T3: "＋ Khác" thêm mục tự nhập, không thêm bản trùng (AC3)
+00:09 +77: D:/Captone/DrugTime/frontend/mobile/test/features/meal_suggestion/dietary_sheet_test.dart: T3: "＋ Khác" thêm mục tự nhập, không thêm bản trùng (AC3)
+00:09 +78: D:/Captone/DrugTime/frontend/mobile/test/features/meal_suggestion/dietary_sheet_test.dart: T3: "＋ Khác" thêm mục tự nhập, không thêm bản trùng (AC3)
+00:09 +79: D:/Captone/DrugTime/frontend/mobile/test/features/meal_suggestion/dietary_sheet_test.dart: T3: "＋ Khác" thêm mục tự nhập, không thêm bản trùng (AC3)
+00:10 +80: D:/Captone/DrugTime/frontend/mobile/test/features/meal_suggestion/dietary_sheet_test.dart: T3: "＋ Khác" thêm mục tự nhập, không thêm bản trùng (AC3)
+00:10 +81: D:/Captone/DrugTime/frontend/mobile/test/features/meal_suggestion/dietary_sheet_test.dart: T3: "＋ Khác" thêm mục tự nhập, không thêm bản trùng (AC3)
+00:10 +82: D:/Captone/DrugTime/frontend/mobile/test/features/meal_suggestion/dietary_sheet_test.dart: T3: "＋ Khác" thêm mục tự nhập, không thêm bản trùng (AC3)
+00:10 +83: D:/Captone/DrugTime/frontend/mobile/test/features/meal_suggestion/dietary_sheet_test.dart: T3: "＋ Khác" thêm mục tự nhập, không thêm bản trùng (AC3)
+00:10 +84: D:/Captone/DrugTime/frontend/mobile/test/features/family_link/family_tab_screen_test.dart: hub người thân có dữ liệu theo dõi chạm chậu cây của Bố mở đúng màn của Bố (AC18)
+00:10 +85: D:/Captone/DrugTime/frontend/mobile/test/features/family_link/family_tab_screen_test.dart: hub người thân có dữ liệu theo dõi chạm chậu cây của Bố mở đúng màn của Bố (AC18)
+00:10 +86: D:/Captone/DrugTime/frontend/mobile/test/features/family_link/family_tab_screen_test.dart: hub người thân có dữ liệu theo dõi chạm chậu cây của Bố mở đúng màn của Bố (AC18)
+00:10 +87: D:/Captone/DrugTime/frontend/mobile/test/features/family_link/family_tab_screen_test.dart: hub người thân có dữ liệu theo dõi chạm chậu cây của Bố mở đúng màn của Bố (AC18)
+00:10 +88: D:/Captone/DrugTime/frontend/mobile/test/features/family_link/family_tab_screen_test.dart: hub người thân có dữ liệu theo dõi chạm chậu cây của Bố mở đúng màn của Bố (AC18)
+00:10 +89: D:/Captone/DrugTime/frontend/mobile/test/features/family_link/family_tab_screen_test.dart: hub người thân có dữ liệu theo dõi chạm chậu cây của Bố mở đúng màn của Bố (AC18)
+00:10 +90: D:/Captone/DrugTime/frontend/mobile/test/features/patient_monitor/patient_monitor_meal_entry_test.dart: TC-UNMOCK-06: 403 consent_revoked on meal-suggestions shows consent-denied without revoking PatientMonitorController and re-checks live on reopen
+00:10 +91: D:/Captone/DrugTime/frontend/mobile/test/features/patient_monitor/patient_monitor_meal_entry_test.dart: TC-UNMOCK-06: 403 consent_revoked on meal-suggestions shows consent-denied without revoking PatientMonitorController and re-checks live on reopen
+00:10 +92: D:/Captone/DrugTime/frontend/mobile/test/features/patient_monitor/patient_monitor_meal_entry_test.dart: TC-UNMOCK-06: 403 consent_revoked on meal-suggestions shows consent-denied without revoking PatientMonitorController and re-checks live on reopen
+00:10 +93: D:/Captone/DrugTime/frontend/mobile/test/features/patient_monitor/patient_monitor_meal_entry_test.dart: TC-UNMOCK-06: 403 consent_revoked on meal-suggestions shows consent-denied without revoking PatientMonitorController and re-checks live on reopen
+00:10 +94: D:/Captone/DrugTime/frontend/mobile/test/features/patient_monitor/patient_monitor_meal_entry_test.dart: TC-UNMOCK-06: 403 consent_revoked on meal-suggestions shows consent-denied without revoking PatientMonitorController and re-checks live on reopen
+00:10 +94: D:/Captone/DrugTime/frontend/mobile/test/features/meal_suggestion/meal_choice_test.dart: kho bảo mật lỗi: đọc trả null, không ném
+MealChoiceStore.read: FormatException: Unexpected character (at character 2)
+{hỏng
+ ^
+
+00:10 +95: D:/Captone/DrugTime/frontend/mobile/test/features/patient_monitor/patient_monitor_meal_entry_test.dart: TC-UNMOCK-06: 403 consent_revoked on meal-suggestions shows consent-denied without revoking PatientMonitorController and re-checks live on reopen
+00:11 +96: D:/Captone/DrugTime/frontend/mobile/test/features/patient_monitor/patient_monitor_meal_entry_test.dart: TC-UNMOCK-06: 403 consent_revoked on meal-suggestions shows consent-denied without revoking PatientMonitorController and re-checks live on reopen
+00:11 +97: D:/Captone/DrugTime/frontend/mobile/test/features/patient_monitor/patient_monitor_meal_entry_test.dart: TC-UNMOCK-06: 403 consent_revoked on meal-suggestions shows consent-denied without revoking PatientMonitorController and re-checks live on reopen
+00:11 +98: D:/Captone/DrugTime/frontend/mobile/test/features/patient_monitor/patient_monitor_meal_entry_test.dart: TC-UNMOCK-06: 403 consent_revoked on meal-suggestions shows consent-denied without revoking PatientMonitorController and re-checks live on reopen
+00:11 +99: D:/Captone/DrugTime/frontend/mobile/test/features/patient_monitor/patient_monitor_meal_entry_test.dart: TC-UNMOCK-06: 403 consent_revoked on meal-suggestions shows consent-denied without revoking PatientMonitorController and re-checks live on reopen
+00:12 +100: D:/Captone/DrugTime/frontend/mobile/test/features/meal_suggestion/dietary_sheet_test.dart: T5: đủ 5 khẩu vị thì không thêm, đếm 5/5; hạn chế tối đa 10 (AC5)
+00:12 +101: D:/Captone/DrugTime/frontend/mobile/test/features/meal_suggestion/dietary_sheet_test.dart: T5: đủ 5 khẩu vị thì không thêm, đếm 5/5; hạn chế tối đa 10 (AC5)
+00:12 +102: D:/Captone/DrugTime/frontend/mobile/test/features/meal_suggestion/dietary_sheet_test.dart: T5: đủ 5 khẩu vị thì không thêm, đếm 5/5; hạn chế tối đa 10 (AC5)
+00:12 +103: D:/Captone/DrugTime/frontend/mobile/test/features/meal_suggestion/dietary_sheet_test.dart: T5: đủ 5 khẩu vị thì không thêm, đếm 5/5; hạn chế tối đa 10 (AC5)
+00:12 +104: D:/Captone/DrugTime/frontend/mobile/test/features/meal_suggestion/dietary_sheet_test.dart: T5: đủ 5 khẩu vị thì không thêm, đếm 5/5; hạn chế tối đa 10 (AC5)
+00:12 +105: D:/Captone/DrugTime/frontend/mobile/test/features/meal_suggestion/dietary_sheet_test.dart: T5: đủ 5 khẩu vị thì không thêm, đếm 5/5; hạn chế tối đa 10 (AC5)
+00:12 +106: D:/Captone/DrugTime/frontend/mobile/test/features/meal_suggestion/dietary_sheet_test.dart: T5: đủ 5 khẩu vị thì không thêm, đếm 5/5; hạn chế tối đa 10 (AC5)
+00:12 +107: D:/Captone/DrugTime/frontend/mobile/test/features/meal_suggestion/dietary_sheet_test.dart: T5: đủ 5 khẩu vị thì không thêm, đếm 5/5; hạn chế tối đa 10 (AC5)
+00:12 +108: D:/Captone/DrugTime/frontend/mobile/test/features/meal_suggestion/dietary_sheet_test.dart: T5: đủ 5 khẩu vị thì không thêm, đếm 5/5; hạn chế tối đa 10 (AC5)
+00:12 +109: D:/Captone/DrugTime/frontend/mobile/test/features/meal_suggestion/dietary_sheet_test.dart: T5: đủ 5 khẩu vị thì không thêm, đếm 5/5; hạn chế tối đa 10 (AC5)
+00:12 +110: D:/Captone/DrugTime/frontend/mobile/test/features/meal_suggestion/dietary_sheet_test.dart: T5: đủ 5 khẩu vị thì không thêm, đếm 5/5; hạn chế tối đa 10 (AC5)
+00:12 +111: D:/Captone/DrugTime/frontend/mobile/test/features/meal_suggestion/dietary_sheet_test.dart: T5: đủ 5 khẩu vị thì không thêm, đếm 5/5; hạn chế tối đa 10 (AC5)
+00:12 +112: D:/Captone/DrugTime/frontend/mobile/test/features/meal_suggestion/dietary_sheet_test.dart: T5: đủ 5 khẩu vị thì không thêm, đếm 5/5; hạn chế tối đa 10 (AC5)
+00:12 +113: D:/Captone/DrugTime/frontend/mobile/test/features/meal_suggestion/dietary_sheet_test.dart: T5: đủ 5 khẩu vị thì không thêm, đếm 5/5; hạn chế tối đa 10 (AC5)
+00:12 +114: D:/Captone/DrugTime/frontend/mobile/test/features/meal_suggestion/dietary_sheet_test.dart: T5: đủ 5 khẩu vị thì không thêm, đếm 5/5; hạn chế tối đa 10 (AC5)
+00:12 +115: D:/Captone/DrugTime/frontend/mobile/test/features/meal_suggestion/dietary_sheet_test.dart: T5: đủ 5 khẩu vị thì không thêm, đếm 5/5; hạn chế tối đa 10 (AC5)
+00:12 +116: D:/Captone/DrugTime/frontend/mobile/test/features/meal_suggestion/dietary_sheet_test.dart: T5: đủ 5 khẩu vị thì không thêm, đếm 5/5; hạn chế tối đa 10 (AC5)
+00:12 +117: D:/Captone/DrugTime/frontend/mobile/test/features/meal_suggestion/dietary_sheet_test.dart: T5: đủ 5 khẩu vị thì không thêm, đếm 5/5; hạn chế tối đa 10 (AC5)
+00:12 +118: D:/Captone/DrugTime/frontend/mobile/test/features/meal_suggestion/dietary_sheet_test.dart: T5: đủ 5 khẩu vị thì không thêm, đếm 5/5; hạn chế tối đa 10 (AC5)
+00:12 +119: D:/Captone/DrugTime/frontend/mobile/test/features/meal_suggestion/dietary_sheet_test.dart: T5: đủ 5 khẩu vị thì không thêm, đếm 5/5; hạn chế tối đa 10 (AC5)
+00:12 +120: D:/Captone/DrugTime/frontend/mobile/test/features/meal_suggestion/dietary_sheet_test.dart: T5: đủ 5 khẩu vị thì không thêm, đếm 5/5; hạn chế tối đa 10 (AC5)
+00:12 +121: D:/Captone/DrugTime/frontend/mobile/test/features/meal_suggestion/dietary_sheet_test.dart: T5: đủ 5 khẩu vị thì không thêm, đếm 5/5; hạn chế tối đa 10 (AC5)
+00:12 +122: D:/Captone/DrugTime/frontend/mobile/test/features/meal_suggestion/dietary_sheet_test.dart: T5: đủ 5 khẩu vị thì không thêm, đếm 5/5; hạn chế tối đa 10 (AC5)
+00:12 +123: D:/Captone/DrugTime/frontend/mobile/test/features/meal_suggestion/dietary_sheet_test.dart: T5: đủ 5 khẩu vị thì không thêm, đếm 5/5; hạn chế tối đa 10 (AC5)
+00:12 +124: D:/Captone/DrugTime/frontend/mobile/test/features/meal_suggestion/dietary_sheet_test.dart: T5: đủ 5 khẩu vị thì không thêm, đếm 5/5; hạn chế tối đa 10 (AC5)
+00:12 +125: D:/Captone/DrugTime/frontend/mobile/test/features/meal_suggestion/dietary_sheet_test.dart: T5: đủ 5 khẩu vị thì không thêm, đếm 5/5; hạn chế tối đa 10 (AC5)
+00:12 +126: D:/Captone/DrugTime/frontend/mobile/test/features/meal_suggestion/dietary_sheet_test.dart: T5: đủ 5 khẩu vị thì không thêm, đếm 5/5; hạn chế tối đa 10 (AC5)
+00:12 +127: D:/Captone/DrugTime/frontend/mobile/test/features/meal_suggestion/dietary_sheet_test.dart: T5: đủ 5 khẩu vị thì không thêm, đếm 5/5; hạn chế tối đa 10 (AC5)
+00:12 +128: D:/Captone/DrugTime/frontend/mobile/test/features/meal_suggestion/dietary_sheet_test.dart: T5: đủ 5 khẩu vị thì không thêm, đếm 5/5; hạn chế tối đa 10 (AC5)
+00:12 +129: D:/Captone/DrugTime/frontend/mobile/test/features/meal_suggestion/dietary_sheet_test.dart: T5: đủ 5 khẩu vị thì không thêm, đếm 5/5; hạn chế tối đa 10 (AC5)
+00:13 +130: D:/Captone/DrugTime/frontend/mobile/test/features/meal_suggestion/dietary_sheet_test.dart: T5: đủ 5 khẩu vị thì không thêm, đếm 5/5; hạn chế tối đa 10 (AC5)
+00:13 +131: D:/Captone/DrugTime/frontend/mobile/test/features/patient_monitor/patient_monitor_meal_entry_test.dart: TC-UNMOCK-09: switching mother to father on default PatientMonitorScreen HTTP wiring isolates requests and clears stale data
+00:13 +132: D:/Captone/DrugTime/frontend/mobile/test/features/patient_monitor/patient_monitor_meal_entry_test.dart: TC-UNMOCK-09: switching mother to father on default PatientMonitorScreen HTTP wiring isolates requests and clears stale data
+00:13 +133: D:/Captone/DrugTime/frontend/mobile/test/features/patient_monitor/patient_monitor_meal_entry_test.dart: TC-UNMOCK-09: switching mother to father on default PatientMonitorScreen HTTP wiring isolates requests and clears stale data
+00:14 +134: D:/Captone/DrugTime/frontend/mobile/test/features/meal_suggestion/meal_flow_test.dart: sheet "Dumi cần biết" chưa bật ai_meal: chỉ bước bật; bật xong vào thẳng màn chờ (AC1)
+00:14 +135: D:/Captone/DrugTime/frontend/mobile/test/features/meal_suggestion/meal_flow_test.dart: sheet "Dumi cần biết" chưa bật ai_meal: chỉ bước bật; bật xong vào thẳng màn chờ (AC1)
+00:14 +136: D:/Captone/DrugTime/frontend/mobile/test/features/meal_suggestion/meal_flow_test.dart: sheet "Dumi cần biết" chưa bật ai_meal: chỉ bước bật; bật xong vào thẳng màn chờ (AC1)
+00:14 +137: D:/Captone/DrugTime/frontend/mobile/test/features/meal_suggestion/meal_flow_test.dart: sheet "Dumi cần biết" chưa bật ai_meal: chỉ bước bật; bật xong vào thẳng màn chờ (AC1)
+00:14 +138: D:/Captone/DrugTime/frontend/mobile/test/features/meal_suggestion/meal_flow_test.dart: sheet "Dumi cần biết" chưa bật ai_meal: chỉ bước bật; bật xong vào thẳng màn chờ (AC1)
+00:14 +139: D:/Captone/DrugTime/frontend/mobile/test/features/meal_suggestion/meal_flow_test.dart: sheet "Dumi cần biết" chưa bật ai_meal: chỉ bước bật; bật xong vào thẳng màn chờ (AC1)
+00:14 +140: D:/Captone/DrugTime/frontend/mobile/test/features/meal_suggestion/meal_flow_test.dart: sheet "Dumi cần biết" chưa bật ai_meal: chỉ bước bật; bật xong vào thẳng màn chờ (AC1)
+00:14 +141: D:/Captone/DrugTime/frontend/mobile/test/features/meal_suggestion/meal_flow_test.dart: sheet "Dumi cần biết" chưa bật ai_meal: chỉ bước bật; bật xong vào thẳng màn chờ (AC1)
+00:14 +142: D:/Captone/DrugTime/frontend/mobile/test/features/meal_suggestion/meal_flow_test.dart: sheet "Dumi cần biết" chưa bật ai_meal: chỉ bước bật; bật xong vào thẳng màn chờ (AC1)
+00:14 +143: D:/Captone/DrugTime/frontend/mobile/test/features/meal_suggestion/meal_flow_test.dart: sheet "Dumi cần biết" chưa bật ai_meal: chỉ bước bật; bật xong vào thẳng màn chờ (AC1)
+00:14 +144: D:/Captone/DrugTime/frontend/mobile/test/features/meal_suggestion/meal_flow_test.dart: sheet "Dumi cần biết" chưa bật ai_meal: chỉ bước bật; bật xong vào thẳng màn chờ (AC1)
+00:14 +145: D:/Captone/DrugTime/frontend/mobile/test/features/meal_suggestion/meal_flow_test.dart: sheet "Dumi cần biết" chưa bật ai_meal: chỉ bước bật; bật xong vào thẳng màn chờ (AC1)
+00:14 +146: D:/Captone/DrugTime/frontend/mobile/test/features/meal_suggestion/meal_flow_test.dart: sheet "Dumi cần biết" chưa bật ai_meal: chỉ bước bật; bật xong vào thẳng màn chờ (AC1)
+00:14 +147: D:/Captone/DrugTime/frontend/mobile/test/features/meal_suggestion/meal_flow_test.dart: sheet "Dumi cần biết" chưa bật ai_meal: chỉ bước bật; bật xong vào thẳng màn chờ (AC1)
+00:14 +148: D:/Captone/DrugTime/frontend/mobile/test/features/meal_suggestion/meal_flow_test.dart: sheet "Dumi cần biết" chưa bật ai_meal: chỉ bước bật; bật xong vào thẳng màn chờ (AC1)
+00:14 +149: D:/Captone/DrugTime/frontend/mobile/test/features/meal_suggestion/meal_flow_test.dart: sheet "Dumi cần biết" chưa bật ai_meal: chỉ bước bật; bật xong vào thẳng màn chờ (AC1)
+00:14 +150: D:/Captone/DrugTime/frontend/mobile/test/features/meal_suggestion/meal_flow_test.dart: sheet "Dumi cần biết" chưa bật ai_meal: chỉ bước bật; bật xong vào thẳng màn chờ (AC1)
+00:15 +151: D:/Captone/DrugTime/frontend/mobile/test/features/meal_suggestion/meal_flow_test.dart: sheet "Dumi cần biết" chưa bật ai_meal: chỉ bước bật; bật xong vào thẳng màn chờ (AC1)
+00:15 +152: D:/Captone/DrugTime/frontend/mobile/test/features/meal_suggestion/meal_flow_test.dart: sheet "Dumi cần biết" chưa bật ai_meal: chỉ bước bật; bật xong vào thẳng màn chờ (AC1)
+00:15 +153: D:/Captone/DrugTime/frontend/mobile/test/features/meal_suggestion/meal_flow_test.dart: sheet "Dumi cần biết" chưa bật ai_meal: chỉ bước bật; bật xong vào thẳng màn chờ (AC1)
+00:15 +154: D:/Captone/DrugTime/frontend/mobile/test/features/meal_suggestion/meal_flow_test.dart: sheet "Dumi cần biết" chưa bật ai_meal: chỉ bước bật; bật xong vào thẳng màn chờ (AC1)
+00:15 +155: D:/Captone/DrugTime/frontend/mobile/test/features/meal_suggestion/meal_flow_test.dart: sheet "Dumi cần biết" chưa bật ai_meal: chỉ bước bật; bật xong vào thẳng màn chờ (AC1)
+00:15 +156: D:/Captone/DrugTime/frontend/mobile/test/features/meal_suggestion/meal_flow_test.dart: sheet "Dumi cần biết" chưa bật ai_meal: chỉ bước bật; bật xong vào thẳng màn chờ (AC1)
+00:15 +157: D:/Captone/DrugTime/frontend/mobile/test/features/meal_suggestion/meal_flow_test.dart: sheet "Dumi cần biết" chưa bật ai_meal: chỉ bước bật; bật xong vào thẳng màn chờ (AC1)
+00:15 +158: D:/Captone/DrugTime/frontend/mobile/test/features/meal_suggestion/meal_flow_test.dart: sheet "Dumi cần biết" chưa bật ai_meal: chỉ bước bật; bật xong vào thẳng màn chờ (AC1)
+00:15 +159: D:/Captone/DrugTime/frontend/mobile/test/features/meal_suggestion/meal_flow_test.dart: sheet "Dumi cần biết" chưa bật ai_meal: chỉ bước bật; bật xong vào thẳng màn chờ (AC1)
+00:15 +160: D:/Captone/DrugTime/frontend/mobile/test/features/meal_suggestion/meal_flow_test.dart: sheet "Dumi cần biết" chưa bật ai_meal: chỉ bước bật; bật xong vào thẳng màn chờ (AC1)
+00:15 +161: D:/Captone/DrugTime/frontend/mobile/test/features/meal_suggestion/meal_flow_test.dart: sheet "Dumi cần biết" chưa bật ai_meal: chỉ bước bật; bật xong vào thẳng màn chờ (AC1)
+00:15 +162: D:/Captone/DrugTime/frontend/mobile/test/features/meal_suggestion/meal_flow_test.dart: sheet "Dumi cần biết" chưa bật ai_meal: chỉ bước bật; bật xong vào thẳng màn chờ (AC1)
+00:15 +163: D:/Captone/DrugTime/frontend/mobile/test/features/meal_suggestion/meal_flow_test.dart: sheet "Dumi cần biết" chưa bật ai_meal: chỉ bước bật; bật xong vào thẳng màn chờ (AC1)
+00:15 +164: D:/Captone/DrugTime/frontend/mobile/test/features/meal_suggestion/meal_flow_test.dart: sheet "Dumi cần biết" chưa bật ai_meal: chỉ bước bật; bật xong vào thẳng màn chờ (AC1)
+00:15 +165: D:/Captone/DrugTime/frontend/mobile/test/features/meal_suggestion/meal_flow_test.dart: sheet "Dumi cần biết" chưa bật ai_meal: chỉ bước bật; bật xong vào thẳng màn chờ (AC1)
+00:15 +166: D:/Captone/DrugTime/frontend/mobile/test/features/meal_suggestion/meal_flow_test.dart: sheet "Dumi cần biết" chưa bật ai_meal: chỉ bước bật; bật xong vào thẳng màn chờ (AC1)
+00:15 +167: D:/Captone/DrugTime/frontend/mobile/test/features/meal_suggestion/meal_flow_test.dart: sheet "Dumi cần biết" chưa bật ai_meal: chỉ bước bật; bật xong vào thẳng màn chờ (AC1)
+00:15 +168: D:/Captone/DrugTime/frontend/mobile/test/features/meal_suggestion/meal_flow_test.dart: sheet "Dumi cần biết" chưa bật ai_meal: chỉ bước bật; bật xong vào thẳng màn chờ (AC1)
+00:15 +169: D:/Captone/DrugTime/frontend/mobile/test/features/meal_suggestion/meal_flow_test.dart: sheet "Dumi cần biết" chưa bật ai_meal: chỉ bước bật; bật xong vào thẳng màn chờ (AC1)
+00:16 +170: D:/Captone/DrugTime/frontend/mobile/test/features/patient_monitor/patient_monitor_meal_entry_test.dart: T9: ra nền lúc màn phân tích đang mở không đóng màn bữa ăn (AC7)
+00:16 +171: D:/Captone/DrugTime/frontend/mobile/test/features/patient_monitor/patient_monitor_meal_entry_test.dart: T9: ra nền lúc màn phân tích đang mở không đóng màn bữa ăn (AC7)
+00:16 +172: D:/Captone/DrugTime/frontend/mobile/test/features/meal_suggestion/meal_flow_test.dart: sheet "Dumi cần biết" thiếu consent + hạn chế: 2 bước; "Chưa biết" không gọi API (AC2)
+00:17 +173: D:/Captone/DrugTime/frontend/mobile/test/features/patient_monitor/patient_monitor_meal_entry_test.dart: T9b: ra nền lúc chi tiết món đang mở → về màn gợi ý (AC7)
+00:17 +174: D:/Captone/DrugTime/frontend/mobile/test/features/patient_monitor/patient_monitor_meal_entry_test.dart: T9b: ra nền lúc chi tiết món đang mở → về màn gợi ý (AC7)
+00:17 +175: D:/Captone/DrugTime/frontend/mobile/test/features/patient_monitor/patient_monitor_meal_entry_test.dart: T9b: ra nền lúc chi tiết món đang mở → về màn gợi ý (AC7)
+00:18 +176: D:/Captone/DrugTime/frontend/mobile/test/features/patient_monitor/patient_monitor_meal_entry_test.dart: T9b: ra nền lúc chi tiết món đang mở → về màn gợi ý (AC7)
+00:18 +177: D:/Captone/DrugTime/frontend/mobile/test/features/patient_monitor/patient_monitor_meal_entry_test.dart: T9b: ra nền lúc chi tiết món đang mở → về màn gợi ý (AC7)
+00:18 +178: D:/Captone/DrugTime/frontend/mobile/test/features/patient_monitor/patient_monitor_meal_entry_test.dart: T9b: ra nền lúc chi tiết món đang mở → về màn gợi ý (AC7)
+00:18 +179: D:/Captone/DrugTime/frontend/mobile/test/features/patient_monitor/patient_monitor_meal_entry_test.dart: T9b: ra nền lúc chi tiết món đang mở → về màn gợi ý (AC7)
+00:18 +180: D:/Captone/DrugTime/frontend/mobile/test/features/patient_monitor/patient_monitor_meal_entry_test.dart: T9b: ra nền lúc chi tiết món đang mở → về màn gợi ý (AC7)
+00:18 +181: D:/Captone/DrugTime/frontend/mobile/test/features/patient_monitor/patient_monitor_meal_entry_test.dart: T9b: ra nền lúc chi tiết món đang mở → về màn gợi ý (AC7)
+00:18 +182: D:/Captone/DrugTime/frontend/mobile/test/features/patient_monitor/patient_monitor_meal_entry_test.dart: T9b: ra nền lúc chi tiết món đang mở → về màn gợi ý (AC7)
+00:18 +183: D:/Captone/DrugTime/frontend/mobile/test/features/patient_monitor/patient_monitor_meal_entry_test.dart: T9b: ra nền lúc chi tiết món đang mở → về màn gợi ý (AC7)
+00:18 +184: D:/Captone/DrugTime/frontend/mobile/test/features/patient_monitor/patient_monitor_meal_entry_test.dart: T9b: ra nền lúc chi tiết món đang mở → về màn gợi ý (AC7)
+00:18 +185: D:/Captone/DrugTime/frontend/mobile/test/features/patient_monitor/patient_monitor_meal_entry_test.dart: T9b: ra nền lúc chi tiết món đang mở → về màn gợi ý (AC7)
+00:18 +186: D:/Captone/DrugTime/frontend/mobile/test/features/meal_suggestion/meal_session_wiring_test.dart: thu hồi ai_meal: xóa thực đơn, món đã chọn, widget về empty
+00:18 +187: D:/Captone/DrugTime/frontend/mobile/test/features/meal_suggestion/meal_session_wiring_test.dart: thu hồi ai_meal: xóa thực đơn, món đã chọn, widget về empty
+00:18 +188: D:/Captone/DrugTime/frontend/mobile/test/features/meal_suggestion/meal_session_wiring_test.dart: thu hồi ai_meal: xóa thực đơn, món đã chọn, widget về empty
+00:18 +189: D:/Captone/DrugTime/frontend/mobile/test/features/meal_suggestion/meal_session_wiring_test.dart: thu hồi ai_meal: xóa thực đơn, món đã chọn, widget về empty
+00:18 +190: D:/Captone/DrugTime/frontend/mobile/test/features/meal_suggestion/meal_session_wiring_test.dart: thu hồi ai_meal: xóa thực đơn, món đã chọn, widget về empty
+00:18 +191: D:/Captone/DrugTime/frontend/mobile/test/features/meal_suggestion/meal_session_wiring_test.dart: thu hồi ai_meal: xóa thực đơn, món đã chọn, widget về empty
+00:18 +192: D:/Captone/DrugTime/frontend/mobile/test/features/meal_suggestion/meal_session_wiring_test.dart: thu hồi ai_meal: xóa thực đơn, món đã chọn, widget về empty
+00:18 +193: D:/Captone/DrugTime/frontend/mobile/test/features/meal_suggestion/meal_session_wiring_test.dart: thu hồi ai_meal: xóa thực đơn, món đã chọn, widget về empty
+00:18 +194: D:/Captone/DrugTime/frontend/mobile/test/features/meal_suggestion/meal_session_wiring_test.dart: thu hồi ai_meal: xóa thực đơn, món đã chọn, widget về empty
+00:19 +195: D:/Captone/DrugTime/frontend/mobile/test/features/meal_suggestion/meal_session_wiring_test.dart: thu hồi ai_meal: xóa thực đơn, món đã chọn, widget về empty
+00:19 +196: D:/Captone/DrugTime/frontend/mobile/test/features/meal_suggestion/meal_session_wiring_test.dart: thu hồi ai_meal: xóa thực đơn, món đã chọn, widget về empty
+00:19 +197: D:/Captone/DrugTime/frontend/mobile/test/features/meal_suggestion/meal_session_wiring_test.dart: thu hồi ai_meal: xóa thực đơn, món đã chọn, widget về empty
+00:19 +198: D:/Captone/DrugTime/frontend/mobile/test/features/meal_suggestion/meal_session_wiring_test.dart: thu hồi ai_meal: xóa thực đơn, món đã chọn, widget về empty
+00:19 +199: D:/Captone/DrugTime/frontend/mobile/test/features/meal_suggestion/meal_session_wiring_test.dart: thu hồi ai_meal: xóa thực đơn, món đã chọn, widget về empty
+00:19 +200: D:/Captone/DrugTime/frontend/mobile/test/features/meal_suggestion/meal_session_wiring_test.dart: thu hồi ai_meal: xóa thực đơn, món đã chọn, widget về empty
+00:19 +201: D:/Captone/DrugTime/frontend/mobile/test/features/meal_suggestion/meal_session_wiring_test.dart: thu hồi ai_meal: xóa thực đơn, món đã chọn, widget về empty
+00:19 +202: D:/Captone/DrugTime/frontend/mobile/test/features/meal_suggestion/meal_session_wiring_test.dart: thu hồi ai_meal: xóa thực đơn, món đã chọn, widget về empty
+00:19 +203: D:/Captone/DrugTime/frontend/mobile/test/features/meal_suggestion/meal_session_wiring_test.dart: thu hồi ai_meal: xóa thực đơn, món đã chọn, widget về empty
+00:19 +204: D:/Captone/DrugTime/frontend/mobile/test/features/meal_suggestion/meal_session_wiring_test.dart: thu hồi ai_meal: xóa thực đơn, món đã chọn, widget về empty
+00:19 +205: D:/Captone/DrugTime/frontend/mobile/test/features/meal_suggestion/meal_session_wiring_test.dart: thu hồi ai_meal: xóa thực đơn, món đã chọn, widget về empty
+00:19 +206: D:/Captone/DrugTime/frontend/mobile/test/features/meal_suggestion/meal_session_wiring_test.dart: thu hồi ai_meal: xóa thực đơn, món đã chọn, widget về empty
+00:19 +207: D:/Captone/DrugTime/frontend/mobile/test/features/meal_suggestion/meal_session_wiring_test.dart: thu hồi ai_meal: xóa thực đơn, món đã chọn, widget về empty
+00:19 +208: D:/Captone/DrugTime/frontend/mobile/test/features/meal_suggestion/meal_session_wiring_test.dart: thu hồi ai_meal: xóa thực đơn, món đã chọn, widget về empty
+00:19 +209: D:/Captone/DrugTime/frontend/mobile/test/features/meal_suggestion/meal_session_wiring_test.dart: thu hồi ai_meal: xóa thực đơn, món đã chọn, widget về empty
+00:20 +210: D:/Captone/DrugTime/frontend/mobile/test/features/meal_suggestion/meal_session_wiring_test.dart: thu hồi ai_meal: xóa thực đơn, món đã chọn, widget về empty
+00:20 +211: D:/Captone/DrugTime/frontend/mobile/test/features/meal_suggestion/meal_session_wiring_test.dart: thu hồi ai_meal: xóa thực đơn, món đã chọn, widget về empty
+00:20 +212: D:/Captone/DrugTime/frontend/mobile/test/features/meal_suggestion/meal_session_wiring_test.dart: thu hồi ai_meal: xóa thực đơn, món đã chọn, widget về empty
+00:21 +213: D:/Captone/DrugTime/frontend/mobile/test/features/meal_suggestion/meal_session_wiring_test.dart: thu hồi ai_meal: xóa thực đơn, món đã chọn, widget về empty
+00:21 +214: D:/Captone/DrugTime/frontend/mobile/test/features/meal_suggestion/meal_flow_test.dart: màn chờ linh vật không bị dựng lại khi icon quỹ đạo đi qua (AC11b)
+00:22 +215: D:/Captone/DrugTime/frontend/mobile/test/features/meal_suggestion/meal_flow_test.dart: màn chờ linh vật không bị dựng lại khi icon quỹ đạo đi qua (AC11b)
+00:23 +216: D:/Captone/DrugTime/frontend/mobile/test/features/meal_suggestion/meal_session_wiring_test.dart: mở app từ widget ở bữa Tối: vào màn gợi ý tab Tối, không gọi lại API (AC14d)
+00:23 +217: D:/Captone/DrugTime/frontend/mobile/test/features/meal_suggestion/meal_flow_test.dart: kết quả vuốt thẻ / đổi tab không gọi API; Nên tránh + disclaimer (AC7, AC10)
+00:23 +218: D:/Captone/DrugTime/frontend/mobile/test/features/meal_suggestion/meal_flow_test.dart: kết quả mở lại cùng ngày: vào thẳng kết quả, 0 lời gọi (AC12)
+00:23 +219: D:/Captone/DrugTime/frontend/mobile/test/features/meal_suggestion/meal_flow_test.dart: kết quả mở từ hàng Trang chủ ở bữa Tối (AC14d)
+00:24 +220: D:/Captone/DrugTime/frontend/mobile/test/features/meal_suggestion/meal_flow_test.dart: kết quả chọn món: nhãn, dấu tích tab, lưu, tự sang bữa kế; bấm lại bỏ chọn (AC8)
+00:24 +221: D:/Captone/DrugTime/frontend/mobile/test/features/meal_suggestion/meal_flow_test.dart: chọn món lần đầu: gợi ý thêm widget một lần; "Thêm" mở hộp thoại ghim
+00:24 +222: D:/Captone/DrugTime/frontend/mobile/test/features/meal_suggestion/meal_flow_test.dart: "Gợi ý khác" qua màn chờ một bữa; quay về với danh sách mới (AC9)
+00:24 +223: D:/Captone/DrugTime/frontend/mobile/test/features/meal_suggestion/meal_flow_test.dart: "Gợi ý khác" lỗi: "Giữ món cũ" quay về danh sách cũ, không trừ lượt (AC9)
+00:25 +224: D:/Captone/DrugTime/frontend/mobile/test/features/meal_suggestion/meal_flow_test.dart: "Gợi ý khác" bấm 4 lần liên tiếp: 1 màn chờ, 1 lời gọi (AC9b)
+00:25 +225: D:/Captone/DrugTime/frontend/mobile/test/features/meal_suggestion/meal_flow_test.dart: "Gợi ý khác" hết lượt: nút khóa, bấm mở sheet, không gọi API (AC9b)
+00:25 +226: D:/Captone/DrugTime/frontend/mobile/test/features/meal_suggestion/meal_flow_test.dart: "Gợi ý khác" server trả 429: hiện sheet hết lượt, nút khóa (AC9b)
+00:25 +227: D:/Captone/DrugTime/frontend/mobile/test/features/meal_suggestion/meal_flow_test.dart: chi tiết món (AC11) ảnh bo góc; tab Lợi ích / Nên tránh; sheet nguyên liệu; chọn từ chi tiết
+00:25 +228: D:/Captone/DrugTime/frontend/mobile/test/features/meal_suggestion/meal_flow_test.dart: chi tiết món (AC11) món không có nguyên liệu: "Chưa có công thức…", không có nút
+00:26 +229: D:/Captone/DrugTime/frontend/mobile/test/features/meal_suggestion/meal_flow_test.dart: lời chào & font (AC11b) đổi tab: phần chữ cố định không nhảy dọc, không dựng lại
+00:27 +230: D:/Captone/DrugTime/frontend/mobile/test/features/meal_suggestion/meal_flow_test.dart: chờ ảnh món AnalysisTimeline: có kết quả nhưng ảnh chưa xong → preparingImages (AC3)
+00:27 +231: D:/Captone/DrugTime/frontend/mobile/test/features/meal_suggestion/meal_flow_test.dart: chờ ảnh món giữ màn chờ "Đang chuẩn bị ảnh món…" tới khi ảnh tải xong, rồi mở kết quả có ảnh (AC3, AC4)
+00:27 +232: D:/Captone/DrugTime/frontend/mobile/test/features/meal_suggestion/meal_flow_test.dart: chờ ảnh món hết 30 giây kể từ bữa cuối vẫn chưa có ảnh: mở kết quả, thẻ hiện khung chờ, không ảnh mặc định (AC6)
+00:28 +233: D:/Captone/DrugTime/frontend/mobile/test/features/meal_suggestion/meal_flow_test.dart: chờ ảnh món một bữa lỗi: mở kết quả khi ảnh thẻ đầu 2 bữa kia xong; bữa lỗi có nút thử lại (AC5)
+00:28 +234: D:/Captone/DrugTime/frontend/mobile/test/features/meal_suggestion/meal_flow_test.dart: chờ ảnh món ảnh món đầu đã xong thì mở kết quả dù món khác còn pending; ảnh món đó tự hiện sau (AC3, AC4, AC10)
+00:28 +235: D:/Captone/DrugTime/frontend/mobile/test/features/meal_suggestion/meal_flow_test.dart: chờ ảnh món bữa không có ảnh: mở kết quả ngay sau thời gian tối thiểu (AC6)
+00:28 +236: D:/Captone/DrugTime/frontend/mobile/test/features/meal_suggestion/meal_flow_test.dart: chờ ảnh món chờ ảnh thẻ đầu của cả 3 bữa: bữa Tối còn pending thì chưa mở kết quả (AC4)
+00:28 +237: D:/Captone/DrugTime/frontend/mobile/test/features/meal_suggestion/meal_flow_test.dart: chờ ảnh món "Gợi ý khác" cũng chờ ảnh của món mới (AC3)
+00:29 +238: D:/Captone/DrugTime/frontend/mobile/test/features/meal_suggestion/meal_flow_test.dart: màn chờ lỗi & chặn thử lại vô ích (task 6.03) cả 3 lỗi network: hiện thông điệp network, có Thử lại, bấm gọi lại cả 3 (AC1, AC8)
+00:29 +239: D:/Captone/DrugTime/frontend/mobile/test/features/meal_suggestion/meal_flow_test.dart: màn chờ lỗi & chặn thử lại vô ích (task 6.03) cả 3 lỗi 403 consentRevoked: hiện thông điệp bật quyền, ẩn Thử lại, hiện Quay lại, tải lại consent và giữ đúng 3 lời gọi (AC2, AC8)
+00:29 +240: D:/Captone/DrugTime/frontend/mobile/test/features/meal_suggestion/meal_flow_test.dart: màn chờ lỗi & chặn thử lại vô ích (task 6.03) cả 3 lỗi 503 llmDisabled: hiện thông điệp tạm ngưng, ẩn Thử lại, hiện Quay lại (AC3, AC8)
+00:29 +241: D:/Captone/DrugTime/frontend/mobile/test/features/meal_suggestion/meal_flow_test.dart: màn chờ lỗi & chặn thử lại vô ích (task 6.03) lỗi hỗn hợp (network + llmDisabled + llmUnavailable): chọn llmDisabled và ẩn Thử lại (AC4, AC8)
+00:29 +242: D:/Captone/DrugTime/frontend/mobile/test/features/meal_suggestion/meal_flow_test.dart: màn chờ lỗi & chặn thử lại vô ích (task 6.03) "Gợi ý khác" lỗi llmUnavailable: hiện thông điệp lỗi + món cũ vẫn còn, có cả Thử lại và Giữ món cũ (AC5, AC8)
+00:29 +243: D:/Captone/DrugTime/frontend/mobile/test/features/meal_suggestion/meal_flow_test.dart: màn chờ lỗi & chặn thử lại vô ích (task 6.03) "Gợi ý khác" lỗi 403 consentRevoked: ẩn Thử lại, giữ Giữ món cũ, tải lại consent, xóa thực đơn và món đã chọn (AC6, AC8)
+00:29 +244: D:/Captone/DrugTime/frontend/mobile/test/features/meal_suggestion/meal_flow_test.dart: màn chờ lỗi & chặn thử lại vô ích (task 6.03) "Gợi ý khác" lỗi 429 refreshLimit: hiện thông điệp hết lượt, ẩn Thử lại, bấm Giữ món cũ mở sheet hết lượt (AC7, AC8)
+00:30 +245: All tests passed!

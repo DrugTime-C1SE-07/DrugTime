@@ -1,0 +1,451 @@
+Resolving dependencies...
+Downloading packages...
+  _fe_analyzer_shared 103.0.0 (111.0.0 available)
+  _flutterfire_internals 1.3.79 (1.4.0 available)
+  analyzer 13.3.0 (14.7.0 available)
+  app_links 6.4.1 (7.2.2 available)
+  app_links_linux 1.0.4 (1.0.5 available)
+  archive 4.5.2 (4.7.1 available)
+  camera_android_camerax 0.7.6+1 (0.7.6+2 available)
+  camera_platform_interface 2.15.0 (2.15.1 available)
+  camera_web 0.3.5+7 (0.3.6 available)
+  cli_util 0.6.0 (0.6.2 available)
+  code_assets 1.2.1 (2.2.0 available)
+  coverage 1.16.0 (1.16.2 available)
+  cross_file 0.3.5+5 (0.4.0 available)
+  crypto 3.0.7 (3.0.8 available)
+  cryptography 2.8.1 (2.9.0 available)
+  cupertino_icons 1.0.9 (2.0.0 available)
+  dbus 0.7.15 (0.8.1 available)
+  firebase_core 5.1.0 (5.2.0 available)
+  firebase_core_platform_interface 8.1.1 (8.2.0 available)
+  firebase_core_web 4.1.0 (4.2.0 available)
+  firebase_messaging 17.0.1 (17.1.0 available)
+  firebase_messaging_platform_interface 4.11.1 (4.12.0 available)
+  firebase_messaging_web 4.3.1 (4.4.0 available)
+  flutter_lints 3.0.2 (6.0.0 available)
+  flutter_local_notifications 17.2.4 (23.0.4 available)
+  flutter_local_notifications_linux 4.0.1 (9.0.0 available)
+  flutter_local_notifications_platform_interface 7.2.0 (13.0.0 available)
+  flutter_secure_storage 10.3.4 (11.2.0 available)
+  flutter_secure_storage_darwin 0.3.2 (0.4.3 available)
+  flutter_secure_storage_windows 4.1.0 (4.2.2 available)
+  flutter_svg 2.3.0 (2.5.1 available)
+  google_mlkit_commons 0.13.0 (1.0.3 available)
+  google_mlkit_text_recognition 0.17.1 (1.0.3 available)
+  hooks 2.0.2 (2.2.0 available)
+  image 4.12.0 (4.13.1 available)
+  image_picker_ios 0.8.13+13 (0.8.13+16 available)
+  jni 1.1.0 (1.2.1 available)
+  jni_flutter 1.0.4+1 (1.1.0 available)
+  lints 3.0.0 (6.1.0 available)
+  lucide_icons_flutter 4.0.3 (4.0.5 available)
+  material_color_utilities 0.13.0 (0.13.1 available)
+  meta 1.18.3 (1.19.0 available)
+  mobile_scanner 7.4.2 (7.5.0 available)
+  native_toolchain_c 0.19.2 (0.19.6 available)
+  objective_c 9.5.0 (9.6.4 available)
+  package_config 2.2.0 (3.0.0 available)
+  permission_handler 12.0.3 (13.0.2 available)
+  permission_handler_android 13.0.1 (14.1.1 available)
+  permission_handler_apple 9.6.4 (9.6.5 available)
+  permission_handler_windows 0.2.2 (0.2.4 available)
+  petitparser 7.0.2 (7.1.0 available)
+  qr 3.0.2 (4.0.1 available)
+  record_use 0.6.0 (1.1.1 available)
+  share_plus 12.0.2 (13.3.1 available)
+  share_plus_platform_interface 6.1.0 (7.2.0 available)
+  sqflite_common 2.5.14 (2.5.17 available)
+  sqflite_common_ffi 2.4.5 (2.4.7 available)
+  sqlite3 3.5.2 (3.9.2 available)
+  synchronized 3.5.0 (3.6.1+1 available)
+  test 1.31.1 (1.33.0 available)
+  test_api 0.7.12 (0.7.15 available)
+  test_core 0.6.18 (0.6.21 available)
+  timezone 0.9.4 (0.11.2 available)
+  unorm_dart 0.3.3 (0.3.4 available)
+  vector_graphics 1.2.4 (1.3.1 available)
+  vector_graphics_codec 1.1.13 (1.2.0 available)
+  vector_graphics_compiler 1.3.2 (1.3.7 available)
+  vector_math 2.4.0 (2.4.4 available)
+  win32 5.15.0 (6.4.0 available)
+  xml 7.0.1 (7.1.0 available)
+Got dependencies!
+70 packages have newer versions incompatible with dependency constraints.
+Try `flutter pub outdated` for more information.
+00:00 +0: loading D:/Captone/DrugTime/.claude/worktrees/reminder-calendar-swipe-conflict-79c4fe/frontend/mobile/test/features/medication/add_medication_confirm_test.dart
+00:00 +0: D:/Captone/DrugTime/.claude/worktrees/reminder-calendar-swipe-conflict-79c4fe/frontend/mobile/test/features/medication/add_medication_confirm_test.dart: bước 2 "Tiếp tục" sang M3, chưa lưu (AC9)
+00:02 +1: D:/Captone/DrugTime/.claude/worktrees/reminder-calendar-swipe-conflict-79c4fe/frontend/mobile/test/features/medication/add_medication_confirm_test.dart: bước 2 "Tiếp tục" sang M3, chưa lưu (AC9)
+00:02 +2: D:/Captone/DrugTime/.claude/worktrees/reminder-calendar-swipe-conflict-79c4fe/frontend/mobile/test/features/medication/add_medication_confirm_test.dart: bước 2 "Tiếp tục" sang M3, chưa lưu (AC9)
+00:03 +3: D:/Captone/DrugTime/.claude/worktrees/reminder-calendar-swipe-conflict-79c4fe/frontend/mobile/test/features/medication/drug_catalog_sheet_test.dart: initial query searches the catalog and waits for selection
+00:03 +4: D:/Captone/DrugTime/.claude/worktrees/reminder-calendar-swipe-conflict-79c4fe/frontend/mobile/test/features/medication/drug_catalog_sheet_test.dart: initial query searches the catalog and waits for selection
+00:03 +5: D:/Captone/DrugTime/.claude/worktrees/reminder-calendar-swipe-conflict-79c4fe/frontend/mobile/test/features/medication/drug_catalog_sheet_test.dart: initial query searches the catalog and waits for selection
+00:03 +6: D:/Captone/DrugTime/.claude/worktrees/reminder-calendar-swipe-conflict-79c4fe/frontend/mobile/test/features/medication/drug_catalog_sheet_test.dart: initial query searches the catalog and waits for selection
+00:03 +7: D:/Captone/DrugTime/.claude/worktrees/reminder-calendar-swipe-conflict-79c4fe/frontend/mobile/test/features/medication/drug_catalog_sheet_test.dart: initial query searches the catalog and waits for selection
+00:03 +8: D:/Captone/DrugTime/.claude/worktrees/reminder-calendar-swipe-conflict-79c4fe/frontend/mobile/test/features/medication/drug_catalog_sheet_test.dart: initial query searches the catalog and waits for selection
+00:04 +9: D:/Captone/DrugTime/.claude/worktrees/reminder-calendar-swipe-conflict-79c4fe/frontend/mobile/test/features/medication/drug_catalog_sheet_test.dart: initial query searches the catalog and waits for selection
+00:04 +10: D:/Captone/DrugTime/.claude/worktrees/reminder-calendar-swipe-conflict-79c4fe/frontend/mobile/test/features/medication/drug_selection_panel_test.dart: order, identity, tap only selects; confirm returns latest once
+00:04 +11: D:/Captone/DrugTime/.claude/worktrees/reminder-calendar-swipe-conflict-79c4fe/frontend/mobile/test/features/medication/drug_selection_panel_test.dart: order, identity, tap only selects; confirm returns latest once
+00:04 +12: D:/Captone/DrugTime/.claude/worktrees/reminder-calendar-swipe-conflict-79c4fe/frontend/mobile/test/features/medication/drug_selection_panel_test.dart: order, identity, tap only selects; confirm returns latest once
+00:04 +13: D:/Captone/DrugTime/.claude/worktrees/reminder-calendar-swipe-conflict-79c4fe/frontend/mobile/test/features/medication/drug_selection_panel_test.dart: order, identity, tap only selects; confirm returns latest once
+00:04 +14: D:/Captone/DrugTime/.claude/worktrees/reminder-calendar-swipe-conflict-79c4fe/frontend/mobile/test/features/medication/drug_selection_panel_test.dart: order, identity, tap only selects; confirm returns latest once
+00:04 +15: D:/Captone/DrugTime/.claude/worktrees/reminder-calendar-swipe-conflict-79c4fe/frontend/mobile/test/features/medication/drug_selection_panel_test.dart: order, identity, tap only selects; confirm returns latest once
+00:04 +16: D:/Captone/DrugTime/.claude/worktrees/reminder-calendar-swipe-conflict-79c4fe/frontend/mobile/test/features/medication/drug_selection_panel_test.dart: order, identity, tap only selects; confirm returns latest once
+00:05 +17: D:/Captone/DrugTime/.claude/worktrees/reminder-calendar-swipe-conflict-79c4fe/frontend/mobile/test/features/medication/drug_selection_panel_test.dart: order, identity, tap only selects; confirm returns latest once
+00:05 +18: D:/Captone/DrugTime/.claude/worktrees/reminder-calendar-swipe-conflict-79c4fe/frontend/mobile/test/features/medication/add_medication_confirm_test.dart: bấm "Thêm thuốc" hai lần chỉ gửi một lần, cùng client_uuid (AC12)
+00:05 +19: D:/Captone/DrugTime/.claude/worktrees/reminder-calendar-swipe-conflict-79c4fe/frontend/mobile/test/features/medication/medication_added_screen_test.dart: M4 trên màn 320 không tràn: noneFound (AC13)
+00:05 +20: D:/Captone/DrugTime/.claude/worktrees/reminder-calendar-swipe-conflict-79c4fe/frontend/mobile/test/features/medication/medication_added_screen_test.dart: M4 trên màn 320 không tràn: noneFound (AC13)
+00:05 +21: D:/Captone/DrugTime/.claude/worktrees/reminder-calendar-swipe-conflict-79c4fe/frontend/mobile/test/features/medication/medication_added_screen_test.dart: M4 trên màn 320 không tràn: noneFound (AC13)
+00:05 +22: D:/Captone/DrugTime/.claude/worktrees/reminder-calendar-swipe-conflict-79c4fe/frontend/mobile/test/features/medication/medication_added_screen_test.dart: M4 trên màn 320 không tràn: noneFound (AC13)
+00:05 +23: D:/Captone/DrugTime/.claude/worktrees/reminder-calendar-swipe-conflict-79c4fe/frontend/mobile/test/features/medication/medication_added_screen_test.dart: M4 trên màn 320 không tràn: noneFound (AC13)
+00:06 +24: D:/Captone/DrugTime/.claude/worktrees/reminder-calendar-swipe-conflict-79c4fe/frontend/mobile/test/features/medication/medication_added_screen_test.dart: M4 trên màn 320 không tràn: noneFound (AC13)
+00:06 +25: D:/Captone/DrugTime/.claude/worktrees/reminder-calendar-swipe-conflict-79c4fe/frontend/mobile/test/features/medication/medication_added_screen_test.dart: M4 trên màn 320 không tràn: noneFound (AC13)
+00:06 +26: D:/Captone/DrugTime/.claude/worktrees/reminder-calendar-swipe-conflict-79c4fe/frontend/mobile/test/features/medication/medication_added_screen_test.dart: M4 trên màn 320 không tràn: noneFound (AC13)
+00:06 +27: D:/Captone/DrugTime/.claude/worktrees/reminder-calendar-swipe-conflict-79c4fe/frontend/mobile/test/features/medication/medication_added_screen_test.dart: M4 trên màn 320 không tràn: noneFound (AC13)
+00:06 +28: D:/Captone/DrugTime/.claude/worktrees/reminder-calendar-swipe-conflict-79c4fe/frontend/mobile/test/features/medication/medication_added_screen_test.dart: M4 trên màn 320 không tràn: noneFound (AC13)
+00:06 +29: D:/Captone/DrugTime/.claude/worktrees/reminder-calendar-swipe-conflict-79c4fe/frontend/mobile/test/features/medication/medication_added_screen_test.dart: M4 trên màn 320 không tràn: noneFound (AC13)
+00:06 +30: D:/Captone/DrugTime/.claude/worktrees/reminder-calendar-swipe-conflict-79c4fe/frontend/mobile/test/features/medication/medication_added_screen_test.dart: M4 trên màn 320 không tràn: noneFound (AC13)
+00:06 +31: D:/Captone/DrugTime/.claude/worktrees/reminder-calendar-swipe-conflict-79c4fe/frontend/mobile/test/features/medication/medication_added_screen_test.dart: M4 trên màn 320 không tràn: noneFound (AC13)
+00:06 +32: D:/Captone/DrugTime/.claude/worktrees/reminder-calendar-swipe-conflict-79c4fe/frontend/mobile/test/features/medication/medication_added_screen_test.dart: M4 trên màn 320 không tràn: noneFound (AC13)
+00:06 +33: D:/Captone/DrugTime/.claude/worktrees/reminder-calendar-swipe-conflict-79c4fe/frontend/mobile/test/features/medication/medication_added_screen_test.dart: M4 trên màn 320 không tràn: noneFound (AC13)
+00:06 +34: D:/Captone/DrugTime/.claude/worktrees/reminder-calendar-swipe-conflict-79c4fe/frontend/mobile/test/features/medication/medication_added_screen_test.dart: M4 trên màn 320 không tràn: noneFound (AC13)
+00:06 +35: D:/Captone/DrugTime/.claude/worktrees/reminder-calendar-swipe-conflict-79c4fe/frontend/mobile/test/features/medication/medication_added_screen_test.dart: M4 trên màn 320 không tràn: noneFound (AC13)
+00:06 +36: D:/Captone/DrugTime/.claude/worktrees/reminder-calendar-swipe-conflict-79c4fe/frontend/mobile/test/features/medication/medication_added_screen_test.dart: M4 trên màn 320 không tràn: noneFound (AC13)
+00:06 +37: D:/Captone/DrugTime/.claude/worktrees/reminder-calendar-swipe-conflict-79c4fe/frontend/mobile/test/features/medication/medication_added_screen_test.dart: M4 trên màn 320 không tràn: noneFound (AC13)
+00:06 +38: D:/Captone/DrugTime/.claude/worktrees/reminder-calendar-swipe-conflict-79c4fe/frontend/mobile/test/features/medication/medication_added_screen_test.dart: M4 trên màn 320 không tràn: noneFound (AC13)
+00:06 +39: D:/Captone/DrugTime/.claude/worktrees/reminder-calendar-swipe-conflict-79c4fe/frontend/mobile/test/features/medication/medication_added_screen_test.dart: M4 trên màn 320 không tràn: noneFound (AC13)
+00:06 +40: D:/Captone/DrugTime/.claude/worktrees/reminder-calendar-swipe-conflict-79c4fe/frontend/mobile/test/features/medication/medication_added_screen_test.dart: M4 trên màn 320 không tràn: noneFound (AC13)
+00:06 +41: D:/Captone/DrugTime/.claude/worktrees/reminder-calendar-swipe-conflict-79c4fe/frontend/mobile/test/features/medication/medication_added_screen_test.dart: M4 trên màn 320 không tràn: noneFound (AC13)
+00:06 +42: D:/Captone/DrugTime/.claude/worktrees/reminder-calendar-swipe-conflict-79c4fe/frontend/mobile/test/features/medication/medication_added_screen_test.dart: M4 trên màn 320 không tràn: noneFound (AC13)
+00:06 +43: D:/Captone/DrugTime/.claude/worktrees/reminder-calendar-swipe-conflict-79c4fe/frontend/mobile/test/features/medication/medication_added_screen_test.dart: M4 trên màn 320 không tràn: noneFound (AC13)
+00:06 +44: D:/Captone/DrugTime/.claude/worktrees/reminder-calendar-swipe-conflict-79c4fe/frontend/mobile/test/features/medication/medication_added_screen_test.dart: M4 trên màn 320 không tràn: noneFound (AC13)
+00:06 +45: D:/Captone/DrugTime/.claude/worktrees/reminder-calendar-swipe-conflict-79c4fe/frontend/mobile/test/features/medication/medication_added_screen_test.dart: M4 trên màn 320 không tràn: noneFound (AC13)
+00:06 +46: D:/Captone/DrugTime/.claude/worktrees/reminder-calendar-swipe-conflict-79c4fe/frontend/mobile/test/features/medication/medication_added_screen_test.dart: M4 trên màn 320 không tràn: noneFound (AC13)
+00:06 +47: D:/Captone/DrugTime/.claude/worktrees/reminder-calendar-swipe-conflict-79c4fe/frontend/mobile/test/features/medication/medication_added_screen_test.dart: M4 trên màn 320 không tràn: noneFound (AC13)
+00:06 +48: D:/Captone/DrugTime/.claude/worktrees/reminder-calendar-swipe-conflict-79c4fe/frontend/mobile/test/features/medication/medication_added_screen_test.dart: M4 trên màn 320 không tràn: noneFound (AC13)
+00:06 +49: D:/Captone/DrugTime/.claude/worktrees/reminder-calendar-swipe-conflict-79c4fe/frontend/mobile/test/features/medication/medication_added_screen_test.dart: M4 trên màn 320 không tràn: noneFound (AC13)
+00:06 +50: D:/Captone/DrugTime/.claude/worktrees/reminder-calendar-swipe-conflict-79c4fe/frontend/mobile/test/features/medication/medication_added_screen_test.dart: M4 trên màn 320 không tràn: noneFound (AC13)
+00:06 +51: D:/Captone/DrugTime/.claude/worktrees/reminder-calendar-swipe-conflict-79c4fe/frontend/mobile/test/features/medication/drug_selection_panel_test.dart: long list/name Size(320.0, 568.0) scale 1.0 scroll review and confirm
+00:06 +52: D:/Captone/DrugTime/.claude/worktrees/reminder-calendar-swipe-conflict-79c4fe/frontend/mobile/test/features/medication/drug_selection_panel_test.dart: long list/name Size(320.0, 568.0) scale 1.0 scroll review and confirm
+00:06 +53: D:/Captone/DrugTime/.claude/worktrees/reminder-calendar-swipe-conflict-79c4fe/frontend/mobile/test/features/medication/drug_selection_panel_test.dart: long list/name Size(320.0, 568.0) scale 1.0 scroll review and confirm
+00:06 +54: D:/Captone/DrugTime/.claude/worktrees/reminder-calendar-swipe-conflict-79c4fe/frontend/mobile/test/features/medication/drug_selection_panel_test.dart: long list/name Size(320.0, 568.0) scale 1.0 scroll review and confirm
+00:06 +55: D:/Captone/DrugTime/.claude/worktrees/reminder-calendar-swipe-conflict-79c4fe/frontend/mobile/test/features/medication/drug_selection_panel_test.dart: long list/name Size(320.0, 568.0) scale 1.0 scroll review and confirm
+00:06 +56: D:/Captone/DrugTime/.claude/worktrees/reminder-calendar-swipe-conflict-79c4fe/frontend/mobile/test/features/medication/drug_selection_panel_test.dart: long list/name Size(320.0, 568.0) scale 1.0 scroll review and confirm
+00:06 +57: D:/Captone/DrugTime/.claude/worktrees/reminder-calendar-swipe-conflict-79c4fe/frontend/mobile/test/features/medication/drug_selection_panel_test.dart: long list/name Size(320.0, 568.0) scale 1.0 scroll review and confirm
+00:06 +58: D:/Captone/DrugTime/.claude/worktrees/reminder-calendar-swipe-conflict-79c4fe/frontend/mobile/test/features/medication/drug_selection_panel_test.dart: long list/name Size(320.0, 568.0) scale 1.0 scroll review and confirm
+00:06 +59: D:/Captone/DrugTime/.claude/worktrees/reminder-calendar-swipe-conflict-79c4fe/frontend/mobile/test/features/medication/drug_selection_panel_test.dart: long list/name Size(320.0, 568.0) scale 1.0 scroll review and confirm
+00:06 +60: D:/Captone/DrugTime/.claude/worktrees/reminder-calendar-swipe-conflict-79c4fe/frontend/mobile/test/features/medication/drug_selection_panel_test.dart: long list/name Size(320.0, 568.0) scale 1.0 scroll review and confirm
+00:06 +61: D:/Captone/DrugTime/.claude/worktrees/reminder-calendar-swipe-conflict-79c4fe/frontend/mobile/test/features/medication/drug_selection_panel_test.dart: long list/name Size(320.0, 568.0) scale 1.0 scroll review and confirm
+00:06 +62: D:/Captone/DrugTime/.claude/worktrees/reminder-calendar-swipe-conflict-79c4fe/frontend/mobile/test/features/medication/drug_selection_panel_test.dart: long list/name Size(320.0, 568.0) scale 1.0 scroll review and confirm
+00:06 +63: D:/Captone/DrugTime/.claude/worktrees/reminder-calendar-swipe-conflict-79c4fe/frontend/mobile/test/features/medication/drug_selection_panel_test.dart: long list/name Size(320.0, 568.0) scale 1.0 scroll review and confirm
+00:06 +64: D:/Captone/DrugTime/.claude/worktrees/reminder-calendar-swipe-conflict-79c4fe/frontend/mobile/test/features/medication/drug_selection_panel_test.dart: long list/name Size(320.0, 568.0) scale 1.0 scroll review and confirm
+00:06 +65: D:/Captone/DrugTime/.claude/worktrees/reminder-calendar-swipe-conflict-79c4fe/frontend/mobile/test/features/medication/drug_selection_panel_test.dart: long list/name Size(320.0, 568.0) scale 1.0 scroll review and confirm
+00:06 +66: D:/Captone/DrugTime/.claude/worktrees/reminder-calendar-swipe-conflict-79c4fe/frontend/mobile/test/features/medication/drug_selection_panel_test.dart: long list/name Size(320.0, 568.0) scale 1.0 scroll review and confirm
+00:06 +67: D:/Captone/DrugTime/.claude/worktrees/reminder-calendar-swipe-conflict-79c4fe/frontend/mobile/test/features/medication/drug_selection_panel_test.dart: long list/name Size(320.0, 568.0) scale 1.0 scroll review and confirm
+00:06 +68: D:/Captone/DrugTime/.claude/worktrees/reminder-calendar-swipe-conflict-79c4fe/frontend/mobile/test/features/medication/drug_selection_panel_test.dart: long list/name Size(320.0, 568.0) scale 1.0 scroll review and confirm
+00:07 +69: D:/Captone/DrugTime/.claude/worktrees/reminder-calendar-swipe-conflict-79c4fe/frontend/mobile/test/features/medication/drug_selection_panel_test.dart: long list/name Size(320.0, 568.0) scale 1.0 scroll review and confirm
+00:07 +70: D:/Captone/DrugTime/.claude/worktrees/reminder-calendar-swipe-conflict-79c4fe/frontend/mobile/test/features/medication/drug_selection_panel_test.dart: long list/name Size(320.0, 568.0) scale 1.0 scroll review and confirm
+00:07 +71: D:/Captone/DrugTime/.claude/worktrees/reminder-calendar-swipe-conflict-79c4fe/frontend/mobile/test/features/medication/drug_selection_panel_test.dart: long list/name Size(320.0, 568.0) scale 1.0 scroll review and confirm
+00:07 +72: D:/Captone/DrugTime/.claude/worktrees/reminder-calendar-swipe-conflict-79c4fe/frontend/mobile/test/features/medication/drug_selection_panel_test.dart: long list/name Size(320.0, 568.0) scale 1.0 scroll review and confirm
+00:07 +73: D:/Captone/DrugTime/.claude/worktrees/reminder-calendar-swipe-conflict-79c4fe/frontend/mobile/test/features/medication/add_medication_confirm_test.dart: M4 hiện đúng kết quả kiểm tra tương tác (AC13, QD-37) có tương tác, người dùng vẫn thêm
+00:07 +74: D:/Captone/DrugTime/.claude/worktrees/reminder-calendar-swipe-conflict-79c4fe/frontend/mobile/test/features/medication/drug_catalog_sheet_test.dart: query change removes selection immediately; stale response cannot restore it
+00:08 +75: D:/Captone/DrugTime/.claude/worktrees/reminder-calendar-swipe-conflict-79c4fe/frontend/mobile/test/features/medication/drug_selection_panel_test.dart: long list/name Size(320.0, 568.0) scale 1.5 scroll review and confirm
+00:08 +76: D:/Captone/DrugTime/.claude/worktrees/reminder-calendar-swipe-conflict-79c4fe/frontend/mobile/test/features/medication/drug_selection_panel_test.dart: long list/name Size(320.0, 568.0) scale 1.5 scroll review and confirm
+00:09 +77: D:/Captone/DrugTime/.claude/worktrees/reminder-calendar-swipe-conflict-79c4fe/frontend/mobile/test/features/medication/drug_selection_panel_test.dart: long list/name Size(320.0, 568.0) scale 1.5 scroll review and confirm
+00:09 +78: D:/Captone/DrugTime/.claude/worktrees/reminder-calendar-swipe-conflict-79c4fe/frontend/mobile/test/features/medication/drug_selection_panel_test.dart: long list/name Size(320.0, 568.0) scale 1.5 scroll review and confirm
+00:09 +79: D:/Captone/DrugTime/.claude/worktrees/reminder-calendar-swipe-conflict-79c4fe/frontend/mobile/test/features/medication/drug_selection_panel_test.dart: long list/name Size(320.0, 568.0) scale 1.5 scroll review and confirm
+00:10 +80: D:/Captone/DrugTime/.claude/worktrees/reminder-calendar-swipe-conflict-79c4fe/frontend/mobile/test/features/medication/drug_selection_panel_test.dart: long list/name Size(320.0, 568.0) scale 1.5 scroll review and confirm
+00:10 +81: D:/Captone/DrugTime/.claude/worktrees/reminder-calendar-swipe-conflict-79c4fe/frontend/mobile/test/features/medication/drug_selection_panel_test.dart: long list/name Size(320.0, 568.0) scale 1.5 scroll review and confirm
+00:10 +82: D:/Captone/DrugTime/.claude/worktrees/reminder-calendar-swipe-conflict-79c4fe/frontend/mobile/test/features/medication/drug_selection_panel_test.dart: long list/name Size(320.0, 568.0) scale 1.5 scroll review and confirm
+00:10 +83: D:/Captone/DrugTime/.claude/worktrees/reminder-calendar-swipe-conflict-79c4fe/frontend/mobile/test/features/medication/drug_selection_panel_test.dart: long list/name Size(320.0, 568.0) scale 1.5 scroll review and confirm
+00:10 +84: D:/Captone/DrugTime/.claude/worktrees/reminder-calendar-swipe-conflict-79c4fe/frontend/mobile/test/features/medication/drug_selection_panel_test.dart: long list/name Size(320.0, 568.0) scale 1.5 scroll review and confirm
+00:10 +85: D:/Captone/DrugTime/.claude/worktrees/reminder-calendar-swipe-conflict-79c4fe/frontend/mobile/test/features/medication/drug_selection_panel_test.dart: long list/name Size(320.0, 568.0) scale 1.5 scroll review and confirm
+00:10 +86: D:/Captone/DrugTime/.claude/worktrees/reminder-calendar-swipe-conflict-79c4fe/frontend/mobile/test/features/medication/drug_selection_panel_test.dart: long list/name Size(320.0, 568.0) scale 1.5 scroll review and confirm
+00:10 +87: D:/Captone/DrugTime/.claude/worktrees/reminder-calendar-swipe-conflict-79c4fe/frontend/mobile/test/features/medication/drug_selection_panel_test.dart: long list/name Size(320.0, 568.0) scale 1.5 scroll review and confirm
+00:10 +88: D:/Captone/DrugTime/.claude/worktrees/reminder-calendar-swipe-conflict-79c4fe/frontend/mobile/test/features/medication/drug_selection_panel_test.dart: long list/name Size(320.0, 568.0) scale 1.5 scroll review and confirm
+00:10 +89: D:/Captone/DrugTime/.claude/worktrees/reminder-calendar-swipe-conflict-79c4fe/frontend/mobile/test/features/medication/drug_selection_panel_test.dart: long list/name Size(320.0, 568.0) scale 1.5 scroll review and confirm
+00:10 +90: D:/Captone/DrugTime/.claude/worktrees/reminder-calendar-swipe-conflict-79c4fe/frontend/mobile/test/features/medication/drug_selection_panel_test.dart: long list/name Size(320.0, 568.0) scale 1.5 scroll review and confirm
+00:10 +91: D:/Captone/DrugTime/.claude/worktrees/reminder-calendar-swipe-conflict-79c4fe/frontend/mobile/test/features/medication/drug_selection_panel_test.dart: long list/name Size(320.0, 568.0) scale 1.5 scroll review and confirm
+00:10 +92: D:/Captone/DrugTime/.claude/worktrees/reminder-calendar-swipe-conflict-79c4fe/frontend/mobile/test/features/medication/drug_selection_panel_test.dart: long list/name Size(320.0, 568.0) scale 1.5 scroll review and confirm
+00:10 +93: D:/Captone/DrugTime/.claude/worktrees/reminder-calendar-swipe-conflict-79c4fe/frontend/mobile/test/features/medication/drug_selection_panel_test.dart: long list/name Size(320.0, 568.0) scale 1.5 scroll review and confirm
+00:10 +94: D:/Captone/DrugTime/.claude/worktrees/reminder-calendar-swipe-conflict-79c4fe/frontend/mobile/test/features/medication/drug_selection_panel_test.dart: long list/name Size(320.0, 568.0) scale 1.5 scroll review and confirm
+00:10 +95: D:/Captone/DrugTime/.claude/worktrees/reminder-calendar-swipe-conflict-79c4fe/frontend/mobile/test/features/medication/drug_selection_panel_test.dart: long list/name Size(320.0, 568.0) scale 1.5 scroll review and confirm
+00:10 +96: D:/Captone/DrugTime/.claude/worktrees/reminder-calendar-swipe-conflict-79c4fe/frontend/mobile/test/features/medication/drug_selection_panel_test.dart: long list/name Size(320.0, 568.0) scale 1.5 scroll review and confirm
+00:10 +97: D:/Captone/DrugTime/.claude/worktrees/reminder-calendar-swipe-conflict-79c4fe/frontend/mobile/test/features/medication/drug_selection_panel_test.dart: long list/name Size(320.0, 568.0) scale 1.5 scroll review and confirm
+00:10 +98: D:/Captone/DrugTime/.claude/worktrees/reminder-calendar-swipe-conflict-79c4fe/frontend/mobile/test/features/medication/drug_selection_panel_test.dart: long list/name Size(320.0, 568.0) scale 1.5 scroll review and confirm
+00:10 +99: D:/Captone/DrugTime/.claude/worktrees/reminder-calendar-swipe-conflict-79c4fe/frontend/mobile/test/features/medication/drug_selection_panel_test.dart: long list/name Size(320.0, 568.0) scale 1.5 scroll review and confirm
+00:10 +100: D:/Captone/DrugTime/.claude/worktrees/reminder-calendar-swipe-conflict-79c4fe/frontend/mobile/test/features/medication/drug_selection_panel_test.dart: long list/name Size(320.0, 568.0) scale 1.5 scroll review and confirm
+00:10 +101: D:/Captone/DrugTime/.claude/worktrees/reminder-calendar-swipe-conflict-79c4fe/frontend/mobile/test/features/medication/drug_selection_panel_test.dart: long list/name Size(320.0, 568.0) scale 1.5 scroll review and confirm
+00:10 +102: D:/Captone/DrugTime/.claude/worktrees/reminder-calendar-swipe-conflict-79c4fe/frontend/mobile/test/features/medication/drug_selection_panel_test.dart: long list/name Size(320.0, 568.0) scale 1.5 scroll review and confirm
+00:10 +103: D:/Captone/DrugTime/.claude/worktrees/reminder-calendar-swipe-conflict-79c4fe/frontend/mobile/test/features/medication/drug_selection_panel_test.dart: long list/name Size(320.0, 568.0) scale 1.5 scroll review and confirm
+00:10 +104: D:/Captone/DrugTime/.claude/worktrees/reminder-calendar-swipe-conflict-79c4fe/frontend/mobile/test/features/medication/drug_selection_panel_test.dart: long list/name Size(320.0, 568.0) scale 1.5 scroll review and confirm
+00:10 +105: D:/Captone/DrugTime/.claude/worktrees/reminder-calendar-swipe-conflict-79c4fe/frontend/mobile/test/features/medication/drug_selection_panel_test.dart: long list/name Size(320.0, 568.0) scale 1.5 scroll review and confirm
+00:10 +106: D:/Captone/DrugTime/.claude/worktrees/reminder-calendar-swipe-conflict-79c4fe/frontend/mobile/test/features/medication/drug_selection_panel_test.dart: long list/name Size(320.0, 568.0) scale 1.5 scroll review and confirm
+00:10 +107: D:/Captone/DrugTime/.claude/worktrees/reminder-calendar-swipe-conflict-79c4fe/frontend/mobile/test/features/medication/drug_selection_panel_test.dart: long list/name Size(320.0, 568.0) scale 1.5 scroll review and confirm
+00:10 +108: D:/Captone/DrugTime/.claude/worktrees/reminder-calendar-swipe-conflict-79c4fe/frontend/mobile/test/features/medication/drug_selection_panel_test.dart: long list/name Size(320.0, 568.0) scale 1.5 scroll review and confirm
+00:10 +109: D:/Captone/DrugTime/.claude/worktrees/reminder-calendar-swipe-conflict-79c4fe/frontend/mobile/test/features/medication/drug_selection_panel_test.dart: long list/name Size(320.0, 568.0) scale 1.5 scroll review and confirm
+00:10 +110: D:/Captone/DrugTime/.claude/worktrees/reminder-calendar-swipe-conflict-79c4fe/frontend/mobile/test/features/medication/medication_detail_and_edit_test.dart: S06a · Xem chi tiết thuốc chạm vào thẻ thuốc mở màn hình chi tiết
+00:11 +111: D:/Captone/DrugTime/.claude/worktrees/reminder-calendar-swipe-conflict-79c4fe/frontend/mobile/test/features/medication/medication_detail_and_edit_test.dart: S06a · Xem chi tiết thuốc chạm vào thẻ thuốc mở màn hình chi tiết
+00:11 +112: D:/Captone/DrugTime/.claude/worktrees/reminder-calendar-swipe-conflict-79c4fe/frontend/mobile/test/features/medication/medication_detail_and_edit_test.dart: S06a · Xem chi tiết thuốc chạm vào thẻ thuốc mở màn hình chi tiết
+00:11 +113: D:/Captone/DrugTime/.claude/worktrees/reminder-calendar-swipe-conflict-79c4fe/frontend/mobile/test/features/medication/medication_detail_and_edit_test.dart: S06a · Xem chi tiết thuốc chạm vào thẻ thuốc mở màn hình chi tiết
+00:12 +114: D:/Captone/DrugTime/.claude/worktrees/reminder-calendar-swipe-conflict-79c4fe/frontend/mobile/test/features/medication/medication_detail_and_edit_test.dart: S06a · Xem chi tiết thuốc chạm vào thẻ thuốc mở màn hình chi tiết
+00:12 +115: D:/Captone/DrugTime/.claude/worktrees/reminder-calendar-swipe-conflict-79c4fe/frontend/mobile/test/features/medication/medication_detail_and_edit_test.dart: S06a · Xem chi tiết thuốc chạm vào thẻ thuốc mở màn hình chi tiết
+00:13 +116: D:/Captone/DrugTime/.claude/worktrees/reminder-calendar-swipe-conflict-79c4fe/frontend/mobile/test/features/medication/medication_detail_and_edit_test.dart: S06a · Xem chi tiết thuốc chạm vào thẻ thuốc mở màn hình chi tiết
+00:13 +117: D:/Captone/DrugTime/.claude/worktrees/reminder-calendar-swipe-conflict-79c4fe/frontend/mobile/test/features/medication/medication_detail_and_edit_test.dart: S06a · Xem chi tiết thuốc chạm vào thẻ thuốc mở màn hình chi tiết
+00:13 +118: D:/Captone/DrugTime/.claude/worktrees/reminder-calendar-swipe-conflict-79c4fe/frontend/mobile/test/features/medication/medication_detail_and_edit_test.dart: S06a · Xem chi tiết thuốc chạm vào thẻ thuốc mở màn hình chi tiết
+00:13 +119: D:/Captone/DrugTime/.claude/worktrees/reminder-calendar-swipe-conflict-79c4fe/frontend/mobile/test/features/medication/medication_detail_and_edit_test.dart: S06a · Xem chi tiết thuốc chạm vào thẻ thuốc mở màn hình chi tiết
+00:14 +120: D:/Captone/DrugTime/.claude/worktrees/reminder-calendar-swipe-conflict-79c4fe/frontend/mobile/test/features/medication/medication_detail_and_edit_test.dart: S06a · Xem chi tiết thuốc chạm vào thẻ thuốc mở màn hình chi tiết
+00:14 +121: D:/Captone/DrugTime/.claude/worktrees/reminder-calendar-swipe-conflict-79c4fe/frontend/mobile/test/features/medication/medication_detail_and_edit_test.dart: S06a · Xem chi tiết thuốc chạm vào thẻ thuốc mở màn hình chi tiết
+00:15 +122: D:/Captone/DrugTime/.claude/worktrees/reminder-calendar-swipe-conflict-79c4fe/frontend/mobile/test/features/medication/medication_detail_and_edit_test.dart: S06a · Xem chi tiết thuốc chạm vào thẻ thuốc mở màn hình chi tiết
+00:15 +123: D:/Captone/DrugTime/.claude/worktrees/reminder-calendar-swipe-conflict-79c4fe/frontend/mobile/test/features/medication/medication_detail_and_edit_test.dart: S06a · Xem chi tiết thuốc chạm vào thẻ thuốc mở màn hình chi tiết
+00:15 +124: D:/Captone/DrugTime/.claude/worktrees/reminder-calendar-swipe-conflict-79c4fe/frontend/mobile/test/features/medication/medication_detail_and_edit_test.dart: S06a · Xem chi tiết thuốc chạm vào thẻ thuốc mở màn hình chi tiết
+00:16 +125: D:/Captone/DrugTime/.claude/worktrees/reminder-calendar-swipe-conflict-79c4fe/frontend/mobile/test/features/medication/medication_detail_and_edit_test.dart: S06a · Xem chi tiết thuốc chạm vào thẻ thuốc mở màn hình chi tiết
+00:16 +126: D:/Captone/DrugTime/.claude/worktrees/reminder-calendar-swipe-conflict-79c4fe/frontend/mobile/test/features/medication/medication_detail_and_edit_test.dart: S06a · Xem chi tiết thuốc chạm vào thẻ thuốc mở màn hình chi tiết
+00:16 +127: D:/Captone/DrugTime/.claude/worktrees/reminder-calendar-swipe-conflict-79c4fe/frontend/mobile/test/features/medication/medication_detail_and_edit_test.dart: S06a · Xem chi tiết thuốc chạm vào thẻ thuốc mở màn hình chi tiết
+00:16 +128: D:/Captone/DrugTime/.claude/worktrees/reminder-calendar-swipe-conflict-79c4fe/frontend/mobile/test/features/medication/medication_screens_test.dart: S06 · Thuốc của tôi AC1: hiện tiêu đề, tìm kiếm, link tra cứu, hai nhóm và chip sắp hết trong thẻ
+00:16 +129: D:/Captone/DrugTime/.claude/worktrees/reminder-calendar-swipe-conflict-79c4fe/frontend/mobile/test/features/medication/medication_screens_test.dart: S06 · Thuốc của tôi AC1: hiện tiêu đề, tìm kiếm, link tra cứu, hai nhóm và chip sắp hết trong thẻ
+00:17 +130: D:/Captone/DrugTime/.claude/worktrees/reminder-calendar-swipe-conflict-79c4fe/frontend/mobile/test/features/medication/medication_screens_test.dart: S06 · Thuốc của tôi AC1: hiện tiêu đề, tìm kiếm, link tra cứu, hai nhóm và chip sắp hết trong thẻ
+00:17 +131: D:/Captone/DrugTime/.claude/worktrees/reminder-calendar-swipe-conflict-79c4fe/frontend/mobile/test/features/medication/medication_screens_test.dart: S06 · Thuốc của tôi AC1: hiện tiêu đề, tìm kiếm, link tra cứu, hai nhóm và chip sắp hết trong thẻ
+00:18 +132: D:/Captone/DrugTime/.claude/worktrees/reminder-calendar-swipe-conflict-79c4fe/frontend/mobile/test/features/medication/medication_screens_test.dart: S06 · Thuốc của tôi AC1: hiện tiêu đề, tìm kiếm, link tra cứu, hai nhóm và chip sắp hết trong thẻ
+00:18 +133: D:/Captone/DrugTime/.claude/worktrees/reminder-calendar-swipe-conflict-79c4fe/frontend/mobile/test/features/medication/medication_screens_test.dart: S06 · Thuốc của tôi AC1: hiện tiêu đề, tìm kiếm, link tra cứu, hai nhóm và chip sắp hết trong thẻ
+00:18 +134: D:/Captone/DrugTime/.claude/worktrees/reminder-calendar-swipe-conflict-79c4fe/frontend/mobile/test/features/medication/medication_screens_test.dart: S06 · Thuốc của tôi AC1: hiện tiêu đề, tìm kiếm, link tra cứu, hai nhóm và chip sắp hết trong thẻ
+00:18 +135: D:/Captone/DrugTime/.claude/worktrees/reminder-calendar-swipe-conflict-79c4fe/frontend/mobile/test/features/medication/medication_screens_test.dart: S06 · Thuốc của tôi AC1: hiện tiêu đề, tìm kiếm, link tra cứu, hai nhóm và chip sắp hết trong thẻ
+00:19 +136: D:/Captone/DrugTime/.claude/worktrees/reminder-calendar-swipe-conflict-79c4fe/frontend/mobile/test/features/medication/medication_screens_test.dart: S06 · Thuốc của tôi AC1: hiện tiêu đề, tìm kiếm, link tra cứu, hai nhóm và chip sắp hết trong thẻ
+00:19 +137: D:/Captone/DrugTime/.claude/worktrees/reminder-calendar-swipe-conflict-79c4fe/frontend/mobile/test/features/medication/medication_detail_and_edit_test.dart: S06a · Xem chi tiết thuốc tạm ngừng thuốc và chuyển trạng thái
+00:19 +138: D:/Captone/DrugTime/.claude/worktrees/reminder-calendar-swipe-conflict-79c4fe/frontend/mobile/test/features/medication/medication_detail_and_edit_test.dart: S06a · Xem chi tiết thuốc tạm ngừng thuốc và chuyển trạng thái
+00:19 +139: D:/Captone/DrugTime/.claude/worktrees/reminder-calendar-swipe-conflict-79c4fe/frontend/mobile/test/features/medication/medication_detail_and_edit_test.dart: S06a · Xem chi tiết thuốc tạm ngừng thuốc và chuyển trạng thái
+00:19 +140: D:/Captone/DrugTime/.claude/worktrees/reminder-calendar-swipe-conflict-79c4fe/frontend/mobile/test/features/medication/medication_detail_and_edit_test.dart: S06a · Xem chi tiết thuốc tạm ngừng thuốc và chuyển trạng thái
+00:19 +141: D:/Captone/DrugTime/.claude/worktrees/reminder-calendar-swipe-conflict-79c4fe/frontend/mobile/test/features/medication/medication_detail_and_edit_test.dart: S06a · Xem chi tiết thuốc tạm ngừng thuốc và chuyển trạng thái
+00:20 +142: D:/Captone/DrugTime/.claude/worktrees/reminder-calendar-swipe-conflict-79c4fe/frontend/mobile/test/features/medication/medication_detail_and_edit_test.dart: S06a · Xem chi tiết thuốc tạm ngừng thuốc và chuyển trạng thái
+00:20 +143: D:/Captone/DrugTime/.claude/worktrees/reminder-calendar-swipe-conflict-79c4fe/frontend/mobile/test/features/medication/medication_stale_refresh_test.dart: entering My Medications without a change makes no request
+00:20 +144: D:/Captone/DrugTime/.claude/worktrees/reminder-calendar-swipe-conflict-79c4fe/frontend/mobile/test/features/medication/medication_stale_refresh_test.dart: entering My Medications without a change makes no request
+00:20 +145: D:/Captone/DrugTime/.claude/worktrees/reminder-calendar-swipe-conflict-79c4fe/frontend/mobile/test/features/medication/medication_stale_refresh_test.dart: entering My Medications without a change makes no request
+00:21 +146: D:/Captone/DrugTime/.claude/worktrees/reminder-calendar-swipe-conflict-79c4fe/frontend/mobile/test/features/medication/medication_stale_refresh_test.dart: entering My Medications without a change makes no request
+00:21 +147: D:/Captone/DrugTime/.claude/worktrees/reminder-calendar-swipe-conflict-79c4fe/frontend/mobile/test/features/medication/medication_stale_refresh_test.dart: entering My Medications without a change makes no request
+00:22 +148: D:/Captone/DrugTime/.claude/worktrees/reminder-calendar-swipe-conflict-79c4fe/frontend/mobile/test/features/medication/medication_stale_refresh_test.dart: entering My Medications without a change makes no request
+00:22 +149: D:/Captone/DrugTime/.claude/worktrees/reminder-calendar-swipe-conflict-79c4fe/frontend/mobile/test/features/medication/medication_stale_refresh_test.dart: entering My Medications without a change makes no request
+00:22 +150: D:/Captone/DrugTime/.claude/worktrees/reminder-calendar-swipe-conflict-79c4fe/frontend/mobile/test/features/medication/medication_stale_refresh_test.dart: entering My Medications without a change makes no request
+00:22 +151: D:/Captone/DrugTime/.claude/worktrees/reminder-calendar-swipe-conflict-79c4fe/frontend/mobile/test/features/medication/medication_stale_refresh_test.dart: entering My Medications without a change makes no request
+00:22 +152: D:/Captone/DrugTime/.claude/worktrees/reminder-calendar-swipe-conflict-79c4fe/frontend/mobile/test/features/medication/medication_stale_refresh_test.dart: entering My Medications without a change makes no request
+00:22 +153: D:/Captone/DrugTime/.claude/worktrees/reminder-calendar-swipe-conflict-79c4fe/frontend/mobile/test/features/medication/medication_stale_refresh_test.dart: entering My Medications without a change makes no request
+00:22 +154: D:/Captone/DrugTime/.claude/worktrees/reminder-calendar-swipe-conflict-79c4fe/frontend/mobile/test/features/medication/medication_stale_refresh_test.dart: entering My Medications without a change makes no request
+00:22 +155: D:/Captone/DrugTime/.claude/worktrees/reminder-calendar-swipe-conflict-79c4fe/frontend/mobile/test/features/medication/medication_stale_refresh_test.dart: entering My Medications without a change makes no request
+00:22 +156: D:/Captone/DrugTime/.claude/worktrees/reminder-calendar-swipe-conflict-79c4fe/frontend/mobile/test/features/medication/medication_stale_refresh_test.dart: entering My Medications without a change makes no request
+00:22 +157: D:/Captone/DrugTime/.claude/worktrees/reminder-calendar-swipe-conflict-79c4fe/frontend/mobile/test/features/medication/medication_stale_refresh_test.dart: entering My Medications without a change makes no request
+00:23 +158: D:/Captone/DrugTime/.claude/worktrees/reminder-calendar-swipe-conflict-79c4fe/frontend/mobile/test/features/medication/medication_stale_refresh_test.dart: entering My Medications without a change makes no request
+00:23 +159: D:/Captone/DrugTime/.claude/worktrees/reminder-calendar-swipe-conflict-79c4fe/frontend/mobile/test/features/medication/medication_stale_refresh_test.dart: entering My Medications without a change makes no request
+00:24 +160: D:/Captone/DrugTime/.claude/worktrees/reminder-calendar-swipe-conflict-79c4fe/frontend/mobile/test/features/medication/my_medications_perf_test.dart: tìm kiếm theo tên và hoạt chất, không phân biệt hoa thường
+00:25 +161: D:/Captone/DrugTime/.claude/worktrees/reminder-calendar-swipe-conflict-79c4fe/frontend/mobile/test/features/medication/my_medications_perf_test.dart: tìm kiếm theo tên và hoạt chất, không phân biệt hoa thường
+00:26 +162: D:/Captone/DrugTime/.claude/worktrees/reminder-calendar-swipe-conflict-79c4fe/frontend/mobile/test/features/medication/my_medications_perf_test.dart: tìm kiếm theo tên và hoạt chất, không phân biệt hoa thường
+00:26 +163: D:/Captone/DrugTime/.claude/worktrees/reminder-calendar-swipe-conflict-79c4fe/frontend/mobile/test/features/medication/my_medications_perf_test.dart: tìm kiếm theo tên và hoạt chất, không phân biệt hoa thường
+00:26 +164: D:/Captone/DrugTime/.claude/worktrees/reminder-calendar-swipe-conflict-79c4fe/frontend/mobile/test/features/medication/my_medications_perf_test.dart: tìm kiếm theo tên và hoạt chất, không phân biệt hoa thường
+00:26 +165: D:/Captone/DrugTime/.claude/worktrees/reminder-calendar-swipe-conflict-79c4fe/frontend/mobile/test/features/medication/my_medications_perf_test.dart: tìm kiếm theo tên và hoạt chất, không phân biệt hoa thường
+00:26 +166: D:/Captone/DrugTime/.claude/worktrees/reminder-calendar-swipe-conflict-79c4fe/frontend/mobile/test/features/medication/my_medications_perf_test.dart: tìm kiếm theo tên và hoạt chất, không phân biệt hoa thường
+00:26 +167: D:/Captone/DrugTime/.claude/worktrees/reminder-calendar-swipe-conflict-79c4fe/frontend/mobile/test/features/medication/my_medications_perf_test.dart: tìm kiếm theo tên và hoạt chất, không phân biệt hoa thường
+00:27 +168: D:/Captone/DrugTime/.claude/worktrees/reminder-calendar-swipe-conflict-79c4fe/frontend/mobile/test/features/medication/my_medications_perf_test.dart: tìm kiếm theo tên và hoạt chất, không phân biệt hoa thường
+00:28 +169: D:/Captone/DrugTime/.claude/worktrees/reminder-calendar-swipe-conflict-79c4fe/frontend/mobile/test/features/medication/my_medications_perf_test.dart: tìm kiếm theo tên và hoạt chất, không phân biệt hoa thường
+00:28 +170: D:/Captone/DrugTime/.claude/worktrees/reminder-calendar-swipe-conflict-79c4fe/frontend/mobile/test/features/medication/my_medications_perf_test.dart: tìm kiếm theo tên và hoạt chất, không phân biệt hoa thường
+00:28 +171: D:/Captone/DrugTime/.claude/worktrees/reminder-calendar-swipe-conflict-79c4fe/frontend/mobile/test/features/medication/my_medications_perf_test.dart: tìm kiếm theo tên và hoạt chất, không phân biệt hoa thường
+00:28 +172: D:/Captone/DrugTime/.claude/worktrees/reminder-calendar-swipe-conflict-79c4fe/frontend/mobile/test/features/medication/my_medications_perf_test.dart: tìm kiếm theo tên và hoạt chất, không phân biệt hoa thường
+00:28 +173: D:/Captone/DrugTime/.claude/worktrees/reminder-calendar-swipe-conflict-79c4fe/frontend/mobile/test/features/medication/pill_appearance_screen_test.dart: chọn Viên tròn + Vàng rồi "Dùng hình này" trả lựa chọn (AC11)
+00:29 +174: D:/Captone/DrugTime/.claude/worktrees/reminder-calendar-swipe-conflict-79c4fe/frontend/mobile/test/features/medication/pill_appearance_screen_test.dart: chọn Viên tròn + Vàng rồi "Dùng hình này" trả lựa chọn (AC11)
+00:29 +175: D:/Captone/DrugTime/.claude/worktrees/reminder-calendar-swipe-conflict-79c4fe/frontend/mobile/test/features/medication/medication_screens_test.dart: S06 · Thuốc của tôi tìm theo hoạt chất và báo khi không có kết quả
+00:30 +176: D:/Captone/DrugTime/.claude/worktrees/reminder-calendar-swipe-conflict-79c4fe/frontend/mobile/test/features/medication/medication_stale_refresh_test.dart: returning to the app refreshes stock on next visit (AC11)
+00:30 +177: D:/Captone/DrugTime/.claude/worktrees/reminder-calendar-swipe-conflict-79c4fe/frontend/mobile/test/features/medication/medication_stale_refresh_test.dart: returning to the app refreshes stock on next visit (AC11)
+00:30 +178: D:/Captone/DrugTime/.claude/worktrees/reminder-calendar-swipe-conflict-79c4fe/frontend/mobile/test/features/medication/medication_stale_refresh_test.dart: returning to the app refreshes stock on next visit (AC11)
+00:31 +179: D:/Captone/DrugTime/.claude/worktrees/reminder-calendar-swipe-conflict-79c4fe/frontend/mobile/test/features/medication/medication_stale_refresh_test.dart: returning to the app refreshes stock on next visit (AC11)
+00:31 +180: D:/Captone/DrugTime/.claude/worktrees/reminder-calendar-swipe-conflict-79c4fe/frontend/mobile/test/features/medication/medication_stale_refresh_test.dart: returning to the app refreshes stock on next visit (AC11)
+00:31 +181: D:/Captone/DrugTime/.claude/worktrees/reminder-calendar-swipe-conflict-79c4fe/frontend/mobile/test/features/medication/medication_stale_refresh_test.dart: returning to the app refreshes stock on next visit (AC11)
+00:31 +182: D:/Captone/DrugTime/.claude/worktrees/reminder-calendar-swipe-conflict-79c4fe/frontend/mobile/test/features/medication/medication_stale_refresh_test.dart: returning to the app refreshes stock on next visit (AC11)
+00:31 +183: D:/Captone/DrugTime/.claude/worktrees/reminder-calendar-swipe-conflict-79c4fe/frontend/mobile/test/features/medication/medication_stale_refresh_test.dart: returning to the app refreshes stock on next visit (AC11)
+00:31 +184: D:/Captone/DrugTime/.claude/worktrees/reminder-calendar-swipe-conflict-79c4fe/frontend/mobile/test/features/medication/medication_stale_refresh_test.dart: returning to the app refreshes stock on next visit (AC11)
+00:31 +185: D:/Captone/DrugTime/.claude/worktrees/reminder-calendar-swipe-conflict-79c4fe/frontend/mobile/test/features/medication/medication_stale_refresh_test.dart: returning to the app refreshes stock on next visit (AC11)
+00:31 +186: D:/Captone/DrugTime/.claude/worktrees/reminder-calendar-swipe-conflict-79c4fe/frontend/mobile/test/features/medication/medication_detail_and_edit_test.dart: Nối API: ngừng, dùng lại, xoá, sửa Ngừng rồi Tiếp tục dùng gọi setStopped(true/false) (AC12, AC14e)
+00:31 +187: D:/Captone/DrugTime/.claude/worktrees/reminder-calendar-swipe-conflict-79c4fe/frontend/mobile/test/features/medication/medication_detail_and_edit_test.dart: Nối API: ngừng, dùng lại, xoá, sửa Ngừng rồi Tiếp tục dùng gọi setStopped(true/false) (AC12, AC14e)
+00:31 +188: D:/Captone/DrugTime/.claude/worktrees/reminder-calendar-swipe-conflict-79c4fe/frontend/mobile/test/features/medication/medication_detail_and_edit_test.dart: Nối API: ngừng, dùng lại, xoá, sửa Ngừng rồi Tiếp tục dùng gọi setStopped(true/false) (AC12, AC14e)
+00:31 +189: D:/Captone/DrugTime/.claude/worktrees/reminder-calendar-swipe-conflict-79c4fe/frontend/mobile/test/features/medication/medication_detail_and_edit_test.dart: Nối API: ngừng, dùng lại, xoá, sửa Ngừng rồi Tiếp tục dùng gọi setStopped(true/false) (AC12, AC14e)
+00:31 +190: D:/Captone/DrugTime/.claude/worktrees/reminder-calendar-swipe-conflict-79c4fe/frontend/mobile/test/features/medication/medication_detail_and_edit_test.dart: Nối API: ngừng, dùng lại, xoá, sửa Ngừng rồi Tiếp tục dùng gọi setStopped(true/false) (AC12, AC14e)
+00:31 +191: D:/Captone/DrugTime/.claude/worktrees/reminder-calendar-swipe-conflict-79c4fe/frontend/mobile/test/features/medication/medication_detail_and_edit_test.dart: Nối API: ngừng, dùng lại, xoá, sửa Ngừng rồi Tiếp tục dùng gọi setStopped(true/false) (AC12, AC14e)
+00:31 +192: D:/Captone/DrugTime/.claude/worktrees/reminder-calendar-swipe-conflict-79c4fe/frontend/mobile/test/features/medication/medication_screens_test.dart: S07 · Thêm thuốc mới 3.05: hủy/chọn lại giữ dữ liệu sử dụng, chưa tự lưu và đúng catalog id
+00:31 +193: D:/Captone/DrugTime/.claude/worktrees/reminder-calendar-swipe-conflict-79c4fe/frontend/mobile/test/features/medication/medication_screens_test.dart: S07 · Thêm thuốc mới 3.05: hủy/chọn lại giữ dữ liệu sử dụng, chưa tự lưu và đúng catalog id
+00:31 +194: D:/Captone/DrugTime/.claude/worktrees/reminder-calendar-swipe-conflict-79c4fe/frontend/mobile/test/features/medication/medication_screens_test.dart: S07 · Thêm thuốc mới 3.05: hủy/chọn lại giữ dữ liệu sử dụng, chưa tự lưu và đúng catalog id
+00:32 +195: D:/Captone/DrugTime/.claude/worktrees/reminder-calendar-swipe-conflict-79c4fe/frontend/mobile/test/features/medication/medication_screens_test.dart: S07 · Thêm thuốc mới 3.05: hủy/chọn lại giữ dữ liệu sử dụng, chưa tự lưu và đúng catalog id
+00:33 +196: D:/Captone/DrugTime/.claude/worktrees/reminder-calendar-swipe-conflict-79c4fe/frontend/mobile/test/features/medication/medication_screens_test.dart: S07 · Thêm thuốc mới 3.05: hủy/chọn lại giữ dữ liệu sử dụng, chưa tự lưu và đúng catalog id
+00:33 +197: D:/Captone/DrugTime/.claude/worktrees/reminder-calendar-swipe-conflict-79c4fe/frontend/mobile/test/features/medication/medication_screens_test.dart: S07 · Thêm thuốc mới 3.05: hủy/chọn lại giữ dữ liệu sử dụng, chưa tự lưu và đúng catalog id
+00:34 +198: D:/Captone/DrugTime/.claude/worktrees/reminder-calendar-swipe-conflict-79c4fe/frontend/mobile/test/features/medication/medication_screens_test.dart: S07 · Thêm thuốc mới 3.05: hủy/chọn lại giữ dữ liệu sử dụng, chưa tự lưu và đúng catalog id
+00:34 +199: D:/Captone/DrugTime/.claude/worktrees/reminder-calendar-swipe-conflict-79c4fe/frontend/mobile/test/features/medication/medication_screens_test.dart: S07 · Thêm thuốc mới 3.05: hủy/chọn lại giữ dữ liệu sử dụng, chưa tự lưu và đúng catalog id
+00:34 +200: D:/Captone/DrugTime/.claude/worktrees/reminder-calendar-swipe-conflict-79c4fe/frontend/mobile/test/features/medication/medication_screens_test.dart: S07 · Thêm thuốc mới 3.05: hủy/chọn lại giữ dữ liệu sử dụng, chưa tự lưu và đúng catalog id
+00:34 +201: D:/Captone/DrugTime/.claude/worktrees/reminder-calendar-swipe-conflict-79c4fe/frontend/mobile/test/features/medication/medication_screens_test.dart: S07 · Thêm thuốc mới 3.05: hủy/chọn lại giữ dữ liệu sử dụng, chưa tự lưu và đúng catalog id
+00:34 +202: D:/Captone/DrugTime/.claude/worktrees/reminder-calendar-swipe-conflict-79c4fe/frontend/mobile/test/features/medication/medication_screens_test.dart: S07 · Thêm thuốc mới 3.05: hủy/chọn lại giữ dữ liệu sử dụng, chưa tự lưu và đúng catalog id
+00:34 +203: D:/Captone/DrugTime/.claude/worktrees/reminder-calendar-swipe-conflict-79c4fe/frontend/mobile/test/features/medication/medication_screens_test.dart: S07 · Thêm thuốc mới 3.05: hủy/chọn lại giữ dữ liệu sử dụng, chưa tự lưu và đúng catalog id
+00:34 +204: D:/Captone/DrugTime/.claude/worktrees/reminder-calendar-swipe-conflict-79c4fe/frontend/mobile/test/features/medication/medication_screens_test.dart: S07 · Thêm thuốc mới 3.05: hủy/chọn lại giữ dữ liệu sử dụng, chưa tự lưu và đúng catalog id
+00:34 +205: D:/Captone/DrugTime/.claude/worktrees/reminder-calendar-swipe-conflict-79c4fe/frontend/mobile/test/features/medication/medication_detail_and_edit_test.dart: Nối API: ngừng, dùng lại, xoá, sửa Sửa liều chỉ gửi quantity_per_dose (AC13)
+00:35 +206: D:/Captone/DrugTime/.claude/worktrees/reminder-calendar-swipe-conflict-79c4fe/frontend/mobile/test/features/medication/scanned_schedule_test.dart: schedule fits a small phone and dose controls work
+00:36 +207: D:/Captone/DrugTime/.claude/worktrees/reminder-calendar-swipe-conflict-79c4fe/frontend/mobile/test/features/medication/medication_screens_test.dart: S07 · Thêm thuốc mới 3.05: chọn đúng item cùng tên, thiếu thông tin giữ trường trống không tự lưu
+00:36 +208: D:/Captone/DrugTime/.claude/worktrees/reminder-calendar-swipe-conflict-79c4fe/frontend/mobile/test/features/medication/medication_detail_and_edit_test.dart: Nối API: ngừng, dùng lại, xoá, sửa Thuốc "Khi cần" hiện ô tối đa lần/ngày ở màn sửa (AC14f)
+00:36 +209: D:/Captone/DrugTime/.claude/worktrees/reminder-calendar-swipe-conflict-79c4fe/frontend/mobile/test/features/medication/medication_detail_and_edit_test.dart: Nối API: ngừng, dùng lại, xoá, sửa Thuốc "Khi cần" hiện ô tối đa lần/ngày ở màn sửa (AC14f)
+00:36 +210: D:/Captone/DrugTime/.claude/worktrees/reminder-calendar-swipe-conflict-79c4fe/frontend/mobile/test/features/medication/medication_screens_test.dart: S07 · Thêm thuốc mới bắt chọn thuốc trước khi lưu
+00:37 +211: D:/Captone/DrugTime/.claude/worktrees/reminder-calendar-swipe-conflict-79c4fe/frontend/mobile/test/features/medication/medication_screens_test.dart: S07 · Thêm thuốc mới bắt chọn thuốc trước khi lưu
+00:37 +212: D:/Captone/DrugTime/.claude/worktrees/reminder-calendar-swipe-conflict-79c4fe/frontend/mobile/test/features/medication/medication_detail_and_edit_test.dart: 6.06 S06a/S06b Red Tests (AC2, AC3, AC8, AC10, AC18, AC21) TC-606-17: Thuốc đã ngừng ẩn nút Sửa, hiện hướng dẫn dùng lại và cho Xoá thuốc (AC3)
+00:38 +213: D:/Captone/DrugTime/.claude/worktrees/reminder-calendar-swipe-conflict-79c4fe/frontend/mobile/test/features/medication/medication_screens_test.dart: S07 · Thêm thuốc mới chọn thuốc, đổi tần suất, lưu và thấy trong danh sách
+00:38 +214: D:/Captone/DrugTime/.claude/worktrees/reminder-calendar-swipe-conflict-79c4fe/frontend/mobile/test/features/medication/medication_screens_test.dart: S07 · Thêm thuốc mới chọn thuốc, đổi tần suất, lưu và thấy trong danh sách
+00:39 +215: D:/Captone/DrugTime/.claude/worktrees/reminder-calendar-swipe-conflict-79c4fe/frontend/mobile/test/features/medication/medication_screens_test.dart: S07 · Thêm thuốc mới chọn thuốc, đổi tần suất, lưu và thấy trong danh sách
+00:40 +216: D:/Captone/DrugTime/.claude/worktrees/reminder-calendar-swipe-conflict-79c4fe/frontend/mobile/test/features/medication/medication_screens_test.dart: S07 · Thêm thuốc mới chọn thuốc, đổi tần suất, lưu và thấy trong danh sách
+00:40 +217: D:/Captone/DrugTime/.claude/worktrees/reminder-calendar-swipe-conflict-79c4fe/frontend/mobile/test/features/medication/medication_screens_test.dart: S07 · Thêm thuốc mới chọn thuốc, đổi tần suất, lưu và thấy trong danh sách
+══╡ EXCEPTION CAUGHT BY FLUTTER TEST FRAMEWORK ╞════════════════════════════════════════════════════
+The following assertion was thrown running a test:
+The finder "Found 2 widgets with text "Thuốc": [
+  Text("Thuốc", inherit: true, color: Color(alpha: 1.0000, red: 0.0431, green: 0.3529, blue: 0.5412,
+colorSpace: ColorSpace.sRGB), size: 12.0, weight: 600, dependencies: [DefaultSelectionStyle,
+DefaultTextStyle, MediaQuery]),
+  Text-[<'selected-nav-label-Thuốc'>]("Thuốc", inherit: true, color: Color(alpha: 1.0000, red:
+0.0431, green: 0.3529, blue: 0.5412, colorSpace: ColorSpace.sRGB), size: 14.0, weight: 700,
+softWrap: no wrapping except at line break characters, maxLines: 1, dependencies:
+[DefaultSelectionStyle, DefaultTextStyle, MediaQuery]),
+]" (used in a call to "tap()") ambiguously found multiple matching widgets. The "tap()" method needs
+a single target.
+
+When the exception was thrown, this was the stack:
+#0      WidgetController._getElementPoint (package:flutter_test/src/controller.dart:2100:7)
+#1      WidgetController.getCenter (package:flutter_test/src/controller.dart:1947:12)
+#2      WidgetController.tap (package:flutter_test/src/controller.dart:1080:7)
+#3      main.<anonymous closure>.<anonymous closure> (file:///D:/Captone/DrugTime/.claude/worktrees/reminder-calendar-swipe-conflict-79c4fe/frontend/mobile/test/features/medication/medication_screens_test.dart:411:20)
+<asynchronous suspension>
+#4      testWidgets.<anonymous closure>.<anonymous closure> (package:flutter_test/src/widget_tester.dart:192:15)
+<asynchronous suspension>
+#5      TestWidgetsFlutterBinding._runTestBody (package:flutter_test/src/binding.dart:1953:5)
+<asynchronous suspension>
+<asynchronous suspension>
+(elided one frame from package:stack_trace)
+
+The test description was:
+  chọn thuốc, đổi tần suất, lưu và thấy trong danh sách
+════════════════════════════════════════════════════════════════════════════════════════════════════
+00:40 +217 -1: D:/Captone/DrugTime/.claude/worktrees/reminder-calendar-swipe-conflict-79c4fe/frontend/mobile/test/features/medication/medication_detail_and_edit_test.dart: 6.06 S06a/S06b Red Tests (AC2, AC3, AC8, AC10, AC18, AC21) TC-606-18: thuốc Khi cần trên Chi tiết thuốc ẩn giờ nhắc và dòng Nhắc nhở (AC4)
+00:40 +217 -1: D:/Captone/DrugTime/.claude/worktrees/reminder-calendar-swipe-conflict-79c4fe/frontend/mobile/test/features/medication/medication_screens_test.dart: S07 · Thêm thuốc mới chọn thuốc, đổi tần suất, lưu và thấy trong danh sách [E]
+  Test failed. See exception logs above.
+  The test description was: chọn thuốc, đổi tần suất, lưu và thấy trong danh sách
+  
+00:41 +218 -1: D:/Captone/DrugTime/.claude/worktrees/reminder-calendar-swipe-conflict-79c4fe/frontend/mobile/test/features/medication/medication_screens_test.dart: S07 · Thêm thuốc mới cảnh báo khi chọn thuốc đã có trong danh sách
+00:41 +219 -1: D:/Captone/DrugTime/.claude/worktrees/reminder-calendar-swipe-conflict-79c4fe/frontend/mobile/test/features/medication/medication_detail_and_edit_test.dart: 6.06 S06a/S06b Red Tests (AC2, AC3, AC8, AC10, AC18, AC21) TC-606-22: sửa dạng & màu (ẩn Bước 3/3), sửa tồn kho & ngày uống (chặn ngày rỗng/tồn âm) (AC6, AC7)
+00:43 +220 -1: D:/Captone/DrugTime/.claude/worktrees/reminder-calendar-swipe-conflict-79c4fe/frontend/mobile/test/features/medication/medication_detail_and_edit_test.dart: 6.06 S06a/S06b Red Tests (AC2, AC3, AC8, AC10, AC18, AC21) TC-606-22: sửa dạng & màu (ẩn Bước 3/3), sửa tồn kho & ngày uống (chặn ngày rỗng/tồn âm) (AC6, AC7)
+00:43 +221 -1: D:/Captone/DrugTime/.claude/worktrees/reminder-calendar-swipe-conflict-79c4fe/frontend/mobile/test/features/medication/medication_screens_test.dart: S07 · Thêm thuốc mới hỏi xác nhận trước khi bỏ thông tin đã nhập
+00:44 +222 -1: D:/Captone/DrugTime/.claude/worktrees/reminder-calendar-swipe-conflict-79c4fe/frontend/mobile/test/features/medication/medication_screens_test.dart: S07 · Thêm thuốc mới hỏi xác nhận trước khi bỏ thông tin đã nhập
+00:44 +223 -1: D:/Captone/DrugTime/.claude/worktrees/reminder-calendar-swipe-conflict-79c4fe/frontend/mobile/test/features/medication/medication_detail_and_edit_test.dart: 6.06 S06a/S06b Red Tests (AC2, AC3, AC8, AC10, AC18, AC21) TC-606-27: đổi tài khoản xóa NotificationPreferences nhưng khởi động lạnh vẫn giữ
+00:45 +224 -1: D:/Captone/DrugTime/.claude/worktrees/reminder-calendar-swipe-conflict-79c4fe/frontend/mobile/test/features/medication/medication_screens_test.dart: Nối API: lỗi, client_uuid, tối đa lần/ngày lưu lỗi mạng: báo lỗi, giữ form; lưu lại dùng cùng client_uuid (AC9, AC10)
+00:45 +225 -1: D:/Captone/DrugTime/.claude/worktrees/reminder-calendar-swipe-conflict-79c4fe/frontend/mobile/test/features/medication/medication_screens_test.dart: Nối API: lỗi, client_uuid, tối đa lần/ngày lưu lỗi mạng: báo lỗi, giữ form; lưu lại dùng cùng client_uuid (AC9, AC10)
+00:45 +226 -1: D:/Captone/DrugTime/.claude/worktrees/reminder-calendar-swipe-conflict-79c4fe/frontend/mobile/test/features/medication/medication_screens_test.dart: Nối API: lỗi, client_uuid, tối đa lần/ngày lưu lỗi mạng: báo lỗi, giữ form; lưu lại dùng cùng client_uuid (AC9, AC10)
+00:45 +227 -1: D:/Captone/DrugTime/.claude/worktrees/reminder-calendar-swipe-conflict-79c4fe/frontend/mobile/test/features/medication/medication_screens_test.dart: Nối API: lỗi, client_uuid, tối đa lần/ngày lưu lỗi mạng: báo lỗi, giữ form; lưu lại dùng cùng client_uuid (AC9, AC10)
+00:45 +228 -1: D:/Captone/DrugTime/.claude/worktrees/reminder-calendar-swipe-conflict-79c4fe/frontend/mobile/test/features/medication/medication_detail_and_edit_test.dart: 6.06 S06a/S06b Red Tests (AC2, AC3, AC8, AC10, AC18, AC21) TC-606-28 S06a/S06b no overflow at 375x812 scale 1.0
+00:45 +229 -1: D:/Captone/DrugTime/.claude/worktrees/reminder-calendar-swipe-conflict-79c4fe/frontend/mobile/test/features/medication/medication_screens_test.dart: Nối API: lỗi, client_uuid, tối đa lần/ngày lỗi danh mục 422 hiện câu tiếng Việt tương ứng (AC10)
+00:45 +230 -1: D:/Captone/DrugTime/.claude/worktrees/reminder-calendar-swipe-conflict-79c4fe/frontend/mobile/test/features/medication/medication_screens_test.dart: Nối API: lỗi, client_uuid, tối đa lần/ngày lỗi danh mục 422 hiện câu tiếng Việt tương ứng (AC10)
+00:45 +231 -1: D:/Captone/DrugTime/.claude/worktrees/reminder-calendar-swipe-conflict-79c4fe/frontend/mobile/test/features/medication/medication_screens_test.dart: Nối API: lỗi, client_uuid, tối đa lần/ngày lỗi danh mục 422 hiện câu tiếng Việt tương ứng (AC10)
+00:46 +232 -1: D:/Captone/DrugTime/.claude/worktrees/reminder-calendar-swipe-conflict-79c4fe/frontend/mobile/test/features/medication/medication_screens_test.dart: Nối API: lỗi, client_uuid, tối đa lần/ngày "Khi cần" hiện ô tối đa lần/ngày 1–6, mặc định 3; đổi về theo giờ thì ẩn (AC14f)
+00:47 +233 -1: D:/Captone/DrugTime/.claude/worktrees/reminder-calendar-swipe-conflict-79c4fe/frontend/mobile/test/features/medication/medication_screens_test.dart: Nối API: lỗi, client_uuid, tối đa lần/ngày chọn lại tần suất theo giờ thì ẩn ô và không gửi số lần tối đa
+00:48 +234 -1: D:/Captone/DrugTime/.claude/worktrees/reminder-calendar-swipe-conflict-79c4fe/frontend/mobile/test/features/medication/medication_screens_test.dart: Nối API: lỗi, client_uuid, tối đa lần/ngày S06 không tải được: thẻ lỗi + Thử lại, không báo "Chưa có thuốc nào"
+00:48 +235 -1: D:/Captone/DrugTime/.claude/worktrees/reminder-calendar-swipe-conflict-79c4fe/frontend/mobile/test/features/medication/medication_screens_test.dart: Nối API: lỗi, client_uuid, tối đa lần/ngày sheet danh mục: chưa gõ thì gợi ý, không tìm
+00:48 +236 -1: D:/Captone/DrugTime/.claude/worktrees/reminder-calendar-swipe-conflict-79c4fe/frontend/mobile/test/features/medication/medication_screens_test.dart: AC7: S06 không tràn khi phóng chữ 1.5x trên màn 375×812
+00:48 +237 -1: D:/Captone/DrugTime/.claude/worktrees/reminder-calendar-swipe-conflict-79c4fe/frontend/mobile/test/features/medication/medication_screens_test.dart: bố cục không vỡ khi phóng to chữ 1.5x
+00:49 +238 -1: Some tests failed.
+
+Failing tests:
+  D:/Captone/DrugTime/.claude/worktrees/reminder-calendar-swipe-conflict-79c4fe/frontend/mobile/test/features/medication/medication_screens_test.dart: S07 · Thêm thuốc mới chọn thuốc, đổi tần suất, lưu và thấy trong danh sách
+Resolving dependencies...
+Downloading packages...
+  _fe_analyzer_shared 103.0.0 (111.0.0 available)
+  _flutterfire_internals 1.3.79 (1.4.0 available)
+  analyzer 13.3.0 (14.7.0 available)
+  app_links 6.4.1 (7.2.2 available)
+  app_links_linux 1.0.4 (1.0.5 available)
+  archive 4.5.2 (4.7.1 available)
+  camera_android_camerax 0.7.6+1 (0.7.6+2 available)
+  camera_platform_interface 2.15.0 (2.15.1 available)
+  camera_web 0.3.5+7 (0.3.6 available)
+  cli_util 0.6.0 (0.6.2 available)
+  code_assets 1.2.1 (2.2.0 available)
+  coverage 1.16.0 (1.16.2 available)
+  cross_file 0.3.5+5 (0.4.0 available)
+  crypto 3.0.7 (3.0.8 available)
+  cryptography 2.8.1 (2.9.0 available)
+  cupertino_icons 1.0.9 (2.0.0 available)
+  dbus 0.7.15 (0.8.1 available)
+  firebase_core 5.1.0 (5.2.0 available)
+  firebase_core_platform_interface 8.1.1 (8.2.0 available)
+  firebase_core_web 4.1.0 (4.2.0 available)
+  firebase_messaging 17.0.1 (17.1.0 available)
+  firebase_messaging_platform_interface 4.11.1 (4.12.0 available)
+  firebase_messaging_web 4.3.1 (4.4.0 available)
+  flutter_lints 3.0.2 (6.0.0 available)
+  flutter_local_notifications 17.2.4 (23.0.4 available)
+  flutter_local_notifications_linux 4.0.1 (9.0.0 available)
+  flutter_local_notifications_platform_interface 7.2.0 (13.0.0 available)
+  flutter_secure_storage 10.3.4 (11.2.0 available)
+  flutter_secure_storage_darwin 0.3.2 (0.4.3 available)
+  flutter_secure_storage_windows 4.1.0 (4.2.2 available)
+  flutter_svg 2.3.0 (2.5.1 available)
+  google_mlkit_commons 0.13.0 (1.0.3 available)
+  google_mlkit_text_recognition 0.17.1 (1.0.3 available)
+  hooks 2.0.2 (2.2.0 available)
+  image 4.12.0 (4.13.1 available)
+  image_picker_ios 0.8.13+13 (0.8.13+16 available)
+  jni 1.1.0 (1.2.1 available)
+  jni_flutter 1.0.4+1 (1.1.0 available)
+  lints 3.0.0 (6.1.0 available)
+  lucide_icons_flutter 4.0.3 (4.0.5 available)
+  material_color_utilities 0.13.0 (0.13.1 available)
+  meta 1.18.3 (1.19.0 available)
+  mobile_scanner 7.4.2 (7.5.0 available)
+  native_toolchain_c 0.19.2 (0.19.6 available)
+  objective_c 9.5.0 (9.6.4 available)
+  package_config 2.2.0 (3.0.0 available)
+  permission_handler 12.0.3 (13.0.2 available)
+  permission_handler_android 13.0.1 (14.1.1 available)
+  permission_handler_apple 9.6.4 (9.6.5 available)
+  permission_handler_windows 0.2.2 (0.2.4 available)
+  petitparser 7.0.2 (7.1.0 available)
+  qr 3.0.2 (4.0.1 available)
+  record_use 0.6.0 (1.1.1 available)
+  share_plus 12.0.2 (13.3.1 available)
+  share_plus_platform_interface 6.1.0 (7.2.0 available)
+  sqflite_common 2.5.14 (2.5.17 available)
+  sqflite_common_ffi 2.4.5 (2.4.7 available)
+  sqlite3 3.5.2 (3.9.2 available)
+  synchronized 3.5.0 (3.6.1+1 available)
+  test 1.31.1 (1.33.0 available)
+  test_api 0.7.12 (0.7.15 available)
+  test_core 0.6.18 (0.6.21 available)
+  timezone 0.9.4 (0.11.2 available)
+  unorm_dart 0.3.3 (0.3.4 available)
+  vector_graphics 1.2.4 (1.3.1 available)
+  vector_graphics_codec 1.1.13 (1.2.0 available)
+  vector_graphics_compiler 1.3.2 (1.3.7 available)
+  vector_math 2.4.0 (2.4.4 available)
+  win32 5.15.0 (6.4.0 available)
+  xml 7.0.1 (7.1.0 available)
+Got dependencies!
+70 packages have newer versions incompatible with dependency constraints.
+Try `flutter pub outdated` for more information.
+00:00 +0: loading D:/Captone/DrugTime/.claude/worktrees/reminder-calendar-swipe-conflict-79c4fe/frontend/mobile/test/features/medication/medication_stale_refresh_test.dart
+00:00 +0: D:/Captone/DrugTime/.claude/worktrees/reminder-calendar-swipe-conflict-79c4fe/frontend/mobile/test/features/medication/medication_stale_refresh_test.dart: entering My Medications without a change makes no request
+00:00 +1: D:/Captone/DrugTime/.claude/worktrees/reminder-calendar-swipe-conflict-79c4fe/frontend/mobile/test/features/medication/medication_stale_refresh_test.dart: entering My Medications without a change makes no request
+00:00 +2: D:/Captone/DrugTime/.claude/worktrees/reminder-calendar-swipe-conflict-79c4fe/frontend/mobile/test/features/medication/medication_stale_refresh_test.dart: entering My Medications without a change makes no request
+00:00 +3: D:/Captone/DrugTime/.claude/worktrees/reminder-calendar-swipe-conflict-79c4fe/frontend/mobile/test/features/medication/medication_stale_refresh_test.dart: entering My Medications without a change makes no request
+00:00 +4: D:/Captone/DrugTime/.claude/worktrees/reminder-calendar-swipe-conflict-79c4fe/frontend/mobile/test/features/medication/medication_stale_refresh_test.dart: entering My Medications without a change makes no request
+00:00 +5: D:/Captone/DrugTime/.claude/worktrees/reminder-calendar-swipe-conflict-79c4fe/frontend/mobile/test/features/medication/medication_stale_refresh_test.dart: entering My Medications without a change makes no request
+00:00 +6: D:/Captone/DrugTime/.claude/worktrees/reminder-calendar-swipe-conflict-79c4fe/frontend/mobile/test/features/medication/medication_stale_refresh_test.dart: entering My Medications without a change makes no request
+00:00 +7: D:/Captone/DrugTime/.claude/worktrees/reminder-calendar-swipe-conflict-79c4fe/frontend/mobile/test/features/medication/medication_stale_refresh_test.dart: entering My Medications without a change makes no request
+00:00 +8: D:/Captone/DrugTime/.claude/worktrees/reminder-calendar-swipe-conflict-79c4fe/frontend/mobile/test/features/medication/medication_stale_refresh_test.dart: entering My Medications without a change makes no request
+00:00 +9: D:/Captone/DrugTime/.claude/worktrees/reminder-calendar-swipe-conflict-79c4fe/frontend/mobile/test/features/medication/medication_stale_refresh_test.dart: entering My Medications without a change makes no request
+00:00 +10: D:/Captone/DrugTime/.claude/worktrees/reminder-calendar-swipe-conflict-79c4fe/frontend/mobile/test/features/medication/medication_stale_refresh_test.dart: entering My Medications without a change makes no request
+00:00 +11: D:/Captone/DrugTime/.claude/worktrees/reminder-calendar-swipe-conflict-79c4fe/frontend/mobile/test/features/medication/medication_stale_refresh_test.dart: entering My Medications without a change makes no request
+00:00 +12: D:/Captone/DrugTime/.claude/worktrees/reminder-calendar-swipe-conflict-79c4fe/frontend/mobile/test/features/medication/medication_stale_refresh_test.dart: entering My Medications without a change makes no request
+00:00 +13: D:/Captone/DrugTime/.claude/worktrees/reminder-calendar-swipe-conflict-79c4fe/frontend/mobile/test/features/medication/medication_stale_refresh_test.dart: entering My Medications without a change makes no request
+00:00 +14: D:/Captone/DrugTime/.claude/worktrees/reminder-calendar-swipe-conflict-79c4fe/frontend/mobile/test/features/medication/medication_stale_refresh_test.dart: entering My Medications without a change makes no request
+00:00 +15: D:/Captone/DrugTime/.claude/worktrees/reminder-calendar-swipe-conflict-79c4fe/frontend/mobile/test/features/medication/medication_stale_refresh_test.dart: entering My Medications without a change makes no request
+00:00 +16: D:/Captone/DrugTime/.claude/worktrees/reminder-calendar-swipe-conflict-79c4fe/frontend/mobile/test/features/medication/medication_stale_refresh_test.dart: entering My Medications without a change makes no request
+00:00 +17: D:/Captone/DrugTime/.claude/worktrees/reminder-calendar-swipe-conflict-79c4fe/frontend/mobile/test/features/medication/medication_stale_refresh_test.dart: entering My Medications without a change makes no request
+00:00 +18: D:/Captone/DrugTime/.claude/worktrees/reminder-calendar-swipe-conflict-79c4fe/frontend/mobile/test/features/medication/medication_stale_refresh_test.dart: entering My Medications without a change makes no request
+00:03 +19: D:/Captone/DrugTime/.claude/worktrees/reminder-calendar-swipe-conflict-79c4fe/frontend/mobile/test/features/medication/medication_stale_refresh_test.dart: confirming a Home dose refreshes stock on My Medications (AC10)
+00:04 +20: D:/Captone/DrugTime/.claude/worktrees/reminder-calendar-swipe-conflict-79c4fe/frontend/mobile/test/features/medication/medication_stale_refresh_test.dart: returning to the app refreshes stock on next visit (AC11)
+00:05 +21: D:/Captone/DrugTime/.claude/worktrees/reminder-calendar-swipe-conflict-79c4fe/frontend/mobile/test/features/medication/medication_stale_refresh_test.dart: returning to the app while on My Medications refreshes (AC11)
+00:06 +22: All tests passed!

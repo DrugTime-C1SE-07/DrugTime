@@ -1,0 +1,16 @@
+00:00 +0: loading D:/Captone/DrugTime/frontend/mobile/test/app/narrow_layout_scan_test.dart
+00:00 +0: (setUpAll)
+00:00 +0: viên chọn Trang chủ không đè icon tab khác, 320.0
+00:03 +1: viên chọn Thuốc không đè icon tab khác, 320.0
+00:04 +2: viên chọn Lịch nhắc không đè icon tab khác, 320.0
+00:05 +3: viên chọn Hồ sơ không đè icon tab khác, 320.0
+00:06 +4: viên chọn Trang chủ không đè icon tab khác, 320.0
+00:07 +5: viên chọn Thuốc không đè icon tab khác, 320.0
+00:08 +6: viên chọn Lịch nhắc không đè icon tab khác, 320.0
+00:09 +7: viên chọn Hồ sơ không đè icon tab khác, 320.0
+00:09 +8: viên chọn Trang chủ không đè icon tab khác, 360.0
+00:10 +9: viên chọn Thuốc không đè icon tab khác, 360.0
+00:11 +10: viên chọn Lịch nhắc không đè icon tab khác, 360.0
+00:11 +11: viên chọn Hồ sơ không đè icon tab khác, 360.0
+00:12 +12: (tearDownAll)
+00:12 +12: All tests passed!

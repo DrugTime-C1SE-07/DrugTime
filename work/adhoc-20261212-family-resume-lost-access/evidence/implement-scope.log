@@ -1,0 +1,13 @@
+Phạm vi giai đoạn 'implement' của adhoc-20261212-family-resume-lost-access:
+  [OK]        docs/Team1_DTU/04_Quality_&_Testing/Test_Cases.xlsx
+  [OK]        frontend/mobile/lib/features/family_link/presentation/screens/family_tab_screen.dart
+  [OK]        frontend/mobile/lib/features/patient_monitor/presentation/patient_monitor_controller.dart
+  [OK]        frontend/mobile/lib/features/patient_monitor/presentation/patient_monitor_screen.dart
+  [OK]        frontend/mobile/lib/features/patient_monitor/presentation/widgets/family_meal_route.dart
+  [OK]        frontend/mobile/test/features/family_link/family_tab_screen_test.dart
+  [OK]        frontend/mobile/test/features/patient_monitor/patient_monitor_controller_test.dart
+  [OK]        frontend/mobile/test/features/patient_monitor/patient_monitor_meal_entry_test.dart
+  [OK]        frontend/mobile/test/features/patient_monitor/patient_monitor_screen_test.dart
+  [NGOÀI]     .gitignore
+  [NGOÀI]     AGENTS.md
+CHẶN: 2 file ngoài phạm vi. Ghi vào mục 'Phát sinh' và hỏi người dùng.

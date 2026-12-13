@@ -1,0 +1,5 @@
+Test Case ID: TC-IOSIPA-19
+Tester: phucnguyenngoc (manual execution)
+Recorded At: 2026-12-12 21:09 +07:00
+Status: Pass
+Summary: Người kiểm thử (phucnguyenngoc) xác nhận đã chạy tay kịch bản workflow_dispatch trên GitHub Actions (runner macos-15) với DRUGTIME_API_BASE_URL hợp lệ và kiểm tra artifact .ipa; xác nhận đạt kỳ vọng (Pass).

@@ -1,0 +1,10 @@
+============================= test session starts =============================
+platform win32 -- Python 3.14.3, pytest-9.2.0, pluggy-1.7.0
+rootdir: D:\Captone\DrugTime\.claude\worktrees\peaceful-gould-4829be\backend
+configfile: pyproject.toml
+plugins: anyio-4.16.0
+collected 32 items
+
+tests\unit\test_identity_sessions.py ................................    [100%]
+
+============================= 32 passed in 1.07s ==============================

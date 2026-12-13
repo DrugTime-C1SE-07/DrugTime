@@ -1,0 +1,44 @@
+........................FF.........                                      [100%]
+================================== FAILURES ===================================
+___________________ test_grace_returns_same_successor_token ___________________
+
+world = (<tests.unit.test_identity_sessions.FakeSessions object at 0x00000173D5F70EF0>, <tests.unit.test_identity_sessions.FakeUsers object at 0x00000173D5F70DD0>, UUID('5984e570-0bcc-4384-b78a-7398060ef267'))
+
+    def test_grace_returns_same_successor_token(world):
+        sessions, users, user_id = world
+        sid, token_a = _login(sessions, user_id)
+        t1 = T0 + timedelta(minutes=20)
+        first = _refresh(sessions, users, token_a, t1)
+        row = sessions.rows[sid]
+    
+        retry = _refresh(sessions, users, token_a, t1 + timedelta(seconds=5))
+    
+>       assert retry["session"]["refresh_token"] == first["session"]["refresh_token"]
+E       AssertionError: assert 'de8da5b4-a44...eYhdEos3XPF2I' == 'de8da5b4-a44...0lQ62akDlXsv4'
+E         
+E         - de8da5b4-a440-401d-88dc-420dee4cc968.fZKqxMbTllLlQQx4uY8OFhouaQBAE50lQ62akDlXsv4
+E         + de8da5b4-a440-401d-88dc-420dee4cc968.eVfHIFEe-Sv1Xsp7GIqmVUa3RGd01ReYhdEos3XPF2I
+
+tests\unit\test_identity_sessions.py:280: AssertionError
+____________ test_first_successor_survives_concurrent_refresh__H1 _____________
+
+world = (<tests.unit.test_identity_sessions.FakeSessions object at 0x00000173D5F20D10>, <tests.unit.test_identity_sessions.FakeUsers object at 0x00000173D5F20490>, UUID('a0f81070-ce5c-4967-af77-1c8ad62a8476'))
+
+    def test_first_successor_survives_concurrent_refresh__H1(world):
+        # App ch\xednh v\xe0 isolate n\u1ec1n c\xf9ng g\u1eedi A; b\xean n\xe0o l\u01b0u sau c\xf9ng th\xec token \u0111\xf3 ph\u1ea3i d\xf9ng ti\u1ebfp \u0111\u01b0\u1ee3c.
+        sessions, users, user_id = world
+        sid, token_a = _login(sessions, user_id)
+        t1 = T0 + timedelta(minutes=16)
+        token_b = _refresh(sessions, users, token_a, t1)["session"]["refresh_token"]
+        _refresh(sessions, users, token_a, t1 + timedelta(seconds=1))
+    
+        later = _refresh(sessions, users, token_b, t1 + timedelta(minutes=15))
+    
+>       assert later is not None
+E       assert None is not None
+
+tests\unit\test_identity_sessions.py:296: AssertionError
+=========================== short test summary info ===========================
+FAILED tests/unit/test_identity_sessions.py::test_grace_returns_same_successor_token
+FAILED tests/unit/test_identity_sessions.py::test_first_successor_survives_concurrent_refresh__H1
+2 failed, 33 passed in 1.19s

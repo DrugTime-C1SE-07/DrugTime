@@ -1,0 +1,32 @@
+00:00 +0: loading D:/Captone/DrugTime/frontend/mobile/test/zz_scale_repro_test.dart
+00:00 +0: scan default 375x812 x1.0
+RESULT default 375x812 x1.0: 0 overflow
+--- after tab Trang chủ
+--- after tab Lịch nhắc
+--- after tab Hồ sơ
+00:03 +1: scan font 1.3
+RESULT font 1.3: 0 overflow
+--- after tab Trang chủ
+--- after tab Lịch nhắc
+--- after tab Hồ sơ
+00:04 +2: scan font 2.0
+RESULT font 2.0: 0 overflow
+--- after tab Trang chủ
+--- after tab Lịch nhắc
+--- after tab Hồ sơ
+00:05 +3: scan display large 320x568 x1.0
+RESULT display large 320x568 x1.0: 0 overflow
+--- after tab Trang chủ
+--- after tab Lịch nhắc
+--- after tab Hồ sơ
+00:06 +4: scan display large + font 1.5
+RESULT display large + font 1.5: 0 overflow
+--- after tab Trang chủ
+--- after tab Lịch nhắc
+--- after tab Hồ sơ
+00:07 +5: scan display large + font 2.0
+RESULT display large + font 2.0: 0 overflow
+--- after tab Trang chủ
+--- after tab Lịch nhắc
+--- after tab Hồ sơ
+00:07 +6: All tests passed!

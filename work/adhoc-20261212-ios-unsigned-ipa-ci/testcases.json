@@ -1,0 +1,444 @@
+{
+  "project": "DrugTime",
+  "functions": [
+    {
+      "code": "IOSIPA",
+      "name": "Build iOS IPA chưa ký trên CI",
+      "sheet": "Build iOS IPA (CI)",
+      "description": "Workflow GitHub Actions build bản Release iOS chưa ký (--no-codesign) đóng gói .ipa trên runner macos-15 phục vụ sideload bằng Free Apple ID, kèm chuẩn hóa iOS >= 15.5, Podfile CocoaPods và quyền thư viện ảnh Info.plist.",
+      "created_by": "phucnguyenngoc",
+      "created_date": "2026-12-12",
+      "reviewed_by": "",
+      "reviewed_date": "",
+      "priority": "Medium",
+      "remarks": "22/22 test case đạt (18 test case tự động/kiểm chứng cấu hình & bảo mật và 4 test case chạy tay TC-IOSIPA-19..22 do người kiểm thử phucnguyenngoc xác nhận Pass ngày 2026-12-12); 0 Fail, 0 Pending.",
+      "ep": [
+        {
+          "field": "DRUGTIME_API_BASE_URL (input / variable)",
+          "valid": [
+            "URL https:// hợp lệ (có/không khoảng trắng biên, port, path, dấu '/' dư cuối)",
+            "URL http:// hợp lệ (chấp nhận kèm cảnh báo ATS ::warning::)"
+          ],
+          "invalid": [
+            "Cả input và variable đều rỗng (blank) hoặc chỉ chứa khoảng trắng/tab",
+            "Thiếu scheme hoặc scheme không hỗ trợ (api.drugtime.vn, ftp://, HTTPS://)",
+            "Có scheme nhưng thiếu host (https://, https:///)",
+            "Chứa khoảng trắng ở giữa URL",
+            "Chứa ký tự xuống dòng \\n hoặc \\r"
+          ]
+        },
+        {
+          "field": "DRUGTIME_INVITE_LINK_HOST (input / variable)",
+          "valid": [
+            "Bỏ trống (blank) cả input lẫn variable (giữ mặc định AppConfig)",
+            "Hostname thuần hợp lệ không chứa scheme, path hay khoảng trắng"
+          ],
+          "invalid": [
+            "Chứa scheme (https://...) hoặc đường dẫn (.../path)",
+            "Chứa khoảng trắng hoặc ký tự xuống dòng \\n/\\r"
+          ]
+        },
+        {
+          "field": "IPHONEOS_DEPLOYMENT_TARGET (pbxproj / Podfile)",
+          "valid": [
+            "Đạt ngưỡng tối thiểu >= 15.5 (15.5 khớp ML Kit 0.17.1 & Firebase 5.x)"
+          ],
+          "invalid": [
+            "Nhỏ hơn 15.5 (ví dụ 13.0 cũ hoặc 15.4 dưới ngưỡng tối thiểu)"
+          ]
+        }
+      ],
+      "decision_tables": [
+        {
+          "title": "DT1 - Phân giải DRUGTIME_API_BASE_URL (Input vs Repository Variable)",
+          "conditions": [
+            {
+              "name": "INPUT_API_BASE_URL sau trim khác rỗng?",
+              "values": ["Yes", "No", "No", "Yes", "No"]
+            },
+            {
+              "name": "VAR_API_BASE_URL sau trim khác rỗng?",
+              "values": ["-", "Yes", "No", "-", "Yes"]
+            },
+            {
+              "name": "URL chọn ra hợp lệ (http(s)://host, 1 dòng, không khoảng trắng)?",
+              "values": ["Yes", "Yes", "-", "No", "No"]
+            }
+          ],
+          "actions": [
+            {
+              "name": "Ưu tiên INPUT_API_BASE_URL, exit 0, ghi GITHUB_OUTPUT",
+              "rules": [1]
+            },
+            {
+              "name": "Fallback VAR_API_BASE_URL, exit 0, ghi GITHUB_OUTPUT",
+              "rules": [2]
+            },
+            {
+              "name": "Fail sớm (exit != 0, ::error::), GITHUB_OUTPUT rỗng",
+              "rules": [3, 4, 5]
+            }
+          ]
+        },
+        {
+          "title": "DT2 - Phân giải DRUGTIME_INVITE_LINK_HOST & cờ --dart-define",
+          "conditions": [
+            {
+              "name": "INPUT_INVITE_LINK_HOST sau trim khác rỗng?",
+              "values": ["Yes", "No", "No", "Yes"]
+            },
+            {
+              "name": "VAR_INVITE_LINK_HOST sau trim khác rỗng?",
+              "values": ["-", "Yes", "No", "-"]
+            },
+            {
+              "name": "Hostname hợp lệ (không scheme, path, khoảng trắng, xuống dòng)?",
+              "values": ["Yes", "Yes", "-", "No"]
+            }
+          ],
+          "actions": [
+            {
+              "name": "Ghi invite_link_host & truyền --dart-define=DRUGTIME_INVITE_LINK_HOST",
+              "rules": [1, 2]
+            },
+            {
+              "name": "Ghi invite_link_host= rỗng & bỏ cờ để giữ defaultValue",
+              "rules": [3]
+            },
+            {
+              "name": "Fail sớm (exit != 0, ::error::), GITHUB_OUTPUT rỗng",
+              "rules": [4]
+            }
+          ]
+        }
+      ],
+      "cases": [
+        {
+          "id": "TC-IOSIPA-01",
+          "description": "Ưu tiên input api_base_url hơn Repository Variable, cắt khoảng trắng biên và dấu '/' dư cuối (kể cả URL có port/path)",
+          "precondition": "Submodule frontend ở nhánh feat/adhoc-20261212-ios-unsigned-ipa-ci có script .github/scripts/resolve-ios-build-config.sh; có file tạm GITHUB_OUTPUT rỗng.",
+          "steps": [
+            "Đặt INPUT_API_BASE_URL='  https://api.drugtime.vn/// \\t ' và VAR_API_BASE_URL='https://var.drugtime.vn', không đặt invite_link_host.",
+            "Chạy bash frontend/.github/scripts/resolve-ios-build-config.sh.",
+            "Lặp lại với INPUT_API_BASE_URL='https://api.drugtime.vn:8443/v1///' và kiểm tra exit code, stderr, nội dung GITHUB_OUTPUT."
+          ],
+          "data": "Ca 1: INPUT_API_BASE_URL='  https://api.drugtime.vn/// \\t ', VAR_API_BASE_URL='https://var.drugtime.vn'; Ca 2: INPUT_API_BASE_URL='https://api.drugtime.vn:8443/v1///'",
+          "expected": "Cả 2 ca trả exit code 0, stderr rỗng; GITHUB_OUTPUT ghi lần lượt 'api_base_url=https://api.drugtime.vn' và 'api_base_url=https://api.drugtime.vn:8443/v1', cùng 'invite_link_host=' (rỗng).",
+          "actual": "PASSED: ios_unsigned_ipa_ci_test.dart (T-U1) và QA probe P01/P02 đều trả rc=0, stderr rỗng, ghi đúng api_base_url đã cắt khoảng trắng và dấu '/' dư cuối cùng invite_link_host=. Log: evidence/test-task-unit.log, evidence/test-qa-probes.log.",
+          "status": "Pass",
+          "comments": "AC2 · EP (1,3) · DT1 (R1) · DT2 (R3) · T-U1 & P01,P02"
+        },
+        {
+          "id": "TC-IOSIPA-02",
+          "description": "Fallback sang Repository Variable DRUGTIME_API_BASE_URL và DRUGTIME_INVITE_LINK_HOST khi input bỏ trống",
+          "precondition": "Script .github/scripts/resolve-ios-build-config.sh sẵn sàng; file tạm GITHUB_OUTPUT rỗng.",
+          "steps": [
+            "Đặt INPUT_API_BASE_URL='   ', VAR_API_BASE_URL='https://prod.drugtime.vn/', VAR_INVITE_LINK_HOST='  drugtime.app  '.",
+            "Chạy bash frontend/.github/scripts/resolve-ios-build-config.sh.",
+            "Kiểm tra exit code và nội dung GITHUB_OUTPUT."
+          ],
+          "data": "INPUT_API_BASE_URL='   '; VAR_API_BASE_URL='https://prod.drugtime.vn/'; INPUT_INVITE_LINK_HOST=(blank); VAR_INVITE_LINK_HOST='  drugtime.app  '",
+          "expected": "Exit code 0; GITHUB_OUTPUT ghi 'api_base_url=https://prod.drugtime.vn' và 'invite_link_host=drugtime.app'.",
+          "actual": "PASSED: T-U2 và probe P04 trả rc=0, fallback chính xác sang VAR_API_BASE_URL và VAR_INVITE_LINK_HOST đã trim. Log: evidence/test-task-unit.log, evidence/test-qa-probes.log.",
+          "status": "Pass",
+          "comments": "AC2 · EP (1,4) · DT1 (R2) · DT2 (R2) · T-U2 & P04"
+        },
+        {
+          "id": "TC-IOSIPA-03",
+          "description": "Ưu tiên input invite_link_host hơn Variable và giữ rỗng khi cả hai đều bỏ trống để không ghi đè AppConfig mặc định",
+          "precondition": "Script .github/scripts/resolve-ios-build-config.sh và workflow mobile-ios-ipa.yml sẵn sàng.",
+          "steps": [
+            "Ca 1: đặt VAR_API_BASE_URL='https://prod.drugtime.vn', INPUT_INVITE_LINK_HOST=' custom.drugtime.vn ', VAR_INVITE_LINK_HOST='fallback.drugtime.vn' rồi chạy script.",
+            "Ca 2: đặt VAR_API_BASE_URL='https://prod.drugtime.vn', INPUT_INVITE_LINK_HOST='  ', VAR_INVITE_LINK_HOST='' rồi chạy script.",
+            "Kiểm tra bước Build trong mobile-ios-ipa.yml chỉ nối cờ --dart-define=DRUGTIME_INVITE_LINK_HOST khi [ -n \"${INVITE_LINK_HOST}\" ]."
+          ],
+          "data": "Ca 1: INPUT_INVITE_LINK_HOST=' custom.drugtime.vn ', VAR_INVITE_LINK_HOST='fallback.drugtime.vn'; Ca 2: cả hai rỗng/khoảng trắng",
+          "expected": "Ca 1 ghi 'invite_link_host=custom.drugtime.vn'; Ca 2 ghi 'invite_link_host=' (rỗng); workflow chỉ truyền --dart-define=DRUGTIME_INVITE_LINK_HOST khi khác rỗng.",
+          "actual": "PASSED: T-U2, T-U4 và probe P05/P06 trả rc=0, xuất đúng custom.drugtime.vn (Ca 1) và rỗng (Ca 2); workflow có điều kiện if [ -n \"${INVITE_LINK_HOST}\" ]. Log: evidence/test-task-unit.log, evidence/test-qa-probes.log.",
+          "status": "Pass",
+          "comments": "AC2 · EP (1,3,4) · DT2 (R1,R3) · T-U2,T-U4 & P05,P06"
+        },
+        {
+          "id": "TC-IOSIPA-04",
+          "description": "Chấp nhận URL http:// kèm cảnh báo ATS ::warning:: và giữ ATS mặc định trong Info.plist",
+          "precondition": "Script .github/scripts/resolve-ios-build-config.sh và frontend/mobile/ios/Runner/Info.plist sẵn sàng.",
+          "steps": [
+            "Đặt INPUT_API_BASE_URL='http://127.0.0.1:8000/' và chạy script.",
+            "Kiểm tra exit code, stdout và GITHUB_OUTPUT.",
+            "Parse Info.plist bằng plistlib để xác nhận không thêm NSAppTransportSecurity tắt ATS."
+          ],
+          "data": "INPUT_API_BASE_URL='http://127.0.0.1:8000/'",
+          "expected": "Exit code 0; stdout có '::warning::DRUGTIME_API_BASE_URL uses plain http://...'; GITHUB_OUTPUT ghi 'api_base_url=http://127.0.0.1:8000'; Info.plist không chứa NSAppTransportSecurity.",
+          "actual": "PASSED: T-U2b và probe P07 trả rc=0, stdout có ::warning:: ATS, GITHUB_OUTPUT ghi api_base_url=http://127.0.0.1:8000, và Info.plist không chứa NSAppTransportSecurity. Log: evidence/test-task-unit.log, evidence/test-qa-probes.log.",
+          "status": "Pass",
+          "comments": "AC2, AC3 · EP (2) · DT1 (R1) · T-U2b & P07"
+        },
+        {
+          "id": "TC-IOSIPA-05",
+          "description": "Fail sớm với thông báo lỗi rõ ràng khi cả input và Repository Variable DRUGTIME_API_BASE_URL đều rỗng hoặc toàn khoảng trắng",
+          "precondition": "Script .github/scripts/resolve-ios-build-config.sh sẵn sàng; file tạm GITHUB_OUTPUT rỗng.",
+          "steps": [
+            "Chạy script lần lượt với: (a) không đặt biến nào, (b) cả hai là chuỗi rỗng '', (c) cả hai chỉ gồm khoảng trắng/tab.",
+            "Kiểm tra exit code, stderr và xác nhận GITHUB_OUTPUT vẫn rỗng."
+          ],
+          "data": "(a) unset; (b) INPUT_API_BASE_URL='', VAR_API_BASE_URL=''; (c) INPUT_API_BASE_URL='  \\t  ', VAR_API_BASE_URL='   '",
+          "expected": "Cả 3 ca trả exit code 1; stderr chứa '::error::Missing DRUGTIME_API_BASE_URL'; GITHUB_OUTPUT rỗng.",
+          "actual": "PASSED: T-U3 và probe P09/P10/P11 đều trả rc=1, stderr chứa '::error::Missing DRUGTIME_API_BASE_URL', GITHUB_OUTPUT rỗng. Log: evidence/test-task-unit.log, evidence/test-qa-probes.log.",
+          "status": "Pass",
+          "comments": "AC2 · EP (6) · DT1 (R3) · T-U3 & P09,P10,P11"
+        },
+        {
+          "id": "TC-IOSIPA-06",
+          "description": "Từ chối DRUGTIME_API_BASE_URL thiếu scheme hoặc dùng scheme không hỗ trợ ở cả input lẫn fallback variable",
+          "precondition": "Script .github/scripts/resolve-ios-build-config.sh sẵn sàng; file tạm GITHUB_OUTPUT rỗng.",
+          "steps": [
+            "Chạy script với các giá trị input: 'api.drugtime.vn', 'ftp://api.drugtime.vn', 'HTTPS://api.drugtime.vn'.",
+            "Chạy thêm trường hợp fallback: INPUT_API_BASE_URL='', VAR_API_BASE_URL='not-a-url'.",
+            "Kiểm tra exit code, stderr và GITHUB_OUTPUT."
+          ],
+          "data": "INPUT_API_BASE_URL lần lượt 'api.drugtime.vn', 'ftp://api.drugtime.vn', 'HTTPS://api.drugtime.vn'; và fallback VAR_API_BASE_URL='not-a-url'",
+          "expected": "Tất cả trả exit code 1; stderr chứa '::error::Invalid DRUGTIME_API_BASE_URL: must start with http:// or https:// and include a valid host.'; GITHUB_OUTPUT rỗng.",
+          "actual": "PASSED: T-U3 và probe P12/P13/P14/P17 đều trả rc=1 với ::error::Invalid DRUGTIME_API_BASE_URL và GITHUB_OUTPUT rỗng. Log: evidence/test-task-unit.log, evidence/test-qa-probes.log.",
+          "status": "Pass",
+          "comments": "AC2 · EP (7) · DT1 (R4,R5) · T-U3 & P12,P13,P14,P17"
+        },
+        {
+          "id": "TC-IOSIPA-BVA-07",
+          "description": "Kiểm tra biên độ dài host của DRUGTIME_API_BASE_URL: từ chối host rỗng (0 ký tự) và chấp nhận host ngắn nhất hợp lệ (1 ký tự)",
+          "precondition": "Script .github/scripts/resolve-ios-build-config.sh sẵn sàng; file tạm GITHUB_OUTPUT rỗng.",
+          "steps": [
+            "Chạy script với biên dưới không hợp lệ (min-1, host rỗng): INPUT_API_BASE_URL='https://' và 'https:///'.",
+            "Chạy script với biên tối thiểu hợp lệ (min, host 1 ký tự): INPUT_API_BASE_URL='https://a'.",
+            "Kiểm tra exit code, stderr và GITHUB_OUTPUT."
+          ],
+          "data": "min-1: 'https://', 'https:///'; min: 'https://a'",
+          "expected": "'https://' và 'https:///' trả exit code 1 với ::error::Invalid DRUGTIME_API_BASE_URL và GITHUB_OUTPUT rỗng; 'https://a' trả exit code 0 và ghi 'api_base_url=https://a'.",
+          "actual": "PASSED: T-U3 và probe P15/P16 từ chối 'https://' và 'https:///' (rc=1, GITHUB_OUTPUT rỗng); probe P03 chấp nhận 'https://a' (rc=0, api_base_url=https://a). Log: evidence/test-task-unit.log, evidence/test-qa-probes.log.",
+          "status": "Pass",
+          "comments": "AC2 · EP (1,8) · BVA (min-1, min) · DT1 (R1,R4) · T-U3 & P03,P15,P16"
+        },
+        {
+          "id": "TC-IOSIPA-08",
+          "description": "Từ chối DRUGTIME_API_BASE_URL chứa khoảng trắng ở giữa URL",
+          "precondition": "Script .github/scripts/resolve-ios-build-config.sh sẵn sàng; file tạm GITHUB_OUTPUT rỗng.",
+          "steps": [
+            "Đặt INPUT_API_BASE_URL='https://api.drugtime.vn/a b' và chạy script.",
+            "Kiểm tra exit code, stderr và GITHUB_OUTPUT."
+          ],
+          "data": "INPUT_API_BASE_URL='https://api.drugtime.vn/a b'",
+          "expected": "Exit code 1; stderr chứa '::error::Invalid DRUGTIME_API_BASE_URL: URL must not contain whitespace.'; GITHUB_OUTPUT rỗng.",
+          "actual": "PASSED: T-U3 và probe P18 trả rc=1, stderr chứa 'must not contain whitespace', GITHUB_OUTPUT rỗng. Log: evidence/test-task-unit.log, evidence/test-qa-probes.log.",
+          "status": "Pass",
+          "comments": "AC2 · EP (9) · DT1 (R4) · T-U3 & P18"
+        },
+        {
+          "id": "TC-IOSIPA-09",
+          "description": "Chặn tiêm biến $GITHUB_OUTPUT bằng ký tự xuống dòng \\n hoặc \\r trong api_base_url và invite_link_host",
+          "precondition": "Script .github/scripts/resolve-ios-build-config.sh sẵn sàng; file tạm GITHUB_OUTPUT rỗng.",
+          "steps": [
+            "Chạy script với INPUT_API_BASE_URL='https://api.drugtime.vn\\nevil=1'.",
+            "Chạy script với INPUT_API_BASE_URL='https://api.drugtime.vn' và VAR_API_BASE_URL='https://b.vn\\revil=1'.",
+            "Chạy script với INPUT_API_BASE_URL='https://api.drugtime.vn' và INPUT_INVITE_LINK_HOST='a.vn\\nevil=1'."
+          ],
+          "data": "Payload chứa \\n ở INPUT_API_BASE_URL, \\r ở VAR_API_BASE_URL, \\n ở INPUT_INVITE_LINK_HOST",
+          "expected": "Cả 3 ca trả exit code 1; stderr chứa '::error::... must be a single line without newline characters.'; GITHUB_OUTPUT rỗng (không ghi dòng 'evil=1').",
+          "actual": "PASSED: T-U3 và probe P19/P20/P21 đều trả rc=1 với thông báo 'without newline', GITHUB_OUTPUT rỗng. Log: evidence/test-task-unit.log, evidence/test-qa-probes.log.",
+          "status": "Pass",
+          "comments": "AC2, AC3 · EP (10,12) · DT1 (R4) · DT2 (R4) · Security · T-U3 & P19..P21"
+        },
+        {
+          "id": "TC-IOSIPA-10",
+          "description": "Từ chối DRUGTIME_INVITE_LINK_HOST chứa scheme, đường dẫn ('/') hoặc khoảng trắng",
+          "precondition": "Script .github/scripts/resolve-ios-build-config.sh sẵn sàng; INPUT_API_BASE_URL hợp lệ.",
+          "steps": [
+            "Giữ INPUT_API_BASE_URL='https://api.drugtime.vn', lần lượt đặt INPUT_INVITE_LINK_HOST là 'https://drugtime.app', 'drugtime.app/link' và 'drug time.app'.",
+            "Chạy script cho từng ca và kiểm tra exit code, stderr, GITHUB_OUTPUT."
+          ],
+          "data": "INPUT_INVITE_LINK_HOST lần lượt: 'https://drugtime.app', 'drugtime.app/link', 'drug time.app'",
+          "expected": "Cả 3 ca trả exit code 1; stderr chứa '::error::Invalid DRUGTIME_INVITE_LINK_HOST:...'; GITHUB_OUTPUT rỗng.",
+          "actual": "PASSED: T-U3 và probe P22/P23/P24 đều trả rc=1 với ::error::Invalid DRUGTIME_INVITE_LINK_HOST và GITHUB_OUTPUT rỗng. Log: evidence/test-task-unit.log, evidence/test-qa-probes.log.",
+          "status": "Pass",
+          "comments": "AC2 · EP (11,12) · DT2 (R4) · T-U3 & P22..P24"
+        },
+        {
+          "id": "TC-IOSIPA-11",
+          "description": "Chống thực thi lệnh shell trong biến đầu vào và hỗ trợ chạy cục bộ khi chưa đặt GITHUB_OUTPUT",
+          "precondition": "Script .github/scripts/resolve-ios-build-config.sh sẵn sàng trong thư mục tạm cô lập.",
+          "steps": [
+            "Đặt INPUT_API_BASE_URL='https://api.drugtime.vn/$(touch <tmp>/pwned)' và 'https://api.drugtime.vn/$(id)', chạy script và kiểm tra file <tmp>/pwned không được tạo và $(id) không bị thực thi.",
+            "Chạy script với INPUT_API_BASE_URL='https://api.drugtime.vn' nhưng không đặt biến GITHUB_OUTPUT."
+          ],
+          "data": "Payload shell: 'https://api.drugtime.vn/$(touch <tmp>/pwned)', 'https://api.drugtime.vn/$(id)'; ca cục bộ không có GITHUB_OUTPUT",
+          "expected": "Không có lệnh shell nào được thực thi (file pwned không tồn tại; '$(id)' giữ nguyên chuỗi ký tự thô); ca không đặt GITHUB_OUTPUT trả exit code 0 và in 'Resolved DRUGTIME_API_BASE_URL'.",
+          "actual": "PASSED: probe P25 (rc=1 do khoảng trắng, không tạo file pwned), P26 (rc=0, xuất nguyên chuỗi '$(id)' không thực thi), P08 (rc=0 khi unset GITHUB_OUTPUT). Log: evidence/test-qa-probes.log.",
+          "status": "Pass",
+          "comments": "AC2, AC3 · Error Guessing · Security · P08,P25,P26"
+        },
+        {
+          "id": "TC-IOSIPA-12",
+          "description": "Xác thực cú pháp YAML, cú pháp bash mọi bước run:, line ending LF (0 byte CR) và thứ tự 8 bước của mobile-ios-ipa.yml",
+          "precondition": "Các file frontend/.github/workflows/mobile-ios-ipa.yml và frontend/.github/scripts/resolve-ios-build-config.sh có trên nhánh feat/adhoc-20261212-ios-unsigned-ipa-ci.",
+          "steps": [
+            "Kiểm tra không có byte 0x0D (\\r) trong tất cả file cấu hình/script/workflow đã thêm hoặc sửa.",
+            "Parse mobile-ios-ipa.yml bằng PyYAML (yaml.safe_load) và chạy bash -n lên resolve-ios-build-config.sh cùng toàn bộ 5 khối run: trong workflow.",
+            "Kiểm tra thứ tự: Resolve config -> Setup Flutter (3.47.9, stable) -> flutter precache --ios -> flutter pub get -> pod install --repo-update -> flutter build ios --release --no-codesign -> Package IPA -> Upload artifact."
+          ],
+          "data": "frontend/.github/workflows/mobile-ios-ipa.yml, frontend/.github/scripts/resolve-ios-build-config.sh, mobile/ios/{Podfile,Flutter/*.xcconfig,Runner.xcodeproj/project.pbxproj,Runner/Info.plist}",
+          "expected": "0 byte CR trên cả 7 file; yaml.safe_load thành công; bash -n trả exit 0 trên script và 5/5 khối run:; 8 bước đúng thứ tự với bước kiểm tra cấu hình đứng trước Setup Flutter và pod install.",
+          "actual": "PASSED: 7/7 file có cr_bytes=0, yaml.safe_load OK (8 bước đúng thứ tự), bash -n exit=0 cho resolve-ios-build-config.sh và 5/5 bước run:, T-U4 pass. Log: evidence/test-qa-probes.log, evidence/test-task-unit.log.",
+          "status": "Pass",
+          "comments": "AC2, AC3 · Error Guessing (CRLF) · T-U4 & test-qa-probes"
+        },
+        {
+          "id": "TC-IOSIPA-13",
+          "description": "Xác nhận workflow chỉ gắn trigger workflow_dispatch, truyền input qua env:, quyền tối thiểu và không chứa bí mật hay thông tin ký Apple",
+          "precondition": "Các thay đổi trong submodule frontend ở nhánh feat/adhoc-20261212-ios-unsigned-ipa-ci.",
+          "steps": [
+            "Kiểm tra khóa 'on' của mobile-ios-ipa.yml chỉ gồm đúng 'workflow_dispatch' (không có 'push' hay 'pull_request') và permissions là 'contents: read'.",
+            "Kiểm tra không có khối run: nào nội suy trực tiếp ${{ inputs.* }} hay ${{ vars.* }}.",
+            "Quét git -C frontend diff và các file mới tìm 7 từ khóa cấm: SUPABASE_, service_role, anon_key, .p12, mobileprovision, GoogleService-Info, DEVELOPMENT_TEAM."
+          ],
+          "data": "7 từ khóa cấm: SUPABASE_, service_role, anon_key, .p12, mobileprovision, GoogleService-Info, DEVELOPMENT_TEAM",
+          "expected": "Chỉ có trigger workflow_dispatch; permissions={'contents': 'read'}; mọi input/var đi qua env:; 0 từ khóa cấm trong toàn bộ diff và file mới (giữ vững Bất biến #1 và C-06/BS-03).",
+          "actual": "PASSED: triggers=['workflow_dispatch'], permissions={'contents': 'read'}, 0 nội suy trực tiếp trong run:, 0/7 từ khóa cấm được phát hiện trong diff và file mới; T-U4 pass. Log: evidence/test-qa-probes.log, evidence/test-task-unit.log.",
+          "status": "Pass",
+          "comments": "AC3, AC4 · Security (Bất biến #1, C-06, BS-03) · T-U4 & test-qa-probes"
+        },
+        {
+          "id": "TC-IOSIPA-14",
+          "description": "Xác nhận lệnh build dùng --release --no-codesign, tắt SwiftPM, đóng gói Payload/Runner.app bằng ditto + zip -qry và chặn .ipa rỗng",
+          "precondition": "File frontend/.github/workflows/mobile-ios-ipa.yml ở nhánh feat/adhoc-20261212-ios-unsigned-ipa-ci.",
+          "steps": [
+            "Kiểm tra job chạy trên runs-on: macos-15, timeout-minutes: 45, env có FLUTTER_SWIFT_PACKAGE_MANAGER: 'false'.",
+            "Kiểm tra bước Build chạy 'build ios --release --no-codesign'.",
+            "Kiểm tra bước Package kiểm tra thư mục Runner.app, dùng ditto và zip -qry trên Payload, kiểm tra [ ! -s \"${IPA_DIR}/${IPA_NAME}\" ], và bước Upload dùng actions/upload-artifact@v4 với retention-days: 14 và if-no-files-found: error."
+          ],
+          "data": "frontend/.github/workflows/mobile-ios-ipa.yml",
+          "expected": "Đầy đủ mọi cấu hình build unsigned, đóng gói bảo toàn symlink và cơ chế fail khi thiếu Runner.app hoặc .ipa 0 byte, phù hợp C-06/C-07/BS-03.",
+          "actual": "PASSED: T-U4 và kiểm tra YAML xác nhận đủ macos-15, timeout-minutes=45, FLUTTER_SWIFT_PACKAGE_MANAGER=false, --release --no-codesign, ditto + zip -qry, kiểm tra [ ! -s ... ], upload-artifact@v4 (14 ngày, if-no-files-found: error). Log: evidence/test-task-unit.log, evidence/test-qa-probes.log.",
+          "status": "Pass",
+          "comments": "AC1, AC4 · Decision (C-06, C-07, BS-03) · T-U4 & test-qa-probes"
+        },
+        {
+          "id": "TC-IOSIPA-BVA-15",
+          "description": "Kiểm tra biên IPHONEOS_DEPLOYMENT_TARGET = 15.5 ở cả 3 cấu hình Debug/Release/Profile của project.pbxproj và không còn 13.0",
+          "precondition": "File frontend/mobile/ios/Runner.xcodeproj/project.pbxproj ở nhánh feat/adhoc-20261212-ios-unsigned-ipa-ci.",
+          "steps": [
+            "Quét tất cả khai báo IPHONEOS_DEPLOYMENT_TARGET trong project.pbxproj.",
+            "Xác nhận không còn giá trị 13.0 (< 15.5), giữ nguyên PRODUCT_BUNDLE_IDENTIFIER = vn.drugtime.drugtimeMobile và không có DEVELOPMENT_TEAM."
+          ],
+          "data": "frontend/mobile/ios/Runner.xcodeproj/project.pbxproj (min-1: 13.0 bị loại; min: 15.5)",
+          "expected": "Đúng 3 cấu hình trả về ['15.5', '15.5', '15.5']; giữ nguyên bundle ID vn.drugtime.drugtimeMobile; không có DEVELOPMENT_TEAM.",
+          "actual": "PASSED: T-U5 và probe PBXPROJ xác nhận IPHONEOS_DEPLOYMENT_TARGET=['15.5', '15.5', '15.5'], giữ đúng bundle ID và không có DEVELOPMENT_TEAM. Log: evidence/test-task-unit.log, evidence/test-qa-probes.log.",
+          "status": "Pass",
+          "comments": "AC4 · EP (5,13) · BVA (min-1, min) · T-U5 & test-qa-probes"
+        },
+        {
+          "id": "TC-IOSIPA-16",
+          "description": "Kiểm tra Podfile (platform 15.5, loại armv7, nâng pod target < 15.5 có guard nil, PERMISSION_CAMERA=1) và xcconfig trỏ đúng Pods",
+          "precondition": "Các file frontend/mobile/ios/Podfile, Debug.xcconfig, Release.xcconfig ở nhánh feat/adhoc-20261212-ios-unsigned-ipa-ci.",
+          "steps": [
+            "Kiểm tra Podfile có platform :ios, '15.5', use_frameworks!, EXCLUDED_ARCHS[sdk=*] = 'armv7'.",
+            "Kiểm tra post_install có guard current_target.nil? || current_target.to_s.empty? và chỉ nâng khi Gem::Version.new('15.5') > Gem::Version.new(current_target) (nâng < 15.5 lên 15.5, giữ nguyên >= 15.5).",
+            "Kiểm tra target permission_handler_apple bật PERMISSION_CAMERA=1 giữ $(inherited), và Debug.xcconfig/Release.xcconfig đều có #include? Pods-Runner.<mode>.xcconfig trước #include \"Generated.xcconfig\"."
+          ],
+          "data": "frontend/mobile/ios/{Podfile, Flutter/Debug.xcconfig, Flutter/Release.xcconfig}",
+          "expected": "Đủ toàn bộ cấu hình CocoaPods cho google_mlkit_text_recognition 0.17.1, firebase_core 5.x và permission_handler_apple; hai file xcconfig đặt #include? Pods trước Generated.xcconfig.",
+          "actual": "PASSED: T-U5 và probe PODFILE xác nhận đủ platform :ios, '15.5', use_frameworks!, armv7, nil guard, PERMISSION_CAMERA=1 + $(inherited) và thứ tự #include? trong Debug/Release.xcconfig. Log: evidence/test-task-unit.log, evidence/test-qa-probes.log.",
+          "status": "Pass",
+          "comments": "AC1, AC4 · EP (5,13) · BVA (min, max) · T-U5 & test-qa-probes"
+        },
+        {
+          "id": "TC-IOSIPA-17",
+          "description": "Kiểm tra Info.plist XML hợp lệ, có NSPhotoLibraryUsageDescription tiếng Việt và bảo toàn quyền Camera/Face ID",
+          "precondition": "File frontend/mobile/ios/Runner/Info.plist ở nhánh feat/adhoc-20261212-ios-unsigned-ipa-ci.",
+          "steps": [
+            "Parse frontend/mobile/ios/Runner/Info.plist bằng Python plistlib.load và kiểm tra qua T-U5.",
+            "Xác nhận 3 khóa NSCameraUsageDescription, NSFaceIDUsageDescription, NSPhotoLibraryUsageDescription đều tồn tại và khác rỗng."
+          ],
+          "data": "frontend/mobile/ios/Runner/Info.plist",
+          "expected": "XML plist hợp lệ; NSPhotoLibraryUsageDescription có nội dung tiếng Việt rõ ràng về chọn ảnh đơn thuốc/vỏ thuốc; 2 quyền Camera và Face ID giữ nguyên.",
+          "actual": "PASSED: plistlib.load hợp lệ; cả 3 khóa đều khác rỗng (NSPhotoLibraryUsageDescription = 'DrugTime dùng thư viện ảnh để chọn ảnh đơn thuốc hoặc vỏ thuốc khi thêm thuốc mới.'); T-U5 pass. Log: evidence/test-qa-probes.log, evidence/test-task-unit.log.",
+          "status": "Pass",
+          "comments": "AC3, AC5 · T-U5 & test-qa-probes"
+        },
+        {
+          "id": "TC-IOSIPA-18",
+          "description": "Chạy phân tích tĩnh và hồi quy toàn bộ bộ test Mobile App sau thay đổi",
+          "precondition": "Submodule frontend ở nhánh feat/adhoc-20261212-ios-unsigned-ipa-ci; Flutter SDK đã cài.",
+          "steps": [
+            "Chạy `cd frontend/mobile && flutter analyze --no-fatal-infos`.",
+            "Chạy `cd frontend/mobile && flutter test --no-pub test/core/config/ios_unsigned_ipa_ci_test.dart test/core/config/app_config_test.dart --reporter expanded`.",
+            "Chạy `cd frontend/mobile && flutter test --no-pub --reporter failures-only`."
+          ],
+          "data": "Toàn bộ mã nguồn và test trong frontend/mobile",
+          "expected": "flutter analyze báo 'No issues found!' (exit 0); 11/11 test config/CI pass; toàn bộ bộ test Mobile pass không có fail (0 fail).",
+          "actual": "PASSED: flutter analyze -> 'No issues found!' (13.2s); test task/config -> 11/11 pass (2s); toàn bộ flutter test -> 2343 pass / 0 fail / 2 skip (255.18s, 2 test skip có sẵn ngoài phạm vi task). Log: evidence/test-mobile-analyze.log, evidence/test-task-unit.log, evidence/test-integration.log.",
+          "status": "Pass",
+          "comments": "AC3 · Regression · test-mobile-analyze, test-task-unit, test-integration"
+        },
+        {
+          "id": "TC-IOSIPA-19",
+          "description": "Chạy workflow_dispatch trên GitHub Actions (macos-15) với DRUGTIME_API_BASE_URL hợp lệ và xác minh artifact .ipa",
+          "precondition": "Nhánh feat/adhoc-20261212-ios-unsigned-ipa-ci của DrugTime-frontend đã được push lên GitHub (hoặc merge vào main); có URL Backend HTTPS hợp lệ.",
+          "steps": [
+            "Mở tab Actions của repo DrugTime-frontend -> chọn workflow 'Mobile iOS Unsigned IPA' -> bấm 'Run workflow'.",
+            "Nhập api_base_url hợp lệ (hoặc để trống nếu đã cài Repository Variable DRUGTIME_API_BASE_URL) và để trống invite_link_host -> bấm Run.",
+            "Theo dõi toàn bộ 8 bước trên runner macos-15 đến khi hoàn tất.",
+            "Tải về artifact 'drugtime-ios-unsigned-ipa-<run_number>' và kiểm tra bên trong chứa file .ipa khác rỗng có cấu trúc Payload/Runner.app."
+          ],
+          "data": "api_base_url=<HTTPS URL backend Render của dự án>; invite_link_host=(blank)",
+          "expected": "Toàn bộ 8 bước (Resolve config, Setup Flutter 3.47.9, precache/pub get, pod install iOS 15.5, flutter build ios --release --no-codesign, Package IPA, Upload artifact) hoàn tất với exit code 0; tải được file DrugTime-ios-unsigned-<run>-<sha7>.ipa khác rỗng chứa Payload/Runner.app.",
+          "actual": "PASSED (manual — phucnguyenngoc xác nhận chạy tay đạt trên GitHub Actions macos-15 ngày 2026-12-12: build và tải artifact .ipa thành công). Log: evidence/testcase-TC-IOSIPA-19.log.",
+          "status": "Pass",
+          "comments": "AC1 · Decision (C-06, BS-03) · manual (T-M1a, xác nhận chạy tay bởi phucnguyenngoc)"
+        },
+        {
+          "id": "TC-IOSIPA-20",
+          "description": "Chạy workflow_dispatch trên GitHub Actions (macos-15) khi bỏ trống cả input lẫn Repository Variable DRUGTIME_API_BASE_URL",
+          "precondition": "Repository Variable DRUGTIME_API_BASE_URL chưa đặt (hoặc tạm trống) trên DrugTime-frontend; nhánh đã push lên GitHub.",
+          "steps": [
+            "Mở tab Actions -> chọn workflow 'Mobile iOS Unsigned IPA' -> bấm 'Run workflow'.",
+            "Để trống cả api_base_url lẫn invite_link_host -> bấm Run.",
+            "Quan sát trạng thái từng bước trong log job."
+          ],
+          "data": "api_base_url=(blank); Repository Variable DRUGTIME_API_BASE_URL=(blank)",
+          "expected": "Job dừng ngay tại bước 'Resolve and validate build config' với exit code 1 và thông báo 'Missing DRUGTIME_API_BASE_URL'; các bước Setup Flutter, pod install và Build unsigned iOS app không chạy (tiết kiệm phút macOS).",
+          "actual": "PASSED (manual — phucnguyenngoc xác nhận chạy tay đạt trên GitHub Actions macos-15 ngày 2026-12-12: job fail sớm tại bước kiểm tra cấu hình trước Setup Flutter và pod install). Log: evidence/testcase-TC-IOSIPA-20.log.",
+          "status": "Pass",
+          "comments": "AC2 · EP (6) · DT1 (R3) · manual (T-M1b, xác nhận chạy tay bởi phucnguyenngoc)"
+        },
+        {
+          "id": "TC-IOSIPA-21",
+          "description": "Ký tạm .ipa bằng Free Apple ID, cài đặt và khởi chạy DrugTime Mobile trên iPhone thật (iOS >= 15.5)",
+          "precondition": "Đã tải file DrugTime-ios-unsigned-*.ipa từ TC-IOSIPA-19; có iPhone thật chạy iOS >= 15.5 bật Developer Mode và công cụ sideload (Sideloadly / AltStore / SideStore) với Free Apple ID.",
+          "steps": [
+            "Dùng Sideloadly / AltStore / SideStore ký tạm file .ipa bằng Free Apple ID và cài lên iPhone.",
+            "Vào Settings -> General -> VPN & Device Management tin cậy chứng chỉ Apple ID.",
+            "Mở ứng dụng DrugTime và thực hiện đăng nhập hoặc gọi API tới Backend."
+          ],
+          "data": "File .ipa từ TC-IOSIPA-19; iPhone iOS >= 15.5; Free Apple ID",
+          "expected": "Ứng dụng cài đặt và khởi chạy thành công không crash dù không có GoogleService-Info.plist/APNs (C-06, C-07, BS-03); kết nối được tới DRUGTIME_API_BASE_URL và không hiện màn hình 'Thiếu cấu hình máy chủ'.",
+          "actual": "PASSED (manual — phucnguyenngoc xác nhận chạy tay đạt trên iPhone thật ngày 2026-12-12: ký tạm Free Apple ID, cài và khởi chạy kết nối Backend bình thường). Log: evidence/testcase-TC-IOSIPA-21.log.",
+          "status": "Pass",
+          "comments": "AC4, AC5 · Decision (C-06, C-07, BS-03) · manual (T-M2a, xác nhận chạy tay bởi phucnguyenngoc)"
+        },
+        {
+          "id": "TC-IOSIPA-22",
+          "description": "Kiểm tra mở thư viện ảnh (NSPhotoLibraryUsageDescription) và quyền camera (PERMISSION_CAMERA=1) trên iPhone thật",
+          "precondition": "Ứng dụng đã cài và đăng nhập thành công trên iPhone thật như TC-IOSIPA-21.",
+          "steps": [
+            "Vào luồng Thêm thuốc -> chọn ảnh đơn thuốc/vỏ thuốc từ thư viện ảnh.",
+            "Xác nhận hộp thoại xin quyền thư viện ảnh của iOS hiển thị mô tả tiếng Việt và chọn 1 ảnh.",
+            "Mở luồng quét mã QR hoặc chụp ảnh bằng camera và xác nhận hộp thoại xin quyền camera hiển thị bình thường."
+          ],
+          "data": "Ảnh bất kỳ trong thư viện ảnh trên iPhone thật",
+          "expected": "Ứng dụng không bị iOS tắt đột ngột (crash TCC); hộp thoại quyền thư viện ảnh hiển thị đúng mô tả NSPhotoLibraryUsageDescription và nhận ảnh đã chọn; quyền camera hiển thị hộp thoại xin quyền hợp lệ (không trả permanentlyDenied giả do thiếu PERMISSION_CAMERA=1).",
+          "actual": "PASSED (manual — phucnguyenngoc xác nhận chạy tay đạt trên iPhone thật ngày 2026-12-12: mở thư viện ảnh và xin quyền camera hoạt động bình thường không crash). Log: evidence/testcase-TC-IOSIPA-22.log.",
+          "status": "Pass",
+          "comments": "AC5 · manual (T-M2b, xác nhận chạy tay bởi phucnguyenngoc)"
+        }
+      ]
+    }
+  ]
+}

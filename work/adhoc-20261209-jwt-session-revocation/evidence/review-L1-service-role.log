@@ -1,0 +1,9 @@
+﻿SET
+docker : ERROR:  permission denied for table auth_sessions
+At line:1 char:482
++ ... ToString(); docker exec $c psql -U postgres -d postgres -c "SET ROLE  ...
++                 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: (ERROR:  permiss...e auth_sessions:String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+ 
+HINT:  Grant the required privileges to the current role with: GRANT SELECT ON public.auth_sessions TO service_role;

@@ -1,0 +1,376 @@
+{
+ "project": "DrugTime",
+ "functions": [
+  {
+   "code": "TTS",
+   "name": "Loa đọc cảnh báo tương tác (người lớn tuổi)",
+   "sheet": "Interaction read aloud",
+   "description": "Lời đọc ngắn, loa trong banner có motion, không dừng tay được; engine khởi động trước",
+   "created_by": "Ngọc Việt",
+   "created_date": "2026-12-11",
+   "reviewed_by": "",
+   "reviewed_date": "",
+   "priority": "High",
+   "remarks": "Test tự động pass; Pending: Android/iOS thật, xác nhận mức 3.",
+   "ep": [
+    {
+     "field": "Số tương tác",
+     "valid": [
+      "1-3",
+      "4+ (đọc 3, báo còn N)"
+     ],
+     "invalid": [
+      "0 (hộp thoại thiếu dữ liệu)"
+     ]
+    }
+   ],
+   "decision_tables": [],
+   "cases": [
+    {
+     "id": "TC-TTS-01",
+     "description": "Đọc cảnh báo khi có chống chỉ định",
+     "precondition": "Kết quả có 2 tương tác, mức 2 và 4",
+     "steps": [
+      "Mở hộp thoại cảnh báo",
+      "Gọi buildInteractionSpeech"
+     ],
+     "data": "2 tương tác: severity 2 và 4",
+     "expected": "Lời đọc bắt đầu 'Cảnh báo nguy hiểm!', nêu 2 tương tác và 'chống chỉ định'",
+     "comments": "AC1 · Decision Table (R1) · contraindication opens with strong alert",
+     "actual": "Test tự động pass: interaction_speech_text_test: contraindication opens with strong alert (evidence/implement-flutter-test-r2.log)",
+     "status": "Pass"
+    },
+    {
+     "id": "TC-TTS-02",
+     "description": "Đọc cảnh báo khi không có chống chỉ định",
+     "precondition": "Kết quả có 1 tương tác mức 3",
+     "steps": [
+      "Gọi buildInteractionSpeech"
+     ],
+     "data": "1 tương tác severity 3",
+     "expected": "Lời đọc bắt đầu 'Chú ý!', không chứa 'chống chỉ định'",
+     "comments": "AC1 · Decision Table (R2) · below severity 4 opens with attention",
+     "actual": "Test tự động pass: interaction_speech_text_test: below severity 4 (evidence/implement-flutter-test-r2.log)",
+     "status": "Pass"
+    },
+    {
+     "id": "TC-TTS-03",
+     "description": "Chỉ đọc 3 tương tác nặng nhất",
+     "precondition": "Kết quả có 5 tương tác mức 4,2,2,1,1",
+     "steps": [
+      "Gọi buildInteractionSpeech"
+     ],
+     "data": "5 tương tác",
+     "expected": "Đọc A1, B1, B2 theo thứ tự nặng trước; có 'Còn 2 tương tác khác, xem trên màn hình.'; không đọc C1",
+     "comments": "AC1 · BVA (max+1) · reads at most 3 heaviest",
+     "actual": "Test tự động pass: interaction_speech_text_test: reads at most 3 heaviest findings (evidence/implement-flutter-test-r2.log)",
+     "status": "Pass"
+    },
+    {
+     "id": "TC-TTS-04",
+     "description": "Không thêm câu 'Còn' khi có 3 tương tác trở xuống",
+     "precondition": "Kết quả có 1 tương tác",
+     "steps": [
+      "Gọi buildInteractionSpeech"
+     ],
+     "data": "1 tương tác",
+     "expected": "Không có 'Còn' trong lời đọc",
+     "comments": "AC1 · BVA (max) · no more sentence",
+     "actual": "Test tự động pass: interaction_speech_text_test: no 'more' sentence (evidence/implement-flutter-test-r2.log)",
+     "status": "Pass"
+    },
+    {
+     "id": "TC-TTS-05",
+     "description": "Lời đọc không chứa văn bản dài",
+     "precondition": "Tương tác có warningMessage 'Phối hợp nguy hiểm', description, source",
+     "steps": [
+      "Gọi buildInteractionSpeech"
+     ],
+     "data": "warningMessage='Phối hợp nguy hiểm'",
+     "expected": "Lời đọc chỉ có tên thuốc và mức độ; không có warningMessage, description, source; kết thúc bằng câu khuyến nghị cố định, không có 'Lưu ý'",
+     "comments": "AC1 · EP · reads names and severity title; ends with fixed advice",
+     "actual": "Test tự động pass: interaction_speech_text_test: reads names / ends with fixed short advice (evidence/implement-flutter-test-r2.log)",
+     "status": "Pass"
+    },
+    {
+     "id": "TC-TTS-06",
+     "description": "Lời đọc dưới 400 ký tự với 5 tương tác",
+     "precondition": "5 tương tác",
+     "steps": [
+      "Gọi buildInteractionSpeech"
+     ],
+     "data": "5 tương tác",
+     "expected": "Độ dài < 400 ký tự",
+     "comments": "AC1 · BVA",
+     "actual": "Test tự động pass: interaction_speech_text_test: stays short (evidence/implement-flutter-test-r2.log)",
+     "status": "Pass"
+    },
+    {
+     "id": "TC-TTS-07",
+     "description": "Đọc hộp thoại thiếu dữ liệu không nói 'không có tương tác'",
+     "precondition": "Kết quả insufficientData, 2 thuốc",
+     "steps": [
+      "Gọi buildInsufficientDataSpeech"
+     ],
+     "data": "Thuốc Nam; Cao Ích Mẫu",
+     "expected": "Bắt đầu 'Chú ý! Chưa đủ dữ liệu', có 'không có nghĩa là an toàn', không có 'không có tương tác', không có 'Lưu ý'",
+     "comments": "AC2 · QD-37 · short, names only, never claims no interaction",
+     "actual": "Test tự động pass: interaction_speech_text_test: buildInsufficientDataSpeech short (evidence/implement-flutter-test-r2.log)",
+     "status": "Pass"
+    },
+    {
+     "id": "TC-TTS-08",
+     "description": "Chỉ đọc 3 tên thuốc thiếu dữ liệu",
+     "precondition": "5 thuốc thiếu dữ liệu T1..T5",
+     "steps": [
+      "Gọi buildInsufficientDataSpeech"
+     ],
+     "data": "5 thuốc",
+     "expected": "Có 'T1, T2, T3 và 2 thuốc khác'; không có T4",
+     "comments": "AC2 · BVA (max+1)",
+     "actual": "Test tự động pass: interaction_speech_text_test: caps names at 3 (evidence/implement-flutter-test-r2.log)",
+     "status": "Pass"
+    },
+    {
+     "id": "TC-TTS-09",
+     "description": "Bấm loa lần hai khi đang đọc không dừng",
+     "precondition": "Hộp thoại cảnh báo tương tác đang mở, máy có giọng vi-VN",
+     "steps": [
+      "Bấm icon loa",
+      "Bấm icon loa lần nữa khi đang đọc"
+     ],
+     "data": "(blank)",
+     "expected": "Chỉ một lần speak; stop() không được gọi",
+     "comments": "AC3 · Error guessing (bấm liên tục) · tap speaks; tapping again does not stop",
+     "actual": "Test tự động pass: read_aloud_button_test: tap speaks; tapping again does not stop (evidence/implement-flutter-test-r2.log)",
+     "status": "Pass"
+    },
+    {
+     "id": "TC-TTS-10",
+     "description": "Đóng hộp thoại khi đang đọc thì dừng",
+     "precondition": "Hộp thoại cảnh báo tương tác đang mở, máy có giọng vi-VN",
+     "steps": [
+      "Bấm icon loa",
+      "Đóng hộp thoại"
+     ],
+     "data": "(blank)",
+     "expected": "stop() được gọi một lần",
+     "comments": "AC3 · State transition · stops on dispose while speaking",
+     "actual": "Test tự động pass: read_aloud_button_test: stops on dispose (evidence/implement-flutter-test-r2.log)",
+     "status": "Pass"
+    },
+    {
+     "id": "TC-TTS-11",
+     "description": "App xuống nền khi đang đọc thì dừng",
+     "precondition": "Hộp thoại cảnh báo tương tác đang mở, máy có giọng vi-VN",
+     "steps": [
+      "Bấm icon loa",
+      "Đưa app xuống nền"
+     ],
+     "data": "(blank)",
+     "expected": "stop() được gọi một lần; icon về nghỉ",
+     "comments": "AC3 · State transition · stops when app is paused",
+     "actual": "Test tự động pass: read_aloud_button_test: stops when app is paused (evidence/implement-flutter-test-r2.log)",
+     "status": "Pass"
+    },
+    {
+     "id": "TC-TTS-12",
+     "description": "Nghe lại sau khi đọc xong",
+     "precondition": "Hộp thoại cảnh báo tương tác đang mở, máy có giọng vi-VN",
+     "steps": [
+      "Bấm loa",
+      "Chờ đọc xong",
+      "Bấm loa lần nữa"
+     ],
+     "data": "(blank)",
+     "expected": "Đọc lần hai; stop() chưa từng được gọi",
+     "comments": "AC3 · State transition · can listen again",
+     "actual": "Test tự động pass: read_aloud_button_test: can listen again (evidence/implement-flutter-test-r2.log)",
+     "status": "Pass"
+    },
+    {
+     "id": "TC-TTS-13",
+     "description": "Icon loa nằm trong banner, vùng bấm tối thiểu 48dp",
+     "precondition": "Banner hiển thị",
+     "steps": [
+      "Quan sát banner"
+     ],
+     "data": "(blank)",
+     "expected": "Có tiêu đề banner và tooltip 'Nghe cảnh báo'; kích thước icon >= 48x48",
+     "comments": "AC4 · EP",
+     "actual": "Test tự động pass: read_aloud_button_test: speaker icon sits in banner (evidence/implement-flutter-test-r2.log)",
+     "status": "Pass"
+    },
+    {
+     "id": "TC-TTS-14",
+     "description": "Icon zoom khi đang đọc, về 1.0 khi xong",
+     "precondition": "Hộp thoại cảnh báo tương tác đang mở, máy có giọng vi-VN",
+     "steps": [
+      "Bấm loa",
+      "Chờ 350 ms",
+      "Đọc xong"
+     ],
+     "data": "(blank)",
+     "expected": "Scale trong (1.0, 1.2] khi đọc; 1.0 khi xong",
+     "comments": "AC4 · State transition · icon pulses while speaking",
+     "actual": "Test tự động pass: read_aloud_button_test: icon pulses while speaking (evidence/implement-flutter-test-r2.log)",
+     "status": "Pass"
+    },
+    {
+     "id": "TC-TTS-15",
+     "description": "Không có animation khi hệ thống tắt animation",
+     "precondition": "disableAnimations=true",
+     "steps": [
+      "Bấm loa",
+      "Chờ 350 ms"
+     ],
+     "data": "disableAnimations=true",
+     "expected": "Scale giữ 1.0; vẫn đọc",
+     "comments": "AC4 · EP (invalid) · no pulse when system animations are disabled",
+     "actual": "Test tự động pass: read_aloud_button_test: no pulse when system animations are disabled (evidence/implement-flutter-test-r2.log)",
+     "status": "Pass"
+    },
+    {
+     "id": "TC-TTS-16",
+     "description": "Banner khởi động engine một lần khi hiện",
+     "precondition": "Chưa bấm gì",
+     "steps": [
+      "Mở banner"
+     ],
+     "data": "(blank)",
+     "expected": "warmUp được gọi 1 lần; speak chưa được gọi",
+     "comments": "AC5 · EP · warms the engine once",
+     "actual": "Test tự động pass: read_aloud_button_test: warms the engine once when shown (evidence/implement-flutter-test-r2.log)",
+     "status": "Pass"
+    },
+    {
+     "id": "TC-TTS-17",
+     "description": "warmUp rồi speak không cấu hình lại",
+     "precondition": "FlutterTts giả",
+     "steps": [
+      "warmUp",
+      "speak"
+     ],
+     "data": "(blank)",
+     "expected": "isLanguageAvailable gọi đúng 1 lần; có speak",
+     "comments": "AC5 · EP · warmUp configures once",
+     "actual": "Test tự động pass: speech_reader_test: warmUp configures once (evidence/implement-flutter-test-r2.log)",
+     "status": "Pass"
+    },
+    {
+     "id": "TC-TTS-18",
+     "description": "Máy thiếu giọng vi-VN: warmUp im lặng, speak báo lỗi",
+     "precondition": "hasVietnamese=false",
+     "steps": [
+      "warmUp",
+      "speak"
+     ],
+     "data": "(blank)",
+     "expected": "warmUp không ném lỗi; speak ném SpeechException; UI hiện thông báo cài giọng",
+     "comments": "AC5 · Error guessing · warmUp swallows missing voice; shows message when voice is missing",
+     "actual": "Test tự động pass: speech_reader_test + read_aloud_button_test: voice missing (evidence/implement-flutter-test-r2.log)",
+     "status": "Pass"
+    },
+    {
+     "id": "TC-TTS-19",
+     "description": "Lỗi engine hiển thị và xóa ở lần bấm sau",
+     "precondition": "Engine lỗi",
+     "steps": [
+      "Bấm loa (lỗi)",
+      "Sửa engine",
+      "Bấm loa lại"
+     ],
+     "data": "(blank)",
+     "expected": "Hiện 'Không đọc được lúc này. Vui lòng thử lại.'; lần sau thông báo biến mất",
+     "comments": "AC3 · Error guessing · shows retry message; error message clears",
+     "actual": "Test tự động pass: read_aloud_button_test: engine error / error message clears (evidence/implement-flutter-test-r2.log)",
+     "status": "Pass"
+    },
+    {
+     "id": "TC-TTS-20",
+     "description": "Engine không báo xong thì tự về nghỉ sau 90 giây",
+     "precondition": "speak không hoàn tất",
+     "steps": [
+      "Bấm loa",
+      "Chờ 91 giây"
+     ],
+     "data": "Engine treo",
+     "expected": "stop() được gọi một lần; icon về 1.0; bấm lại được",
+     "comments": "AC3 · Error guessing · returns to idle when engine never finishes (review M1)",
+     "actual": "Test tự động pass: read_aloud_button_test: returns to idle when engine never finishes (evidence/implement-flutter-test-r2.log)",
+     "status": "Pass"
+    },
+    {
+     "id": "TC-TTS-21",
+     "description": "Hộp thoại 320dp có icon loa trong banner, không overflow",
+     "precondition": "Màn 320x568, tương tác mức 4",
+     "steps": [
+      "Mở InteractionWarningDialog"
+     ],
+     "data": "320x568",
+     "expected": "Không có exception; icon loa nằm trong banner; không còn nút 'Nghe cảnh báo' trong danh sách",
+     "comments": "AC4 · EP · warning dialog keeps speaker in banner at 320dp",
+     "actual": "Test tự động pass: read_aloud_button_test: warning dialog keeps speaker in banner at 320dp (evidence/implement-flutter-test-r2.log)",
+     "status": "Pass"
+    },
+    {
+     "id": "TC-TTS-22",
+     "description": "Toàn bộ test và analyze của app không lỗi mới",
+     "precondition": "Nhánh feat/adhoc-20261211-elderly-tts-banner",
+     "steps": [
+      "flutter test",
+      "flutter analyze"
+     ],
+     "data": "(blank)",
+     "expected": "All tests passed; analyze không lỗi mới",
+     "comments": "AC6 · manual",
+     "actual": "flutter test toàn app +2299 ~2 All tests passed, 0 [E] (evidence/implement-flutter-test-full-r2.log); flutter analyze thư mục đã sửa: No issues (evidence/implement-analyze-r2.log chạy trước khi sửa const; file test sau đó đã analyze sạch)",
+     "status": "Pass"
+    },
+    {
+     "id": "TC-TTS-23",
+     "description": "Nghe đọc mượt, không khựng ở lần bấm đầu trên Android",
+     "precondition": "Máy Android thật, giọng vi-VN, mở hộp thoại cảnh báo",
+     "steps": [
+      "Mở hộp thoại",
+      "Bấm icon loa ngay",
+      "Nghe hết"
+     ],
+     "data": "Cảnh báo có chống chỉ định",
+     "expected": "Nói ngay, ít ngắt nghỉ, nghe hết dưới ~30 giây",
+     "comments": "AC3 · manual (cần thiết bị)",
+     "actual": "",
+     "status": "Pending"
+    },
+    {
+     "id": "TC-TTS-24",
+     "description": "Đọc, đóng hộp thoại và xuống nền trên iOS",
+     "precondition": "iPhone thật, giọng vi-VN, gạt im lặng bật",
+     "steps": [
+      "Mở hộp thoại",
+      "Bấm loa",
+      "Đóng hộp thoại"
+     ],
+     "data": "(blank)",
+     "expected": "Vẫn đọc khi gạt im lặng; dừng khi đóng; không kẹt trạng thái",
+     "comments": "AC3 · manual (cần thiết bị)",
+     "actual": "",
+     "status": "Pending"
+    },
+    {
+     "id": "TC-TTS-25",
+     "description": "Mức 3 chỉ mở bằng 'Chú ý!' có đủ mạnh với người lớn tuổi",
+     "precondition": "Tương tác mức 3",
+     "steps": [
+      "Nghe lời đọc"
+     ],
+     "data": "severity 3",
+     "expected": "Người dùng xác nhận mức nhấn mạnh chấp nhận được",
+     "comments": "AC1 · manual (review M2)",
+     "actual": "",
+     "status": "Pending"
+    }
+   ]
+  }
+ ]
+}

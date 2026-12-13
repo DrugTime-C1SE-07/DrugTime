@@ -1,0 +1,49 @@
+== enum values
+   unnest   |       ?column?        
+------------+-----------------------
+ dang_chay  | 
+ thanh_cong | 
+ that_bai   | 
+ cho_duyet  | 
+ bi_tu_choi | 
+            | active
+            | rut_so_dang_ky
+            | khong_con_trong_nguon
+            | admin_go
+(9 rows)
+
+== check rejects deleted_at with active (expect ERROR)
+BEGIN
+ERROR:  new row for relation "medications" violates check constraint "medications_catalog_status_matches_deleted_at"
+DETAIL:  Failing row contains (60, x, null, null, null, null, null, null, null, null, 2026-12-10 07:39:14.48613+00, active, null).
+ROLLBACK
+== check accepts admin_go removed
+BEGIN
+ catalog_status 
+----------------
+ admin_go
+(1 row)
+
+INSERT 0 1
+ROLLBACK
+== trigger: removal type without scheduled_at ok, without name rejected
+BEGIN
+no rows returned for \gset
+ERROR:  syntax error at or near ":"
+LINE 1: ..._user_id, type, content, medication_name) values (:'uid', :'...
+                                                             ^
+ROLLBACK
+BEGIN
+ERROR:  syntax error at or near ":"
+LINE 1: ...id, about_patient_user_id, type, content) values (:'uid', :'...
+                                                             ^
+ROLLBACK
+== api_role column grants on catalog_sync_runs
+ privilege_type | column_name 
+----------------+-------------
+ UPDATE         | review_note
+ UPDATE         | reviewed_at
+ UPDATE         | reviewed_by
+ UPDATE         | status
+(4 rows)
+

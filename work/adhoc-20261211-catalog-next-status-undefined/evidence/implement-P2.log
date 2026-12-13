@@ -1,0 +1,10 @@
+...                                                                      [100%]
+3 passed in 1.32s
+All checks passed!
+warning: in the working copy of 'src/drugtime/modules/catalog/repository.py', LF will be replaced by CRLF the next time Git touches it
+ .../adherence/application/scan_missed_doses.py     |  8 ++-
+ src/drugtime/modules/adherence/domain/alert.py     |  2 +
+ src/drugtime/modules/catalog/repository.py         | 25 ++++++++-
+ src/drugtime/notification_gateway/fcm.py           | 34 +++++++++++-
+ tests/unit/test_alert_dispatch.py                  | 64 ++++++++++++++++++++++
+ 5 files changed, 130 insertions(+), 3 deletions(-)

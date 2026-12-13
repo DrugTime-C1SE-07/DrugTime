@@ -1,0 +1,428 @@
+{
+  "project": "DrugTime",
+  "functions": [
+    {
+      "code": "ADHEARLY",
+      "name": "Xác nhận liều sớm trong lịch sử tuân thủ",
+      "sheet": "Xác nhận liều sớm",
+      "description": "Sửa lỗi BUG-3.25-01: GET /adherence trả ngay liều xác nhận sớm hợp lệ trong cửa sổ 30 phút (QD-01, QD-02, QD-03), vẫn loại liều tương lai chưa xác nhận/bo_lo tương lai, bảo toàn PEP/audit và tương thích mobile mapper + màn hình tháng.",
+      "created_by": "phucnguyenngoc",
+      "created_date": "2026-12-12",
+      "reviewed_by": "",
+      "reviewed_date": "",
+      "priority": "Medium",
+      "remarks": "21/21 test case đạt (19 test case tự động trên Supabase local + Flutter unit/widget cho AC7 và 2 test case E2E chạy tay trên app thật TC-ADHEARLY-20, TC-ADHEARLY-21 do người kiểm thử xác nhận Pass); 0 Fail, 0 Pending.",
+      "ep": [
+        {
+          "field": "taken_at - scheduled_at",
+          "valid": [
+            "Xác nhận sớm trong cửa sổ [-30 phút, 0)",
+            "Đúng giờ hoặc trễ trong cửa sổ [0, +120 phút]"
+          ],
+          "invalid": [
+            "Sớm hơn 30 phút (< -30 phút)"
+          ]
+        },
+        {
+          "field": "status khi scheduled_at > as_of",
+          "valid": [
+            "da_uong (status_source=recorded, taken_at != null)"
+          ],
+          "invalid": [
+            "Chưa xác nhận (cho_xac_nhan, taken_at=null)",
+            "Bỏ lỡ tương lai bất thường (bo_lo, taken_at=null)",
+            "Chưa xác minh tương lai (chua_xac_minh, taken_at=null)"
+          ]
+        },
+        {
+          "field": "group_by",
+          "valid": [
+            "date",
+            "medication"
+          ],
+          "invalid": [
+            "Giá trị ngoài danh mục (ví dụ: week)"
+          ]
+        },
+        {
+          "field": "to (Asia/Ho_Chi_Minh)",
+          "valid": [
+            "from <= to <= today và khoảng <= 90 ngày"
+          ],
+          "invalid": [
+            "to > today (ngày tương lai)"
+          ]
+        }
+      ],
+      "decision_tables": [
+        {
+          "title": "DT1 - Lọc liều có scheduled_at > as_of trong GET /adherence",
+          "conditions": [
+            {
+              "name": "scheduled_at thuộc khoảng from..to (Asia/Ho_Chi_Minh)?",
+              "values": ["No", "Yes", "Yes", "Yes"]
+            },
+            {
+              "name": "Có bản ghi trong dose_logs?",
+              "values": ["-", "No", "Yes", "Yes"]
+            },
+            {
+              "name": "status thuộc da_uong/uong_tre và taken_at != null?",
+              "values": ["-", "-", "No", "Yes"]
+            }
+          ],
+          "actions": [
+            {
+              "name": "Loại khỏi groups và summary",
+              "rules": [1, 2, 3]
+            },
+            {
+              "name": "Trả ngay trong groups và tính vào counted",
+              "rules": [4]
+            }
+          ]
+        },
+        {
+          "title": "DT2 - Phân quyền PEP khi đọc liều xác nhận sớm",
+          "conditions": [
+            {
+              "name": "Người gọi là chính bệnh nhân có health_data?",
+              "values": ["Yes", "No", "No", "No", "No"]
+            },
+            {
+              "name": "Có caregiver_links active và sharing_enabled=true?",
+              "values": ["-", "No", "Yes", "No (tắt/hủy)", "Yes"]
+            },
+            {
+              "name": "Bệnh nhân còn đủ consent health_data & family_sharing?",
+              "values": ["-", "-", "No (thiếu/rút)", "Yes", "Yes"]
+            }
+          ],
+          "actions": [
+            {
+              "name": "200 OK + trả liều xác nhận sớm + access_logs allowed",
+              "rules": [1, 5]
+            },
+            {
+              "name": "403 khong_co_quyen + no-store + access_logs denied",
+              "rules": [2, 3, 4]
+            }
+          ]
+        }
+      ],
+      "cases": [
+        {
+          "id": "TC-ADHEARLY-01",
+          "description": "Xem lịch sử theo ngày (group_by=date) ngay khi bệnh nhân xác nhận sớm 30 phút",
+          "precondition": "DB Supabase local sạch; bệnh nhân P có lịch uống lúc 08:00 ngày 2026-10-19 (effective 07:30); người thân F có caregiver_links active, sharing_enabled=true và P có đủ consent health_data, family_sharing; đồng hồ cố định 2026-10-19T07:30:00+07:00.",
+          "steps": [
+            "Gọi POST /doses/batch bằng token của P để xác nhận liều 08:00 với taken_at = 2026-10-19T07:30:00+07:00.",
+            "Tại as_of = 07:30, gọi GET /adherence?from=2026-10-19&to=2026-10-19&group_by=date bằng token của P.",
+            "Tại as_of = 07:30, gọi GET /adherence?patient_id=<P>&from=2026-10-19&to=2026-10-19&group_by=date bằng token của F.",
+            "Kiểm tra snapshot bảng dose_logs và bảng access_logs."
+          ],
+          "data": "scheduled_at=2026-10-19T08:00:00+07:00; taken_at=2026-10-19T07:30:00+07:00; as_of=2026-10-19T07:30:00+07:00; from=2026-10-19; to=2026-10-19; group_by=date",
+          "expected": "Cả P và F nhận 200 OK, header Cache-Control: no-store, body khớp nhau; groups có 1 nhóm ngày 2026-10-19 chứa 1 liều (status=da_uong, status_source=recorded, taken_at=2026-10-19T07:30:00+07:00); summary={total:1, taken:1, late:0, missed:0, pending:0, unverified:0, counted:1, adherence_rate:100}; dose_logs không bị ghi thêm; access_logs có 2 dòng allowed (patient, family).",
+          "actual": "PASSED (test_family_early_confirmation_counts_immediately__AC1): P và F đều nhận 200 OK khớp contract với group_by=date, total=1, taken=1, counted=1, adherence_rate=100, dose_logs không đổi, access_logs ghi đúng allowed. Log: evidence/test-adherence-integration.log.",
+          "status": "Pass",
+          "comments": "AC1 · EP (1,3,4,6) · DT1 (R4) · DT2 (R1,R5) · test_family_early_confirmation_counts_immediately__AC1"
+        },
+        {
+          "id": "TC-ADHEARLY-02",
+          "description": "Xem lịch sử theo thuốc (group_by=medication) ngay khi bệnh nhân xác nhận sớm 30 phút",
+          "precondition": "Tương tự TC-ADHEARLY-01; bệnh nhân P đã xác nhận liều 08:00 lúc 07:30 ngày 2026-10-19.",
+          "steps": [
+            "Tại as_of = 07:30, gọi GET /adherence?from=2026-10-19&to=2026-10-19&group_by=medication bằng token của P.",
+            "Tại as_of = 07:30, gọi GET /adherence?patient_id=<P>&from=2026-10-19&to=2026-10-19&group_by=medication bằng token của F.",
+            "Đối chiếu response của P và F cùng số dòng trong dose_logs và access_logs."
+          ],
+          "data": "scheduled_at=2026-10-19T08:00:00+07:00; taken_at=2026-10-19T07:30:00+07:00; as_of=2026-10-19T07:30:00+07:00; group_by=medication",
+          "expected": "Cả P và F nhận 200 OK, body khớp nhau; groups có 1 nhóm thuốc chứa đúng 1 liều (status=da_uong, status_source=recorded, taken_at=2026-10-19T07:30:00+07:00); summary có total=1, taken=1, counted=1, adherence_rate=100; access_logs ghi allowed cho cả P và F.",
+          "actual": "PASSED (test_family_early_confirmation_counts_immediately__AC1): cả P và F nhận 200 OK với group_by=medication, đúng 1 liều da_uong/recorded và summary adherence_rate=100, access_logs đủ 4 dòng allowed cho cả 2 group_by. Log: evidence/test-adherence-integration.log.",
+          "status": "Pass",
+          "comments": "AC1 · EP (1,3,5,6) · DT1 (R4) · DT2 (R1,R5) · test_family_early_confirmation_counts_immediately__AC1"
+        },
+        {
+          "id": "TC-ADHEARLY-03",
+          "description": "Loại bỏ liều tương lai chưa xác nhận cùng giờ và sau giờ khi đã có liều xác nhận sớm",
+          "precondition": "Bệnh nhân P có 3 lịch ngày 2026-10-19: thuốc A lúc 08:00 (đã xác nhận sớm lúc 07:30), thuốc B lúc 08:00 (chưa xác nhận), thuốc C lúc 09:00 (chưa xác nhận); người thân F có quyền hợp lệ; đồng hồ 07:30.",
+          "steps": [
+            "Xác nhận sớm thuốc A lúc 07:30 qua POST /doses/batch.",
+            "Tại as_of = 07:30, gọi GET /adherence cho cả P và F với cả group_by=date và group_by=medication.",
+            "Kiểm tra danh sách schedule_id trong groups và các trường summary."
+          ],
+          "data": "A=08:00 (taken 07:30); B=08:00 (chưa xác nhận); C=09:00 (chưa xác nhận); as_of=2026-10-19T07:30:00+07:00",
+          "expected": "200 OK; chỉ thuốc A xuất hiện trong groups (status=da_uong, status_source=recorded); thuốc B và C không xuất hiện; summary có total=1, taken=1, pending=0, unverified=0, counted=1, adherence_rate=100; dose_logs không bị ghi thêm.",
+          "actual": "PASSED (test_early_confirmation_excludes_future_unconfirmed_and_future_missed__AC2_AC3): chỉ schedule của liều A xuất hiện ở cả P/F và cả date/medication, summary total=1, taken=1, pending=0, counted=1, adherence_rate=100. Log: evidence/test-adherence-integration.log.",
+          "status": "Pass",
+          "comments": "AC2 · EP (1,3,8) · DT1 (R2,R4) · test_early_confirmation_excludes_future_unconfirmed_and_future_missed__AC2_AC3"
+        },
+        {
+          "id": "TC-ADHEARLY-04",
+          "description": "Loại bỏ bản ghi bo_lo tương lai bất thường (scheduled_at > as_of, taken_at=null) khỏi lịch sử và mẫu số",
+          "precondition": "Bệnh nhân P có liều A lúc 08:00 đã xác nhận sớm lúc 07:30 và một dòng dose_logs bất thường cho lịch D lúc 08:30 với status='bo_lo', taken_at=NULL; đồng hồ 07:30.",
+          "steps": [
+            "Chèn bản ghi dose_logs cho lịch D (scheduled_at=08:30, status='bo_lo', taken_at=NULL).",
+            "Tại as_of = 07:30, gọi GET /adherence?from=2026-10-19&to=2026-10-19 bằng token của P và F (cả date và medication).",
+            "Kiểm tra groups và summary.missed, summary.counted."
+          ],
+          "data": "Liều A: 08:00 da_uong (taken_at=07:30); Liều D: 08:30 bo_lo (taken_at=NULL); as_of=07:30",
+          "expected": "200 OK; bản ghi bo_lo lúc 08:30 bị loại hoàn toàn khỏi groups; summary có total=1, taken=1, missed=0, counted=1, adherence_rate=100; không sửa dữ liệu dose_logs.",
+          "actual": "PASSED (test_early_confirmation_excludes_future_unconfirmed_and_future_missed__AC2_AC3): bản ghi bo_lo tương lai 08:30 bị loại ở cả SQL và domain; chỉ liều A xuất hiện với missed=0, counted=1, adherence_rate=100. Log: evidence/test-adherence-integration.log.",
+          "status": "Pass",
+          "comments": "AC3 · EP (9) · DT1 (R3) · test_early_confirmation_excludes_future_unconfirmed_and_future_missed__AC2_AC3"
+        },
+        {
+          "id": "TC-ADHEARLY-BVA-05",
+          "description": "Từ chối xác nhận quá sớm vượt biên 30 phút (scheduled_at - 30 phút - 1 micro giây)",
+          "precondition": "Bệnh nhân P có lịch uống lúc 08:00 ngày 2026-10-19; đồng hồ ở 07:29:59.999999+07:00.",
+          "steps": [
+            "Gọi POST /doses/batch với taken_at = 2026-10-19T07:29:59.999999+07:00 cho liều 08:00.",
+            "Gọi GET /adherence?from=2026-10-19&to=2026-10-19 tại thời điểm 07:29:59.999999+07:00."
+          ],
+          "data": "scheduled_at=2026-10-19T08:00:00+07:00; taken_at=2026-10-19T07:29:59.999999+07:00 (min-1)",
+          "expected": "POST /doses/batch trả 200 với summary.failed=1 và items[0].error.code='taken_at_too_early'; GET /adherence trả 200 với groups=[], summary.total=0, adherence_rate=null.",
+          "actual": "PASSED (test_early_confirmation_boundaries_and_read_only__AC4): POST /doses/batch trả failed=1 với error.code='taken_at_too_early', GET /adherence trả summary.total=0. Log: evidence/test-adherence-integration.log.",
+          "status": "Pass",
+          "comments": "AC4 · EP (7) · BVA (min-1) · test_early_confirmation_boundaries_and_read_only__AC4"
+        },
+        {
+          "id": "TC-ADHEARLY-BVA-06",
+          "description": "Xác nhận sớm đúng biên dưới (scheduled_at - 30 phút) và kiểm tra nhất quán trước/tại/sau giờ uống",
+          "precondition": "Bệnh nhân P có lịch uống lúc 08:00 ngày 2026-10-19 (effective 07:50).",
+          "steps": [
+            "Đặt đồng hồ = 07:30:00+07:00 và xác nhận liều 08:00 qua POST /doses/batch.",
+            "Lần lượt gọi GET /adherence tại 4 mốc as_of: 07:30:00, 07:59:59.999999, 08:00:00 và 10:01:00.",
+            "Đối chiếu danh sách liều giữa 4 mốc và snapshot bảng dose_logs."
+          ],
+          "data": "scheduled_at=2026-10-19T08:00:00+07:00; taken_at=2026-10-19T07:30:00+07:00 (min)",
+          "expected": "Cả 4 mốc trả đúng 1 liều giống hệt nhau (status=da_uong, status_source=recorded, taken_at=2026-10-19T07:30:00+07:00), không trùng lặp, summary.adherence_rate=100; bảng dose_logs chỉ có đúng 1 dòng và không thay đổi sau các lệnh GET.",
+          "actual": "PASSED (test_early_confirmation_boundaries_and_read_only__AC4[early_delta0]): cả 4 mốc trả cùng 1 liều da_uong/recorded với taken_at=07:30:00+07:00, không trùng lặp và snapshot DB không đổi. Log: evidence/test-adherence-integration.log.",
+          "status": "Pass",
+          "comments": "AC4 · EP (1) · BVA (min) · State Transition · test_early_confirmation_boundaries_and_read_only__AC4[early_delta0]"
+        },
+        {
+          "id": "TC-ADHEARLY-BVA-07",
+          "description": "Xác nhận sớm đúng biên trên (scheduled_at - 1 micro giây) và kiểm tra chỉ đọc trước/tại/sau giờ uống",
+          "precondition": "Bệnh nhân P có lịch uống lúc 08:00 ngày 2026-10-19.",
+          "steps": [
+            "Đặt đồng hồ = 07:59:59.999999+07:00 và xác nhận liều 08:00 qua POST /doses/batch.",
+            "Gọi GET /adherence tại 07:59:59.999999, 08:00:00 và 10:01:00.",
+            "Kiểm tra không có bản ghi trùng trong response và DB dose_logs không thay đổi."
+          ],
+          "data": "scheduled_at=2026-10-19T08:00:00+07:00; taken_at=2026-10-19T07:59:59.999999+07:00 (max)",
+          "expected": "Tất cả mốc trả đúng 1 liều (status=da_uong, status_source=recorded, taken_at=2026-10-19T07:59:59.999999+07:00), adherence_rate=100, không ghi sửa dose_logs.",
+          "actual": "PASSED (test_early_confirmation_boundaries_and_read_only__AC4[early_delta1]): trả đúng 1 liều da_uong/recorded nhất quán trước, tại và sau 08:00; snapshot DB không đổi. Log: evidence/test-adherence-integration.log.",
+          "status": "Pass",
+          "comments": "AC4 · EP (1) · BVA (max) · State Transition · test_early_confirmation_boundaries_and_read_only__AC4[early_delta1]"
+        },
+        {
+          "id": "TC-ADHEARLY-BVA-08",
+          "description": "Kiểm tra không ảnh hưởng liều xác nhận đúng giờ / uống trễ (0 đến +120 phút) và trạng thái sau +120 phút",
+          "precondition": "Bệnh nhân P có các liều xác nhận tại biên +30 phút (da_uong), +30 phút + 1µs (uong_tre), +120 phút (uong_tre) và liều xác nhận sớm đọc lại tại +121 phút.",
+          "steps": [
+            "Xác nhận các liều tại các mốc +30m, +30m+1µs, +120m (QD-03).",
+            "Gọi GET /adherence tại thời điểm sau khi xác nhận và sau đó 4 giờ.",
+            "Kiểm tra trạng thái không bị chuyển sai sang bo_lo và adherence_rate=100."
+          ],
+          "data": "taken_at = scheduled_at + 30m, +30m0.000001s, +120m; đọc lại sau +4h (max+1)",
+          "expected": "Các liều giữ nguyên trạng thái [da_uong, uong_tre, uong_tre] (status_source=recorded), adherence_rate=100; liều xác nhận sớm đọc lại sau +121 phút vẫn giữ da_uong.",
+          "actual": "PASSED (test_recorded_confirmation_boundaries_and_late_sync_use_taken_at__AC17 và test_early_confirmation_boundaries_and_read_only__AC4): các mốc [0, +120p] giữ đúng trạng thái da_uong/uong_tre và liều sớm đọc lại ở +121p vẫn giữ da_uong. Log: evidence/test-adherence-integration.log.",
+          "status": "Pass",
+          "comments": "AC4 · EP (2) · BVA (max+1) · State Transition · test_recorded_confirmation_boundaries_and_late_sync_use_taken_at__AC17"
+        },
+        {
+          "id": "TC-ADHEARLY-09",
+          "description": "Gửi lại xác nhận sớm với cùng client_uuid (idempotency) và kiểm tra GET /adherence không trùng liều",
+          "precondition": "Bệnh nhân P có lịch 08:00 ngày 2026-10-19 và đã gửi thành công 1 yêu cầu xác nhận sớm lúc 07:30 với client_uuid=U1.",
+          "steps": [
+            "Gửi lại đúng payload POST /doses/batch với cùng client_uuid=U1, schedule_id, scheduled_at, taken_at.",
+            "Kiểm tra số dòng trong bảng dose_logs của bệnh nhân P.",
+            "Gọi GET /adherence tại 07:30 và kiểm tra số liều trả về."
+          ],
+          "data": "Cùng client_uuid=U1 gửi 2 lần; scheduled_at=08:00+07:00; taken_at=07:30+07:00",
+          "expected": "Lần gửi lại trả 200 OK (summary.synced=1); bảng dose_logs chỉ có đúng 1 dòng; GET /adherence trả đúng 1 liều với summary.total=1, taken=1.",
+          "actual": "PASSED (test_early_confirmation_boundaries_and_read_only__AC4): retry cùng client_uuid trả 200 synced=1, dose_logs có đúng 1 dòng, GET /adherence trả 1 liều không trùng. Log: evidence/test-adherence-integration.log.",
+          "status": "Pass",
+          "comments": "AC4 · Error Guessing (Idempotency) · test_early_confirmation_boundaries_and_read_only__AC4"
+        },
+        {
+          "id": "TC-ADHEARLY-10",
+          "description": "Không gộp nhầm liều xác nhận sớm xuyên nửa đêm (00:15 ngày T+1, xác nhận 23:50 ngày T) vào ngày T",
+          "precondition": "Bệnh nhân P có lịch lúc 00:15 (effective từ 12:00 ngày 2026-10-19); đồng hồ = 2026-10-19T23:50:00+07:00.",
+          "steps": [
+            "Xác nhận sớm liều scheduled_at=2026-10-20T00:15:00+07:00 với taken_at=2026-10-19T23:50:00+07:00.",
+            "Tại as_of=2026-10-19T23:50:00+07:00, gọi GET /adherence?from=2026-10-19&to=2026-10-19 với cả group_by=date và group_by=medication."
+          ],
+          "data": "scheduled_at=2026-10-20T00:15:00+07:00; taken_at=2026-10-19T23:50:00+07:00; from=2026-10-19; to=2026-10-19",
+          "expected": "Cả 2 chế độ group_by trả 200 OK với groups=[], summary={total:0, taken:0, late:0, missed:0, pending:0, unverified:0, counted:0, adherence_rate:null}; liều ngày 2026-10-20 không bị gộp sang 2026-10-19.",
+          "actual": "PASSED (test_early_confirmation_across_midnight__AC5): cả group_by=date và medication ngày 2026-10-19 trả groups=[] và summary toàn 0, adherence_rate=null. Log: evidence/test-adherence-integration.log.",
+          "status": "Pass",
+          "comments": "AC5 · EP (1,4,5,6) · DT1 (R1) · test_early_confirmation_across_midnight__AC5"
+        },
+        {
+          "id": "TC-ADHEARLY-11",
+          "description": "Từ chối truy vấn GET /adherence có to > today khi đang ở 23:50 ngày T sau khi xác nhận sớm liều ngày T+1",
+          "precondition": "Tương tự TC-ADHEARLY-10; đồng hồ = 2026-10-19T23:50:00+07:00 (today = 2026-10-19).",
+          "steps": [
+            "Gọi GET /adherence?from=2026-10-19&to=2026-10-20 bằng token của bệnh nhân P."
+          ],
+          "data": "as_of=2026-10-19T23:50:00+07:00; from=2026-10-19; to=2026-10-20",
+          "expected": "Trả 422 Unprocessable Entity với body {\"detail\": \"adherence_end_date_in_future\"}, giữ nguyên quy tắc to <= today theo múi giờ Asia/Ho_Chi_Minh.",
+          "actual": "PASSED (test_early_confirmation_across_midnight__AC5): trả 422 với body {\"detail\": \"adherence_end_date_in_future\"}. Log: evidence/test-adherence-integration.log.",
+          "status": "Pass",
+          "comments": "AC5 · EP (12) · Error Guessing · test_early_confirmation_across_midnight__AC5"
+        },
+        {
+          "id": "TC-ADHEARLY-12",
+          "description": "Hiển thị liều xác nhận sớm xuyên nửa đêm đúng nhóm ngày T+1 khi đồng hồ sang 00:05 ngày T+1 (vẫn trước 00:15)",
+          "precondition": "Tương tự TC-ADHEARLY-10; chuyển đồng hồ sang 2026-10-20T00:05:00+07:00 (vẫn trước scheduled_at 00:15).",
+          "steps": [
+            "Gọi GET /adherence?from=2026-10-20&to=2026-10-20 bằng token của P.",
+            "Gọi lại GET /adherence?from=2026-10-19&to=2026-10-19 để xác nhận ngày 19 vẫn rỗng.",
+            "Kiểm tra bảng dose_logs không thay đổi."
+          ],
+          "data": "as_of=2026-10-20T00:05:00+07:00; from=2026-10-20; to=2026-10-20",
+          "expected": "Ngày 2026-10-20 trả 200 OK với 1 nhóm date='2026-10-20', 1 liều (scheduled_at='2026-10-20T00:15:00+07:00', taken_at='2026-10-19T23:50:00+07:00', status='da_uong', status_source='recorded'), adherence_rate=100; ngày 2026-10-19 vẫn groups=[].",
+          "actual": "PASSED (test_early_confirmation_across_midnight__AC5): nhóm ngày 2026-10-20 trả đúng 1 liều da_uong/recorded (taken_at 23:50 ngày 19/10), ngày 2026-10-19 rỗng, dose_logs không đổi. Log: evidence/test-adherence-integration.log.",
+          "status": "Pass",
+          "comments": "AC5 · EP (1,3,6) · DT1 (R4) · test_early_confirmation_across_midnight__AC5"
+        },
+        {
+          "id": "TC-ADHEARLY-13",
+          "description": "Từ chối tham số group_by không hợp lệ mà không lộ dữ liệu sức khỏe",
+          "precondition": "Bệnh nhân P có dữ liệu lịch sử tuân thủ và JWT hợp lệ.",
+          "steps": [
+            "Gọi GET /adherence?group_by=week bằng token của P.",
+            "Kiểm tra mã trạng thái, header Cache-Control và body phản hồi."
+          ],
+          "data": "group_by=week",
+          "expected": "Trả 422 Unprocessable Entity, header Cache-Control: no-store, body chỉ chứa lỗi validation và không có dữ liệu sức khỏe (groups/doses).",
+          "actual": "PASSED (test_bad_queries_are_422_without_health_payload__AC14): trả 422 và Cache-Control: no-store, không lộ dữ liệu sức khỏe. Log: evidence/test-adherence-integration.log.",
+          "status": "Pass",
+          "comments": "EP (11) · Error Guessing · test_bad_queries_are_422_without_health_payload__AC14"
+        },
+        {
+          "id": "TC-ADHEARLY-14",
+          "description": "Chặn người dùng không có liên kết truy cập liều xác nhận sớm và ghi dòng denied vào access_logs",
+          "precondition": "Bệnh nhân P có liều 08:00 đã xác nhận sớm lúc 07:30; người dùng lạ S không có bản ghi caregiver_links với P.",
+          "steps": [
+            "Tại as_of = 07:30, dùng JWT của S gọi GET /adherence?patient_id=<P>&from=2026-10-19&to=2026-10-19.",
+            "Kiểm tra HTTP status, body, header Cache-Control và bảng access_logs của P."
+          ],
+          "data": "caller=stranger S (không liên kết); patient_id=P; from=2026-10-19; to=2026-10-19",
+          "expected": "Trả 403 Forbidden với body {\"detail\": \"khong_co_quyen\"}, header Cache-Control: no-store, không lộ liều xác nhận sớm; bảng access_logs có dòng (actor=S, actor_role=khong_co_quyen, data_scope=lich_su_tuan_thu, result=denied, rejection_reason=khong_co_quyen).",
+          "actual": "PASSED (test_early_confirmation_respects_pep_and_revocation__AC6): người lạ nhận 403 {\"detail\": \"khong_co_quyen\"} + Cache-Control: no-store và có đúng dòng denied trong access_logs. Log: evidence/test-adherence-integration.log.",
+          "status": "Pass",
+          "comments": "AC6 · DT2 (R2) · Security · test_early_confirmation_respects_pep_and_revocation__AC6"
+        },
+        {
+          "id": "TC-ADHEARLY-15",
+          "description": "Chặn ngay người thân đọc liều xác nhận sớm ở request kế tiếp sau khi bệnh nhân rút consent (cùng JWT)",
+          "precondition": "Bệnh nhân P đã xác nhận sớm liều 08:00 lúc 07:30; người thân F đang đọc được 200 OK bằng JWT hiện tại.",
+          "steps": [
+            "Dùng JWT của F gọi GET /adherence?patient_id=<P>&from=2026-10-19&to=2026-10-19 và xác nhận 200 OK (taken=1).",
+            "Rút consent health_data (hoặc family_sharing) của bệnh nhân P trong DB.",
+            "Ngay lập tức dùng lại đúng JWT cũ của F gọi lại GET /adherence.",
+            "Kiểm tra response và các dòng access_logs của P."
+          ],
+          "data": "Thay đổi quyền: revoke health_data và revoke family_sharing; giữ nguyên JWT của F",
+          "expected": "Request đầu trả 200 OK (allowed); request ngay sau khi rút consent trả 403 {\"detail\": \"khong_co_quyen\"}, Cache-Control: no-store; access_logs ghi đủ lần lượt allowed rồi denied (không cache quyết định phân quyền).",
+          "actual": "PASSED (test_early_confirmation_respects_pep_and_revocation__AC6[health_consent|family_consent]): cả 2 ca rút health_data và family_sharing đều trả 403 ngay ở request kế tiếp bằng cùng token, access_logs ghi đúng allowed rồi denied. Log: evidence/test-adherence-integration.log.",
+          "status": "Pass",
+          "comments": "AC6 · DT2 (R3) · Security (Revocation) · test_early_confirmation_respects_pep_and_revocation__AC6"
+        },
+        {
+          "id": "TC-ADHEARLY-16",
+          "description": "Chặn ngay người thân đọc liều xác nhận sớm ở request kế tiếp sau khi tắt chia sẻ hoặc hủy liên kết (cùng JWT)",
+          "precondition": "Bệnh nhân P đã xác nhận sớm liều 08:00 lúc 07:30; người thân F đang đọc được 200 OK bằng JWT hiện tại.",
+          "steps": [
+            "Dùng JWT của F gọi GET /adherence và xác nhận 200 OK (taken=1).",
+            "Cập nhật caregiver_links đặt sharing_enabled=false (ca 1) hoặc status='revoked' (ca 2).",
+            "Ngay lập tức dùng lại đúng JWT cũ của F gọi lại GET /adherence.",
+            "Kiểm tra response, snapshot dose_logs và bảng access_logs."
+          ],
+          "data": "Thay đổi quyền: sharing_enabled=false và status='revoked'; giữ nguyên JWT của F",
+          "expected": "Request ngay sau khi tắt chia sẻ/hủy liên kết trả 403 {\"detail\": \"khong_co_quyen\"}, Cache-Control: no-store; access_logs ghi đúng allowed rồi denied; dose_logs không đổi.",
+          "actual": "PASSED (test_early_confirmation_respects_pep_and_revocation__AC6[sharing_off|unlink]): cả 2 ca đều bị chặn 403 ngay lập tức với cùng token, access_logs ghi đúng allowed rồi denied, dose_logs không đổi. Log: evidence/test-adherence-integration.log.",
+          "status": "Pass",
+          "comments": "AC6 · DT2 (R4) · Security (Revocation) · test_early_confirmation_respects_pep_and_revocation__AC6"
+        },
+        {
+          "id": "TC-ADHEARLY-17",
+          "description": "Parse thành công payload GET /adherence chứa liều xác nhận sớm (scheduled_at > as_of) trên mobile",
+          "precondition": "Mobile app chạy unit test AdherenceHistoryApiMapper.parse trên nhánh fix/3.23-adherence-early-confirmation.",
+          "steps": [
+            "Tạo payload JSON có as_of='2026-10-19T07:30:00+07:00', 1 liều với scheduled_at='2026-10-19T08:00:00+07:00', taken_at='2026-10-19T07:30:00+07:00', status='da_uong', status_source='recorded'.",
+            "Gọi AdherenceHistoryApiMapper.parse(payload).",
+            "Kiểm tra entity trả về (status, summary.taken, summary.rate)."
+          ],
+          "data": "as_of=2026-10-19T07:30:00+07:00; scheduled_at=2026-10-19T08:00:00+07:00; taken_at=2026-10-19T07:30:00+07:00; status=da_uong; status_source=recorded",
+          "expected": "Parse thành công không ném FormatException; trả về 1 liều HistoryDoseStatus.taken, summary.taken=1, summary.rate=100.",
+          "actual": "PASSED (adherence_history_api_mapper_test.dart: early confirmation (3.23, AC7) parses early-confirmed dose with scheduled_at after as_of): parse thành công, taken=1, rate=100. Log: evidence/test-frontend-ac7.log.",
+          "status": "Pass",
+          "comments": "AC7 · EP (1,3) · adherence_history_api_mapper_test.dart"
+        },
+        {
+          "id": "TC-ADHEARLY-18",
+          "description": "Từ chối payload mobile có scheduled_at > as_of nhưng trạng thái cho_xac_nhan, bo_lo hoặc chua_xac_minh",
+          "precondition": "Mobile app chạy unit test AdherenceHistoryApiMapper.parse trên nhánh fix/3.23-adherence-early-confirmation.",
+          "steps": [
+            "Với từng trạng thái status trong ['cho_xac_nhan', 'bo_lo', 'chua_xac_minh'], tạo payload có as_of='2026-10-19T07:30:00+07:00', scheduled_at='2026-10-19T08:00:00+07:00', taken_at=null.",
+            "Gọi AdherenceHistoryApiMapper.parse(payload) cho từng trường hợp."
+          ],
+          "data": "as_of=07:30+07:00; scheduled_at=08:00+07:00; taken_at=null; status lần lượt cho_xac_nhan (inferred), bo_lo (recorded), chua_xac_minh (inferred)",
+          "expected": "Cả 3 trường hợp đều ném FormatException (từ chối dữ liệu tương lai chưa xác nhận / lỗi hợp đồng).",
+          "actual": "PASSED (adherence_history_api_mapper_test.dart: early confirmation (3.23, AC7) rejects future unconfirmed, missed or unverified dose after as_of): cả 3 trạng thái đều ném FormatException. Log: evidence/test-frontend-ac7.log.",
+          "status": "Pass",
+          "comments": "AC7 · EP (8,9,10) · Error Guessing · adherence_history_api_mapper_test.dart"
+        },
+        {
+          "id": "TC-ADHEARLY-19",
+          "description": "Không đếm liều đã xác nhận sớm vào bộ đếm liều tới (remaining) trên màn hình lịch sử tháng mobile",
+          "precondition": "Widget test màn hình AdherenceMonthScreen nạp dữ liệu ngày 2026-10-21 có asOf=07:30+07:00 và 1 liều lúc 08:00+07:00 đã xác nhận sớm lúc 07:30 (status=taken, statusSource=recorded).",
+          "steps": [
+            "Mở màn hình lịch sử tuân thủ và chuyển sang chế độ xem theo tháng (AdherenceMonthScreen).",
+            "Kiểm tra nhãn tổng kết số liều trong ngày và tìm chuỗi 'liều tới'."
+          ],
+          "data": "asOf=2026-10-21T07:30:00+07:00; scheduledAt=2026-10-21T08:00:00+07:00; takenAt=2026-10-21T07:30:00+07:00; status=taken",
+          "expected": "Hiển thị chính xác '1/1 liều đã uống' và không xuất hiện chuỗi 'liều tới'.",
+          "actual": "PASSED (adherence_month_screen_test.dart: month screen does not count early-confirmed dose as remaining): tìm thấy '1/1 liều đã uống' và findsNothing cho 'liều tới'. Log: evidence/test-frontend-ac7.log.",
+          "status": "Pass",
+          "comments": "AC7 · State Transition · adherence_month_screen_test.dart"
+        },
+        {
+          "id": "TC-ADHEARLY-20",
+          "description": "Kiểm tra đầu-cuối trên app mobile thực tế: bệnh nhân xác nhận sớm 15–30 phút rồi mở màn hình lịch sử",
+          "precondition": "Backend local chạy bản nhánh fix/3.23-adherence-early-confirmation; app mobile cài trên thiết bị/emulator; bệnh nhân P có 1 lịch uống sau giờ hiện tại từ 15 đến 30 phút.",
+          "steps": [
+            "Đăng nhập tài khoản bệnh nhân P trên app mobile.",
+            "Tại màn hình Trang chủ / Chi tiết liều, bấm xác nhận đã uống cho lịch sắp tới (sớm 15–30 phút).",
+            "Mở màn hình Lịch sử tuân thủ (cả chế độ danh sách theo ngày/thuốc và màn hình lịch tháng).",
+            "Quan sát trạng thái liều, tỷ lệ tuân thủ và bộ đếm liều trong ngày."
+          ],
+          "data": "Tài khoản bệnh nhân P; lịch uống cách hiện tại 15–30 phút (giờ Asia/Ho_Chi_Minh)",
+          "expected": "App không báo lỗi parse/tải dữ liệu; liều hiển thị ngay với trạng thái 'Đã uống' và giờ uống thực tế; tỷ lệ tuân thủ cập nhật ngay; màn hình tháng không đếm liều này vào 'liều tới'.",
+          "actual": "PASSED (manual — phucnguyenngoc xác nhận chạy tay đạt trên app thật ngày 2026-12-12: xác nhận sớm hiển thị đúng trên màn hình lịch sử bệnh nhân). Log: evidence/testcase-TC-ADHEARLY-20.log.",
+          "status": "Pass",
+          "comments": "AC1, AC7 · manual · xác nhận chạy tay trên app thật"
+        },
+        {
+          "id": "TC-ADHEARLY-21",
+          "description": "Kiểm tra đầu-cuối trên app mobile thực tế: người thân xem lịch sử tuân thủ ngay sau khi bệnh nhân xác nhận sớm",
+          "precondition": "Bệnh nhân P vừa xác nhận sớm liều như TC-ADHEARLY-20; người thân F có liên kết active, sharing_enabled=true và đủ consent trên app mobile.",
+          "steps": [
+            "Đăng nhập tài khoản người thân F trên app mobile (hoặc chuyển sang bệnh nhân P ở màn hình Người thân).",
+            "Mở màn hình Lịch sử tuân thủ của bệnh nhân P trước khi đến giờ dự kiến uống.",
+            "Kiểm tra hiển thị liều xác nhận sớm và tỷ lệ tuân thủ theo cả ngày và thuốc."
+          ],
+          "data": "Tài khoản người thân F liên kết bệnh nhân P; mở màn hình trước giờ scheduled_at",
+          "expected": "Màn hình người thân hiển thị ngay liều đã xác nhận sớm (trạng thái 'Đã uống', khớp hoàn toàn với màn hình bệnh nhân) và không hiện các liều tương lai khác chưa xác nhận.",
+          "actual": "PASSED (manual — phucnguyenngoc xác nhận chạy tay đạt trên app thật ngày 2026-12-12: màn hình người thân hiển thị ngay liều xác nhận sớm). Log: evidence/testcase-TC-ADHEARLY-21.log.",
+          "status": "Pass",
+          "comments": "AC1, AC2, AC6 · manual · xác nhận chạy tay trên app thật"
+        }
+      ]
+    }
+  ]
+}
